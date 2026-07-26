@@ -28,12 +28,12 @@ const contentType = (p) => {
 
 const server = http.createServer((req, res) => {
   const urlPath = decodeURIComponent((req.url || '/').split('?')[0]);
-  const safePath = path.normalize(urlPath).replace(/^\/+/, '');
+  const safePath = urlPath === '/' ? '' : path.normalize(urlPath).replace(/^\/+/, '');
 
   let target = path.join(root, safePath);
 
   // rota padrão
-  if (safePath === '' || safePath === '/') {
+  if (safePath === '') {
     target = path.join(root, 'index.html');
   }
 
