@@ -12,7 +12,8 @@
 
 ## Próxima sprint — vertical slice confiável
 
-- [ ] Partículas ao absorver/dissipar eco usando `state.effects`.
+- [x] Partículas e feedback de absorção, dissipação, ataque, dano e ruptura
+  usando `state.effects`.
 - [ ] Feedback de combate, dano e ruptura sem depender de logs.
 - [ ] Tela inicial com objetivo, controles e botão jogável; finais e derrota
   com reinício explícito.

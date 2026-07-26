@@ -3,9 +3,6 @@ import { ROOMS } from './data/rooms.js';
 
 import { initRenderer, render } from './renderer.js';
 
-const ROOM_DATA = ROOMS;
-
-
 import { createInitialGameState } from './data/gameState.js';
 
 const STATE = createInitialGameState();
@@ -31,6 +28,10 @@ function clampStats() {
 
 function nowMs() {
   return performance.now();
+}
+
+function spawnEffect(type, x, y, duration = 520) {
+  STATE.effects.push({ id: `${type}-${nowMs()}-${Math.random()}`, type, x, y, until: nowMs() + duration });
 }
 
 
@@ -125,15 +126,6 @@ function ensureEnergyRegen(dtMs) {
 // --- Renderização agora vive em renderer.js ---
 
 
-function updateMessagesForRoom(room) {
-  const enemy = getEnemyInRoom(room);
-  if (enemy && STATE.player.hp > 0) {
-    STATE.messages = [`Combate em andamento: inimigo (${STATE.combat.enemyHp} HP). Atire/Use habilidade.`];
-  } else {
-    STATE.messages = [room.lore || 'Explore. Toque um eco para absorver.'];
-  }
-}
-
 function setPhase(phase) {
   STATE.phase = phase;
 }
@@ -172,8 +164,12 @@ function interactEcoAbsorbDestroy(mode) {
     const abilityId = eco.actions?.absorb?.abilityUnlock;
     if (abilityId) unlockAbility(abilityId);
 
+    // A Ruptura é o dom de convergência: aparece após os três ecos-base.
+    if (STATE.player.abilities.size >= 3) unlockAbility('ruptura');
+
     // energia recompensa
     STATE.player.energy = clamp(STATE.player.energy + 6, 0, STATE.player.maxEnergy);
+    spawnEffect('absorb', eco.x, eco.y, 720);
   }
 
   if (mode === 'destroy') {
@@ -187,6 +183,7 @@ function interactEcoAbsorbDestroy(mode) {
 
     // destruir cobra energia (impede “farm”)
     STATE.player.energy = clamp(STATE.player.energy - 4, 0, STATE.player.maxEnergy);
+    spawnEffect('dissipate', eco.x, eco.y, 520);
   }
 
   clampStats();
@@ -232,6 +229,7 @@ function attemptRupture() {
 
   // HUD/efeitos: glitch por alguns frames
   STATE.world.glitchUntil = nowMs() + 600;
+  spawnEffect('rupture', STATE.player.x, STATE.player.y, 680);
 
   const effect = ability.effect || {};
   const chaosChance = typeof effect.chaosChance === 'number' ? effect.chaosChance : 0.35;
@@ -248,6 +246,7 @@ function attemptRupture() {
   // caos controlado (chance): se falhar, causa dano em si e reposiciona (sem atravessar paredes)
   if (Math.random() <= chaosChance) {
     STATE.player.hp = clamp(STATE.player.hp - (effect.selfDamage || 4), 0, STATE.player.maxHp);
+    spawnEffect('damage', STATE.player.x, STATE.player.y, 420);
     const maxDist = effect.chaosMaxTileDistance || 3;
 
     const candidates = [
@@ -310,6 +309,7 @@ function attemptAttack() {
   STATE.combat.lastAttackAt = t;
 
   STATE.combat.enemyHp = Math.max(0, STATE.combat.enemyHp - baseDmg);
+  spawnEffect('hit', enemy.x, enemy.y, 360);
   STATE.player.energy = clamp(STATE.player.energy + 1.5, 0, STATE.player.maxEnergy);
 
   if (STATE.combat.enemyHp <= 0) {
@@ -347,16 +347,16 @@ function attemptAbility() {
     if (enemy) {
       const d = Math.abs(enemy.x - STATE.player.x) + Math.abs(enemy.y - STATE.player.y);
       if (d <= 2) {
+        if (!STATE.combat.enemyAlive || STATE.combat.enemyId !== enemy.id) startCombatIfNeeded(enemy);
         // aplica dano
         STATE.combat.enemyHp = Math.max(0, STATE.combat.enemyHp - ability.effect.damage);
-        if (!STATE.combat.enemyAlive || STATE.combat.enemyId !== enemy.id) startCombatIfNeeded(enemy);
+        spawnEffect('ability', enemy.x, enemy.y, 500);
 
         // se matou
         if (STATE.combat.enemyHp <= 0) {
           STATE.world.defeatedEnemies.add(enemy.id);
           STATE.combat.enemyAlive = false;
           if (STATE.roomId === 'sanctum') {
-            STATE.phase = 'final';
             STATE.phase = 'final';
             setPhase('final');
           }
@@ -499,6 +499,7 @@ function tick() {
         if (t2 >= STATE.combat.enemyWindupUntil) {
           // efetiva dano
           STATE.player.hp -= enemy.dmg;
+          spawnEffect('damage', STATE.player.x, STATE.player.y, 420);
           STATE.combat.enemyWindupUntil = 0;
           if (STATE.player.hp <= 0) {
             STATE.phase = 'dead';
@@ -580,52 +581,6 @@ function onKeyUp(e) {
 if (typeof document !== 'undefined') {
   document.addEventListener('keydown', onKeyDown);
   document.addEventListener('keyup', onKeyUp);
-
-  // Botões UI
-  const restartBtn = document.getElementById('restart');
-  const choicesEl = document.getElementById('choices');
-
-  if (restartBtn) {
-    restartBtn.addEventListener('click', () => {
-      resetGame('playing');
-    });
-  }
-
-  // rebind buttons (usa closures existentes abaixo)
-}
-
-
-function bindButtonsOnce() {
-  if (bindButtonsOnce.done) return;
-  bindButtonsOnce.done = true;
-
-  const choicesEl = document.getElementById('choices');
-  if (choicesEl) {
-    choicesEl.addEventListener('click', (e) => {
-      // não usado no MVP
-    });
-  }
-
-  document.addEventListener('click', (e) => {
-    const target = e.target;
-    if (!(target instanceof HTMLElement)) return;
-
-    if (target.id === 'btn-attack') attemptAttack();
-    if (target.id === 'btn-ability') attemptAbility();
-    if (target.id === 'btn-eco') {
-      // botão “econclusivo” absorve
-      interactEcoAbsorbDestroy('absorb');
-      STATE.interaction.promptOpen = false;
-    }
-    if (target.id === 'btn-portal') {
-      interactPortal();
-      STATE.interaction.promptOpen = false;
-    }
-  });
-}
-
-if (typeof document !== 'undefined') {
-  bindButtonsOnce();
 }
 
 

@@ -29,6 +29,9 @@ habilidades, chegar ao Santuário e derrotar o Guardião. A Fase 3 prioriza
 confiabilidade do loop, feedback visual e balanceamento antes de ampliar o
 conteúdo.
 
+O grid é a malha de colisão do protótipo, não sua direção de arte final: o jogo
+já usa cenário ilustrado, ruínas, entidades luminosas, HUD e efeitos de ação.
+
 ## Teste manual mínimo
 
 1. Inicie com `Enter` e confirme que a Câmara do Despertar aparece.

@@ -1,5 +1,3 @@
-import { GAME_DATA } from './data/gameData.js';
-
 const el = (id) => document.getElementById(id);
 
 // Layers
@@ -38,16 +36,8 @@ function ensureWorld() {
   screen.appendChild(world);
 }
 
-function ensureFixedOverlays() {
-  const restartBtn = el('restart');
-  if (restartBtn && !restartBtn.dataset.bound) {
-    restartBtn.dataset.bound = '1';
-  }
-}
-
 export function initRenderer() {
   ensureWorld();
-  ensureFixedOverlays();
 }
 
 function tileSizePx() {
@@ -91,6 +81,7 @@ export function render(state, roomsById) {
   const terrain = el('layer-terrain');
   const entities = el('layer-entities');
   const effects = el('layer-effects');
+  const screen = el('screen');
 
 
   const TILE = tileSizePx();
@@ -105,11 +96,22 @@ export function render(state, roomsById) {
   clear(terrain);
   clear(entities);
   clear(effects);
+  if (screen) screen.classList.toggle('is-glitching', (state.world.glitchUntil || 0) > performance.now());
+
+  state.effects = (state.effects || []).filter((effect) => effect.until > performance.now());
 
   const hud = document.createElement('div');
   hud.className = 'world-hud';
   hud.innerHTML = `<div class="hud-title"><span>LOCAL ATUAL</span><strong>${room.name}</strong></div><div class="hud-meter"><span>ESSÊNCIA</span><b>${state.player.hp}/${state.player.maxHp}</b><i style="--value:${(state.player.hp / state.player.maxHp) * 100}%"></i></div><div class="hud-meter energy"><span>VIGOR</span><b>${Math.floor(state.player.energy)}/${state.player.maxEnergy}</b><i style="--value:${(state.player.energy / state.player.maxEnergy) * 100}%"></i></div><div class="hud-affinities"><span>◈ ${state.player.affinity.order}</span><span>◉ ${state.player.affinity.memory}</span><span>✦ ${state.player.affinity.freedom}</span></div><small>WASD mover · E absorver/portal · X dissipar · F ataque · Q dom · R ruptura</small>`;
   effects.appendChild(hud);
+
+  for (const effect of state.effects) {
+    const node = document.createElement('div');
+    node.className = `effect effect-${effect.type}`;
+    node.style.left = `${effect.x * TILE}px`;
+    node.style.top = `${effect.y * TILE}px`;
+    effects.appendChild(node);
+  }
 
   // ecos visíveis (para entidades)
   const visibleEcos = (room.ecos || []).filter((eco) => {
@@ -174,16 +176,6 @@ export function render(state, roomsById) {
     elEnemy.style.left = left;
     elEnemy.style.top = top;
     entities.appendChild(elEnemy);
-  }
-
-  // HUD (continua aqui por enquanto, mas já está 100% dentro do renderer)
-  const hpEl = el('hud-hp');
-  const enEl = el('hud-energy');
-  const affEl = el('hud-aff');
-  if (hpEl) hpEl.textContent = String(state.player.hp);
-  if (enEl) enEl.textContent = String(Math.floor(state.player.energy));
-  if (affEl) {
-    affEl.textContent = `${state.player.affinity.order}/${state.player.affinity.memory}/${state.player.affinity.freedom}`;
   }
 
 }

@@ -1,4 +1,8 @@
-# TODO - Refactor Echoes of Divinity (Separar Lógica x Renderer)
+# Arquivo histórico — Refactor Echoes of Divinity
+
+> O estado central, layers e entidades visuais foram implementados e a lista
+> ativa está em `TODO_refactor_sprint_5.md`. Este arquivo permanece apenas como
+> registro da intenção inicial da refatoração.
 
 ## Dia 1 — Estado central + remover DOM da lógica
 - [ ] Criar `echoes-of-divinity/data/gameState.js` com `createInitialGameState()` e estrutura central (`currentRoom`, `player`, `world`, `combat`, `interaction`, `phase`, `messages`).
