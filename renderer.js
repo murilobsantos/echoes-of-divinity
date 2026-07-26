@@ -86,10 +86,10 @@ export function render(state, roomsById) {
 
   const TILE = tileSizePx();
 
-  // câmera simples: translada world
-  const cameraX = state.player.x * TILE - (TILE * room.map.w) / 2;
-  const cameraY = state.player.y * TILE - (TILE * room.map.h) / 2;
-  world.style.transform = `translate(${-cameraX}px, ${-cameraY}px)`;
+  // O mapa inteiro cabe no vertical slice. A câmera fixa deixa a topografia
+  // legível e evita que o cenário pareça uma grade deslizante.
+  world.style.transform = 'translate(0, 0)';
+  world.dataset.room = room.id;
 
   // render terrain (recria por sala)
   // Para MVP: recriar sempre (ainda simples). Depois dá pra otimizar por memoização.

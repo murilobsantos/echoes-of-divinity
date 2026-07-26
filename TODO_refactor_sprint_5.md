@@ -5,9 +5,8 @@
 - [x] Estado inicial, camadas de renderer e entidades visuais já existem.
 - [x] Corrigido o contrato mínimo: `roomId`, retorno da intro para o mundo,
   absorção de eco em `E` e destruição opcional em `X`.
-- [x] Criada a primeira direção de arte: cenário ilustrado original, ruínas,
-  HUD, personagens humanoides próprios e telas narrativas substituem o grid
-  sem identidade.
+- [x] Reconstruída a apresentação como mapa RPG top-down: piso contínuo,
+  ruínas, obstáculos, HUD, personagens humanoides próprios e telas narrativas.
 - [ ] Validar manualmente a rota completa até o Santuário antes de adicionar
   novos sistemas.
 
@@ -18,7 +17,7 @@
 - [x] Feedback de combate, dano e ruptura sem depender de logs.
 - [x] Tela inicial com objetivo, controles e reinício explícito em derrota/final.
 - [ ] Balancear energia, dano e portais para uma sessão de 10–15 minutos.
-- [ ] Criar `README.md` com execução local e checklist de teste.
+- [x] Criar `README.md` com execução local e checklist de teste.
 
 ## Histórico de refatoração
 
@@ -29,16 +28,17 @@
   forma abstrata porque são recursos/fragmentos do cenário.
 
 ## Dia 4 — Ecos como entidades (`pulse`)
-- [ ] Atualizar `style.css` com `.entity-echo` e `@keyframes pulse`
-- [ ] Usar `data-eco-type` pra dar cor por afinidade (guerra/memoria/liberdade)
+- [x] Atualizar `style.css` com `.entity-echo` e `@keyframes pulse`
+- [x] Usar `data-eco-type` pra dar cor por afinidade (guerra/memoria/liberdade)
 
-## Dia 6 — Câmera (já existe, validar)
-- [ ] Confirmar que `world.style.transform` usa TILE e room map correta
+## Dia 6 — Enquadramento top-down
+- [x] Manter o mapa inteiro no enquadramento fixo do vertical slice; a câmera
+  não desloca mais o terreno como uma grade.
 
 ## Dia 7 — Partículas (absorção)
-- [ ] Adicionar em `gameState.js` uma estrutura de efeitos/partículas
-- [ ] Em `game.js`, ao absorver/destroy eco, adicionar evento para spawn de partículas
-- [ ] Em `renderer.js`, desenhar/anima-las em `layer-effects`
+- [x] Adicionar em `gameState.js` uma estrutura de efeitos/partículas
+- [x] Em `game.js`, ao absorver/destroy eco, adicionar evento para spawn de partículas
+- [x] Em `renderer.js`, desenhar/anima-las em `layer-effects`
 
 ## Testes finais
 - [ ] Rodar `node serve.js` e testar: W/A/S/D, E, F, Q, R, transições

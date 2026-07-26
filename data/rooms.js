@@ -1,5 +1,20 @@
-// Dados do MVP (5 salas) para Echoes of Divinity
-// Nota: este arquivo separa dados do loop principal para facilitar iteração.
+// Dados do MVP (5 salas) para Echoes of Divinity.
+// A malha serve à lógica: visualmente, estas salas são arenas exploráveis.
+const createArenaTiles = (obstacles = []) => {
+  const w = 15;
+  const h = 10;
+  const tiles = Array(w * h).fill(0);
+  for (let x = 0; x < w; x++) {
+    tiles[x] = 1;
+    tiles[(h - 1) * w + x] = 1;
+  }
+  for (let y = 0; y < h; y++) {
+    tiles[y * w] = 1;
+    tiles[y * w + w - 1] = 1;
+  }
+  for (const [x, y] of obstacles) tiles[y * w + x] = 1;
+  return tiles;
+};
 
 export const ROOMS = {
   despertar: {
@@ -9,20 +24,7 @@ export const ROOMS = {
     map: {
       w: 15,
       h: 10,
-      // 0 = livre, 1 = parede
-      // corredores simples: bordas fechadas + caminhos internos
-      tiles: [
-        1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-        1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,
-        1,0,1,1,1,0,1,1,1,0,1,1,1,0,1,
-        1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,
-        1,0,1,0,1,0,0,0,1,0,1,0,0,0,1,
-        1,0,1,0,1,1,1,0,1,0,1,1,1,0,1,
-        1,0,0,0,0,0,1,0,0,0,0,0,1,0,1,
-        1,1,1,1,1,0,1,1,1,1,1,0,1,0,1,
-        1,0,0,0,1,0,0,0,0,0,1,0,0,0,1,
-        1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
-      ],
+      tiles: createArenaTiles([[4, 3], [10, 3], [4, 6], [10, 6]]),
       // portas conectando para a próxima sala
       portals: [
         { x: 13, y: 1, toRoom: 'guerra', to: { x: 1, y: 8 }, requires: { abilities: [] } }
@@ -52,18 +54,7 @@ export const ROOMS = {
     map: {
       w: 15,
       h: 10,
-      tiles: [
-        1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-        1,0,0,0,0,0,0,1,1,1,0,0,0,0,1,
-        1,0,1,1,1,0,0,1,0,1,0,1,1,0,1,
-        1,0,1,0,1,0,1,0,0,1,0,1,0,0,1,
-        1,0,1,0,1,0,1,0,1,1,0,1,0,1,1,
-        1,0,0,0,1,0,0,0,1,0,0,1,0,0,1,
-        1,1,1,0,1,1,1,0,1,0,1,1,1,0,1,
-        1,0,0,0,1,0,0,0,1,0,0,0,1,0,1,
-        1,0,1,1,1,0,1,1,1,1,1,0,1,0,1,
-        1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
-      ],
+      tiles: createArenaTiles([[5, 3], [9, 3], [5, 6], [9, 6]]),
       portals: [
         { x: 13, y: 8, toRoom: 'memoria', to: { x: 1, y: 1 }, requires: { abilities: [] } },
         { x: 1, y: 1, toRoom: 'despertar', to: { x: 13, y: 1 }, requires: { abilities: [] } }
@@ -101,18 +92,7 @@ export const ROOMS = {
     map: {
       w: 15,
       h: 10,
-      tiles: [
-        1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-        1,0,0,0,0,1,0,0,0,1,0,0,0,0,1,
-        1,0,1,1,0,1,0,1,0,1,0,1,1,0,1,
-        1,0,1,0,0,0,0,1,0,0,0,0,1,0,1,
-        1,0,1,0,1,1,0,1,1,1,1,0,1,0,1,
-        1,0,0,0,0,1,0,0,0,0,1,0,0,0,1,
-        1,1,1,1,0,1,1,1,1,0,1,1,1,1,1,
-        1,0,0,0,0,0,0,0,1,0,0,0,0,0,1,
-        1,0,1,1,1,1,1,0,1,1,1,1,1,0,1,
-        1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
-      ],
+      tiles: createArenaTiles([[3, 4], [11, 4], [7, 6]]),
       portals: [
         { x: 13, y: 1, toRoom: 'liberdade', to: { x: 1, y: 8 }, requires: { abilities: [] } },
         { x: 1, y: 1, toRoom: 'guerra', to: { x: 13, y: 8 }, requires: { abilities: [] } }
@@ -142,18 +122,7 @@ export const ROOMS = {
     map: {
       w: 15,
       h: 10,
-      tiles: [
-        1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-        1,0,0,0,1,0,0,0,0,0,1,0,0,0,1,
-        1,0,1,0,1,0,1,1,1,0,1,0,1,0,1,
-        1,0,1,0,0,0,0,0,1,0,0,0,1,0,1,
-        1,0,1,1,1,1,1,0,1,1,1,0,1,0,1,
-        1,0,0,0,0,0,1,0,0,0,1,0,0,0,1,
-        1,1,1,1,1,0,1,1,1,0,1,1,1,1,1,
-        1,0,0,0,1,0,0,0,1,0,0,0,0,0,1,
-        1,0,1,1,1,1,1,0,1,1,1,1,1,1,1,
-        1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
-      ],
+      tiles: createArenaTiles([[4, 3], [10, 3], [7, 5], [4, 7], [10, 7]]),
       portals: [
         { x: 13, y: 8, toRoom: 'sanctum', to: { x: 1, y: 1 }, requires: { abilities: ['teleporte_curto'] } },
         { x: 1, y: 8, toRoom: 'memoria', to: { x: 13, y: 1 }, requires: { abilities: [] } }
@@ -173,18 +142,7 @@ export const ROOMS = {
     map: {
       w: 15,
       h: 10,
-      tiles: [
-        1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-        1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,
-        1,0,1,1,1,1,1,0,1,1,1,1,1,0,1,
-        1,0,1,0,0,0,1,0,1,0,0,0,1,0,1,
-        1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,
-        1,0,1,0,1,0,0,0,0,0,1,0,1,0,1,
-        1,0,1,1,1,1,1,0,1,1,1,1,1,0,1,
-        1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,
-        1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-        1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
-      ],
+      tiles: createArenaTiles([[4, 3], [10, 3], [7, 5], [4, 7], [10, 7]]),
       portals: [
         { x: 13, y: 7, toRoom: 'liberdade', to: { x: 13, y: 8 }, requires: { abilities: [] } }
       ]

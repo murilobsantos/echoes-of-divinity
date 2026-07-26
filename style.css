@@ -425,5 +425,38 @@ body{min-height:100vh}
 .is-glitching{animation:screenGlitch .12s steps(2,end) 5}
 @keyframes screenGlitch{50%{filter:hue-rotate(75deg) contrast(1.35);transform:translateX(3px)}}
 
+/* === Mapa top-down — a malha de colisão não é mais a apresentação visual. === */
+#world{
+  overflow:hidden;
+  border:1px solid rgba(144,174,255,.24);
+  border-radius:10px;
+  background:
+    radial-gradient(circle at 50% 50%, transparent 54%, rgba(2,4,13,.42) 100%),
+    url('./assets/art/awake-chamber-map-v2.png') center/100% 100% no-repeat;
+  image-rendering:pixelated;
+  box-shadow:0 22px 46px rgba(0,0,0,.52), inset 0 0 42px rgba(4,2,16,.46);
+}
+
+/* O terreno já existe no mapa ilustrado. A camada DOM segue sendo usada para
+   portais e colisão, sem revelar quadrados ou corredores artificiais. */
+.tile-floor,.tile-wall{background:none!important;border:0!important;box-shadow:none!important}
+.tile-portal{
+  width:22px!important;
+  height:22px!important;
+  margin:5px;
+  border:1px solid rgba(125,238,255,.88)!important;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(245,253,255,.96) 0 10%,rgba(34,211,238,.72) 22%,rgba(79,70,229,.3) 50%,transparent 70%)!important;
+  box-shadow:0 0 16px rgba(34,211,238,.78)!important;
+  animation:portalPulse 1.9s ease-in-out infinite;
+}
+@keyframes portalPulse{50%{transform:scale(1.18);filter:brightness(1.22)}}
+
+/* Personagens compactos, com escala de RPG top-down em vez de ilustração de
+   destaque. Seus pés ficam no mesmo plano do chão do mapa. */
+.character-sprite{width:64px;height:64px;bottom:-3px}
+.character-sprite-enemy{width:70px;height:70px;bottom:-4px}
+@media(max-width:640px){.character-sprite{width:52px;height:52px;bottom:-2px}.character-sprite-enemy{width:57px;height:57px;bottom:-3px}}
+
 
 
