@@ -1,0 +1,37 @@
+# Echoes of Divinity
+
+Protótipo de ação/exploração em grid sobre ecos, afinidades e escolhas.
+
+## Executar
+
+Requer Node.js. Na pasta do projeto, execute:
+
+```powershell
+node serve.js
+```
+
+Abra `http://127.0.0.1:5173`.
+
+## Controles
+
+- `WASD`: mover
+- `E`: absorver eco ou usar portal
+- `X`: destruir eco próximo
+- `F`: ataque básico
+- `Q`: habilidade desbloqueada
+- `R`: ruptura (alto risco)
+- `Enter`: iniciar ou recomeçar após derrota/final
+
+## Vertical slice
+
+O objetivo é atravessar as cinco salas, absorver ecos para desbloquear
+habilidades, chegar ao Santuário e derrotar o Guardião. A Fase 3 prioriza
+confiabilidade do loop, feedback visual e balanceamento antes de ampliar o
+conteúdo.
+
+## Teste manual mínimo
+
+1. Inicie com `Enter` e confirme que a Câmara do Despertar aparece.
+2. Absorva o eco com `E` e use o portal.
+3. Teste ataque, habilidade e ruptura onde aplicável.
+4. Chegue ao Santuário, vença ou seja derrotado e use `Enter` para recomeçar.
