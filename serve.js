@@ -56,6 +56,6 @@ const server = http.createServer((req, res) => {
 });
 
 server.listen(port, '127.0.0.1', () => {
-  console.log(`Echoes of Divinity rodando em http://127.0.0.1:${port}/index.html`);
+  console.log(`Echoes of Divinity rodando em http://127.0.0.1:${port}`);
 });
 

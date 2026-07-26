@@ -4,3 +4,4 @@ node_modules/
 dist/
 coverage/
 *_backup_*.js
+assets/sprites/*-source.png

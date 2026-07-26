@@ -29,8 +29,10 @@ habilidades, chegar ao Santuário e derrotar o Guardião. A Fase 3 prioriza
 confiabilidade do loop, feedback visual e balanceamento antes de ampliar o
 conteúdo.
 
-O grid é a malha de colisão do protótipo, não sua direção de arte final: o jogo
-já usa cenário ilustrado, ruínas, entidades luminosas, HUD e efeitos de ação.
+O grid é a malha de colisão do protótipo, não sua direção de arte final. O jogo
+usa cenário ilustrado, ruínas, HUD, efeitos de ação e sprites próprios para o
+Viajante do Eco e para o Guardião. Os ecos luminosos são coletáveis e elementos
+narrativos, não substitutos de personagens.
 
 ## Teste manual mínimo
 

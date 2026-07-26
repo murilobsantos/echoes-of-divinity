@@ -6,7 +6,8 @@
 - [x] Corrigido o contrato mínimo: `roomId`, retorno da intro para o mundo,
   absorção de eco em `E` e destruição opcional em `X`.
 - [x] Criada a primeira direção de arte: cenário ilustrado original, ruínas,
-  HUD, entidades e telas narrativas substituem o grid sem identidade.
+  HUD, personagens humanoides próprios e telas narrativas substituem o grid
+  sem identidade.
 - [ ] Validar manualmente a rota completa até o Santuário antes de adicionar
   novos sistemas.
 
@@ -14,24 +15,22 @@
 
 - [x] Partículas e feedback de absorção, dissipação, ataque, dano e ruptura
   usando `state.effects`.
-- [ ] Feedback de combate, dano e ruptura sem depender de logs.
-- [ ] Tela inicial com objetivo, controles e botão jogável; finais e derrota
-  com reinício explícito.
+- [x] Feedback de combate, dano e ruptura sem depender de logs.
+- [x] Tela inicial com objetivo, controles e reinício explícito em derrota/final.
 - [ ] Balancear energia, dano e portais para uma sessão de 10–15 minutos.
 - [ ] Criar `README.md` com execução local e checklist de teste.
 
 ## Histórico de refatoração
 
-### Dia 3 — Player como entidade visual (“alma”)
-- [ ] Atualizar `style.css` com `.entity.player` (gradiente radial + box-shadow)
-- [ ] Ajustar `renderer.js` para usar classes já emitidas: `entity-player`
+### Dia 3 — Personagens jogáveis e inimigos
+- [x] Integrado o sprite original do Viajante do Eco em `renderer.js`.
+- [x] Integrado o sprite original do Guardião do Eco em `renderer.js`.
+- [x] Removida a representação de orbe para jogador e inimigo; ecos mantêm a
+  forma abstrata porque são recursos/fragmentos do cenário.
 
 ## Dia 4 — Ecos como entidades (`pulse`)
 - [ ] Atualizar `style.css` com `.entity-echo` e `@keyframes pulse`
 - [ ] Usar `data-eco-type` pra dar cor por afinidade (guerra/memoria/liberdade)
-
-## Dia 5 — Inimigos como entidade
-- [ ] Atualizar `style.css` com `.entity-enemy` (gradiente vermelho sem texto)
 
 ## Dia 6 — Câmera (já existe, validar)
 - [ ] Confirmar que `world.style.transform` usa TILE e room map correta

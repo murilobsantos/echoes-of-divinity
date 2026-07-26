@@ -150,6 +150,12 @@ export function render(state, roomsById) {
   {
     const elPlayer = document.createElement('div');
     elPlayer.className = 'entity entity-player';
+    const playerSprite = document.createElement('img');
+    playerSprite.className = 'character-sprite character-sprite-player';
+    playerSprite.src = './assets/sprites/echo-wanderer.png';
+    playerSprite.alt = '';
+    playerSprite.setAttribute('aria-hidden', 'true');
+    elPlayer.appendChild(playerSprite);
     const { left, top } = pxTile(state.player.x, state.player.y);
     elPlayer.style.left = left;
     elPlayer.style.top = top;
@@ -172,6 +178,12 @@ export function render(state, roomsById) {
     const en = room.enemy;
     const elEnemy = document.createElement('div');
     elEnemy.className = 'entity entity-enemy';
+    const enemySprite = document.createElement('img');
+    enemySprite.className = 'character-sprite character-sprite-enemy';
+    enemySprite.src = './assets/sprites/echo-guardian.png';
+    enemySprite.alt = '';
+    enemySprite.setAttribute('aria-hidden', 'true');
+    elEnemy.appendChild(enemySprite);
     const { left, top } = pxTile(en.x, en.y);
     elEnemy.style.left = left;
     elEnemy.style.top = top;
