@@ -16,6 +16,7 @@ function ensureWorld() {
   const bg = document.createElement('div');
   bg.id = 'layer-background';
   bg.className = 'layer layer-background';
+  bg.setAttribute('aria-hidden', 'true');
 
   const terrain = document.createElement('div');
   terrain.id = 'layer-terrain';
@@ -107,7 +108,7 @@ export function render(state, roomsById) {
 
   const hud = document.createElement('div');
   hud.className = 'world-hud';
-  hud.innerHTML = `<strong>${room.name}</strong><span>HP ${state.player.hp}/${state.player.maxHp}</span><span>Energia ${Math.floor(state.player.energy)}</span><span>Ordem ${state.player.affinity.order} · Memória ${state.player.affinity.memory} · Liberdade ${state.player.affinity.freedom}</span><small>WASD mover · E absorver/portal · X destruir eco · F ataque · Q habilidade · R ruptura</small>`;
+  hud.innerHTML = `<div class="hud-title"><span>LOCAL ATUAL</span><strong>${room.name}</strong></div><div class="hud-meter"><span>ESSÊNCIA</span><b>${state.player.hp}/${state.player.maxHp}</b><i style="--value:${(state.player.hp / state.player.maxHp) * 100}%"></i></div><div class="hud-meter energy"><span>VIGOR</span><b>${Math.floor(state.player.energy)}/${state.player.maxEnergy}</b><i style="--value:${(state.player.energy / state.player.maxEnergy) * 100}%"></i></div><div class="hud-affinities"><span>◈ ${state.player.affinity.order}</span><span>◉ ${state.player.affinity.memory}</span><span>✦ ${state.player.affinity.freedom}</span></div><small>WASD mover · E absorver/portal · X dissipar · F ataque · Q dom · R ruptura</small>`;
   effects.appendChild(hud);
 
   // ecos visíveis (para entidades)
@@ -191,21 +192,13 @@ export function renderIntroPanel() {
   const screen = el('screen');
   if (!screen) return;
 
-  screen.innerHTML = `
-    <h2>Echoes of Divinity</h2>
-    <p>Não é só texto: agora existe exploração, coleta de ecos, combate e habilidades.</p>
-    <p><b>Objetivo do MVP:</b> achar ecos, desbloquear habilidades e derrotar o Guardião no Santuário Final.</p>
-    <p class="hint"><span class="kbd">WASD</span> mover &nbsp;|&nbsp; <span class="kbd">E</span> eco/portal &nbsp;|&nbsp; <span class="kbd">F</span> ataq u e &nbsp;|&nbsp; <span class="kbd">Q</span> habilidade &nbsp;|&nbsp; <span class="kbd">R</span> ruptura</p>
-  `;
+  screen.innerHTML = `<section class="title-screen"><p class="eyebrow">UM VERTICAL SLICE DE FANTASIA SOMBRIA</p><h1>Echoes <em>of</em> Divinity</h1><div class="sigil">✦</div><p class="title-copy">As divindades desapareceram, mas seus ecos continuam presos no templo. Absorva-os, escolha o que preservar e alcance o Santuário.</p><div class="control-grid"><span><b>WASD</b> mover</span><span><b>E</b> absorver / portal</span><span><b>F · Q · R</b> combate e dons</span><span><b>X</b> dissipar eco</span></div><p class="press-enter">PRESSIONE <b>ENTER</b> PARA DESPERTAR</p></section>`;
 }
 
 export function renderDeathPanel() {
   const screen = el('screen');
   if (!screen) return;
-  screen.innerHTML = `
-    <h2>Você foi silenciado</h2>
-    <p>O eco venceu. Recomece e mude seu destino tocando mais ecos.</p>
-  `;
+  screen.innerHTML = `<section class="title-screen end-screen"><p class="eyebrow">A ESSÊNCIA SE DESFEZ</p><h1>Você foi silenciado</h1><div class="sigil danger">✕</div><p class="title-copy">O Guardião venceu esta travessia. Recomece, encontre ecos e volte mais forte.</p><p class="press-enter">PRESSIONE <b>ENTER</b> PARA RECOMEÇAR</p></section>`;
 }
 
 export function renderFinalPanel(state) {
@@ -240,11 +233,6 @@ export function renderFinalPanel(state) {
     }
   }
 
-  screen.innerHTML = `
-    <h2>${title}</h2>
-    <p>${body}</p>
-    <p><span class="kbd">ordem</span> ${order} &nbsp;|&nbsp; <span class="kbd">memória</span> ${memory} &nbsp;|&nbsp; <span class="kbd">liberdade</span> ${freedom}</p>
-    <p><b>Teste concluído (MVP).</b></p>
-  `;
+  screen.innerHTML = `<section class="title-screen end-screen"><p class="eyebrow">O SANTUÁRIO RESPONDEU</p><h1>${title}</h1><div class="sigil">✦</div><p class="title-copy">${body}</p><div class="ending-affinity"><span>◈ Ordem ${order}</span><span>◉ Memória ${memory}</span><span>✦ Liberdade ${freedom}</span></div><p class="press-enter">PRESSIONE <b>ENTER</b> PARA UMA NOVA TRAVESSIA</p></section>`;
 }
 

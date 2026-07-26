@@ -5,6 +5,8 @@
 - [x] Estado inicial, camadas de renderer e entidades visuais já existem.
 - [x] Corrigido o contrato mínimo: `roomId`, retorno da intro para o mundo,
   absorção de eco em `E` e destruição opcional em `X`.
+- [x] Criada a primeira direção de arte: cenário ilustrado original, ruínas,
+  HUD, entidades e telas narrativas substituem o grid sem identidade.
 - [ ] Validar manualmente a rota completa até o Santuário antes de adicionar
   novos sistemas.
 
