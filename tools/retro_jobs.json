@@ -37,6 +37,13 @@
       "height": 180,
       "tile_x": true
     },
+    "cyan-sword-slash-vfx-sheet": {
+      "prompt": "Horizontal five-frame pixel art spritesheet of a cyan magical sword slash, each frame clearly separated in a 5 by 1 strip, transparent background, dark fantasy 16-bit VFX game asset, bright cyan arc and small sparks, no character, no text, no watermark, crisp edges",
+      "prompt_style": "rd_fast__default",
+      "width": 320,
+      "height": 64,
+      "remove_bg": true
+    },
     "guardian-walk-sheet": {
       "prompt": "A corrupted obsidian temple guardian with a horned helmet, torn crimson cloak, violet runes and spear, readable 16-bit dark fantasy pixel art, full body, no text, no watermark",
       "prompt_style": "rd_animation__four_angle_walking",

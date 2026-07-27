@@ -11,7 +11,7 @@ if (typeof document !== 'undefined') initRenderer();
 
 function room() { return ROOMS[STATE.roomId]; }
 function playerBox() { const p = STATE.player; return { x: p.x, y: p.y, w: p.w, h: p.h }; }
-function effect(type, x, y, duration = 420) { STATE.effects.push({ type, x, y, until: now() + duration }); }
+function effect(type, x, y, duration = 420, meta = {}) { STATE.effects.push({ type, x, y, until: now() + duration, ...meta }); }
 
 function setAction(action, duration) {
   const p = STATE.player;
@@ -42,6 +42,7 @@ function resolveAxis(axis, amount) {
 function updatePhysics(deltaMs) {
   const p = STATE.player;
   const dt = Math.min(deltaMs, 34) / 1000;
+  const wasGrounded = p.isGrounded;
   const locked = p.actionUntil > now();
   const direction = (STATE.input.right ? 1 : 0) - (STATE.input.left ? 1 : 0);
   if (!locked) {
@@ -59,9 +60,13 @@ function updatePhysics(deltaMs) {
   }
   STATE.input.jumpPressed = false;
   p.isGrounded = false;
-  p.vy += p.gravity * dt;
+  // Pulo variável: ao soltar o botão durante a subida, a gravidade aumenta e
+  // produz arcos curtos; segurando, o arco alcança a altura máxima.
+  const releasedEarly = !STATE.input.jump && p.vy < 0;
+  p.vy += p.gravity * (releasedEarly ? 2.35 : 1) * dt;
   resolveAxis('x', p.vx * dt);
   resolveAxis('y', p.vy * dt);
+  if (p.isGrounded && !wasGrounded) effect('dust', p.x + p.w / 2 - 24, p.y + p.h - 26, 260);
   if (p.actionUntil <= now()) p.action = p.isGrounded ? (p.isMoving ? 'walk' : 'idle') : 'jump';
   p.energy = clamp(p.energy + 2.5 * dt, 0, p.maxEnergy);
 }
@@ -96,7 +101,7 @@ function attack() {
   const p = STATE.player;
   if (p.actionUntil > now()) return;
   setAction('attack', 310);
-  effect('slash', p.x + (p.facing === 'right' ? p.w : -32), p.y + 38, 310);
+  effect('slash', p.x + (p.facing === 'right' ? p.w - 4 : -60), p.y + 28, 150, { facing: p.facing });
   const enemy = room().enemy;
   if (!enemy || STATE.world.defeatedEnemies.has(enemy.id)) return;
   const range = { x: p.facing === 'right' ? p.x + p.w : p.x - 76, y: p.y + 18, w: 76, h: 58 };

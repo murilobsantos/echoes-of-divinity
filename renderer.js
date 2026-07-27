@@ -63,7 +63,7 @@ function drawDynamic(state, level) {
     Object.assign(node.style, { left: `${level.enemy.x}px`, top: `${level.enemy.y - 8}px` }); entities.appendChild(node);
   }
   for (const item of state.effects) {
-    const node = document.createElement('div'); node.className = `vfx vfx-${item.type}`;
+    const node = document.createElement('div'); node.className = `vfx vfx-${item.type}${item.facing ? ` facing-${item.facing}` : ''}`;
     Object.assign(node.style, { left: `${item.x}px`, top: `${item.y}px` }); effects.appendChild(node);
   }
 }
