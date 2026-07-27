@@ -50,7 +50,11 @@ function updatePhysics(deltaMs) {
   const wasGrounded = p.isGrounded;
   const locked = p.actionUntil > now();
   const direction = (STATE.input.right ? 1 : 0) - (STATE.input.left ? 1 : 0);
-  if (!locked) {
+  const dashing = p.dashUntil > now();
+  if (dashing) {
+    p.vx = p.dashDirection * 620;
+    p.isMoving = true;
+  } else if (!locked) {
     p.vx = direction * p.speed;
     p.isMoving = direction !== 0;
     if (direction) p.facing = direction < 0 ? 'left' : 'right';
@@ -61,7 +65,7 @@ function updatePhysics(deltaMs) {
       effect('dust', p.x + p.w / 2, p.y + p.h, 260);
     }
   } else {
-    p.vx = 0;
+    p.vx = p.attackDriftUntil > now() ? p.attackDrift : 0;
   }
   STATE.input.jumpPressed = false;
   p.isGrounded = false;
@@ -106,6 +110,8 @@ function attack() {
   const p = STATE.player;
   if (p.actionUntil > now()) return;
   setAction('attack', 310);
+  p.attackDrift = p.facing === 'right' ? 150 : -150;
+  p.attackDriftUntil = now() + 95;
   effect('slash', p.x + (p.facing === 'right' ? p.w - 4 : -60), p.y + 28, 150, { facing: p.facing });
   const enemy = room().enemy;
   if (!enemy || STATE.world.defeatedEnemies.has(enemy.id)) return;
@@ -147,6 +153,16 @@ function skill() {
   effect('skill', p.x + p.w / 2, p.y + 30, 520);
 }
 
+function echoDash() {
+  const p = STATE.player;
+  if (!p.abilities.has('eco_dash') || p.energy < 4 || p.dashUntil > now()) return;
+  p.energy -= 4;
+  p.dashDirection = p.facing === 'right' ? 1 : -1;
+  p.dashUntil = now() + 180;
+  setAction('skill', 180);
+  effect('skill', p.x + p.w / 2, p.y + 36, 220);
+}
+
 function handleKey(event, down) {
   const key = event.key.toLowerCase();
   if (STATE.phase !== 'playing') { if (down && key === 'enter') STATE.phase = 'playing'; return; }
@@ -157,6 +173,7 @@ function handleKey(event, down) {
   if (key === 'w' || key === 'arrowup' || key === ' ') STATE.input.jump = down;
   if (down && key === 'e') interact();
   if (down && key === 'f') attack();
+  if (down && (key === 'shift' || key === 'c')) echoDash();
   if (down && (key === 'q' || key === 'r')) skill();
 }
 

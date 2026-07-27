@@ -30,7 +30,7 @@ function level({ id, name, next, previous, eco, enemy, platforms = [] }) {
 export const ROOMS = {
   despertar: level({
     id: 'despertar', name: 'Câmara do Despertar', next: 'guerra',
-    eco: { id: 'eco-inicial', x: 820, type: 'liberdade', abilityUnlock: 'teleporte_curto' },
+    eco: { id: 'eco-inicial', x: 820, type: 'liberdade', abilityUnlock: 'eco_dash' },
     platforms: [{ x: 640, y: 460, w: 256, h: 36, kind: 'platform' }, { x: 1320, y: 390, w: 320, h: 36, kind: 'platform' }]
   }),
   guerra: level({

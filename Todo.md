@@ -8,7 +8,7 @@ Vertical Slice (MVP 1.0)
 - [x] Migração para plataforma lateral: gravidade, pulo variável, colisão e câmera horizontal.
 - [x] Sprite, ataque básico, VFX de corte, poeira de salto/pouso e kit visual inicial gerado via Retro Diffusion.
 - [x] Adicionar hit-stop, recuo e tremor de câmera em impactos.
-- [ ] Formalizar ataque carregado, ataque aéreo e dash como estados distintos.
+- [~] Formalizar ataque carregado, ataque aéreo e dash como estados distintos (Eco Dash iniciado).
 - [~] Implementar a Sentinela de Pedra como inimigo-base e validar combate de ponta a ponta.
 - [ ] Preparar a primeira escolha de Eco em altar, sem expandir conteúdo antes do núcleo estar prazeroso.
 
