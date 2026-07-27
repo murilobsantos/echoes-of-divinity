@@ -404,9 +404,7 @@ body{min-height:100vh}
    figuras reconhecíveis, com os pés ancorados à mesma célula de colisão. */
 .entity-player,.entity-enemy{width:var(--tile);height:var(--tile);overflow:visible;background:none;border:0;box-shadow:none;border-radius:0}
 .character-sprite{position:absolute;left:50%;bottom:-7px;width:92px;height:92px;object-fit:contain;transform:translateX(-50%);transform-origin:center bottom;image-rendering:auto;pointer-events:none}
-.character-sprite-player{filter:drop-shadow(0 8px 9px rgba(0,0,0,.72)) drop-shadow(0 0 8px rgba(103,232,249,.32));animation:playerFloat 2.8s ease-in-out infinite}
 .character-sprite-enemy{width:98px;height:98px;filter:drop-shadow(0 9px 10px rgba(0,0,0,.78)) drop-shadow(0 0 9px rgba(244,63,94,.30));animation:guardianBreath 3.4s ease-in-out infinite}
-@keyframes playerFloat{50%{transform:translateX(-50%) translateY(-3px) scale(1.035)}}
 @keyframes guardianBreath{50%{transform:translateX(-50%) translateY(-2px) scale(1.025);filter:drop-shadow(0 9px 10px rgba(0,0,0,.78)) drop-shadow(0 0 15px rgba(217,70,239,.52))}}
 .world-hud{position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:5;width:min(880px,88vw);display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 14px;border:1px solid rgba(177,191,255,.19);border-radius:14px;background:linear-gradient(90deg,rgba(8,11,22,.94),rgba(16,20,40,.88));color:var(--muted);font-size:11px;box-shadow:0 14px 30px rgba(0,0,0,.32);backdrop-filter:blur(10px)}
 .hud-title{display:grid;gap:2px;min-width:138px}.hud-title span,.hud-meter span{font-size:9px;letter-spacing:.13em;color:#8d9abb}.hud-title strong{color:var(--text);font-size:13px}.hud-meter{position:relative;display:grid;grid-template-columns:1fr auto;gap:2px 8px;width:112px}.hud-meter b{font-size:11px;color:#d8e7ff}.hud-meter i{grid-column:1/3;height:4px;border-radius:99px;background:linear-gradient(90deg,#e879f9 var(--value),rgba(255,255,255,.1) var(--value))}.hud-meter.energy i{background:linear-gradient(90deg,#67e8f9 var(--value),rgba(255,255,255,.1) var(--value))}.hud-affinities{display:flex;gap:7px;color:#ddd6fe}.world-hud small{width:100%;color:rgba(234,234,242,.52);font-size:10px}
@@ -457,6 +455,65 @@ body{min-height:100vh}
 .character-sprite{width:64px;height:64px;bottom:-3px}
 .character-sprite-enemy{width:70px;height:70px;bottom:-4px}
 @media(max-width:640px){.character-sprite{width:52px;height:52px;bottom:-2px}.character-sprite-enemy{width:57px;height:57px;bottom:-3px}}
+
+/* === Viajante do Eco — matriz 5x12, 64px por frame ===
+   A linha escolhe a ação (Y); a animação percorre as colunas (X). */
+.layer-entities{z-index:2}
+.layer-actors{z-index:3;position:relative}
+.player-sprite{
+  position:absolute;
+  left:50%;
+  bottom:-4px;
+  width:64px;
+  height:64px;
+  background-image:url('./assets/sprites/player-sheet-64.png');
+  background-repeat:no-repeat;
+  background-size:320px 768px;
+  background-position-x:0;
+  background-position-y:0;
+  image-rendering:pixelated;
+  image-rendering:crisp-edges;
+  pointer-events:none;
+  --facing-scale:1;
+  --motion-transform:scale(1);
+  --sprite-duration:720ms;
+  --sprite-iterations:infinite;
+  transform:translateX(-50%) scaleX(var(--facing-scale)) var(--motion-transform);
+  transform-origin:center bottom;
+  transition:transform 90ms cubic-bezier(.2,.75,.25,1),filter 80ms linear;
+  filter:drop-shadow(0 3px 2px rgba(0,0,0,.62));
+  animation-name:spriteFrames;
+  animation-duration:var(--sprite-duration);
+  animation-timing-function:steps(5,end);
+  animation-iteration-count:var(--sprite-iterations);
+  animation-fill-mode:both;
+}
+
+/* Estado/ação: cada classe mexe apenas no eixo vertical da folha. */
+.action-idle{background-position-y:0}
+.action-walk{background-position-y:-64px}
+.action-attack{background-position-y:-128px}
+.action-jump{background-position-y:-192px;--motion-transform:translateY(-7px) scale(.8,1.2)}
+.action-hit{background-position-y:-256px;--motion-transform:translateY(2px) scale(1.12,.88)}
+
+/* Tempo: o eixo X avança exatamente pelos cinco frames de cada linha. */
+.animation-idle{--sprite-duration:780ms}
+.animation-walk{--sprite-duration:440ms}
+.animation-jump{--sprite-duration:220ms;--sprite-iterations:1}
+.animation-attack{--sprite-duration:300ms;--sprite-iterations:1}
+.animation-hit{--sprite-duration:160ms;--sprite-iterations:1}
+@keyframes spriteFrames{from{background-position-x:0}to{background-position-x:-320px}}
+
+.facing-left{--facing-scale:-1}
+.facing-right{--facing-scale:1}
+.land-squash{--motion-transform:translateY(2px) scale(1.2,.8)}
+.hit-flash{
+  animation-name:spriteFrames,hitFlash;
+  animation-duration:var(--sprite-duration),100ms;
+  animation-timing-function:steps(5,end),steps(2,end);
+  animation-iteration-count:var(--sprite-iterations),1;
+}
+@keyframes hitFlash{0%,100%{filter:drop-shadow(0 3px 2px rgba(0,0,0,.62)) brightness(1)}50%{filter:drop-shadow(0 0 7px rgba(255,255,255,.96)) brightness(3)}}
 
 
 

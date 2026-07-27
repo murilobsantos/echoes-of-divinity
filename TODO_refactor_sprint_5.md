@@ -7,6 +7,8 @@
   absorção de eco em `E` e destruição opcional em `X`.
 - [x] Reconstruída a apresentação como mapa RPG top-down: piso contínuo,
   ruínas, obstáculos, HUD, personagens humanoides próprios e telas narrativas.
+- [x] Integrado spritesheet próprio do jogador com matriz 5×12, animações de
+  idle/caminhada/ataque/salto/dano, espelhamento e squash & stretch.
 - [ ] Validar manualmente a rota completa até o Santuário antes de adicionar
   novos sistemas.
 
@@ -30,6 +32,12 @@
 ## Dia 4 — Ecos como entidades (`pulse`)
 - [x] Atualizar `style.css` com `.entity-echo` e `@keyframes pulse`
 - [x] Usar `data-eco-type` pra dar cor por afinidade (guerra/memoria/liberdade)
+
+## Dia 5 — Animação do Viajante
+- [x] Normalizar a folha original de 256px para frames de 64px com nearest-neighbor.
+- [x] Separar estado de ação (Y) e tempo de frame (X) em CSS com `steps(5)`.
+- [x] Travar deslocamento durante ataque, aplicar hit-flash e usar RAF para a
+  escrita de posição do ator no DOM.
 
 ## Dia 6 — Enquadramento top-down
 - [x] Manter o mapa inteiro no enquadramento fixo do vertical slice; a câmera

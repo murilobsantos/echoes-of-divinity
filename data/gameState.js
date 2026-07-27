@@ -16,6 +16,16 @@ export function createInitialGameState() {
 
       alive: true,
 
+      // Máquina de estados visual do spritesheet 5x12 (células de 64px).
+      action: 'idle',
+      facing: 'right',
+      verticalDirection: 'none',
+      isAttacking: false,
+      attackTimer: 0,
+      actionTimer: 0,
+      hitFlashUntil: 0,
+      landUntil: 0,
+
       // habilidades desbloqueadas
       abilities: new Set(),
 

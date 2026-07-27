@@ -30,6 +30,53 @@ function nowMs() {
   return performance.now();
 }
 
+function hasMovementInput() {
+  return STATE.input.up || STATE.input.down || STATE.input.left || STATE.input.right;
+}
+
+function restoreLocomotionAction() {
+  if (STATE.player.isAttacking || STATE.player.actionTimer > 0) return;
+  STATE.player.action = hasMovementInput() ? 'walk' : 'idle';
+  if (!STATE.input.up && !STATE.input.down) STATE.player.verticalDirection = 'none';
+}
+
+function triggerPlayerAction(action, durationMs) {
+  STATE.player.action = action;
+  STATE.player.actionTimer = durationMs;
+}
+
+function beginPlayerAttack() {
+  if (STATE.player.isAttacking) return false;
+  STATE.player.isAttacking = true;
+  STATE.player.attackTimer = 300;
+  STATE.player.action = 'attack';
+  return true;
+}
+
+function updatePlayerAnimation(dt) {
+  const player = STATE.player;
+
+  if (player.isAttacking) {
+    player.attackTimer = Math.max(0, player.attackTimer - dt);
+    if (player.attackTimer === 0) {
+      player.isAttacking = false;
+      restoreLocomotionAction();
+    }
+    return;
+  }
+
+  if (player.actionTimer > 0) {
+    player.actionTimer = Math.max(0, player.actionTimer - dt);
+    if (player.actionTimer === 0) {
+      if (player.action === 'jump') player.landUntil = nowMs() + 100;
+      restoreLocomotionAction();
+    }
+    return;
+  }
+
+  restoreLocomotionAction();
+}
+
 function spawnEffect(type, x, y, duration = 520) {
   STATE.effects.push({ id: `${type}-${nowMs()}-${Math.random()}`, type, x, y, until: nowMs() + duration });
 }
@@ -285,11 +332,11 @@ function attemptRupture() {
 
 
 function attemptAttack() {
-
+  if (!beginPlayerAttack()) return;
   const room = ROOMS[STATE.roomId];
   const enemy = getEnemyInRoom(room);
   if (!enemy) {
-    // ataque sem inimigo: dá feedback mas sem efeito.
+    // Ataque no vazio ainda anima: ele comunica peso e responde ao comando.
     return;
   }
 
@@ -327,6 +374,7 @@ function attemptAttack() {
 
 function attemptAbility() {
   // Q — habilidade: usa primeira habilidade disponível (MVP) EXCETO R.
+  if (STATE.player.isAttacking) return;
   const abilityOrder = ['investida', 'revelar_segredos', 'teleporte_curto'];
 
   const unlocked = abilityOrder.find((id) => STATE.player.abilities.has(id));
@@ -347,6 +395,7 @@ function attemptAbility() {
     if (enemy) {
       const d = Math.abs(enemy.x - STATE.player.x) + Math.abs(enemy.y - STATE.player.y);
       if (d <= 2) {
+        beginPlayerAttack();
         if (!STATE.combat.enemyAlive || STATE.combat.enemyId !== enemy.id) startCombatIfNeeded(enemy);
         // aplica dano
         STATE.combat.enemyHp = Math.max(0, STATE.combat.enemyHp - ability.effect.damage);
@@ -402,7 +451,10 @@ function attemptAbility() {
     }
 
     // recompensa se moveu
-    if (moved) STATE.player.energy = clamp(STATE.player.energy + 2, 0, STATE.player.maxEnergy);
+    if (moved) {
+      STATE.player.energy = clamp(STATE.player.energy + 2, 0, STATE.player.maxEnergy);
+      triggerPlayerAction('jump', 220);
+    }
   }
 
   clampStats();
@@ -431,6 +483,11 @@ let lastFrame = nowMs();
 let moveCooldown = 0;
 
 function tryMove(dx, dy) {
+  if (STATE.player.isAttacking) return false;
+  if (dx < 0) STATE.player.facing = 'left';
+  if (dx > 0) STATE.player.facing = 'right';
+  STATE.player.verticalDirection = dy < 0 ? 'up' : dy > 0 ? 'down' : 'none';
+
   const room = ROOMS[STATE.roomId];
   const nx = STATE.player.x + dx;
   const ny = STATE.player.y + dy;
@@ -456,10 +513,11 @@ function tick() {
   }
 
   ensureEnergyRegen(dt);
+  updatePlayerAnimation(dt);
 
   // cooldown de movimento em grid
   moveCooldown -= dt;
-  if (moveCooldown <= 0) {
+  if (!STATE.player.isAttacking && moveCooldown <= 0) {
     const stepMs = 120;
 
     // prioridade: teclas pressionadas
@@ -471,6 +529,7 @@ function tick() {
 
     if (moved) {
       moveCooldown = stepMs;
+      STATE.player.action = 'walk';
       STATE.interaction.promptOpen = false;
       STATE.currentRoom = STATE.roomId;
     }
@@ -500,6 +559,8 @@ function tick() {
           // efetiva dano
           STATE.player.hp -= enemy.dmg;
           spawnEffect('damage', STATE.player.x, STATE.player.y, 420);
+          STATE.player.hitFlashUntil = nowMs() + 100;
+          if (!STATE.player.isAttacking) triggerPlayerAction('hit', 160);
           STATE.combat.enemyWindupUntil = 0;
           if (STATE.player.hp <= 0) {
             STATE.phase = 'dead';

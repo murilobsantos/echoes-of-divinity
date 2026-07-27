@@ -24,6 +24,10 @@ function ensureWorld() {
   entities.id = 'layer-entities';
   entities.className = 'layer layer-entities';
 
+  const actors = document.createElement('div');
+  actors.id = 'layer-actors';
+  actors.className = 'layer layer-actors';
+
   const effects = document.createElement('div');
   effects.id = 'layer-effects';
   effects.className = 'layer layer-effects';
@@ -31,6 +35,7 @@ function ensureWorld() {
   world.appendChild(bg);
   world.appendChild(terrain);
   world.appendChild(entities);
+  world.appendChild(actors);
   world.appendChild(effects);
 
   screen.appendChild(world);
@@ -51,6 +56,55 @@ function tileSizePx() {
 function clear(elm) {
   if (!elm) return;
   elm.innerHTML = '';
+}
+
+let playerNode = null;
+let playerSpriteNode = null;
+let pendingPlayerFrame = 0;
+let pendingPlayerPosition = null;
+let lastPlayerVisualSignature = '';
+
+function syncPlayerSprite(player, actors, tile) {
+  if (!playerNode || !actors.contains(playerNode)) {
+    playerNode = document.createElement('div');
+    playerNode.className = 'entity entity-player';
+    playerNode.setAttribute('aria-label', 'Viajante do Eco');
+
+    playerSpriteNode = document.createElement('div');
+    playerSpriteNode.className = 'player-sprite action-idle animation-idle facing-right';
+    playerSpriteNode.setAttribute('aria-hidden', 'true');
+    playerNode.appendChild(playerSpriteNode);
+    actors.appendChild(playerNode);
+    lastPlayerVisualSignature = '';
+  }
+
+  // A posição do ator é escrita em RAF, não em cada alteração intermediária de
+  // estado. Isso mantém movimento e atualização visual no mesmo pulso do monitor.
+  pendingPlayerPosition = { left: `${player.x * tile}px`, top: `${player.y * tile}px` };
+  if (!pendingPlayerFrame) {
+    pendingPlayerFrame = requestAnimationFrame(() => {
+      if (playerNode && pendingPlayerPosition) {
+        playerNode.style.left = pendingPlayerPosition.left;
+        playerNode.style.top = pendingPlayerPosition.top;
+      }
+      pendingPlayerFrame = 0;
+    });
+  }
+
+  const landed = (player.landUntil || 0) > performance.now();
+  const hit = (player.hitFlashUntil || 0) > performance.now();
+  const signature = `${player.action}|${player.facing}|${hit}|${landed}`;
+  if (signature !== lastPlayerVisualSignature) {
+    playerSpriteNode.className = [
+      'player-sprite',
+      `action-${player.action}`,
+      `animation-${player.action}`,
+      `facing-${player.facing}`,
+      hit ? 'hit-flash' : '',
+      landed ? 'land-squash' : ''
+    ].filter(Boolean).join(' ');
+    lastPlayerVisualSignature = signature;
+  }
 }
 
 export function render(state, roomsById) {
@@ -80,6 +134,7 @@ export function render(state, roomsById) {
 
   const terrain = el('layer-terrain');
   const entities = el('layer-entities');
+  const actors = el('layer-actors');
   const effects = el('layer-effects');
   const screen = el('screen');
 
@@ -146,21 +201,7 @@ export function render(state, roomsById) {
     return { left: `${x * TILE}px`, top: `${y * TILE}px` };
   }
 
-  // Player
-  {
-    const elPlayer = document.createElement('div');
-    elPlayer.className = 'entity entity-player';
-    const playerSprite = document.createElement('img');
-    playerSprite.className = 'character-sprite character-sprite-player';
-    playerSprite.src = './assets/sprites/echo-wanderer.png';
-    playerSprite.alt = '';
-    playerSprite.setAttribute('aria-hidden', 'true');
-    elPlayer.appendChild(playerSprite);
-    const { left, top } = pxTile(state.player.x, state.player.y);
-    elPlayer.style.left = left;
-    elPlayer.style.top = top;
-    entities.appendChild(elPlayer);
-  }
+  syncPlayerSprite(state.player, actors, TILE);
 
   // Ecos
   for (const eco of visibleEcos) {

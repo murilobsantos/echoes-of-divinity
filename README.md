@@ -34,6 +34,13 @@ top-down: piso contínuo, ruínas, obstáculos, portais, HUD, efeitos de ação 
 sprites próprios para o Viajante do Eco e para o Guardião. Os ecos luminosos
 são coletáveis e elementos narrativos, não substitutos de personagens.
 
+## Spritesheet do jogador
+
+`assets/sprites/player-sheet-64.png` é uma matriz de 5 colunas por 12 linhas,
+com frames de 64×64 px e sem interpolação. As linhas usadas pelo vertical slice
+são: `idle` (0), `walk` (1), `attack` (2), `jump` (3) e `hit` (4). O arquivo
+original anexado permanece como fonte; a cópia normalizada é a usada pelo jogo.
+
 ## Teste manual mínimo
 
 1. Inicie com `Enter` e confirme que a Câmara do Despertar aparece.
