@@ -554,9 +554,9 @@ body{min-height:100vh}
 .tile-wall{background-image:url('./assets/tile_parede.png')!important}
 .entity-player{width:64px!important;height:96px!important;overflow:visible}
 .map-prop{position:absolute;width:64px;height:64px;pointer-events:none;background-position:center bottom;background-repeat:no-repeat;image-rendering:pixelated;image-rendering:crisp-edges}
-.prop-pillar{background:linear-gradient(90deg,transparent 16%,#100d22 17% 27%,#38285b 28% 36%,#8061a6 37% 54%,#2a1f43 55% 68%,#100d22 69% 80%,transparent 81%);filter:drop-shadow(0 7px 3px #02020a)}
+.prop-pillar{background:url('./assets/props/obsidian-pillar-64.png') center bottom/64px 64px no-repeat;filter:drop-shadow(0 7px 3px #02020a)}
 .prop-pillar::after{content:"";position:absolute;left:13px;right:13px;bottom:0;height:19px;border-radius:50%;background:rgba(5,3,14,.68);box-shadow:0 2px 5px rgba(0,0,0,.72)}
-.prop-torch{background:radial-gradient(circle at 50% 28%,#effeff 0 5%,#41e9ff 6% 12%,rgba(34,211,238,.25) 13% 24%,transparent 25%),linear-gradient(90deg,transparent 43%,#251a38 44% 56%,transparent 57%);filter:drop-shadow(0 0 9px #22d3ee)}
+.prop-torch{background:url('./assets/props/cyan-torch-64.png') center bottom/64px 64px no-repeat;filter:drop-shadow(0 0 9px #22d3ee)}
 .prop-torch::after{content:"";position:absolute;width:116px;height:116px;left:-26px;top:-37px;border-radius:50%;background:radial-gradient(circle,rgba(90,239,255,.18),rgba(34,211,238,.08) 32%,transparent 68%);mix-blend-mode:screen;animation:torchFlicker 1.8s steps(2,end) infinite}
 @keyframes torchFlicker{50%{transform:scale(1.08);opacity:.76}}
 .game-ambience{position:absolute;inset:0;z-index:50;pointer-events:none;background:linear-gradient(125deg,rgba(99,49,141,.18),rgba(14,49,66,.08) 52%,rgba(23,7,36,.27));mix-blend-mode:overlay}
