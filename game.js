@@ -88,8 +88,16 @@ function tileAt(room, x, y) {
 }
 
 function isWalkable(room, x, y) {
-  if (x < 0 || y < 0 || x >= room.map.w || y >= room.map.h) return false;
-  return tileAt(room, x, y) === 0;
+  const tile = 64;
+  const hitbox = { x: x * tile + 16, y: y * tile + 20, w: 32, h: 36 };
+  const minX = Math.floor(hitbox.x / tile);
+  const maxX = Math.floor((hitbox.x + hitbox.w - 1) / tile);
+  const minY = Math.floor(hitbox.y / tile);
+  const maxY = Math.floor((hitbox.y + hitbox.h - 1) / tile);
+  for (let ty = minY; ty <= maxY; ty++) for (let tx = minX; tx <= maxX; tx++) {
+    if (tx < 0 || ty < 0 || tx >= room.map.w || ty >= room.map.h || tileAt(room, tx, ty) === 1) return false;
+  }
+  return true;
 }
 
 function findFocusedEco(room) {

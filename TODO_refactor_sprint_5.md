@@ -11,6 +11,8 @@
   idle/caminhada/ataque/salto/dano, espelhamento e squash & stretch.
 - [x] Criada pipeline local do Retro Diffusion com consulta de status, estimativa
   de custo e geração explícita em área de revisão ignorada pelo Git.
+- [x] Migrada a sala para tiles de 64px com IDs de chão/parede/props, AABB,
+  profundidade 2.5D por Y e ambiência roxa multiplicativa.
 - [ ] Validar manualmente a rota completa até o Santuário antes de adicionar
   novos sistemas.
 

@@ -59,6 +59,11 @@ Edite `tools/retro_jobs.json` para adicionar prompts. Primeiro use `check`; a
 geração só acontece com `--yes`, pois consome saldo. Avalie o resultado em
 `artifacts/` antes de promovê-lo manualmente para `assets/`.
 
+Os tiles ativos são `assets/tiles/stone-floor-64.png` e
+`assets/tiles/neon-wall-64.png`. `server.js` concentra a função server-side
+`requestRetroAsset()` para checagem de custo/geração sem expor `RD_API_KEY` ao
+browser; `serve.js` continua sendo o servidor estático de desenvolvimento.
+
 ## Teste manual mínimo
 
 1. Inicie com `Enter` e confirme que a Câmara do Despertar aparece.

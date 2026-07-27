@@ -16,6 +16,10 @@ function ensureWorld() {
   bg.className = 'layer layer-background';
   bg.setAttribute('aria-hidden', 'true');
 
+  const ambience = document.createElement('div');
+  ambience.className = 'game-ambience';
+  ambience.setAttribute('aria-hidden', 'true');
+
   const terrain = document.createElement('div');
   terrain.id = 'layer-terrain';
   terrain.className = 'layer layer-terrain';
@@ -37,6 +41,7 @@ function ensureWorld() {
   world.appendChild(entities);
   world.appendChild(actors);
   world.appendChild(effects);
+  world.appendChild(ambience);
 
   screen.appendChild(world);
 }
@@ -90,6 +95,7 @@ function syncPlayerSprite(player, actors, tile) {
       pendingPlayerFrame = 0;
     });
   }
+  playerNode.style.zIndex = String(player.y * 10 + 6);
 
   const landed = (player.landUntil || 0) > performance.now();
   const hit = (player.hitFlashUntil || 0) > performance.now();
@@ -104,6 +110,19 @@ function syncPlayerSprite(player, actors, tile) {
       landed ? 'land-squash' : ''
     ].filter(Boolean).join(' ');
     lastPlayerVisualSignature = signature;
+  }
+}
+
+function syncMapProps(room, actors, tile) {
+  actors.querySelectorAll('.map-prop').forEach((node) => node.remove());
+  for (let y = 0; y < room.map.h; y++) for (let x = 0; x < room.map.w; x++) {
+    if (room.map.tiles[y * room.map.w + x] !== 2) continue;
+    const prop = document.createElement('div');
+    prop.className = `map-prop ${(x + y) % 2 ? 'prop-torch' : 'prop-pillar'}`;
+    prop.style.left = `${x * tile}px`;
+    prop.style.top = `${y * tile}px`;
+    prop.style.zIndex = String(y * 10 + 5);
+    actors.appendChild(prop);
   }
 }
 
@@ -178,7 +197,8 @@ export function render(state, roomsById) {
   // Terreno: apenas paredes/solo/portais (sem player/eco/enemy como tiles)
   for (let y = 0; y < room.map.h; y++) {
     for (let x = 0; x < room.map.w; x++) {
-      const isWall = room.map.tiles[y * room.map.w + x] === 1;
+      const tileId = room.map.tiles[y * room.map.w + x];
+      const isWall = tileId === 1;
       const portalHere = (room.map.portals || []).find((p) => p.x === x && p.y === y);
 
       const t = document.createElement('div');
@@ -201,6 +221,7 @@ export function render(state, roomsById) {
     return { left: `${x * TILE}px`, top: `${y * TILE}px` };
   }
 
+  syncMapProps(room, actors, TILE);
   syncPlayerSprite(state.player, actors, TILE);
 
   // Ecos

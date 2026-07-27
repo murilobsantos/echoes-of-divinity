@@ -1,6 +1,6 @@
 // Dados do MVP (5 salas) para Echoes of Divinity.
-// A malha serve à lógica: visualmente, estas salas são arenas exploráveis.
-const createArenaTiles = (obstacles = []) => {
+// 0 = chão, 1 = parede sólida, 2 = objeto/cenário atravessável (tocha, pilastra).
+const createArenaTiles = (props = []) => {
   const w = 15;
   const h = 10;
   const tiles = Array(w * h).fill(0);
@@ -12,7 +12,7 @@ const createArenaTiles = (obstacles = []) => {
     tiles[y * w] = 1;
     tiles[y * w + w - 1] = 1;
   }
-  for (const [x, y] of obstacles) tiles[y * w + x] = 1;
+  for (const [x, y] of props) tiles[y * w + x] = 2;
   return tiles;
 };
 

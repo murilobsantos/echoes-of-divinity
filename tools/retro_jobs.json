@@ -1,5 +1,28 @@
 {
   "jobs": {
+    "stone-floor-64": {
+      "prompt": "Top-down RPG tile, seamless stone dungeon floor, dark purple and black stone bricks, cyber-fantasy aesthetic, neon purple cracks, clean dithering, 16-bit retro game asset, crisp edges, high contrast --no blur, gradients, 3d, anti-aliasing",
+      "prompt_style": "rd_fast__default",
+      "width": 64,
+      "height": 64,
+      "tile_x": true,
+      "tile_y": true
+    },
+    "neon-wall-64": {
+      "prompt": "Top-down RPG tile, seamless dark castle wall of purple and black stone bricks, cyber-fantasy aesthetic, neon purple cracks, clean dithering, 16-bit retro game asset, crisp edges, high contrast --no blur, gradients, 3d, anti-aliasing",
+      "prompt_style": "rd_fast__default",
+      "width": 64,
+      "height": 64,
+      "tile_x": true,
+      "tile_y": true
+    },
+    "cyan-torch-64": {
+      "prompt": "Top-down RPG asset, medieval torch with glowing cyan fire, isolated on transparent background, dark fantasy style, pixel art 16-bit, crisp edges, neon lighting effect",
+      "prompt_style": "rd_fast__default",
+      "width": 64,
+      "height": 64,
+      "remove_bg": true
+    },
     "guardian-walk-sheet": {
       "prompt": "A corrupted obsidian temple guardian with a horned helmet, torn crimson cloak, violet runes and spear, readable 16-bit dark fantasy pixel art, full body, no text, no watermark",
       "prompt_style": "rd_animation__four_angle_walking",
