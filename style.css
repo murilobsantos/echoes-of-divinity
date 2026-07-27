@@ -463,12 +463,12 @@ body{min-height:100vh}
 .player-sprite{
   position:absolute;
   left:50%;
-  bottom:-4px;
-  width:64px;
-  height:64px;
+  bottom:0;
+  width:96px;
+  height:96px;
   background-image:url('./assets/sprites/player-sheet-64.png');
   background-repeat:no-repeat;
-  background-size:320px 768px;
+  background-size:480px 1152px;
   background-position-x:0;
   background-position-y:0;
   image-rendering:pixelated;
@@ -491,10 +491,10 @@ body{min-height:100vh}
 
 /* Estado/ação: cada classe mexe apenas no eixo vertical da folha. */
 .action-idle{background-position-y:0}
-.action-walk{background-position-y:-64px}
-.action-attack{background-position-y:-128px}
-.action-jump{background-position-y:-192px;--motion-transform:translateY(-7px) scale(.8,1.2)}
-.action-hit{background-position-y:-256px;--motion-transform:translateY(2px) scale(1.12,.88)}
+.action-walk{background-position-y:-96px}
+.action-attack{background-position-y:-192px}
+.action-jump{background-position-y:-288px;--motion-transform:translateY(-7px) scale(.8,1.2)}
+.action-hit{background-position-y:-384px;--motion-transform:translateY(2px) scale(1.12,.88)}
 
 /* Tempo: o eixo X avança exatamente pelos cinco frames de cada linha. */
 .animation-idle{--sprite-duration:780ms}
@@ -502,7 +502,7 @@ body{min-height:100vh}
 .animation-jump{--sprite-duration:220ms;--sprite-iterations:1}
 .animation-attack{--sprite-duration:300ms;--sprite-iterations:1}
 .animation-hit{--sprite-duration:160ms;--sprite-iterations:1}
-@keyframes spriteFrames{from{background-position-x:0}to{background-position-x:-320px}}
+@keyframes spriteFrames{from{background-position-x:0}to{background-position-x:-480px}}
 
 .facing-left{--facing-scale:-1}
 .facing-right{--facing-scale:1}
@@ -534,11 +534,15 @@ body{min-height:100vh}
 /* Compatibilidade para qualquer tela legada que ainda use as classes antigas. */
 .tile-floor{background-image:url('./assets/tile_chao.png')!important}
 .tile-wall{background-image:url('./assets/tile_parede.png')!important}
-.entity-player{z-index:10!important}
-.map-prop{position:absolute;width:64px;height:64px;pointer-events:none;background-position:center bottom;background-repeat:no-repeat;image-rendering:pixelated}
-.prop-pillar{background:linear-gradient(90deg,transparent 20%,#17132d 20% 35%,#6d5792 36% 56%,#211936 57% 72%,transparent 73%);filter:drop-shadow(0 6px 3px #02020a)}
-.prop-torch{background:radial-gradient(circle at 50% 30%,#d9fbff 0 6%,#28d4e9 7% 14%,transparent 15%),linear-gradient(90deg,transparent 43%,#3a274d 44% 56%,transparent 57%);filter:drop-shadow(0 0 8px #22d3ee)}
-.game-ambience{position:absolute;inset:0;z-index:50;pointer-events:none;background:rgba(30,10,45,.2);mix-blend-mode:multiply}
+.entity-player{width:64px!important;height:96px!important;overflow:visible}
+.map-prop{position:absolute;width:64px;height:64px;pointer-events:none;background-position:center bottom;background-repeat:no-repeat;image-rendering:pixelated;image-rendering:crisp-edges}
+.prop-pillar{background:linear-gradient(90deg,transparent 16%,#100d22 17% 27%,#38285b 28% 36%,#8061a6 37% 54%,#2a1f43 55% 68%,#100d22 69% 80%,transparent 81%);filter:drop-shadow(0 7px 3px #02020a)}
+.prop-pillar::after{content:"";position:absolute;left:13px;right:13px;bottom:0;height:19px;border-radius:50%;background:rgba(5,3,14,.68);box-shadow:0 2px 5px rgba(0,0,0,.72)}
+.prop-torch{background:radial-gradient(circle at 50% 28%,#effeff 0 5%,#41e9ff 6% 12%,rgba(34,211,238,.25) 13% 24%,transparent 25%),linear-gradient(90deg,transparent 43%,#251a38 44% 56%,transparent 57%);filter:drop-shadow(0 0 9px #22d3ee)}
+.prop-torch::after{content:"";position:absolute;width:116px;height:116px;left:-26px;top:-37px;border-radius:50%;background:radial-gradient(circle,rgba(90,239,255,.18),rgba(34,211,238,.08) 32%,transparent 68%);mix-blend-mode:screen;animation:torchFlicker 1.8s steps(2,end) infinite}
+@keyframes torchFlicker{50%{transform:scale(1.08);opacity:.76}}
+.game-ambience{position:absolute;inset:0;z-index:50;pointer-events:none;background:linear-gradient(125deg,rgba(99,49,141,.18),rgba(14,49,66,.08) 52%,rgba(23,7,36,.27));mix-blend-mode:overlay}
+#world::after{content:"";position:absolute;inset:0;z-index:55;pointer-events:none;background:radial-gradient(ellipse at center,transparent 38%,rgba(4,2,12,.13) 65%,rgba(2,1,8,.7) 100%);box-shadow:inset 0 0 62px rgba(3,1,10,.82)}
 .layer-effects{z-index:60}
 @media(max-width:1050px){#world{transform:scale(.7)!important;transform-origin:top center;margin-bottom:-190px}}
 

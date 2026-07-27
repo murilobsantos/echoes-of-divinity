@@ -103,10 +103,26 @@ function tileAt(room, x, y) {
   return grid[y]?.[x];
 }
 
+function overlaps(a, b) {
+  return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
+}
+
+function playerHitboxAt(x, y, tile) {
+  // O sprite tem 96px de altura, mas a física mora nos pés: uma base estreita
+  // de 32×20px. Assim a cabeça pode passar visualmente atrás de uma pilastra
+  // sem permitir que o personagem atravesse a sua fundação.
+  return { x: x * tile + 16, y: y * tile + 42, w: 32, h: 20 };
+}
+
+function propBaseHitbox(prop, tile) {
+  // Props ocupam uma célula visual de 64px; apenas a base toca o chão.
+  return { x: prop.x * tile + 13, y: prop.y * tile + 45, w: 38, h: 19 };
+}
+
 function isWalkable(room, x, y) {
   const tile = 64;
   const grid = getMapGrid(room);
-  const hitbox = { x: x * tile + 16, y: y * tile + 20, w: 32, h: 36 };
+  const hitbox = playerHitboxAt(x, y, tile);
   // A próxima posição é convertida de pixels para células de 64px antes de
   // aceitar o movimento. O AABB mantém a verificação correta se o sprite ou
   // a hitbox forem ajustados no futuro.
@@ -116,6 +132,12 @@ function isWalkable(room, x, y) {
   const maxY = Math.floor((hitbox.y + hitbox.h - 1) / tile);
   for (let ty = minY; ty <= maxY; ty++) for (let tx = minX; tx <= maxX; tx++) {
     if (tx < 0 || ty < 0 || tx >= room.map.w || ty >= room.map.h || grid[ty]?.[tx] === 1) return false;
+  }
+
+  // Pilastras são sólidas somente na base. A tocha fica livre para não
+  // bloquear o caminho, mas continua participando da profundidade visual.
+  for (const prop of room.map.props || []) {
+    if (prop.solid && overlaps(hitbox, propBaseHitbox(prop, tile))) return false;
   }
   return true;
 }

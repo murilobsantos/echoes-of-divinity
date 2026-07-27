@@ -89,7 +89,9 @@ function syncPlayerSprite(player, actors, tile) {
 
   // A posição do ator é escrita em RAF, não em cada alteração intermediária de
   // estado. Isso mantém movimento e atualização visual no mesmo pulso do monitor.
-  pendingPlayerPosition = { left: `${player.x * tile}px`, top: `${player.y * tile}px` };
+  const playerHeight = 96;
+  const playerTop = player.y * tile - (playerHeight - tile);
+  pendingPlayerPosition = { left: `${player.x * tile}px`, top: `${playerTop}px` };
   if (!pendingPlayerFrame) {
     pendingPlayerFrame = requestAnimationFrame(() => {
       if (playerNode && pendingPlayerPosition) {
@@ -99,7 +101,10 @@ function syncPlayerSprite(player, actors, tile) {
       pendingPlayerFrame = 0;
     });
   }
-  playerNode.style.zIndex = String(player.y * 10 + 6);
+  // Y-sorting clássico: a ordem vem da base no chão, não da ordem em que os
+  // nós foram criados. Empates favorecem props sólidos, para o Viajante passar
+  // atrás de uma pilastra antes de alcançar sua fundação.
+  playerNode.style.zIndex = String(Math.floor(playerTop + playerHeight));
 
   const landed = (player.landUntil || 0) > performance.now();
   const hit = (player.hitFlashUntil || 0) > performance.now();
@@ -119,13 +124,15 @@ function syncPlayerSprite(player, actors, tile) {
 
 function syncMapProps(room, actors, tile) {
   actors.querySelectorAll('.map-prop').forEach((node) => node.remove());
-  for (let y = 0; y < room.map.h; y++) for (let x = 0; x < room.map.w; x++) {
-    if (room.map.tiles[y * room.map.w + x] !== 2) continue;
+  const props = room.map.props || [];
+  for (const mapProp of props) {
     const prop = document.createElement('div');
-    prop.className = `map-prop ${(x + y) % 2 ? 'prop-torch' : 'prop-pillar'}`;
-    prop.style.left = `${x * tile}px`;
-    prop.style.top = `${y * tile}px`;
-    prop.style.zIndex = String(y * 10 + 5);
+    prop.className = `map-prop prop-${mapProp.kind}`;
+    prop.style.left = `${mapProp.x * tile}px`;
+    prop.style.top = `${mapProp.y * tile}px`;
+    // O +1 resolve empate de base em favor do objeto, gerando a passagem
+    // por trás da pilastra quando o herói está imediatamente acima dela.
+    prop.style.zIndex = String(Math.floor(mapProp.y * tile + tile) + (mapProp.solid ? 1 : 0));
     actors.appendChild(prop);
   }
 }

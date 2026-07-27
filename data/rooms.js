@@ -1,11 +1,12 @@
 // Dados do MVP (5 salas) para Echoes of Divinity.
-// 0 = chão, 1 = parede sólida, 2 = objeto/cenário atravessável (tocha, pilastra).
+// 0 = chão, 1 = parede sólida, 2 = objeto de cenário.
 // A grade bidimensional é a fonte de verdade do mapa: renderização e colisão
 // leem a mesma matriz, sem depender de coordenadas visuais soltas.
 const createArenaMap = (props = []) => {
   const w = 15;
   const h = 10;
   const grid = Array.from({ length: h }, () => Array(w).fill(0));
+  const mapProps = [];
   for (let x = 0; x < w; x++) {
     grid[0][x] = 1;
     grid[h - 1][x] = 1;
@@ -14,8 +15,14 @@ const createArenaMap = (props = []) => {
     grid[y][0] = 1;
     grid[y][w - 1] = 1;
   }
-  for (const [x, y] of props) grid[y][x] = 2;
-  return { w, h, grid, tiles: grid.flat() };
+  for (const [x, y, explicitKind] of props) {
+    const kind = explicitKind || ((x + y) % 2 ? 'torch' : 'pillar');
+    grid[y][x] = 2;
+    // Só a base da pilastra bloqueia passagem. Tochas iluminam, mas não
+    // transformam corredores em paredes invisíveis.
+    mapProps.push({ x, y, kind, solid: kind === 'pillar' });
+  }
+  return { w, h, grid, tiles: grid.flat(), props: mapProps };
 };
 
 export const ROOMS = {
