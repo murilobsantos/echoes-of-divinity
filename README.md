@@ -98,5 +98,6 @@ serializa ou adiciona a chave aos artefatos gerados.
 
 1. Inicie com `Enter` e confirme que a Câmara do Despertar aparece.
 2. Absorva o eco com `E` e use o portal.
-3. Teste ataque, habilidade e ruptura onde aplicável.
-4. Chegue ao Santuário, vença ou seja derrotado e use `Enter` para recomeçar.
+3. Na Passagem da Guerra, observe a barra da Sentinela, espere o telegraph e teste ataque, habilidade e dash.
+4. Deixe a Essência chegar a zero para confirmar a tela de derrota; use `Enter` para reiniciar do Despertar.
+5. Chegue ao Santuário e valide o mesmo ciclo contra o Guardião.

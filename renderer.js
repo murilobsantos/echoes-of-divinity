@@ -26,6 +26,8 @@ export async function generateDevAsset(endpoint, kind, slot) {
 export function initRenderer() {
   const screen = el('screen');
   if (!screen) return;
+  sceneSignature = '';
+  playerNode = null;
   screen.innerHTML = '<div id="world"><div id="camera"><div class="parallax"></div><div id="terrain"></div><div id="entities"></div><div id="actors"></div><div id="effects"></div></div><div class="game-ambience"></div></div>';
 }
 
@@ -93,12 +95,11 @@ function drawDynamic(state, level) {
   for (const template of level.enemies || []) {
     const enemy = state.world.enemies.get(template.id);
     if (!enemy || state.world.defeatedEnemies.has(enemy.id)) continue;
-    const node = document.createElement('img');
-    node.className = `platform-enemy enemy-${enemy.action} enemy-facing-${enemy.facing}`;
-    node.src = './assets/sprites/echo-guardian.png';
-    node.alt = 'Sentinela de Pedra hostil';
-    Object.assign(node.style, { left: `${Math.floor(enemy.x)}px`, top: `${Math.floor(enemy.y - 8)}px` });
-    entities.appendChild(node);
+    const unit = document.createElement('div');
+    unit.className = `enemy-unit enemy-${enemy.action} enemy-facing-${enemy.facing}`;
+    Object.assign(unit.style, { left: `${Math.floor(enemy.x)}px`, top: `${Math.floor(enemy.y - 8)}px` });
+    unit.innerHTML = `<img class="platform-enemy" src="./assets/sprites/echo-guardian.png" alt="Sentinela de Pedra hostil"><div class="enemy-health" style="--value:${Math.max(0, Math.round((enemy.hp / enemy.maxHp) * 100))}%"><i></i></div>`;
+    entities.appendChild(unit);
   }
   runtimeVfx.splice(0, runtimeVfx.length, ...runtimeVfx.filter((item) => item.until > performance.now()));
   for (const item of [...state.effects, ...runtimeVfx]) {
@@ -125,8 +126,14 @@ function intro() {
   if (screen) screen.innerHTML = '<section class="title-screen"><p class="eyebrow">PLATAFORMA 2D · VERTICAL SLICE</p><h1>Echoes <em>of</em> Divinity</h1><p class="title-copy">Atravesse as ruínas suspensas, absorva ecos e alcance o Santuário.</p><div class="control-grid"><span><b>A/D</b> mover</span><span><b>W · ↑ · Espaço</b> pular</span><span><b>F · Q/R</b> ataque e skill</span></div><p class="press-enter">PRESSIONE <b>ENTER</b></p></section>';
 }
 
+function defeat() {
+  const screen = el('screen');
+  if (screen) screen.innerHTML = '<section class="title-screen defeat-screen"><p class="eyebrow">ECO DISSIPADO</p><h1>A ruína <em>venceu</em>.</h1><p class="title-copy">A Sentinela fragmentou sua forma, mas um Eco ainda pode retornar ao despertar.</p><p class="press-enter">PRESSIONE <b>ENTER</b> PARA RECOMEÇAR</p></section>';
+}
+
 export function render(state, rooms) {
   if (state.phase === 'intro') return intro();
+  if (state.phase === 'defeat') return defeat();
   if (!el('world')) initRenderer();
   const level = rooms[state.roomId];
   drawLevel(level);

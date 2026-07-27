@@ -15,7 +15,7 @@ function spawnEnemy(template) {
   let enemy = STATE.world.enemies.get(template.id);
   if (!enemy) {
     enemy = {
-      ...template, spawnX: template.x, facing: 'left', action: 'idle',
+      ...template, maxHp: template.hp, spawnX: template.x, facing: 'left', action: 'idle',
       nextAttackAt: 0, attack: null, invulnerableUntil: 0, patrolDirection: -1,
     };
     STATE.world.enemies.set(template.id, enemy);
@@ -269,6 +269,15 @@ function damagePlayer(enemy, distance) {
   STATE.hitStopUntil = now() + 45;
   STATE.cameraShakeUntil = now() + 140;
   effect('hit', p.x + p.w / 2, p.y + 36);
+  if (p.hp <= 0) {
+    STATE.phase = 'defeat';
+    STATE.effects = [];
+  }
+}
+
+function resetRun() {
+  const initial = createInitialGameState();
+  Object.assign(STATE, initial, { phase: 'playing' });
 }
 
 function skill() {
@@ -291,7 +300,13 @@ function echoDash() {
 
 function handleKey(event, down) {
   const key = event.key.toLowerCase();
-  if (STATE.phase !== 'playing') { if (down && key === 'enter') STATE.phase = 'playing'; return; }
+  if (STATE.phase !== 'playing') {
+    if (down && key === 'enter') {
+      if (STATE.phase === 'defeat') resetRun();
+      else STATE.phase = 'playing';
+    }
+    return;
+  }
   if (STATE.dialogue) {
     if (down && ['e', 'enter', ' '].includes(key)) advanceDialogue();
     return;
