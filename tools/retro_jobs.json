@@ -44,6 +44,34 @@
       "height": 64,
       "remove_bg": true
     },
+    "ritual-idle-8": {
+      "prompt": "4 by 2 pixel art spritesheet grid with 8 frames, same dark fantasy ritual knight with heavy greatsword, idle breathing animation, subtle cape sway, sword tip shifts a few pixels, weight transfers between feet, transparent background, 16-bit game asset, crisp edges, no text, no watermark",
+      "prompt_style": "rd_fast__default",
+      "width": 256,
+      "height": 128,
+      "remove_bg": true
+    },
+    "ritual-walk-8": {
+      "prompt": "4 by 2 pixel art spritesheet grid with 8 frames, same dark fantasy ritual knight with heavy greatsword, deliberate walking cycle, cloak lifts, sword swings with weight, head bobs one pixel, transparent background, 16-bit game asset, crisp edges, no text, no watermark",
+      "prompt_style": "rd_fast__default",
+      "width": 256,
+      "height": 128,
+      "remove_bg": true
+    },
+    "ritual-attack-10": {
+      "prompt": "4 by 2 pixel art spritesheet grid with 8 frames, same dark fantasy ritual knight with massive greatsword, heavy deliberate execution slash: three anticipation frames pulling sword back, explosive wide diagonal arc, recovery frames, body and shoulders driven by sword weight, transparent background, 16-bit game asset, crisp edges, no text, no watermark",
+      "prompt_style": "rd_fast__default",
+      "width": 256,
+      "height": 128,
+      "remove_bg": true
+    },
+    "ritual-air-suite-12": {
+      "prompt": "4 by 2 pixel art spritesheet grid with 8 frames, same dark fantasy ritual knight with greatsword: crouch jump start, ascending with knees bent and sword behind, falling pose, heavy landing with sword touching ground, transparent background, 16-bit game asset, crisp edges, no text, no watermark",
+      "prompt_style": "rd_fast__default",
+      "width": 256,
+      "height": 128,
+      "remove_bg": true
+    },
     "guardian-walk-sheet": {
       "prompt": "A corrupted obsidian temple guardian with a horned helmet, torn crimson cloak, violet runes and spear, readable 16-bit dark fantasy pixel art, full body, no text, no watermark",
       "prompt_style": "rd_animation__four_angle_walking",
