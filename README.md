@@ -41,6 +41,24 @@ com frames de 64×64 px e sem interpolação. As linhas usadas pelo vertical sli
 são: `idle` (0), `walk` (1), `attack` (2), `jump` (3) e `hit` (4). O arquivo
 original anexado permanece como fonte; a cópia normalizada é a usada pelo jogo.
 
+## Automação de arte (Retro Diffusion)
+
+O pipeline local fica em `tools/retro_diffusion.py`. Ele nunca lê chave de
+argumento, não substitui assets de produção e grava resultados em
+`artifacts/retro-diffusion/`, pasta ignorada pelo Git.
+
+```powershell
+# Após criar uma chave nova no Retro Diffusion:
+$env:RD_API_KEY = 'sua-chave-local'
+python tools/retro_diffusion.py status
+python tools/retro_diffusion.py check --all
+python tools/retro_diffusion.py generate --job guardian-walk-sheet --yes
+```
+
+Edite `tools/retro_jobs.json` para adicionar prompts. Primeiro use `check`; a
+geração só acontece com `--yes`, pois consome saldo. Avalie o resultado em
+`artifacts/` antes de promovê-lo manualmente para `assets/`.
+
 ## Teste manual mínimo
 
 1. Inicie com `Enter` e confirme que a Câmara do Despertar aparece.

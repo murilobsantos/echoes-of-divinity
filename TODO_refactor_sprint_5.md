@@ -9,6 +9,8 @@
   ruínas, obstáculos, HUD, personagens humanoides próprios e telas narrativas.
 - [x] Integrado spritesheet próprio do jogador com matriz 5×12, animações de
   idle/caminhada/ataque/salto/dano, espelhamento e squash & stretch.
+- [x] Criada pipeline local do Retro Diffusion com consulta de status, estimativa
+  de custo e geração explícita em área de revisão ignorada pelo Git.
 - [ ] Validar manualmente a rota completa até o Santuário antes de adicionar
   novos sistemas.
 

@@ -1,6 +1,12 @@
 node_modules/
 .DS_Store
 *.log
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+artifacts/retro-diffusion/
 dist/
 coverage/
 *_backup_*.js

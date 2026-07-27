@@ -1,0 +1,18 @@
+{
+  "jobs": {
+    "guardian-walk-sheet": {
+      "prompt": "A corrupted obsidian temple guardian with a horned helmet, torn crimson cloak, violet runes and spear, readable 16-bit dark fantasy pixel art, full body, no text, no watermark",
+      "prompt_style": "rd_animation__four_angle_walking",
+      "width": 48,
+      "height": 48,
+      "return_spritesheet": true
+    },
+    "temple-relic": {
+      "prompt": "A cracked obsidian altar holding a cyan crystal, dark fantasy 16-bit pixel art game prop, isolated, readable silhouette, no text, no watermark",
+      "prompt_style": "rd_fast__default",
+      "width": 128,
+      "height": 128,
+      "remove_bg": true
+    }
+  }
+}
