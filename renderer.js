@@ -90,8 +90,10 @@ function syncPlayerSprite(player, actors, tile) {
   // A posição do ator é escrita em RAF, não em cada alteração intermediária de
   // estado. Isso mantém movimento e atualização visual no mesmo pulso do monitor.
   const playerHeight = 96;
-  const playerTop = player.y * tile - (playerHeight - tile);
-  pendingPlayerPosition = { left: `${player.x * tile}px`, top: `${playerTop}px` };
+  const renderX = Number.isFinite(player.renderX) ? player.renderX : player.x * tile;
+  const renderY = Number.isFinite(player.renderY) ? player.renderY : player.y * tile;
+  const playerTop = renderY - (playerHeight - tile);
+  pendingPlayerPosition = { left: `${renderX}px`, top: `${playerTop}px` };
   if (!pendingPlayerFrame) {
     pendingPlayerFrame = requestAnimationFrame(() => {
       if (playerNode && pendingPlayerPosition) {
@@ -108,16 +110,30 @@ function syncPlayerSprite(player, actors, tile) {
 
   const landed = (player.landUntil || 0) > performance.now();
   const hit = (player.hitFlashUntil || 0) > performance.now();
-  const signature = `${player.action}|${player.facing}|${hit}|${landed}`;
+  // A classe de locomoção é recalculada em todo frame: nunca sobra um idle
+  // preso após o jogador começar a andar, e ataques/dano continuam usando a
+  // linha própria do spritesheet.
+  const locomotion = player.isMoving ? 'walk' : 'idle';
+  const visualAction = player.action === 'idle' || player.action === 'walk' ? locomotion : player.action;
+  const signature = `${visualAction}|${locomotion}|${player.facing}|${hit}|${landed}`;
   if (signature !== lastPlayerVisualSignature) {
-    playerSpriteNode.className = [
-      'player-sprite',
-      `action-${player.action}`,
-      `animation-${player.action}`,
-      `facing-${player.facing}`,
-      hit ? 'hit-flash' : '',
-      landed ? 'land-squash' : ''
-    ].filter(Boolean).join(' ');
+    // Limpa o estado anterior antes de injetar o próximo. A troca ocorre
+    // somente quando o estado muda; reiniciar a mesma classe a 60 FPS faria a
+    // animação permanecer congelada no primeiro frame.
+    playerSpriteNode.classList.remove(
+      'action-idle', 'action-walk', 'action-attack', 'action-jump', 'action-hit',
+      'animation-idle', 'animation-walk', 'animation-attack', 'animation-jump', 'animation-hit',
+      'anim-idle', 'anim-walk', 'facing-left', 'facing-right', 'hit-flash', 'land-squash'
+    );
+    playerSpriteNode.classList.add(
+      `action-${visualAction}`,
+      `animation-${visualAction}`,
+      `anim-${locomotion}`,
+      `facing-${player.facing}`
+    );
+    if (hit) playerSpriteNode.classList.add('hit-flash');
+    if (landed) playerSpriteNode.classList.add('land-squash');
+    playerSpriteNode.style.setProperty('--facing-scale', player.facing === 'left' ? '-1' : '1');
     lastPlayerVisualSignature = signature;
   }
 }

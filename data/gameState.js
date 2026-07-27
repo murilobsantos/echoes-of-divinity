@@ -9,6 +9,12 @@ export function createInitialGameState() {
     player: {
       x: 7,
       y: 8,
+      // Coordenadas contínuas em pixels. `x` e `y` permanecem como a célula
+      // lógica derivada dos pés, usada por portais, ecos e combate.
+      renderX: 7 * 64,
+      renderY: 8 * 64,
+      speed: 220,
+      isMoving: false,
       hp: 30,
       energy: 20,
       maxHp: 30,

@@ -502,6 +502,11 @@ body{min-height:100vh}
 .animation-jump{--sprite-duration:220ms;--sprite-iterations:1}
 .animation-attack{--sprite-duration:300ms;--sprite-iterations:1}
 .animation-hit{--sprite-duration:160ms;--sprite-iterations:1}
+/* Classes de locomoção aplicadas pelo renderer a cada frame. A folha tem cinco
+   frames nativos de 64px; em tela ela é ampliada 1,5×, portanto o corte
+   percorre 5 × 96px sem interpolação. */
+.anim-idle{--sprite-duration:780ms}
+.anim-walk{--sprite-duration:440ms}
 @keyframes spriteFrames{from{background-position-x:0}to{background-position-x:-480px}}
 
 .facing-left{--facing-scale:-1}

@@ -36,7 +36,7 @@ function hasMovementInput() {
 
 function restoreLocomotionAction() {
   if (STATE.player.isAttacking || STATE.player.actionTimer > 0) return;
-  STATE.player.action = hasMovementInput() ? 'walk' : 'idle';
+  STATE.player.action = STATE.player.isMoving ? 'walk' : 'idle';
   if (!STATE.input.up && !STATE.input.down) STATE.player.verticalDirection = 'none';
 }
 
@@ -107,11 +107,15 @@ function overlaps(a, b) {
   return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
 }
 
-function playerHitboxAt(x, y, tile) {
+function playerHitboxAtPixels(pixelX, pixelY, tile) {
   // O sprite tem 96px de altura, mas a física mora nos pés: uma base estreita
   // de 32×20px. Assim a cabeça pode passar visualmente atrás de uma pilastra
   // sem permitir que o personagem atravesse a sua fundação.
-  return { x: x * tile + 16, y: y * tile + 42, w: 32, h: 20 };
+  return { x: pixelX + 16, y: pixelY + 42, w: 32, h: 20 };
+}
+
+function playerHitboxAt(x, y, tile) {
+  return playerHitboxAtPixels(x * tile, y * tile, tile);
 }
 
 function propBaseHitbox(prop, tile) {
@@ -119,10 +123,9 @@ function propBaseHitbox(prop, tile) {
   return { x: prop.x * tile + 13, y: prop.y * tile + 45, w: 38, h: 19 };
 }
 
-function isWalkable(room, x, y) {
+function isWalkableHitbox(room, hitbox) {
   const tile = 64;
   const grid = getMapGrid(room);
-  const hitbox = playerHitboxAt(x, y, tile);
   // A próxima posição é convertida de pixels para células de 64px antes de
   // aceitar o movimento. O AABB mantém a verificação correta se o sprite ou
   // a hitbox forem ajustados no futuro.
@@ -140,6 +143,26 @@ function isWalkable(room, x, y) {
     if (prop.solid && overlaps(hitbox, propBaseHitbox(prop, tile))) return false;
   }
   return true;
+}
+
+function isWalkable(room, x, y) {
+  return isWalkableHitbox(room, playerHitboxAt(x, y, 64));
+}
+
+function isWalkableAtPixels(room, pixelX, pixelY) {
+  return isWalkableHitbox(room, playerHitboxAtPixels(pixelX, pixelY, 64));
+}
+
+function placePlayerAtTile(x, y) {
+  STATE.player.x = x;
+  STATE.player.y = y;
+  STATE.player.renderX = x * 64;
+  STATE.player.renderY = y * 64;
+}
+
+function syncPlayerCellFromPixels() {
+  STATE.player.x = Math.floor((STATE.player.renderX + 32) / 64);
+  STATE.player.y = Math.floor((STATE.player.renderY + 54) / 64);
 }
 
 function findFocusedEco(room) {
@@ -299,8 +322,7 @@ function interactPortal() {
 
   // transfer para nova sala
   STATE.roomId = portal.toRoom;
-  STATE.player.x = portal.to.x;
-  STATE.player.y = portal.to.y;
+  placePlayerAtTile(portal.to.x, portal.to.y);
   // reset interação/batalha
   STATE.combat.enemyId = null;
   STATE.combat.enemyAlive = false;
@@ -361,8 +383,7 @@ function attemptRupture() {
         // evita colidir com inimigo (muda de prioridade, mas mantemos simples)
         const enemy = getEnemyInRoom(room);
         if (!(enemy && enemy.x === nx && enemy.y === ny)) {
-          STATE.player.x = nx;
-          STATE.player.y = ny;
+          placePlayerAtTile(nx, ny);
         }
         break;
       }
@@ -493,8 +514,7 @@ function attemptAbility() {
       const d = Math.abs(c.dx) + Math.abs(c.dy);
       if (d > maxDist) continue;
       if (isWalkable(room, nx, ny)) {
-        STATE.player.x = nx;
-        STATE.player.y = ny;
+        placePlayerAtTile(nx, ny);
         moved = true;
         break;
       }
@@ -530,26 +550,57 @@ function handleActionE() {
 
 // --- Loop principal ---
 let lastFrame = nowMs();
-let moveCooldown = 0;
 
-function tryMove(dx, dy) {
-  if (STATE.player.isAttacking) return false;
-  if (dx < 0) STATE.player.facing = 'left';
-  if (dx > 0) STATE.player.facing = 'right';
-  STATE.player.verticalDirection = dy < 0 ? 'up' : dy > 0 ? 'down' : 'none';
-
-  const room = ROOMS[STATE.roomId];
-  const nx = STATE.player.x + dx;
-  const ny = STATE.player.y + dy;
-  if (!isWalkable(room, nx, ny)) return false;
-
-  // se houver inimigo e colisão: bloqueia
+function collidesEnemyAtPixels(room, pixelX, pixelY) {
   const enemy = getEnemyInRoom(room);
-  if (enemy && enemy.x === nx && enemy.y === ny) return false;
+  if (!enemy) return false;
+  const playerBase = playerHitboxAtPixels(pixelX, pixelY, 64);
+  const enemyBase = { x: enemy.x * 64 + 14, y: enemy.y * 64 + 40, w: 36, h: 24 };
+  return overlaps(playerBase, enemyBase);
+}
 
-  STATE.player.x = nx;
-  STATE.player.y = ny;
-  return true;
+function updateContinuousMovement(deltaMs) {
+  const player = STATE.player;
+  const room = ROOMS[STATE.roomId];
+  let dx = (STATE.input.right ? 1 : 0) - (STATE.input.left ? 1 : 0);
+  let dy = (STATE.input.down ? 1 : 0) - (STATE.input.up ? 1 : 0);
+
+  if (player.isAttacking || (dx === 0 && dy === 0)) {
+    player.isMoving = false;
+    if (!STATE.input.up && !STATE.input.down) player.verticalDirection = 'none';
+    return;
+  }
+
+  // Normaliza diagonal para a velocidade não aumentar fora dos eixos.
+  const magnitude = Math.hypot(dx, dy);
+  dx /= magnitude;
+  dy /= magnitude;
+  const distance = player.speed * (Math.min(deltaMs, 50) / 1000);
+  const nextX = player.renderX + dx * distance;
+  const nextY = player.renderY + dy * distance;
+
+  if (dx < 0) player.facing = 'left';
+  if (dx > 0) player.facing = 'right';
+  player.verticalDirection = dy < 0 ? 'up' : dy > 0 ? 'down' : 'none';
+
+  // Resolve X e Y separadamente: ao encostar numa parede, o herói pode
+  // deslizar pela lateral em vez de teletransportar ou tremer.
+  let moved = false;
+  if (isWalkableAtPixels(room, nextX, player.renderY) && !collidesEnemyAtPixels(room, nextX, player.renderY)) {
+    player.renderX = nextX;
+    moved = true;
+  }
+  if (isWalkableAtPixels(room, player.renderX, nextY) && !collidesEnemyAtPixels(room, player.renderX, nextY)) {
+    player.renderY = nextY;
+    moved = true;
+  }
+
+  player.isMoving = moved;
+  if (moved) {
+    syncPlayerCellFromPixels();
+    STATE.interaction.promptOpen = false;
+    STATE.currentRoom = STATE.roomId;
+  }
 }
 
 function tick() {
@@ -563,29 +614,8 @@ function tick() {
   }
 
   ensureEnergyRegen(dt);
+  updateContinuousMovement(dt);
   updatePlayerAnimation(dt);
-
-  // cooldown de movimento em grid
-  moveCooldown -= dt;
-  if (!STATE.player.isAttacking && moveCooldown <= 0) {
-    const stepMs = 120;
-
-    // prioridade: teclas pressionadas
-    let moved = false;
-    if (STATE.input.up) moved = tryMove(0, -1);
-    else if (STATE.input.down) moved = tryMove(0, +1);
-    else if (STATE.input.left) moved = tryMove(-1, 0);
-    else if (STATE.input.right) moved = tryMove(+1, 0);
-
-    if (moved) {
-      moveCooldown = stepMs;
-      STATE.player.action = 'walk';
-      STATE.interaction.promptOpen = false;
-      STATE.currentRoom = STATE.roomId;
-    }
-    // renderer decide o que desenhar; lógica não chama render aqui
-
-  }
 
 
   // combate: o inimigo ataca se estiver próximo
@@ -647,10 +677,10 @@ function onKeyDown(e) {
   }
 
   const k = e.key.toLowerCase();
-  if (k === 'w') STATE.input.up = true;
-  if (k === 's') STATE.input.down = true;
-  if (k === 'a') STATE.input.left = true;
-  if (k === 'd') STATE.input.right = true;
+  if (k === 'w' || k === 'arrowup') STATE.input.up = true;
+  if (k === 's' || k === 'arrowdown') STATE.input.down = true;
+  if (k === 'a' || k === 'arrowleft') STATE.input.left = true;
+  if (k === 'd' || k === 'arrowright') STATE.input.right = true;
 
   if (k === 'e') {
     // evita repetição agressiva
@@ -682,10 +712,10 @@ function onKeyDown(e) {
 
 function onKeyUp(e) {
   const k = e.key.toLowerCase();
-  if (k === 'w') STATE.input.up = false;
-  if (k === 's') STATE.input.down = false;
-  if (k === 'a') STATE.input.left = false;
-  if (k === 'd') STATE.input.right = false;
+  if (k === 'w' || k === 'arrowup') STATE.input.up = false;
+  if (k === 's' || k === 'arrowdown') STATE.input.down = false;
+  if (k === 'a' || k === 'arrowleft') STATE.input.left = false;
+  if (k === 'd' || k === 'arrowright') STATE.input.right = false;
   if (k === 'e') STATE.input.action = false;
 }
 
