@@ -7,6 +7,9 @@ function ensureWorld() {
 
   // limpa conteúdo do screen e monta o container.
   screen.innerHTML = '';
+  // Se uma tela narrativa substituiu o mundo, a camada de terreno também foi
+  // removida. Forçamos o próximo drawMap a reconstruí-la, mesmo na mesma sala.
+  renderedMapSignature = '';
 
   const world = document.createElement('div');
   world.id = 'world';
