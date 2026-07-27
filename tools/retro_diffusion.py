@@ -2,8 +2,9 @@
 """Pipeline local e segura para assets do Retro Diffusion.
 
 Por padrão, a ferramenta só consulta status ou custo. Gerar requer --yes,
-usa RD_API_KEY do ambiente e escreve arte em artifacts/ (ignorado pelo Git).
-Nenhum asset de produção é substituído automaticamente.
+usa RD_API_KEY do ambiente ou do .env local ignorado pelo Git e escreve arte
+em artifacts/ (ignorado pelo Git). Nenhum asset de produção é substituído
+automaticamente.
 """
 
 from __future__ import annotations
@@ -24,6 +25,7 @@ STATUS_URL = "https://api.retrodiffusion.ai/v1/status"
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_MANIFEST = ROOT / "tools" / "retro_jobs.json"
 ARTIFACT_DIR = ROOT / "artifacts" / "retro-diffusion"
+LOCAL_ENV = ROOT / ".env"
 
 
 def request_json(url: str, method: str = "GET", payload: dict | None = None, token: str | None = None) -> dict:
@@ -47,8 +49,20 @@ def request_json(url: str, method: str = "GET", payload: dict | None = None, tok
 
 def api_key() -> str:
     key = os.environ.get("RD_API_KEY", "").strip()
+    if not key and LOCAL_ENV.is_file():
+        # Leitura mínima e intencionalmente restrita à chave desta integração.
+        # O valor não é exibido, serializado nem escrito em outro arquivo.
+        for raw_line in LOCAL_ENV.read_text(encoding="utf-8").splitlines():
+            line = raw_line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            name, value = line.split("=", 1)
+            if name.strip() != "RD_API_KEY":
+                continue
+            key = value.strip().strip('"').strip("'")
+            break
     if not key:
-        raise RuntimeError("Defina RD_API_KEY no ambiente. A chave não é lida de arquivos nem de argumentos.")
+        raise RuntimeError("Defina RD_API_KEY no ambiente ou no .env local ignorado pelo Git.")
     return key
 
 

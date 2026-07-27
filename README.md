@@ -59,10 +59,14 @@ Edite `tools/retro_jobs.json` para adicionar prompts. Primeiro use `check`; a
 geração só acontece com `--yes`, pois consome saldo. Avalie o resultado em
 `artifacts/` antes de promovê-lo manualmente para `assets/`.
 
-Os tiles ativos são `assets/tiles/stone-floor-64.png` e
-`assets/tiles/neon-wall-64.png`. `server.js` concentra a função server-side
+Os tiles ativos são `assets/tile_chao.png` e `assets/tile_parede.png`.
+`server.js` concentra a função server-side
 `requestRetroAsset()` para checagem de custo/geração sem expor `RD_API_KEY` ao
 browser; `serve.js` continua sendo o servidor estático de desenvolvimento.
+
+Para a automação local, defina `RD_API_KEY` no ambiente ou crie um `.env`
+ignorado pelo Git com `RD_API_KEY=sua_chave`. A ferramenta nunca imprime,
+serializa ou adiciona a chave aos artefatos gerados.
 
 ## Teste manual mínimo
 
