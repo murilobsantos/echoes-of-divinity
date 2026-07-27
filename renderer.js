@@ -1,6 +1,27 @@
 const el = (id) => document.getElementById(id);
 let sceneSignature = '';
 let playerNode;
+const runtimeVfx = [];
+const assetSlots = Object.freeze({
+  health: '--asset-ui-health-bar', inventory: '--asset-ui-inventory-slot', abilities: '--asset-ui-abilities', dialogue: '--asset-ui-dialogue-box',
+});
+
+// API de apresentação: gameplay pode pedir feedback sem conhecer o DOM.
+export function spawnVfx(type, { x, y, facing = 'right', duration = 360 } = {}) {
+  runtimeVfx.push({ type, x, y, facing, until: performance.now() + duration });
+}
+
+// Uso manual/de ferramentas de desenvolvimento. Nunca é chamado no carregamento
+// da página: uma geração sempre depende de uma ação explícita do desenvolvedor.
+export async function generateDevAsset(endpoint, kind, slot) {
+  const response = await fetch(`http://127.0.0.1:8787${endpoint}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ kind }) });
+  const data = await response.json();
+  if (!response.ok || !data.artifacts?.[0]) throw new Error(data.error || 'Geração não retornou um PNG.');
+  const variable = assetSlots[slot];
+  if (!variable) throw new Error(`Slot visual inválido: ${slot}`);
+  document.documentElement.style.setProperty(variable, `url('./${data.artifacts[0]}')`);
+  return data;
+}
 
 export function initRenderer() {
   const screen = el('screen');
@@ -58,7 +79,9 @@ function drawDynamic(state, level) {
   const entities = el('entities');
   const effects = el('effects');
   entities.innerHTML = '';
-  effects.innerHTML = `<div class="world-hud"><strong>${level.name}</strong><span>ESSÊNCIA ${state.player.hp}/${state.player.maxHp}</span><span>VIGOR ${Math.floor(state.player.energy)}/${state.player.maxEnergy}</span><small>A/D mover · W/↑/Espaço pular · F atacar · Q/R skill · E interagir</small></div>`;
+  const hp = Math.round((state.player.hp / state.player.maxHp) * 100);
+  const vigor = Math.round((state.player.energy / state.player.maxEnergy) * 100);
+  effects.innerHTML = `<div class="world-hud hud-retro"><div class="hud-title"><span>LOCAL ATUAL</span><strong>${level.name}</strong></div><div class="ornate-meter health" style="--value:${hp}%"><span>ESSÊNCIA</span><b>${state.player.hp}/${state.player.maxHp}</b><i></i></div><div class="ornate-meter energy" style="--value:${vigor}%"><span>VIGOR</span><b>${Math.floor(state.player.energy)}/${state.player.maxEnergy}</b><i></i></div><div class="hud-abilities" aria-label="Habilidades"><em>F</em><em>Q</em><em>⇧</em></div><small>A/D mover · W/↑/Espaço pular · F atacar · Q/R skill · E interagir</small></div>`;
   for (const eco of level.ecos) if (!state.world.absorbed.has(eco.id)) {
     const node = document.createElement('div'); node.className = `platform-eco eco-${eco.type}`;
     Object.assign(node.style, { left: `${eco.x}px`, top: `${eco.y}px` }); entities.appendChild(node);
@@ -67,8 +90,9 @@ function drawDynamic(state, level) {
     const node = document.createElement('div'); node.className = 'platform-portal';
     Object.assign(node.style, { left: `${portal.x}px`, top: `${portal.y}px`, width: `${portal.w}px`, height: `${portal.h}px` }); entities.appendChild(node);
   }
-  const enemy = level.enemy && state.world.enemies.get(level.enemy.id);
-  if (enemy && !state.world.defeatedEnemies.has(enemy.id)) {
+  for (const template of level.enemies || []) {
+    const enemy = state.world.enemies.get(template.id);
+    if (!enemy || state.world.defeatedEnemies.has(enemy.id)) continue;
     const node = document.createElement('img');
     node.className = `platform-enemy enemy-${enemy.action} enemy-facing-${enemy.facing}`;
     node.src = './assets/sprites/echo-guardian.png';
@@ -76,9 +100,14 @@ function drawDynamic(state, level) {
     Object.assign(node.style, { left: `${Math.floor(enemy.x)}px`, top: `${Math.floor(enemy.y - 8)}px` });
     entities.appendChild(node);
   }
-  for (const item of state.effects) {
+  runtimeVfx.splice(0, runtimeVfx.length, ...runtimeVfx.filter((item) => item.until > performance.now()));
+  for (const item of [...state.effects, ...runtimeVfx]) {
     const node = document.createElement('div'); node.className = `vfx vfx-${item.type}${item.facing ? ` facing-${item.facing}` : ''}`;
     Object.assign(node.style, { left: `${item.x}px`, top: `${item.y}px` }); effects.appendChild(node);
+  }
+  if (state.dialogue) {
+    const { speaker, visibleText, complete } = state.dialogue;
+    effects.insertAdjacentHTML('beforeend', `<section class="dialogue-box" role="status"><strong>${speaker}</strong><p>${visibleText}<span class="typing-caret">${complete ? '◆' : '▌'}</span></p><small>${complete ? 'E / Enter para continuar' : ''}</small></section>`);
   }
   if (state.choice) {
     const choices = [

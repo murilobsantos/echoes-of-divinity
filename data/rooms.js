@@ -2,7 +2,7 @@
 const FLOOR_Y = 576;
 const LEVEL_WIDTH = 2560;
 
-function level({ id, name, next, previous, eco, enemy, platforms = [] }) {
+function level({ id, name, next, previous, eco, enemies = [], platforms = [] }) {
   return {
     id,
     name,
@@ -23,7 +23,8 @@ function level({ id, name, next, previous, eco, enemy, platforms = [] }) {
     portal: next ? { x: 2350, y: 468, w: 54, h: 108, toRoom: next, requires: id === 'liberdade' ? ['teleporte_curto'] : [] } : null,
     returnPortal: previous ? { x: 105, y: 468, w: 54, h: 108, toRoom: previous, requires: [] } : null,
     ecos: eco ? [{ ...eco, y: eco.y ?? 430 }] : [],
-    enemy,
+    // Definições imutáveis; game.js cria o estado de runtime para cada spawn.
+    enemies,
   };
 }
 
@@ -36,7 +37,7 @@ export const ROOMS = {
   guerra: level({
     id: 'guerra', name: 'Passagem da Guerra', next: 'memoria', previous: 'despertar',
     eco: { id: 'eco-guerra', x: 1260, type: 'guerra', abilityUnlock: 'investida' },
-    enemy: { id: 'inimigo-mordaz', x: 1530, y: 472, w: 62, h: 88, hp: 22, dmg: 4 },
+    enemies: [{ id: 'inimigo-mordaz', type: 'sentinel', x: 1530, y: 472, w: 62, h: 88, hp: 22, dmg: 4 }],
     platforms: [{ x: 600, y: 430, w: 190, h: 36, kind: 'platform' }, { x: 1040, y: 356, w: 240, h: 36, kind: 'platform' }]
   }),
   memoria: level({
@@ -50,7 +51,7 @@ export const ROOMS = {
   }),
   sanctum: level({
     id: 'sanctum', name: 'Santuário Final', previous: 'liberdade',
-    enemy: { id: 'guardiao-do-eco', x: 1710, y: 472, w: 72, h: 96, hp: 35, dmg: 5 },
+    enemies: [{ id: 'guardiao-do-eco', type: 'sentinel', x: 1710, y: 472, w: 72, h: 96, hp: 35, dmg: 5 }],
     platforms: [{ x: 780, y: 420, w: 320, h: 36, kind: 'platform' }, { x: 1370, y: 350, w: 280, h: 36, kind: 'platform' }]
   })
 };

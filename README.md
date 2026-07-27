@@ -65,6 +65,31 @@ Os tiles ativos são `assets/tile_chao.png` e `assets/tile_parede.png`.
 `requestRetroAsset()` para checagem de custo/geração sem expor `RD_API_KEY` ao
 browser; `serve.js` continua sendo o servidor estático de desenvolvimento.
 
+### Gateway local e catálogo visual
+
+Em outro terminal, inicie o gateway local:
+
+```powershell
+node server.js
+```
+
+Ele aceita apenas jobs pré-definidos no manifesto e fica em
+`http://127.0.0.1:8787`. As rotas `POST` são `/gerar-ui`,
+`/gerar-dialogo`, `/gerar-inimigo`, `/gerar-vfx` e `/gerar-prop`; cada uma
+recebe somente um `kind` permitido. Assim, prompts arbitrários e a chave nunca
+entram no cliente. A página não dispara geração automaticamente.
+
+Para inimigos e novas poses do herói, use jobs Img2Img com uma referência local,
+`denoising_strength: 0.65` e a paleta dark fantasy/neon cyan do manifesto. Props
+e decoração usam `remove_background` e o pipeline traduz isso para o parâmetro
+compatível da API. Resultados são inicialmente gravados em `artifacts/`; apenas
+assets aprovados visualmente são promovidos para `assets/`.
+
+O HUD tem fallback CSS, aceita molduras geradas em `--asset-ui-*` e já utiliza
+os ícones e o impacto VFX aprovados em `assets/ui/` e `assets/vfx/`. O renderer
+expõe `spawnVfx()` e `generateDevAsset()` como pontos de extensão, sem acoplar a
+lógica de jogo a um arquivo de imagem específico.
+
 Para a automação local, defina `RD_API_KEY` no ambiente ou crie um `.env`
 ignorado pelo Git com `RD_API_KEY=sua_chave`. A ferramenta nunca imprime,
 serializa ou adiciona a chave aos artefatos gerados.

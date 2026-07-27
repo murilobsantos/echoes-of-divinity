@@ -9,8 +9,9 @@ export function createInitialGameState() {
       abilities: new Set(), cooldown: {}, affinity: { order: 0, memory: 0, freedom: 0 }
     },
     input: { left: false, right: false, jump: false, jumpPressed: false },
-    world: { absorbed: new Set(), defeatedEnemies: new Set(), enemies: new Map() },
+    world: { absorbed: new Set(), defeatedEnemies: new Set(), enemies: new Map(), seenDialogues: new Set() },
     choice: null,
+    dialogue: null,
     effects: [], cameraX: 0, hitStopUntil: 0, cameraShakeUntil: 0,
   };
 }

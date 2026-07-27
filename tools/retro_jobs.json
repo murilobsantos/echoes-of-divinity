@@ -97,18 +97,116 @@
       "remove_bg": true
     },
     "guardian-walk-sheet": {
-      "prompt": "A corrupted obsidian temple guardian with a horned helmet, torn crimson cloak, violet runes and spear, readable 16-bit dark fantasy pixel art, full body, no text, no watermark",
+      "prompt": "Same horned obsidian temple guardian, dark fantasy 16-bit pixel art animation sheet, four walking frames moving with heavy stone weight, strict dark fantasy and neon cyan palette, transparent background, crisp edges, no text, no watermark",
       "prompt_style": "rd_animation__four_angle_walking",
-      "width": 48,
-      "height": 48,
-      "return_spritesheet": true
+      "width": 256,
+      "height": 64,
+      "return_spritesheet": true,
+      "input_image": "assets/sprites/echo-guardian.png",
+      "denoising_strength": 0.65,
+      "remove_background": true,
+      "model": "RD_FLUX"
     },
     "temple-relic": {
       "prompt": "A cracked obsidian altar holding a cyan crystal, dark fantasy 16-bit pixel art game prop, isolated, readable silhouette, no text, no watermark",
       "prompt_style": "rd_fast__default",
       "width": 128,
       "height": 128,
-      "remove_bg": true
+      "remove_background": true
+    },
+    "sentinel-animation-sheet": {
+      "prompt": "Same horned obsidian temple sentinel from reference, horizontal eight-frame 16-bit pixel art spritesheet: idle weight shift, heavy walk, telegraph windup and spear strike, strict dark fantasy and neon cyan palette, transparent background, crisp edges, no text, no watermark",
+      "prompt_style": "rd_animation__four_angle_walking",
+      "width": 512,
+      "height": 64,
+      "return_spritesheet": true,
+      "input_image": "assets/sprites/echo-guardian.png",
+      "denoising_strength": 0.65,
+      "remove_background": true,
+      "model": "RD_FLUX"
+    },
+    "gargoyle-animation-sheet": {
+      "prompt": "Four-frame dark stone gargoyle enemy animation spritesheet, perched idle and lunging attack, strict dark fantasy and neon cyan palette, transparent background, 16-bit pixel art, crisp edges, no text, no watermark",
+      "prompt_style": "rd_animation__four_angle_walking",
+      "width": 256,
+      "height": 64,
+      "return_spritesheet": true,
+      "input_image": "assets/sprites/echo-guardian.png",
+      "denoising_strength": 0.65,
+      "remove_background": true,
+      "model": "RD_FLUX"
+    },
+    "ui-health-bar": {
+      "prompt": "Ornate empty health and mana bar holder UI, dark forged metal and carved obsidian, tiny cyan rune accents, no fill, no words, transparent background, 16-bit RPG pixel art interface, crisp edges, strict dark fantasy and neon cyan palette",
+      "prompt_style": "rd_fast__default",
+      "width": 192,
+      "height": 48,
+      "remove_background": true,
+      "model": "RD_FLUX"
+    },
+    "ui-inventory-slot": {
+      "prompt": "Single ornate square inventory slot UI, carved obsidian and tarnished silver frame, cyan rune corners, empty center, no words, transparent background, 16-bit RPG pixel art interface, crisp edges, strict dark fantasy and neon cyan palette",
+      "prompt_style": "rd_fast__default",
+      "width": 64,
+      "height": 64,
+      "remove_background": true,
+      "model": "RD_FLUX"
+    },
+    "ui-ability-icons": {
+      "prompt": "Horizontal three icon pixel art sheet for sword slash, echo dash and divine burst, framed in dark obsidian, cyan magical glow, no words, transparent background, 16-bit RPG UI, crisp edges, strict dark fantasy and neon cyan palette",
+      "prompt_style": "rd_fast__default",
+      "width": 192,
+      "height": 64,
+      "remove_background": true,
+      "model": "RD_FLUX"
+    },
+    "ui-dialogue-box": {
+      "prompt": "Wide classic JRPG dialogue box frame, ornate dark stone and aged metal corners, empty transparent inner panel, subtle cyan runes, no words, transparent background, 16-bit pixel art, crisp edges, strict dark fantasy and neon cyan palette",
+      "prompt_style": "rd_fast__default",
+      "width": 512,
+      "height": 128,
+      "remove_background": true,
+      "model": "RD_FLUX"
+    },
+    "vfx-cyan-slash": {
+      "prompt": "Horizontal five-frame VFX spritesheet, cyan divine sword slash arc with white sparks, no character, transparent background, 16-bit pixel art, crisp edges, strict dark fantasy and neon cyan palette",
+      "prompt_style": "rd_fast__default",
+      "width": 320,
+      "height": 64,
+      "remove_background": true,
+      "model": "RD_FLUX"
+    },
+    "vfx-neon-impact": {
+      "prompt": "Horizontal four-frame VFX spritesheet, neon cyan and violet metal impact sparks and dust burst, no character, transparent background, 16-bit pixel art, crisp edges, strict dark fantasy and neon cyan palette",
+      "prompt_style": "rd_fast__default",
+      "width": 256,
+      "height": 64,
+      "remove_background": true,
+      "model": "RD_FLUX"
+    },
+    "prop-echo-altar": {
+      "prompt": "Side-view cracked obsidian altar with a suspended cyan Echo crystal, isolated transparent background, 16-bit pixel art prop, crisp edges, strict dark fantasy and neon cyan palette, no text, no watermark",
+      "prompt_style": "rd_fast__default",
+      "width": 128,
+      "height": 128,
+      "remove_background": true,
+      "model": "RD_FLUX"
+    },
+    "prop-obsidian-chest": {
+      "prompt": "Side-view small obsidian treasure chest with cyan rune lock, isolated transparent background, 16-bit pixel art prop, crisp edges, strict dark fantasy and neon cyan palette, no text, no watermark",
+      "prompt_style": "rd_fast__default",
+      "width": 64,
+      "height": 64,
+      "remove_background": true,
+      "model": "RD_FLUX"
+    },
+    "prop-broken-statue": {
+      "prompt": "Side-view broken colossal divine statue head fragment, isolated transparent background, 16-bit pixel art prop, crisp edges, strict dark fantasy and neon cyan palette, no text, no watermark",
+      "prompt_style": "rd_fast__default",
+      "width": 128,
+      "height": 128,
+      "remove_background": true,
+      "model": "RD_FLUX"
     }
   }
 }

@@ -10,9 +10,8 @@ const overlaps = (a, b) => a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h
 if (typeof document !== 'undefined') initRenderer();
 
 function room() { return ROOMS[STATE.roomId]; }
-function activeEnemy() {
-  const template = room().enemy;
-  if (!template || STATE.world.defeatedEnemies.has(template.id)) return null;
+function spawnEnemy(template) {
+  if (STATE.world.defeatedEnemies.has(template.id)) return null;
   let enemy = STATE.world.enemies.get(template.id);
   if (!enemy) {
     enemy = {
@@ -23,6 +22,7 @@ function activeEnemy() {
   }
   return enemy;
 }
+function activeEnemies() { return (room().enemies || []).map(spawnEnemy).filter(Boolean); }
 function playerBox() {
   const p = STATE.player;
   // A transparência abaixo das botas não participa da física. A base real
@@ -106,6 +106,38 @@ function enterRoom(id) {
   STATE.roomId = id;
   Object.assign(STATE.player, { x: level.spawn.x, y: level.spawn.y, vx: 0, vy: 0, isGrounded: false, action: 'idle', actionUntil: 0 });
   STATE.cameraX = 0;
+  const lines = {
+    guerra: ['A Voz das Ruínas', 'A pedra aprendeu a guerrear quando os deuses esqueceram de morrer.'],
+    memoria: ['A Voz das Ruínas', 'Memória não é passado. É a ferida que o mundo se recusa a fechar.'],
+    liberdade: ['A Voz das Ruínas', 'Nenhuma corrente é eterna quando um Eco decide não obedecer.'],
+    sanctum: ['A Voz das Ruínas', 'O último altar não pede fé. Ele pede uma forma para o vazio.'],
+  };
+  if (lines[id] && !STATE.world.seenDialogues.has(id)) {
+    STATE.world.seenDialogues.add(id);
+    startDialogue(...lines[id]);
+  }
+}
+function startDialogue(speaker, text) {
+  STATE.dialogue = { speaker, text, visibleText: '', index: 0, lastTick: now(), complete: false };
+}
+function updateDialogue() {
+  const dialogue = STATE.dialogue;
+  if (!dialogue || dialogue.complete) return;
+  const characters = Math.max(1, Math.floor((now() - dialogue.lastTick) / 20));
+  if (characters < 1) return;
+  dialogue.index = Math.min(dialogue.text.length, dialogue.index + characters);
+  dialogue.visibleText = dialogue.text.slice(0, dialogue.index);
+  dialogue.lastTick = now();
+  dialogue.complete = dialogue.index >= dialogue.text.length;
+}
+function advanceDialogue() {
+  const dialogue = STATE.dialogue;
+  if (!dialogue) return;
+  if (!dialogue.complete) {
+    dialogue.index = dialogue.text.length;
+    dialogue.visibleText = dialogue.text;
+    dialogue.complete = true;
+  } else STATE.dialogue = null;
 }
 function interact() {
   const eco = nearbyEco();
@@ -157,10 +189,9 @@ function updateAttack() {
   p.attackDrift = p.facing === 'right' ? 150 : -150;
   p.attackDriftUntil = t + 95;
   effect('slash', p.x + (p.facing === 'right' ? p.w - 4 : -60), p.y + 28, 150, { facing: p.facing });
-  const enemy = activeEnemy();
-  if (!enemy || now() < enemy.invulnerableUntil) return;
   const range = { x: p.facing === 'right' ? p.x + p.w : p.x - 76, y: p.y + 18, w: 76, h: 58 };
-  if (overlaps(range, enemy)) {
+  const enemy = activeEnemies().find((candidate) => now() >= candidate.invulnerableUntil && overlaps(range, candidate));
+  if (enemy) {
     enemy.hp -= 6;
     enemy.x += p.facing === 'right' ? 20 : -20;
     enemy.action = 'hurt';
@@ -175,9 +206,7 @@ function updateAttack() {
   }
 }
 
-function updateEnemy(deltaMs) {
-  const enemy = activeEnemy();
-  if (!enemy) return;
+function updateEnemy(enemy, deltaMs) {
   const p = STATE.player;
   const dt = Math.min(deltaMs, 34) / 1000;
   const distance = p.x - enemy.x;
@@ -263,6 +292,10 @@ function echoDash() {
 function handleKey(event, down) {
   const key = event.key.toLowerCase();
   if (STATE.phase !== 'playing') { if (down && key === 'enter') STATE.phase = 'playing'; return; }
+  if (STATE.dialogue) {
+    if (down && ['e', 'enter', ' '].includes(key)) advanceDialogue();
+    return;
+  }
   if (STATE.choice) {
     if (down && ['1', '2', '3'].includes(key)) chooseEcho({ 1: 'order', 2: 'memory', 3: 'freedom' }[key]);
     return;
@@ -284,8 +317,9 @@ function loop() {
   if (STATE.phase === 'playing' && !STATE.choice && t >= STATE.hitStopUntil) {
     updatePhysics(t - last);
     updateAttack();
-    updateEnemy(t - last);
+    activeEnemies().forEach((enemy) => updateEnemy(enemy, t - last));
   }
+  updateDialogue();
   last = t;
   STATE.effects = STATE.effects.filter((item) => item.until > t);
   render(STATE, ROOMS);

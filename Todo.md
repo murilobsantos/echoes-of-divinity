@@ -11,7 +11,9 @@ Vertical Slice (MVP 1.0)
 - [~] Formalizar ataque carregado, ataque aéreo e dash como estados distintos (Eco Dash iniciado).
 - [x] Implementar a Sentinela de Pedra como inimigo-base: patrulha, perseguição, aviso, investida, hitbox e reação a dano.
 - [x] Preparar a primeira escolha de Eco em altar: Dominar (Ordem), Purificar (Memória) ou Despedaçar (Liberdade).
+- [x] Base de produção visual: gateway local Retro Diffusion, catálogo seguro de jobs, spawn múltiplo de inimigos, HUD ornamental, diálogo com efeito de digitação e VFX extensível.
 - [ ] Teste manual de combate ponta a ponta e ajuste de alcance, dano e tempos antes de ampliar conteúdo.
+- [ ] Promover, após inspeção, as molduras de barra de vida e diálogo que o provedor recusou nesta tentativa; os fallbacks já mantêm o jogo utilizável.
 
 **Regra de escopo:** as cinco áreas são a meta do MVP; cada nova área só entra depois
 que movimento, ataque, inimigo-base e escolha de Eco passarem por teste manual.
