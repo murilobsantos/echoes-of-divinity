@@ -67,13 +67,27 @@ function drawDynamic(state, level) {
     const node = document.createElement('div'); node.className = 'platform-portal';
     Object.assign(node.style, { left: `${portal.x}px`, top: `${portal.y}px`, width: `${portal.w}px`, height: `${portal.h}px` }); entities.appendChild(node);
   }
-  if (level.enemy && !state.world.defeatedEnemies.has(level.enemy.id)) {
-    const node = document.createElement('img'); node.className = 'platform-enemy'; node.src = './assets/sprites/echo-guardian.png'; node.alt = 'Guardião hostil';
-    Object.assign(node.style, { left: `${level.enemy.x}px`, top: `${level.enemy.y - 8}px` }); entities.appendChild(node);
+  const enemy = level.enemy && state.world.enemies.get(level.enemy.id);
+  if (enemy && !state.world.defeatedEnemies.has(enemy.id)) {
+    const node = document.createElement('img');
+    node.className = `platform-enemy enemy-${enemy.action} enemy-facing-${enemy.facing}`;
+    node.src = './assets/sprites/echo-guardian.png';
+    node.alt = 'Sentinela de Pedra hostil';
+    Object.assign(node.style, { left: `${Math.floor(enemy.x)}px`, top: `${Math.floor(enemy.y - 8)}px` });
+    entities.appendChild(node);
   }
   for (const item of state.effects) {
     const node = document.createElement('div'); node.className = `vfx vfx-${item.type}${item.facing ? ` facing-${item.facing}` : ''}`;
     Object.assign(node.style, { left: `${item.x}px`, top: `${item.y}px` }); effects.appendChild(node);
+  }
+  if (state.choice) {
+    const choices = [
+      ['1', 'order', 'Dominar', 'Ordem', 'Transformar o eco em juramento e disciplina.'],
+      ['2', 'memory', 'Purificar', 'Memória', 'Guardar a lembrança sem possuir seu poder.'],
+      ['3', 'freedom', 'Despedaçar', 'Liberdade', 'Libertar os fragmentos para abrir novos caminhos.'],
+    ];
+    effects.insertAdjacentHTML('beforeend', `<section class="echo-choice" role="dialog" aria-label="Escolha de Eco"><p class="choice-eyebrow">ALTAR DOS ECOS</p><h2>O que este fragmento se tornará?</h2><p>Uma decisão molda sua afinidade e permanece na jornada.</p><div class="choice-grid">${choices.map(([key, type, title, label, text]) => `<button class="choice-${type}" data-choice="${type}"><kbd>${key}</kbd><strong>${title}</strong><span>${label}</span><small>${text}</small></button>`).join('')}</div></section>`);
+    effects.querySelectorAll('[data-choice]').forEach((button) => button.addEventListener('click', () => window.dispatchEvent(new CustomEvent('echo-choice', { detail: button.dataset.choice }))));
   }
 }
 

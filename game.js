@@ -10,6 +10,19 @@ const overlaps = (a, b) => a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h
 if (typeof document !== 'undefined') initRenderer();
 
 function room() { return ROOMS[STATE.roomId]; }
+function activeEnemy() {
+  const template = room().enemy;
+  if (!template || STATE.world.defeatedEnemies.has(template.id)) return null;
+  let enemy = STATE.world.enemies.get(template.id);
+  if (!enemy) {
+    enemy = {
+      ...template, spawnX: template.x, facing: 'left', action: 'idle',
+      nextAttackAt: 0, attack: null, invulnerableUntil: 0, patrolDirection: -1,
+    };
+    STATE.world.enemies.set(template.id, enemy);
+  }
+  return enemy;
+}
 function playerBox() {
   const p = STATE.player;
   // A transparência abaixo das botas não participa da física. A base real
@@ -97,14 +110,22 @@ function enterRoom(id) {
 function interact() {
   const eco = nearbyEco();
   if (eco) {
-    STATE.world.absorbed.add(eco.id);
-    if (eco.abilityUnlock) STATE.player.abilities.add(eco.abilityUnlock);
-    STATE.player.energy = clamp(STATE.player.energy + 7, 0, STATE.player.maxEnergy);
-    effect('absorb', eco.x, eco.y, 700);
+    STATE.choice = eco;
     return;
   }
   const portal = nearbyPortal();
   if (portal && (portal.requires || []).every((id) => STATE.player.abilities.has(id))) enterRoom(portal.toRoom);
+}
+function chooseEcho(affinity) {
+  const eco = STATE.choice;
+  if (!eco) return;
+  const p = STATE.player;
+  STATE.world.absorbed.add(eco.id);
+  p.affinity[affinity] += 1;
+  if (eco.abilityUnlock) p.abilities.add(eco.abilityUnlock);
+  p.energy = clamp(p.energy + 7, 0, p.maxEnergy);
+  effect('absorb', eco.x, eco.y, 700, { affinity });
+  STATE.choice = null;
 }
 function attack() {
   const p = STATE.player;
@@ -136,38 +157,91 @@ function updateAttack() {
   p.attackDrift = p.facing === 'right' ? 150 : -150;
   p.attackDriftUntil = t + 95;
   effect('slash', p.x + (p.facing === 'right' ? p.w - 4 : -60), p.y + 28, 150, { facing: p.facing });
-  const enemy = room().enemy;
-  if (!enemy || STATE.world.defeatedEnemies.has(enemy.id)) return;
+  const enemy = activeEnemy();
+  if (!enemy || now() < enemy.invulnerableUntil) return;
   const range = { x: p.facing === 'right' ? p.x + p.w : p.x - 76, y: p.y + 18, w: 76, h: 58 };
   if (overlaps(range, enemy)) {
     enemy.hp -= 6;
     enemy.x += p.facing === 'right' ? 20 : -20;
+    enemy.action = 'hurt';
+    enemy.invulnerableUntil = now() + 120;
     STATE.hitStopUntil = now() + 65;
     STATE.cameraShakeUntil = now() + 150;
     effect('hit', enemy.x + 22, enemy.y + 34);
-    if (enemy.hp <= 0) STATE.world.defeatedEnemies.add(enemy.id);
+    if (enemy.hp <= 0) {
+      STATE.world.defeatedEnemies.add(enemy.id);
+      effect('enemyBreak', enemy.x + enemy.w / 2, enemy.y + 38, 720);
+    }
   }
 }
 
 function updateEnemy(deltaMs) {
-  const enemy = room().enemy;
-  if (!enemy || STATE.world.defeatedEnemies.has(enemy.id)) return;
+  const enemy = activeEnemy();
+  if (!enemy) return;
   const p = STATE.player;
   const dt = Math.min(deltaMs, 34) / 1000;
   const distance = p.x - enemy.x;
-  if (Math.abs(distance) < 280 && Math.abs(distance) > 78) enemy.x += Math.sign(distance) * 58 * dt;
-  const contact = overlaps(playerBox(), { x: enemy.x + 12, y: enemy.y + 18, w: enemy.w - 24, h: enemy.h - 18 });
-  if (contact && !enemy.nextHitAt) enemy.nextHitAt = now() + 520;
-  if (enemy.nextHitAt && now() >= enemy.nextHitAt) {
-    p.hp = Math.max(0, p.hp - enemy.dmg);
-    p.vx = distance < 0 ? 240 : -240;
-    setAction('hit', 180);
-    STATE.hitStopUntil = now() + 40;
-    STATE.cameraShakeUntil = now() + 120;
-    effect('hit', p.x + p.w / 2, p.y + 36);
-    enemy.nextHitAt = now() + 950;
+  const gap = Math.abs(distance);
+  const t = now();
+  enemy.facing = distance < 0 ? 'left' : 'right';
+
+  // Ataque com três fases: sinal visual legível, investida curta e recuperação.
+  if (enemy.attack) {
+    const attack = enemy.attack;
+    if (t >= attack.endAt) {
+      enemy.attack = null;
+      enemy.action = 'idle';
+      enemy.nextAttackAt = t + 420;
+      return;
+    }
+    if (t < attack.strikeAt) {
+      enemy.action = 'telegraph';
+      return;
+    }
+    enemy.action = 'strike';
+    enemy.x += attack.direction * 210 * dt;
+    if (!attack.didHit && t >= attack.hitAt) {
+      attack.didHit = true;
+      effect('enemySlash', enemy.x + (attack.direction > 0 ? enemy.w : -36), enemy.y + 26, 180, { facing: enemy.facing });
+      const hitbox = { x: attack.direction > 0 ? enemy.x + enemy.w - 6 : enemy.x - 72, y: enemy.y + 16, w: 78, h: 66 };
+      if (overlaps(playerBox(), hitbox)) damagePlayer(enemy, distance);
+    }
+    return;
   }
+  if (t < enemy.invulnerableUntil) {
+    enemy.action = 'hurt';
+    return;
+  }
+  if (gap < 104 && t >= enemy.nextAttackAt) {
+    enemy.attack = { direction: enemy.facing === 'right' ? 1 : -1, strikeAt: t + 380, hitAt: t + 420, endAt: t + 690, didHit: false };
+    enemy.action = 'telegraph';
+    effect('enemyTell', enemy.x + enemy.w / 2, enemy.y + 34, 390, { facing: enemy.facing });
+    return;
+  }
+  if (gap < 360) {
+    enemy.action = 'walk';
+    enemy.x += Math.sign(distance) * 76 * dt;
+  } else {
+    enemy.action = 'idle';
+    const offset = enemy.x - enemy.spawnX;
+    if (Math.abs(offset) > 92) enemy.patrolDirection = offset > 0 ? -1 : 1;
+    enemy.x += enemy.patrolDirection * 26 * dt;
+  }
+  enemy.x = clamp(enemy.x, 80, room().width - enemy.w - 80);
 }
+
+function damagePlayer(enemy, distance) {
+  const p = STATE.player;
+  if (p.damageUntil > now()) return;
+  p.damageUntil = now() + 720;
+  p.hp = Math.max(0, p.hp - enemy.dmg);
+  p.vx = distance < 0 ? 240 : -240;
+  setAction('hit', 180);
+  STATE.hitStopUntil = now() + 45;
+  STATE.cameraShakeUntil = now() + 140;
+  effect('hit', p.x + p.w / 2, p.y + 36);
+}
+
 function skill() {
   const p = STATE.player;
   if (p.energy < 5 || p.actionUntil > now()) return;
@@ -189,6 +263,10 @@ function echoDash() {
 function handleKey(event, down) {
   const key = event.key.toLowerCase();
   if (STATE.phase !== 'playing') { if (down && key === 'enter') STATE.phase = 'playing'; return; }
+  if (STATE.choice) {
+    if (down && ['1', '2', '3'].includes(key)) chooseEcho({ 1: 'order', 2: 'memory', 3: 'freedom' }[key]);
+    return;
+  }
   if (['arrowleft', 'arrowright', 'arrowup', ' ', 'a', 'd', 'w'].includes(key)) event.preventDefault();
   if (key === 'a' || key === 'arrowleft') STATE.input.left = down;
   if (key === 'd' || key === 'arrowright') STATE.input.right = down;
@@ -203,7 +281,7 @@ function handleKey(event, down) {
 let last = now();
 function loop() {
   const t = now();
-  if (STATE.phase === 'playing' && t >= STATE.hitStopUntil) {
+  if (STATE.phase === 'playing' && !STATE.choice && t >= STATE.hitStopUntil) {
     updatePhysics(t - last);
     updateAttack();
     updateEnemy(t - last);
@@ -216,5 +294,6 @@ function loop() {
 if (typeof document !== 'undefined') {
   document.addEventListener('keydown', (event) => handleKey(event, true));
   document.addEventListener('keyup', (event) => handleKey(event, false));
+  window.addEventListener('echo-choice', (event) => chooseEcho(event.detail));
   requestAnimationFrame(loop);
 }

@@ -1,6 +1,6 @@
 # Echoes of Divinity
 
-Protótipo de ação/exploração top-down sobre ecos, afinidades e escolhas.
+Protótipo de ação e exploração em plataforma lateral 2D sobre ecos, afinidades e escolhas permanentes.
 
 ## Executar
 
@@ -14,12 +14,13 @@ Abra `http://127.0.0.1:5173`.
 
 ## Controles
 
-- `WASD`: mover
-- `E`: absorver eco ou usar portal
-- `X`: destruir eco próximo
+- `A/D` ou setas laterais: mover
+- `W`, seta para cima ou espaço: pular (segurar prolonga o arco)
+- `E`: abrir o altar de um eco ou usar portal
 - `F`: ataque básico
-- `Q`: habilidade desbloqueada
-- `R`: ruptura (alto risco)
+- `Q/R`: habilidade desbloqueada
+- `Shift/C`: Eco Dash quando desbloqueado
+- `1/2/3`: escolher Ordem, Memória ou Liberdade no altar
 - `Enter`: iniciar ou recomeçar após derrota/final
 
 ## Vertical slice
@@ -29,10 +30,10 @@ habilidades, chegar ao Santuário e derrotar o Guardião. A Fase 3 prioriza
 confiabilidade do loop, feedback visual e balanceamento antes de ampliar o
 conteúdo.
 
-A lógica usa uma malha de colisão discreta, mas a apresentação é um mapa RPG
-top-down: piso contínuo, ruínas, obstáculos, portais, HUD, efeitos de ação e
-sprites próprios para o Viajante do Eco e para o Guardião. Os ecos luminosos
-são coletáveis e elementos narrativos, não substitutos de personagens.
+A lógica usa plataformas sólidas, gravidade, pulo variável e uma câmera
+horizontal. A primeira Sentinela de Pedra possui patrulha, perseguição,
+telegrafia, investida, hitbox e reação a golpes. Os ecos são ativados em altares:
+cada escolha aumenta uma afinidade persistente em vez de conceder XP.
 
 ## Spritesheet do jogador
 

@@ -9,8 +9,9 @@ Vertical Slice (MVP 1.0)
 - [x] Sprite, ataque básico, VFX de corte, poeira de salto/pouso e kit visual inicial gerado via Retro Diffusion.
 - [x] Adicionar hit-stop, recuo e tremor de câmera em impactos.
 - [~] Formalizar ataque carregado, ataque aéreo e dash como estados distintos (Eco Dash iniciado).
-- [~] Implementar a Sentinela de Pedra como inimigo-base e validar combate de ponta a ponta.
-- [ ] Preparar a primeira escolha de Eco em altar, sem expandir conteúdo antes do núcleo estar prazeroso.
+- [x] Implementar a Sentinela de Pedra como inimigo-base: patrulha, perseguição, aviso, investida, hitbox e reação a dano.
+- [x] Preparar a primeira escolha de Eco em altar: Dominar (Ordem), Purificar (Memória) ou Despedaçar (Liberdade).
+- [ ] Teste manual de combate ponta a ponta e ajuste de alcance, dano e tempos antes de ampliar conteúdo.
 
 **Regra de escopo:** as cinco áreas são a meta do MVP; cada nova área só entra depois
 que movimento, ataque, inimigo-base e escolha de Eco passarem por teste manual.
