@@ -30,6 +30,13 @@
       "height": 64,
       "remove_bg": true
     },
+    "abyss-ruins-parallax-320": {
+      "prompt": "Side-scrolling 2D dark fantasy pixel art background, vast ruined obsidian temple suspended over a cyan abyss, distant broken arches, violet moonlight, no characters, no text, 16-bit game parallax backdrop, crisp edges, high contrast --no blur, 3d, anti-aliasing",
+      "prompt_style": "rd_fast__default",
+      "width": 320,
+      "height": 180,
+      "tile_x": true
+    },
     "guardian-walk-sheet": {
       "prompt": "A corrupted obsidian temple guardian with a horned helmet, torn crimson cloak, violet runes and spear, readable 16-bit dark fantasy pixel art, full body, no text, no watermark",
       "prompt_style": "rd_animation__four_angle_walking",
