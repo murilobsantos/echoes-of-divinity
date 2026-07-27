@@ -115,7 +115,8 @@ function syncPlayerSprite(player, actors, tile) {
   // linha própria do spritesheet.
   const locomotion = player.isMoving ? 'walk' : 'idle';
   const visualAction = player.action === 'idle' || player.action === 'walk' ? locomotion : player.action;
-  const signature = `${visualAction}|${locomotion}|${player.facing}|${hit}|${landed}`;
+  const locomotionClass = visualAction === locomotion ? `anim-${locomotion}` : '';
+  const signature = `${visualAction}|${locomotionClass}|${player.facing}|${hit}|${landed}`;
   if (signature !== lastPlayerVisualSignature) {
     // Limpa o estado anterior antes de injetar o próximo. A troca ocorre
     // somente quando o estado muda; reiniciar a mesma classe a 60 FPS faria a
@@ -128,9 +129,9 @@ function syncPlayerSprite(player, actors, tile) {
     playerSpriteNode.classList.add(
       `action-${visualAction}`,
       `animation-${visualAction}`,
-      `anim-${locomotion}`,
       `facing-${player.facing}`
     );
+    if (locomotionClass) playerSpriteNode.classList.add(locomotionClass);
     if (hit) playerSpriteNode.classList.add('hit-flash');
     if (landed) playerSpriteNode.classList.add('land-squash');
     playerSpriteNode.style.setProperty('--facing-scale', player.facing === 'left' ? '-1' : '1');

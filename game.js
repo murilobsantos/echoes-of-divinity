@@ -43,6 +43,7 @@ function restoreLocomotionAction() {
 function triggerPlayerAction(action, durationMs) {
   STATE.player.action = action;
   STATE.player.actionTimer = durationMs;
+  STATE.player.isMoving = false;
 }
 
 function beginPlayerAttack() {
@@ -50,6 +51,8 @@ function beginPlayerAttack() {
   STATE.player.isAttacking = true;
   STATE.player.attackTimer = 300;
   STATE.player.action = 'attack';
+  STATE.player.actionTimer = 0;
+  STATE.player.isMoving = false;
   return true;
 }
 
@@ -348,6 +351,7 @@ function attemptRupture() {
 
   // HUD/efeitos: glitch por alguns frames
   STATE.world.glitchUntil = nowMs() + 600;
+  triggerPlayerAction('attack', 300);
   spawnEffect('rupture', STATE.player.x, STATE.player.y, 680);
 
   const effect = ability.effect || {};
@@ -491,6 +495,8 @@ function attemptAbility() {
     // aqui apenas dá um bônus direto nas afinidades e revela portal via HUD.
     STATE.player.energy = clamp(STATE.player.energy + 8, 0, STATE.player.maxEnergy);
     gainAffinity('memory', +1);
+    triggerPlayerAction('attack', 300);
+    spawnEffect('ability', STATE.player.x, STATE.player.y, 500);
     clampStats();
   }
 
@@ -565,7 +571,7 @@ function updateContinuousMovement(deltaMs) {
   let dx = (STATE.input.right ? 1 : 0) - (STATE.input.left ? 1 : 0);
   let dy = (STATE.input.down ? 1 : 0) - (STATE.input.up ? 1 : 0);
 
-  if (player.isAttacking || (dx === 0 && dy === 0)) {
+  if (player.isAttacking || player.actionTimer > 0 || (dx === 0 && dy === 0)) {
     player.isMoving = false;
     if (!STATE.input.up && !STATE.input.down) player.verticalDirection = 'none';
     return;
