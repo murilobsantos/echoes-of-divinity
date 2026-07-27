@@ -2,7 +2,7 @@ export function createInitialGameState() {
   return {
     phase: 'intro', roomId: 'despertar',
     player: {
-      x: 152, y: 420, w: 48, h: 88, vx: 0, vy: 0,
+      x: 152, y: 420, w: 48, h: 88, spriteOffsetY: 8, vx: 0, vy: 0,
       speed: 280, jumpForce: 680, gravity: 1850, isGrounded: false,
       isMoving: false, facing: 'right', action: 'idle', actionUntil: 0,
       hp: 30, maxHp: 30, energy: 20, maxEnergy: 20,

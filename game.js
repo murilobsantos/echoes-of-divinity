@@ -10,7 +10,12 @@ const overlaps = (a, b) => a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h
 if (typeof document !== 'undefined') initRenderer();
 
 function room() { return ROOMS[STATE.roomId]; }
-function playerBox() { const p = STATE.player; return { x: p.x, y: p.y, w: p.w, h: p.h }; }
+function playerBox() {
+  const p = STATE.player;
+  // A transparência abaixo das botas não participa da física. A base real
+  // sobe 8px, aproximando o contato visual do topo da plataforma.
+  return { x: p.x, y: p.y, w: p.w, h: p.h - p.spriteOffsetY };
+}
 function effect(type, x, y, duration = 420, meta = {}) { STATE.effects.push({ type, x, y, until: now() + duration, ...meta }); }
 
 function setAction(action, duration) {
@@ -31,7 +36,7 @@ function resolveAxis(axis, amount) {
       p.x = amount > 0 ? solid.x - p.w : solid.x + solid.w;
       p.vx = 0;
     } else {
-      if (amount > 0) { p.y = solid.y - p.h; p.isGrounded = true; }
+      if (amount > 0) { p.y = solid.y - (p.h - p.spriteOffsetY); p.isGrounded = true; }
       else p.y = solid.y + solid.h;
       p.vy = 0;
     }

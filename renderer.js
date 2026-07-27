@@ -38,7 +38,9 @@ function syncPlayer(player) {
     playerNode.innerHTML = '<div class="player-sprite"></div>';
     actors.appendChild(playerNode);
   }
-  Object.assign(playerNode.style, { left: `${player.x - 8}px`, top: `${player.y - 8}px` });
+  // Arredondamento elimina subpixels que fazem pixels nítidos parecerem vibrar
+  // durante queda, pouso e deslocamento da câmera.
+  Object.assign(playerNode.style, { left: `${Math.floor(player.x - 8)}px`, top: `${Math.floor(player.y - 8)}px` });
   const sprite = playerNode.firstElementChild;
   const action = player.action;
   sprite.className = `player-sprite anim-${action}`;
