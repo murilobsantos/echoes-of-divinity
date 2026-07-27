@@ -84,5 +84,8 @@ export function render(state, rooms) {
   drawDynamic(state, level);
   const viewport = 960;
   state.cameraX = Math.max(0, Math.min(level.width - viewport, state.player.x - viewport * .42));
-  el('camera').style.transform = `translateX(${-state.cameraX}px)`;
+  const shaking = (state.cameraShakeUntil || 0) > performance.now();
+  const shakeX = shaking ? Math.round(Math.sin(performance.now() * .22) * 5) : 0;
+  const shakeY = shaking ? Math.round(Math.cos(performance.now() * .29) * 3) : 0;
+  el('camera').style.transform = `translate(${-Math.floor(state.cameraX) + shakeX}px, ${shakeY}px)`;
 }

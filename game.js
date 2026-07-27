@@ -112,8 +112,31 @@ function attack() {
   const range = { x: p.facing === 'right' ? p.x + p.w : p.x - 76, y: p.y + 18, w: 76, h: 58 };
   if (overlaps(range, enemy)) {
     enemy.hp -= 6;
+    enemy.x += p.facing === 'right' ? 20 : -20;
+    STATE.hitStopUntil = now() + 65;
+    STATE.cameraShakeUntil = now() + 150;
     effect('hit', enemy.x + 22, enemy.y + 34);
     if (enemy.hp <= 0) STATE.world.defeatedEnemies.add(enemy.id);
+  }
+}
+
+function updateEnemy(deltaMs) {
+  const enemy = room().enemy;
+  if (!enemy || STATE.world.defeatedEnemies.has(enemy.id)) return;
+  const p = STATE.player;
+  const dt = Math.min(deltaMs, 34) / 1000;
+  const distance = p.x - enemy.x;
+  if (Math.abs(distance) < 280 && Math.abs(distance) > 78) enemy.x += Math.sign(distance) * 58 * dt;
+  const contact = overlaps(playerBox(), { x: enemy.x + 12, y: enemy.y + 18, w: enemy.w - 24, h: enemy.h - 18 });
+  if (contact && !enemy.nextHitAt) enemy.nextHitAt = now() + 520;
+  if (enemy.nextHitAt && now() >= enemy.nextHitAt) {
+    p.hp = Math.max(0, p.hp - enemy.dmg);
+    p.vx = distance < 0 ? 240 : -240;
+    setAction('hit', 180);
+    STATE.hitStopUntil = now() + 40;
+    STATE.cameraShakeUntil = now() + 120;
+    effect('hit', p.x + p.w / 2, p.y + 36);
+    enemy.nextHitAt = now() + 950;
   }
 }
 function skill() {
@@ -140,7 +163,10 @@ function handleKey(event, down) {
 let last = now();
 function loop() {
   const t = now();
-  if (STATE.phase === 'playing') updatePhysics(t - last);
+  if (STATE.phase === 'playing' && t >= STATE.hitStopUntil) {
+    updatePhysics(t - last);
+    updateEnemy(t - last);
+  }
   last = t;
   STATE.effects = STATE.effects.filter((item) => item.until > t);
   render(STATE, ROOMS);

@@ -10,6 +10,6 @@ export function createInitialGameState() {
     },
     input: { left: false, right: false, jump: false, jumpPressed: false },
     world: { absorbed: new Set(), defeatedEnemies: new Set() },
-    effects: [], cameraX: 0,
+    effects: [], cameraX: 0, hitStopUntil: 0, cameraShakeUntil: 0,
   };
 }

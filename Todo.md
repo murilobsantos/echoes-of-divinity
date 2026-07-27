@@ -1,0 +1,567 @@
+ECHOES OF DIVINITY
+Vertical Slice (MVP 1.0)
+
+## Execução atual — Sprint 1: Núcleo de combate e presença
+
+**Status: em andamento (26/07/2026)**
+
+- [x] Migração para plataforma lateral: gravidade, pulo variável, colisão e câmera horizontal.
+- [x] Sprite, ataque básico, VFX de corte, poeira de salto/pouso e kit visual inicial gerado via Retro Diffusion.
+- [x] Adicionar hit-stop, recuo e tremor de câmera em impactos.
+- [ ] Formalizar ataque carregado, ataque aéreo e dash como estados distintos.
+- [~] Implementar a Sentinela de Pedra como inimigo-base e validar combate de ponta a ponta.
+- [ ] Preparar a primeira escolha de Eco em altar, sem expandir conteúdo antes do núcleo estar prazeroso.
+
+**Regra de escopo:** as cinco áreas são a meta do MVP; cada nova área só entra depois
+que movimento, ataque, inimigo-base e escolha de Eco passarem por teste manual.
+
+Gênero
+Metroidvania 2D
+
+Inspirações
+
+Blasphemous
+Castlevania: Symphony of the Night
+Hollow Knight
+Dark Souls (narrativa ambiental)
+Hyper Light Drifter (atmosfera)
+A premissa
+
+Os deuses morreram.
+
+Não Zeus.
+
+Não Hades.
+
+Todos.
+
+As leis do universo começaram a desaparecer junto deles.
+
+Agora o mundo está tentando preencher esse vazio.
+
+Você não é um herói.
+
+Você é um Eco.
+
+Uma consciência criada pelas últimas partículas de divindade existentes.
+
+Você pode se tornar o próximo deus...
+
+...ou impedir que qualquer deus exista novamente.
+
+Objetivo do MVP
+
+Criar uma demonstração de 20 a 40 minutos.
+
+Não mais.
+
+Ela precisa parecer um jogo completo.
+
+Estrutura
+Tela Inicial
+
+↓
+
+Prólogo
+
+↓
+
+Tutorial
+
+↓
+
+Exploração
+
+↓
+
+Primeiro Mini Chefe
+
+↓
+
+Nova habilidade
+
+↓
+
+Nova área
+
+↓
+
+Chefe Final da Demo
+
+↓
+
+Final baseado nas escolhas
+O mapa
+                   CAMPANÁRIO
+
+                        |
+
+      JARDINS ---------- TEMPLO
+
+                        |
+
+              CÂMARA DAS RAÍZES
+
+                        |
+
+                SANTUÁRIO FINAL
+
+Cinco áreas.
+
+Só isso.
+
+Mas extremamente detalhadas.
+
+Área 1
+Templo Esquecido
+
+Objetivo:
+
+Aprender
+
+andar
+pular
+atacar
+interagir
+
+Visual
+
+colunas
+estátuas partidas
+velas apagadas
+poeira
+
+Inimigos
+
+Sentinela de Pedra
+
+Ataques
+
+soco
+investida
+Área 2
+Jardins Mortos
+
+Visual
+
+raízes gigantes
+
+árvores secas
+
+flores negras
+
+chuva leve
+
+Inimigos
+
+Esporos
+
+Lobos Corrompidos
+
+Plantas Carnívoras
+
+Objetivo
+
+Introduzir exploração.
+
+Área 3
+Câmara das Raízes
+
+Mais escura.
+
+Pouca iluminação.
+
+Muito vertical.
+
+Aqui ganha a primeira habilidade.
+
+Primeira habilidade
+Eco Dash
+
+Uma esquiva.
+
+Serve para
+
+combate
+exploração
+atravessar barreiras
+Área 4
+Campanário
+
+Muito vento.
+
+Sinos.
+
+Pontes quebradas.
+
+Muito parkour.
+
+Área 5
+Santuário Final
+
+Tudo destruído.
+
+Nenhum inimigo.
+
+Só silêncio.
+
+Aqui acontece o chefe.
+
+Chefe
+O Último Arauto
+
+Não é um deus.
+
+É o servo do último deus.
+
+Gigante.
+
+Quase um cadáver.
+
+Ataques
+
+Martelo
+
+Laser
+
+Invocação
+
+Queda
+
+Segunda fase
+
+Arranca a própria armadura.
+
+Muito mais rápido.
+
+Gameplay
+
+Loop
+
+Explorar
+
+↓
+
+Encontrar inimigos
+
+↓
+
+Ganhar Ecos
+
+↓
+
+Desbloquear memória
+
+↓
+
+Explorar nova área
+
+↓
+
+Chefe
+
+↓
+
+Nova habilidade
+Sistema de Ecos
+
+O diferencial.
+
+Não existe XP.
+
+Existe
+
+Eco da Ordem
+
+Eco da Memória
+
+Eco da Liberdade
+
+Cada decisão aumenta um.
+
+Ordem
+
+Visual
+
+Armadura dourada.
+
+Habilidades
+
+Escudos.
+
+Contra-ataques.
+
+Golpes pesados.
+
+Memória
+
+Visual
+
+Runas.
+
+Olhos brilhando.
+
+Habilidades
+
+Tempo.
+
+Ilusões.
+
+Invocações.
+
+Liberdade
+
+Visual
+
+Capa rasgada.
+
+Energia azul.
+
+Movimentos rápidos.
+
+Dash.
+
+Golpes aéreos.
+
+As escolhas
+
+Sempre aparecem em altares.
+
+Exemplo
+
+Você encontra um guerreiro petrificado.
+
+Opção A
+
+Libertar.
+
+Liberdade
+
+Opção B
+
+Transformar em monumento.
+
+Memória
+
+Opção C
+
+Reanimá-lo para servir.
+
+Ordem
+
+Nenhuma resposta certa.
+
+HUD
+HP
+
+Barra de Eco
+
+Habilidade equipada
+
+Mapa
+
+Quantidade de Ecos
+
+Mini bússola
+
+Minimalista.
+
+Combate
+
+Botões
+
+Ataque
+
+Ataque carregado
+
+Dash
+
+Pulo
+
+Interagir
+
+Parry
+Armas
+
+Começa apenas com
+
+Espada.
+
+Durante a demo
+
+desbloqueia
+
+Lança.
+
+Ataques
+
+Combo
+
+Corte
+
+Corte
+
+Finalizador
+
+Golpe carregado.
+
+Ataque aéreo.
+
+Ataque descendo.
+
+Inimigos
+
+Sentinela
+
+Arqueiro
+
+Sacerdote Corrompido
+
+Lobo
+
+Fantasma
+
+Raiz Viva
+
+Mímico
+
+Gárgula
+
+Esporo
+
+Estátua Viva
+
+Só uns dez.
+
+Muito bem feitos.
+
+NPCs
+O Escriba
+
+Conta a história.
+
+A Cega
+
+Lê os Ecos.
+
+Mostra sua afinidade.
+
+O Ferreiro
+
+Melhora armas.
+
+O Peregrino
+
+Mercador.
+
+Trilha
+
+Templo
+
+Piano.
+
+Cordas.
+
+Boss
+
+Coral.
+
+Órgão.
+
+Percussão.
+
+Sons
+
+Espada metálica.
+
+Pedras caindo.
+
+Vento.
+
+Correntes.
+
+Respiração.
+
+Eco.
+
+Tudo extremamente importante.
+
+Visual
+
+Pixel Art
+
+320x180
+
+Escalado para Full HD.
+
+Luz dinâmica.
+
+Parallax.
+
+Névoa.
+
+Bloom leve.
+
+Chuva.
+
+Partículas.
+
+Interface
+
+Muito semelhante aos souls.
+
+Escura.
+
+Minimalista.
+
+Pouco texto.
+
+História
+
+Não conte tudo.
+
+Mostre.
+
+Exemplo
+
+Em vez de dizer
+
+"Aqui morreu um deus."
+
+Mostre
+
+Uma espada de 40 metros.
+
+Cravada numa montanha.
+
+O jogador entende sozinho.
+
+O verdadeiro diferencial
+
+Aqui está a ideia que eu mais exploraria.
+
+Os chefes não são apenas obstáculos. Eles são Ecos das antigas divindades. Você nunca enfrenta Zeus, Atena ou Hades diretamente. Você enfrenta aquilo que sobrou deles: conceitos quebrados.
+
+Por exemplo:
+
+O Arauto da Guerra: uma armadura vazia movida apenas pelo desejo de conflito.
+A Tecelã da Memória: uma figura coberta por pergaminhos vivos que apaga e reescreve lembranças durante a luta.
+O Guardião das Correntes: um gigante que tenta restaurar uma ordem que já não existe.
+
+Ao derrotá-los, você não ganha simplesmente uma habilidade. Você escolhe como absorver aquele Eco.
+
+Exemplo após derrotar o Arauto da Guerra:
+
+Dominar o Eco: ganha um golpe pesado, aumenta Ordem.
+Purificar o Eco: desbloqueia uma memória secreta, aumenta Memória.
+Despedaçar o Eco: transforma o poder em mobilidade e velocidade, aumenta Liberdade.
+
+Essa escolha muda não só seus atributos, mas também sua aparência, diálogos, caminhos acessíveis, NPCs que confiam em você e o desfecho da demo.
+
+O que faria alguém adicionar esse jogo à lista de desejos na Steam
+
+Se eu tivesse que resumir a proposta em uma frase de marketing, seria esta:
+
+"Um metroidvania sombrio onde cada chefe derrotado redefine quem você se tornará: o novo deus da Ordem, da Memória, da Liberdade... ou algo que jamais existiu."
+
+Essa é uma identidade forte. Blasphemous tem a penitência. Hollow Knight tem a infecção. O seu pode ter os Ecos. Se todas as mecânicas, arte, narrativa e progressão girarem em torno desse conceito, Echoes of Divinity deixa de ser "um jogo inspirado em Blasphemous" e passa a ter uma assinatura próprias.
