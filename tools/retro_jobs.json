@@ -72,6 +72,30 @@
       "height": 128,
       "remove_bg": true
     },
+    "ritual-attack-prepare-pose": {
+      "prompt": "Single centered pixel art sprite, dark fantasy ritual knight with heavy greatsword, execution attack anticipation pose, sword pulled far behind, shoulders and torso twisted by weapon weight, transparent background, 16-bit game asset, crisp edges, no text, no watermark",
+      "prompt_style": "rd_fast__default",
+      "width": 64,
+      "height": 64,
+      "seed": 28417,
+      "remove_bg": true
+    },
+    "ritual-attack-impact-pose": {
+      "prompt": "Single centered pixel art sprite, dark fantasy ritual knight with heavy greatsword, execution attack impact pose, huge diagonal sword arc forward, front foot slides, shoulders follow weapon weight, transparent background, 16-bit game asset, crisp edges, no text, no watermark",
+      "prompt_style": "rd_fast__default",
+      "width": 64,
+      "height": 64,
+      "seed": 28417,
+      "remove_bg": true
+    },
+    "ritual-attack-recover-pose": {
+      "prompt": "Single centered pixel art sprite, dark fantasy ritual knight with heavy greatsword, execution attack recovery pose, sword low after a wide diagonal cut, knees bent, cape settling, transparent background, 16-bit game asset, crisp edges, no text, no watermark",
+      "prompt_style": "rd_fast__default",
+      "width": 64,
+      "height": 64,
+      "seed": 28417,
+      "remove_bg": true
+    },
     "guardian-walk-sheet": {
       "prompt": "A corrupted obsidian temple guardian with a horned helmet, torn crimson cloak, violet runes and spear, readable 16-bit dark fantasy pixel art, full body, no text, no watermark",
       "prompt_style": "rd_animation__four_angle_walking",
