@@ -68,6 +68,7 @@ let playerSpriteNode = null;
 let pendingPlayerFrame = 0;
 let pendingPlayerPosition = null;
 let lastPlayerVisualSignature = '';
+let renderedMapSignature = '';
 
 function syncPlayerSprite(player, actors, tile) {
   if (!playerNode || !actors.contains(playerNode)) {
@@ -126,6 +127,33 @@ function syncMapProps(room, actors, tile) {
   }
 }
 
+// Desenha a malha apenas na entrada de uma sala (ou se sua grade mudar).
+// Não recriar 150 nós a cada frame deixa a movimentação e as animações mais
+// estáveis, mantendo a mesma matriz usada pela colisão em game.js.
+function drawMap(room, terrain, tile) {
+  const grid = room.map.grid || Array.from(
+    { length: room.map.h },
+    (_, row) => room.map.tiles.slice(row * room.map.w, (row + 1) * room.map.w)
+  );
+  const signature = `${room.id}:${grid.map((row) => row.join('')).join('|')}`;
+  if (signature === renderedMapSignature) return;
+
+  clear(terrain);
+  for (let row = 0; row < grid.length; row++) {
+    for (let col = 0; col < grid[row].length; col++) {
+      const tileId = grid[row][col];
+      const portalHere = (room.map.portals || []).find((portal) => portal.x === col && portal.y === row);
+      const node = document.createElement('div');
+      node.className = `tile ${tileId === 1 ? 'tile-parede' : 'tile-chao'}`;
+      node.style.left = `${col * tile}px`;
+      node.style.top = `${row * tile}px`;
+      if (portalHere) node.classList.add('tile-portal');
+      terrain.appendChild(node);
+    }
+  }
+  renderedMapSignature = signature;
+}
+
 export function render(state, roomsById) {
   // phases/painéis: renderer cuida disso; lógica só muda state.phase/state.messages.
   if (state.phase === 'intro') {
@@ -167,7 +195,6 @@ export function render(state, roomsById) {
 
   // render terrain (recria por sala)
   // Para MVP: recriar sempre (ainda simples). Depois dá pra otimizar por memoização.
-  clear(terrain);
   clear(entities);
   clear(effects);
   if (screen) screen.classList.toggle('is-glitching', (state.world.glitchUntil || 0) > performance.now());
@@ -194,27 +221,7 @@ export function render(state, roomsById) {
     return true;
   });
 
-  // Terreno: apenas paredes/solo/portais (sem player/eco/enemy como tiles)
-  for (let y = 0; y < room.map.h; y++) {
-    for (let x = 0; x < room.map.w; x++) {
-      const tileId = room.map.tiles[y * room.map.w + x];
-      const isWall = tileId === 1;
-      const portalHere = (room.map.portals || []).find((p) => p.x === x && p.y === y);
-
-      const t = document.createElement('div');
-      t.className = 'tile' + (isWall ? ' tile-wall' : ' tile-floor');
-      t.style.left = `${x * TILE}px`;
-      t.style.top = `${y * TILE}px`;
-
-      if (portalHere) {
-        t.classList.add('tile-portal');
-        // token opcional: manter vazio pro look moderno (CSS pode usar ::after)
-        t.textContent = '';
-      }
-
-      terrain.appendChild(t);
-    }
-  }
+  drawMap(room, terrain, TILE);
 
   // Entidades (player/eco/enemy) como div próprias
   function pxTile(x, y) {

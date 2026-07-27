@@ -515,12 +515,26 @@ body{min-height:100vh}
 }
 @keyframes hitFlash{0%,100%{filter:drop-shadow(0 3px 2px rgba(0,0,0,.62)) brightness(1)}50%{filter:drop-shadow(0 0 7px rgba(255,255,255,.96)) brightness(3)}}
 
-/* Tiles de 64px: imagens podem ser substituídas pelos outputs aprovados da API. */
+/* Tiles de 64px: os arquivos são substituíveis diretamente pelo pipeline de arte. */
 :root{--tile:64px}
 #world{width:960px;height:640px;background:#090616;image-rendering:pixelated}
-.tile{width:64px;height:64px;z-index:1}
-.tile-floor{background:url('./assets/tiles/stone-floor-64.png') center/64px 64px!important;border:0!important;image-rendering:pixelated}
-.tile-wall{background:url('./assets/tiles/neon-wall-64.png') center/64px 64px!important;border:0!important;image-rendering:pixelated}
+.tile{
+  position:absolute;
+  width:64px;
+  height:64px;
+  z-index:1;
+  background-repeat:no-repeat;
+  background-position:center;
+  background-size:64px 64px;
+  image-rendering:pixelated;
+  image-rendering:crisp-edges;
+}
+.tile-chao{background-image:url('./assets/tile_chao.png')!important;border:0!important;box-shadow:none!important}
+.tile-parede{background-image:url('./assets/tile_parede.png')!important;border:0!important;box-shadow:none!important}
+/* Compatibilidade para qualquer tela legada que ainda use as classes antigas. */
+.tile-floor{background-image:url('./assets/tile_chao.png')!important}
+.tile-wall{background-image:url('./assets/tile_parede.png')!important}
+.entity-player{z-index:10!important}
 .map-prop{position:absolute;width:64px;height:64px;pointer-events:none;background-position:center bottom;background-repeat:no-repeat;image-rendering:pixelated}
 .prop-pillar{background:linear-gradient(90deg,transparent 20%,#17132d 20% 35%,#6d5792 36% 56%,#211936 57% 72%,transparent 73%);filter:drop-shadow(0 6px 3px #02020a)}
 .prop-torch{background:radial-gradient(circle at 50% 30%,#d9fbff 0 6%,#28d4e9 7% 14%,transparent 15%),linear-gradient(90deg,transparent 43%,#3a274d 44% 56%,transparent 57%);filter:drop-shadow(0 0 8px #22d3ee)}

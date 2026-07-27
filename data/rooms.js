@@ -1,19 +1,21 @@
 // Dados do MVP (5 salas) para Echoes of Divinity.
 // 0 = chão, 1 = parede sólida, 2 = objeto/cenário atravessável (tocha, pilastra).
-const createArenaTiles = (props = []) => {
+// A grade bidimensional é a fonte de verdade do mapa: renderização e colisão
+// leem a mesma matriz, sem depender de coordenadas visuais soltas.
+const createArenaMap = (props = []) => {
   const w = 15;
   const h = 10;
-  const tiles = Array(w * h).fill(0);
+  const grid = Array.from({ length: h }, () => Array(w).fill(0));
   for (let x = 0; x < w; x++) {
-    tiles[x] = 1;
-    tiles[(h - 1) * w + x] = 1;
+    grid[0][x] = 1;
+    grid[h - 1][x] = 1;
   }
   for (let y = 0; y < h; y++) {
-    tiles[y * w] = 1;
-    tiles[y * w + w - 1] = 1;
+    grid[y][0] = 1;
+    grid[y][w - 1] = 1;
   }
-  for (const [x, y] of props) tiles[y * w + x] = 2;
-  return tiles;
+  for (const [x, y] of props) grid[y][x] = 2;
+  return { w, h, grid, tiles: grid.flat() };
 };
 
 export const ROOMS = {
@@ -22,9 +24,7 @@ export const ROOMS = {
     name: 'Câmara do Despertar',
     lore: 'Você desperta entre colunas quebradas. O brilho que carrega não conhece ainda seu propósito.',
     map: {
-      w: 15,
-      h: 10,
-      tiles: createArenaTiles([[4, 3], [10, 3], [4, 6], [10, 6]]),
+      ...createArenaMap([[4, 3], [10, 3], [4, 6], [10, 6]]),
       // portas conectando para a próxima sala
       portals: [
         { x: 13, y: 1, toRoom: 'guerra', to: { x: 1, y: 8 }, requires: { abilities: [] } }
@@ -52,9 +52,7 @@ export const ROOMS = {
     name: 'Eco da Guerra',
     lore: 'Sombras ressoam como lâminas. O inimigo que guarda este eco parece estar esperando seu erro.',
     map: {
-      w: 15,
-      h: 10,
-      tiles: createArenaTiles([[5, 3], [9, 3], [5, 6], [9, 6]]),
+      ...createArenaMap([[5, 3], [9, 3], [5, 6], [9, 6]]),
       portals: [
         { x: 13, y: 8, toRoom: 'memoria', to: { x: 1, y: 1 }, requires: { abilities: [] } },
         { x: 1, y: 1, toRoom: 'despertar', to: { x: 13, y: 1 }, requires: { abilities: [] } }
@@ -90,9 +88,7 @@ export const ROOMS = {
     name: 'Eco da Memória',
     lore: 'O passado está preso em símbolos. Não é só lembrança — é chave.',
     map: {
-      w: 15,
-      h: 10,
-      tiles: createArenaTiles([[3, 4], [11, 4], [7, 6]]),
+      ...createArenaMap([[3, 4], [11, 4], [7, 6]]),
       portals: [
         { x: 13, y: 1, toRoom: 'liberdade', to: { x: 1, y: 8 }, requires: { abilities: [] } },
         { x: 1, y: 1, toRoom: 'guerra', to: { x: 13, y: 8 }, requires: { abilities: [] } }
@@ -120,9 +116,7 @@ export const ROOMS = {
     name: 'Eco da Liberdade',
     lore: 'A liberdade não é fuga; é escolha. E toda escolha muda o mapa.',
     map: {
-      w: 15,
-      h: 10,
-      tiles: createArenaTiles([[4, 3], [10, 3], [7, 5], [4, 7], [10, 7]]),
+      ...createArenaMap([[4, 3], [10, 3], [7, 5], [4, 7], [10, 7]]),
       portals: [
         { x: 13, y: 8, toRoom: 'sanctum', to: { x: 1, y: 1 }, requires: { abilities: ['teleporte_curto'] } },
         { x: 1, y: 8, toRoom: 'memoria', to: { x: 13, y: 1 }, requires: { abilities: [] } }
@@ -140,9 +134,7 @@ export const ROOMS = {
     name: 'Santuário Final',
     lore: 'O último eco observa. Seu corpo carrega ecos — sua alma carrega consequências.',
     map: {
-      w: 15,
-      h: 10,
-      tiles: createArenaTiles([[4, 3], [10, 3], [7, 5], [4, 7], [10, 7]]),
+      ...createArenaMap([[4, 3], [10, 3], [7, 5], [4, 7], [10, 7]]),
       portals: [
         { x: 13, y: 7, toRoom: 'liberdade', to: { x: 13, y: 8 }, requires: { abilities: [] } }
       ]

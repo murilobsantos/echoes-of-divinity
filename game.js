@@ -81,21 +81,41 @@ function spawnEffect(type, x, y, duration = 520) {
   STATE.effects.push({ id: `${type}-${nowMs()}-${Math.random()}`, type, x, y, until: nowMs() + duration });
 }
 
+// `mapGrid` é a visão bidimensional ativa do mapa. Cada sala preserva sua
+// própria matriz, mas a lógica de movimento sempre consulta esta referência.
+// 0 = chão; 1 = parede sólida; 2 = objeto decorativo/atravessável.
+export let mapGrid = [];
+
+function getMapGrid(room) {
+  if (!room?.map) return [];
+  if (!room.map.grid) {
+    room.map.grid = Array.from(
+      { length: room.map.h },
+      (_, row) => room.map.tiles.slice(row * room.map.w, (row + 1) * room.map.w)
+    );
+  }
+  mapGrid = room.map.grid;
+  return mapGrid;
+}
 
 function tileAt(room, x, y) {
-  const idx = y * room.map.w + x;
-  return room.map.tiles[idx];
+  const grid = getMapGrid(room);
+  return grid[y]?.[x];
 }
 
 function isWalkable(room, x, y) {
   const tile = 64;
+  const grid = getMapGrid(room);
   const hitbox = { x: x * tile + 16, y: y * tile + 20, w: 32, h: 36 };
+  // A próxima posição é convertida de pixels para células de 64px antes de
+  // aceitar o movimento. O AABB mantém a verificação correta se o sprite ou
+  // a hitbox forem ajustados no futuro.
   const minX = Math.floor(hitbox.x / tile);
   const maxX = Math.floor((hitbox.x + hitbox.w - 1) / tile);
   const minY = Math.floor(hitbox.y / tile);
   const maxY = Math.floor((hitbox.y + hitbox.h - 1) / tile);
   for (let ty = minY; ty <= maxY; ty++) for (let tx = minX; tx <= maxX; tx++) {
-    if (tx < 0 || ty < 0 || tx >= room.map.w || ty >= room.map.h || tileAt(room, tx, ty) === 1) return false;
+    if (tx < 0 || ty < 0 || tx >= room.map.w || ty >= room.map.h || grid[ty]?.[tx] === 1) return false;
   }
   return true;
 }
