@@ -43,10 +43,15 @@ function syncPlayer(player) {
   Object.assign(playerNode.style, { left: `${Math.floor(player.x - 8)}px`, top: `${Math.floor(player.y - 8)}px` });
   const sprite = playerNode.firstElementChild;
   const action = player.action;
-  sprite.className = `player-sprite anim-${action}${player.attack ? ` phase-${player.attack.phase}` : ''}`;
+  // className substitui toda a lista anterior atomicamente: uma folha de
+  // ataque nunca concorre com idle/walk no mesmo frame.
+  sprite.className = `player-sprite action-${action} anim-${action}${player.attack ? ` phase-${player.attack.phase}` : ''}`;
   // Os frames têm cerca de 17px de transparência abaixo das botas (em escala
   // 1,5×). Compensamos visualmente sem alterar a hitbox física dos pés.
-  sprite.style.transform = `translateY(18px) scaleX(${player.facing === 'left' ? -1 : 1})`;
+  // O ataque foi recortado em 64px nativos; escalamos apenas sua apresentação
+  // para preservar a imponência visual de 96px do personagem no mundo.
+  const attackScale = action === 'attack' ? ' scale(1.5)' : '';
+  sprite.style.transform = `translateY(18px) scaleX(${player.facing === 'left' ? -1 : 1})${attackScale}`;
 }
 
 function drawDynamic(state, level) {

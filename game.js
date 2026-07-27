@@ -110,11 +110,12 @@ function attack() {
   const p = STATE.player;
   if (p.actionUntil > now()) return;
   const startedAt = now();
-  // Espada ritualística: 180ms preparando, impacto só no meio do corte e
-  // recuperação longa. O dano não nasce mais no primeiro frame.
-  setAction('attack', 520);
-  p.attack = { phase: 'prepare', hitAt: startedAt + 190, recoverAt: startedAt + 285, endAt: startedAt + 520, didHit: false };
-  effect('preSwing', p.x + p.w / 2, p.y + 34, 180, { facing: p.facing });
+  // A folha correta contém três quadros (preparação, corte e recuperação).
+  // O bloqueio de 300 ms é a fonte única de verdade: locomoção não pode
+  // sobrescrever o ataque enquanto a animação ainda está em andamento.
+  setAction('attack', 300);
+  p.attack = { phase: 'prepare', hitAt: startedAt + 150, endAt: startedAt + 300, didHit: false };
+  effect('preSwing', p.x + p.w / 2, p.y + 34, 130, { facing: p.facing });
 }
 
 function updateAttack() {
@@ -122,10 +123,14 @@ function updateAttack() {
   const attackState = p.attack;
   if (!attackState) return;
   const t = now();
-  if (t >= attackState.endAt) { p.attack = null; return; }
-  if (t >= attackState.recoverAt) attackState.phase = 'recover';
-  else if (t >= attackState.hitAt) attackState.phase = 'swing';
-  else attackState.phase = 'prepare';
+  if (t >= attackState.endAt) {
+    p.attack = null;
+    p.action = 'idle';
+    p.actionUntil = 0;
+    p.attackDrift = 0;
+    return;
+  }
+  attackState.phase = t >= attackState.hitAt ? 'swing' : 'prepare';
   if (attackState.didHit || t < attackState.hitAt) return;
   attackState.didHit = true;
   p.attackDrift = p.facing === 'right' ? 150 : -150;
