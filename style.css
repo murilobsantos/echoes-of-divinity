@@ -579,6 +579,9 @@ body{min-height:100vh}
 .anim-idle{background-position:0 0;animation-duration:.78s}
 .anim-walk{background-position-y:-96px;animation-duration:.42s}
 .anim-attack{background-position-y:-192px;animation-duration:.31s;animation-iteration-count:1}
+.anim-attack.phase-prepare{animation-duration:190ms;animation-timing-function:steps(2,end);filter:drop-shadow(0 6px 3px rgba(0,0,0,.75))}
+.anim-attack.phase-swing{animation-duration:95ms;animation-timing-function:steps(3,end);filter:drop-shadow(0 0 7px rgba(142,239,255,.8)) drop-shadow(0 6px 3px rgba(0,0,0,.75))}
+.anim-attack.phase-recover{animation-duration:235ms;animation-timing-function:steps(2,end);filter:drop-shadow(0 6px 3px rgba(0,0,0,.75))}
 .anim-jump{background-position-y:-288px;animation-duration:.26s;animation-iteration-count:1}
 .anim-hit{background-position-y:-384px;animation-duration:.18s;animation-iteration-count:1}
 /* Linha 6 (Y=-480px) é o slot de skill. Pode ser substituída por novos frames do Retro Diffusion sem alterar o motor. */
@@ -589,7 +592,7 @@ body{min-height:100vh}
 @keyframes ecoFloat{50%{transform:translateY(-12px)}}
 .platform-portal{position:absolute;border:2px solid #77f4ff;border-radius:50% 50% 12px 12px;background:radial-gradient(circle,#f8ffff 0 12%,#38d9ef 24%,rgba(73,50,205,.18) 58%,transparent 70%);box-shadow:0 0 25px #36ddec;animation:portalPulse 1.6s ease-in-out infinite}
 .platform-enemy{position:absolute;width:96px;height:112px;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 8px 4px rgba(0,0,0,.8))}
-.vfx{position:absolute;width:72px;height:72px;border-radius:50%;animation:vfxBurst .48s ease-out forwards}.vfx-slash{width:64px;height:64px;border-radius:0;background:url('./assets/vfx/cyan-sword-slash-sheet.png') 0 center/320px 64px no-repeat;filter:drop-shadow(0 0 10px #37e9ff);animation:slashFrames 150ms steps(5,end) forwards}.vfx-slash.facing-left{transform:scaleX(-1);transform-origin:center}.vfx-skill{background:radial-gradient(circle,#fff 0 8%,#48e6ff 24%,rgba(126,93,255,.35) 48%,transparent 70%)}.vfx-hit{background:radial-gradient(circle,#fff8bf,rgba(255,109,96,.6) 35%,transparent 70%)}.vfx-absorb{background:radial-gradient(circle,#fff,rgba(83,242,255,.65) 28%,transparent 70%)}.vfx-dust{background:radial-gradient(circle,rgba(210,194,255,.6),transparent 68%)}
+.vfx{position:absolute;width:72px;height:72px;border-radius:50%;animation:vfxBurst .48s ease-out forwards}.vfx-preSwing{width:40px;height:24px;border-radius:50%;border-top:2px solid rgba(180,245,255,.4);opacity:.65}.vfx-slash{width:64px;height:64px;border-radius:0;background:url('./assets/vfx/cyan-sword-slash-sheet.png') 0 center/320px 64px no-repeat;filter:drop-shadow(0 0 10px #37e9ff);animation:slashFrames 150ms steps(5,end) forwards}.vfx-slash.facing-left{transform:scaleX(-1);transform-origin:center}.vfx-skill{background:radial-gradient(circle,#fff 0 8%,#48e6ff 24%,rgba(126,93,255,.35) 48%,transparent 70%)}.vfx-hit{background:radial-gradient(circle,#fff8bf,rgba(255,109,96,.6) 35%,transparent 70%)}.vfx-absorb{background:radial-gradient(circle,#fff,rgba(83,242,255,.65) 28%,transparent 70%)}.vfx-dust{background:radial-gradient(circle,rgba(210,194,255,.6),transparent 68%)}
 @keyframes slashFrames{from{background-position-x:0;opacity:1}to{background-position-x:-320px;opacity:0}}
 @keyframes vfxBurst{to{transform:scale(1.8);opacity:0}}
 .game-ambience{mix-blend-mode:overlay;background:radial-gradient(ellipse at center,transparent 42%,rgba(3,1,18,.7) 100%)}

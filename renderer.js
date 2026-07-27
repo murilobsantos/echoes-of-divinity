@@ -43,7 +43,7 @@ function syncPlayer(player) {
   Object.assign(playerNode.style, { left: `${Math.floor(player.x - 8)}px`, top: `${Math.floor(player.y - 8)}px` });
   const sprite = playerNode.firstElementChild;
   const action = player.action;
-  sprite.className = `player-sprite anim-${action}`;
+  sprite.className = `player-sprite anim-${action}${player.attack ? ` phase-${player.attack.phase}` : ''}`;
   // Os frames têm cerca de 17px de transparência abaixo das botas (em escala
   // 1,5×). Compensamos visualmente sem alterar a hitbox física dos pés.
   sprite.style.transform = `translateY(18px) scaleX(${player.facing === 'left' ? -1 : 1})`;

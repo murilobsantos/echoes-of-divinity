@@ -109,9 +109,27 @@ function interact() {
 function attack() {
   const p = STATE.player;
   if (p.actionUntil > now()) return;
-  setAction('attack', 310);
+  const startedAt = now();
+  // Espada ritualística: 180ms preparando, impacto só no meio do corte e
+  // recuperação longa. O dano não nasce mais no primeiro frame.
+  setAction('attack', 520);
+  p.attack = { phase: 'prepare', hitAt: startedAt + 190, recoverAt: startedAt + 285, endAt: startedAt + 520, didHit: false };
+  effect('preSwing', p.x + p.w / 2, p.y + 34, 180, { facing: p.facing });
+}
+
+function updateAttack() {
+  const p = STATE.player;
+  const attackState = p.attack;
+  if (!attackState) return;
+  const t = now();
+  if (t >= attackState.endAt) { p.attack = null; return; }
+  if (t >= attackState.recoverAt) attackState.phase = 'recover';
+  else if (t >= attackState.hitAt) attackState.phase = 'swing';
+  else attackState.phase = 'prepare';
+  if (attackState.didHit || t < attackState.hitAt) return;
+  attackState.didHit = true;
   p.attackDrift = p.facing === 'right' ? 150 : -150;
-  p.attackDriftUntil = now() + 95;
+  p.attackDriftUntil = t + 95;
   effect('slash', p.x + (p.facing === 'right' ? p.w - 4 : -60), p.y + 28, 150, { facing: p.facing });
   const enemy = room().enemy;
   if (!enemy || STATE.world.defeatedEnemies.has(enemy.id)) return;
@@ -182,6 +200,7 @@ function loop() {
   const t = now();
   if (STATE.phase === 'playing' && t >= STATE.hitStopUntil) {
     updatePhysics(t - last);
+    updateAttack();
     updateEnemy(t - last);
   }
   last = t;
