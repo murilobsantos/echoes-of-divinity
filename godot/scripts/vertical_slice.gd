@@ -1,8 +1,7 @@
 extends Node2D
 
 @onready var player: CharacterBody2D = $World/Player
-@onready var stats: Label = $CanvasLayer/HUD/Stats
-@onready var hint: Label = $CanvasLayer/HUD/Hint
+@onready var hud: GameHud = $CanvasLayer/GameHUD
 @onready var altar: Area2D = $World/EchoAltar
 @onready var dialogue: Control = $CanvasLayer/Dialogue
 @onready var dialogue_text: Label = $CanvasLayer/Dialogue/Text
@@ -45,6 +44,8 @@ func _ready() -> void:
 	boss.defeated.connect(_on_boss_defeated)
 	var saved_profile: Dictionary = game_state.get("profile")
 	player.set_echo(str(saved_profile.get("echo", "Nenhum")))
+	hud.bind_player(player)
+	hud.set_area("Câmara do Despertar")
 	player.global_position = game_state.call("get_checkpoint", scene_file_path, player.global_position)
 	if bool(game_state.call("is_boss_defeated", "last_herald")):
 		boss.disable_from_save()
@@ -60,10 +61,9 @@ func _play_opening() -> void:
 	await tween.finished
 	intro.visible = false
 	player.controls_locked = false
-	hint.text = "A/D mover · Espaço pular · F atacar · Q usar Eco · Shift dash"
+	hud.set_prompt("A/D mover · Espaço pular · F atacar · Q usar Eco · Shift dash")
 
 func _process(_delta: float) -> void:
-	stats.text = "ESSÊNCIA %d/%d   VIGOR %d/%d   ·   ECO: %s" % [player.health, player.max_health, player.energy, player.max_energy, player.active_echo]
 	camera.set_look_direction(player.facing)
 	if dialogue_open:
 		var echo_choice := EodInput.selected_echo()
@@ -76,19 +76,19 @@ func _process(_delta: float) -> void:
 func _on_altar_body_entered(body: Node2D) -> void:
 	if body == player:
 		near_altar = true
-		hint.text = "E · ouvir o Eco do altar"
+		hud.set_prompt("E · ouvir o Eco do altar")
 
 func _on_altar_body_exited(body: Node2D) -> void:
 	if body == player:
 		near_altar = false
 		if not dialogue_open:
-			hint.text = "A/D mover · Espaço pular · F atacar · Q Ruptura · Shift dash"
+			hud.set_prompt("A/D mover · Espaço pular · F atacar · Q Ruptura · Shift dash")
 
 func _open_altar() -> void:
 	dialogue_open = true
 	dialogue.visible = true
 	dialogue_text.text = "O altar desperta. Uma voz sem rosto pergunta:\n\n[1] ORDEM — ruptura precisa e luz rúnica\n[2] MEMÓRIA — revelação espectral\n[3] LIBERDADE — mobilidade e vento\n\nEscolha o Eco que ocupará o Vaso."
-	hint.text = "1 · Ordem     2 · Memória     3 · Liberdade"
+	hud.set_prompt("1 · Ordem     2 · Memória     3 · Liberdade")
 
 func _choose_echo(echo_name: String) -> void:
 	player.set_echo(echo_name)
@@ -96,7 +96,7 @@ func _choose_echo(echo_name: String) -> void:
 	game_state.call("set_checkpoint", scene_file_path, altar.global_position + Vector2(-78.0, 0.0))
 	dialogue_open = false
 	dialogue.visible = false
-	hint.text = "Eco de %s aceito · Q: %s · E no altar para trocar" % [echo_name, _echo_ability_label(echo_name)]
+	hud.set_prompt("Eco de %s aceito · Q: %s · E no altar para trocar" % [echo_name, _echo_ability_label(echo_name)])
 
 func _on_player_attack_active(_origin: Vector2, _facing_direction: float, _damage: int) -> void:
 	swing.play()
@@ -145,7 +145,7 @@ func _start_boss_encounter() -> void:
 	await reveal_tween.finished
 	boss_reveal.visible = false
 	player.controls_locked = false
-	hint.text = "O ÚLTIMO ARAUTO · corte, recue e sobreviva"
+	hud.set_prompt("O ÚLTIMO ARAUTO · corte, recue e sobreviva")
 	_shake_camera(2.0)
 
 func _on_boss_health_changed(current: int, maximum: int) -> void:
@@ -170,7 +170,7 @@ func _on_boss_phase_changed(_phase: int) -> void:
 	await reveal_tween.finished
 	boss_reveal.visible = false
 	player.controls_locked = false
-	hint.text = "O Arauto se desfaz. Seus golpes aceleram."
+	hud.set_prompt("O Arauto se desfaz. Agora ele investe para punir distância.")
 
 func _spawn_prison_rupture(origin: Vector2) -> void:
 	# A geração de VFX ainda está em revisão. Esta versão procedural entrega leitura
@@ -205,14 +205,14 @@ func _on_boss_defeated(_boss: LastHerald) -> void:
 	boss_theme.stop()
 	ambient.volume_db = -17.0
 	ambient.play()
-	hint.text = "O Arauto caiu. O Eco aguarda além da arena."
+	hud.set_prompt("O Arauto caiu. O Eco aguarda além da arena.")
 	_shake_camera(7.0)
 
 func _on_gardens_exit_entered(body: Node2D) -> void:
 	if body != player:
 		return
 	if not boss.is_defeated:
-		hint.text = "Uma força antiga fecha o caminho. O Arauto ainda vigia."
+		hud.set_prompt("Uma força antiga fecha o caminho. O Arauto ainda vigia.")
 		return
 	game_state.call("set_checkpoint", "res://godot/scenes/gardens_dead.tscn", Vector2(108.0, 240.0))
 	get_tree().change_scene_to_file("res://godot/scenes/gardens_dead.tscn")
@@ -221,10 +221,10 @@ func _on_player_died() -> void:
 	if is_respawning:
 		return
 	is_respawning = true
-	hint.text = "O Vaso se desfaz. O altar chama de volta..."
+	hud.set_prompt("O Vaso se desfaz. O altar chama de volta...")
 	await get_tree().create_timer(1.15).timeout
 	player.respawn(game_state.call("get_checkpoint", scene_file_path, Vector2(130.0, 240.0)))
-	hint.text = "A/D mover · Espaço pular · F atacar · Q Ruptura · Shift dash"
+	hud.set_prompt("A/D mover · Espaço pular · F atacar · Q Ruptura · Shift dash")
 	is_respawning = false
 
 func _echo_ability_label(echo_name: String) -> String:

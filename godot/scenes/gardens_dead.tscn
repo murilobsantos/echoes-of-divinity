@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3]
+[gd_scene load_steps=13 format=3]
 
 [ext_resource type="Script" path="res://godot/scripts/gardens_dead.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://godot/scenes/player.tscn" id="2_player"]
@@ -8,6 +8,7 @@
 [ext_resource type="Script" path="res://godot/scripts/marble_sentinel.gd" id="6_sentinel"]
 [ext_resource type="Texture2D" path="res://assets/sprites/marble_sentinel/character_sheet.png" id="7_sentinel_sheet"]
 [ext_resource type="Script" path="res://godot/scripts/combat/combat_hitbox.gd" id="8_hitbox"]
+[ext_resource type="PackedScene" path="res://godot/scenes/ui/game_hud.tscn" id="9_hud"]
 
 [sub_resource type="RectangleShape2D" id="GroundShape"]
 size = Vector2(1600, 48)
@@ -103,7 +104,10 @@ shape = SubResource("GateShape")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
+[node name="GameHUD" parent="CanvasLayer" instance=ExtResource("9_hud")]
+
 [node name="HUD" type="Control" parent="CanvasLayer"]
+visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

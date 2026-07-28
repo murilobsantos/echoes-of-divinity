@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3]
+[gd_scene load_steps=20 format=3]
 
 [ext_resource type="Script" path="res://godot/scripts/vertical_slice.gd" id="1_main"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/jardins-mortos-moon.png" id="3_backdrop"]
@@ -12,6 +12,7 @@
 [ext_resource type="AudioStream" path="res://assets/audio/boss-confrontation.ogg" id="11_boss_music"]
 [ext_resource type="PackedScene" path="res://godot/scenes/player.tscn" id="12_player"]
 [ext_resource type="Script" path="res://godot/scripts/combat/combat_hitbox.gd" id="13_boss_hitbox"]
+[ext_resource type="PackedScene" path="res://godot/scenes/ui/game_hud.tscn" id="14_hud"]
 
 [sub_resource type="RectangleShape2D" id="GroundShape"]
 size = Vector2(2200, 48)
@@ -157,7 +158,10 @@ volume_db = -11.0
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
+[node name="GameHUD" parent="CanvasLayer" instance=ExtResource("14_hud")]
+
 [node name="HUD" type="Control" parent="CanvasLayer"]
+visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

@@ -125,6 +125,9 @@ sistemas reutilizáveis e em uma primeira sala que pareça produto, não debug.
 - [x] Remover o último resolvedor global de dano: Ruptura (Ordem) e Revelação
   (Memória) usam hitboxes físicas próprias; Liberdade preserva o papel puro de
   mobilidade, conforme a identidade dos Ecos.
+- [x] Extrair `GameHUD` para uma cena reutilizável: ele observa o estado do
+  Vaso e apresenta área, Eco, Essência, Vigor e prompt; cenas não desenham nem
+  atualizam UI de combate diretamente.
 - [ ] Transformar Câmara do Despertar em abertura dirigida, com HUD reutilizável
   e narrativa ambiental.
 - [ ] Reconstruir Jardins Mortos como micro-loop explorável antes de adicionar

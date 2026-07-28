@@ -3,7 +3,7 @@ extends Node2D
 @onready var player: CharacterBody2D = $World/Player
 @onready var return_gate: Area2D = $World/ReturnGate
 @onready var shrine: Area2D = $World/GardenShrine
-@onready var hint: Label = $CanvasLayer/HUD/Hint
+@onready var hud: GameHud = $CanvasLayer/GameHUD
 @onready var sentinel: CharacterBody2D = $World/MarbleSentinel
 @onready var camera = $World/Player/Camera2D
 @onready var game_state: Node = get_node("/root/GameState")
@@ -13,6 +13,9 @@ var is_respawning := false
 func _ready() -> void:
 	var saved_profile: Dictionary = game_state.get("profile")
 	player.set_echo(str(saved_profile.get("echo", "Nenhum")))
+	hud.bind_player(player)
+	hud.set_area("Jardins Mortos")
+	hud.set_prompt("Jardins Mortos · retorne à esquerda quando desejar")
 	player.global_position = game_state.call("get_checkpoint", scene_file_path, Vector2(108.0, 240.0))
 	$World/Player/Camera2D.limit_right = 1600
 	return_gate.body_entered.connect(_on_return_gate_entered)
@@ -40,7 +43,7 @@ func _on_shrine_entered(body: Node2D) -> void:
 	if body != player:
 		return
 	game_state.call("set_checkpoint", scene_file_path, Vector2(690.0, 240.0))
-	hint.text = "A raiz recorda seu nome. Checkpoint salvo."
+	hud.set_prompt("A raiz recorda seu nome. Checkpoint salvo.")
 
 func _on_player_attack_connected(damage: int) -> void:
 	_shake_camera(3.0 if damage == 1 else 5.0)
@@ -49,11 +52,11 @@ func _on_echo_connected(echo_name: String, _damage: int) -> void:
 	_shake_camera(5.0 if echo_name == "Ordem" else 3.0)
 
 func _on_sentinel_defeated(_sentinel: CharacterBody2D) -> void:
-	hint.text = "A Sentinela de Mármore silencia. As raízes se abrem adiante."
+	hud.set_prompt("A Sentinela de Mármore silencia. As raízes se abrem adiante.")
 	_shake_camera(5.0)
 
 func _on_sentinel_telegraph() -> void:
-	hint.text = "A Sentinela ergue o punho. Afaste-se."
+	hud.set_prompt("A Sentinela ergue o punho. Afaste-se.")
 
 func _on_sentinel_impact() -> void:
 	_shake_camera(4.0)
@@ -91,8 +94,8 @@ func _on_player_died() -> void:
 	if is_respawning:
 		return
 	is_respawning = true
-	hint.text = "As raízes recolhem o Vaso..."
+	hud.set_prompt("As raízes recolhem o Vaso...")
 	await get_tree().create_timer(1.0).timeout
 	player.respawn(game_state.call("get_checkpoint", scene_file_path, Vector2(108.0, 240.0)))
-	hint.text = "Jardins Mortos · retorne à esquerda quando desejar"
+	hud.set_prompt("Jardins Mortos · retorne à esquerda quando desejar")
 	is_respawning = false
