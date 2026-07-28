@@ -1,18 +1,16 @@
-[gd_scene load_steps=16 format=3]
+[gd_scene load_steps=13 format=3]
 
 [ext_resource type="Script" path="res://godot/scripts/gardens_dead.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://godot/scenes/player.tscn" id="2_player"]
-[ext_resource type="Texture2D" path="res://assets/backgrounds/abyss-ruins-parallax-320.png" id="3_backdrop"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/gardens-dead-ruins-midground-v2.png" id="3_backdrop"]
 [ext_resource type="Texture2D" path="res://assets/props/rootbound-reliquary-altar-v1.png" id="4_shrine"]
 [ext_resource type="Texture2D" path="res://assets/props/cyan-torch-64.png" id="5_torch"]
 [ext_resource type="Script" path="res://godot/scripts/marble_sentinel.gd" id="6_sentinel"]
 [ext_resource type="Texture2D" path="res://assets/sprites/marble_sentinel/character_sheet.png" id="7_sentinel_sheet"]
 [ext_resource type="Script" path="res://godot/scripts/combat/combat_hitbox.gd" id="8_hitbox"]
 [ext_resource type="PackedScene" path="res://godot/scenes/ui/game_hud.tscn" id="9_hud"]
-[ext_resource type="Texture2D" path="res://assets/backgrounds/jardins-mortos-moon.png" id="10_moon"]
 [ext_resource type="Script" path="res://godot/scripts/world/ruin_terrain.gd" id="11_terrain"]
 [ext_resource type="Texture2D" path="res://assets/props/obsidian-pillar-64.png" id="13_pillar"]
-[ext_resource type="Texture2D" path="res://assets/backgrounds/gardens-fates-ruins.png" id="14_gardens_ruins"]
 
 [sub_resource type="RectangleShape2D" id="GroundShape"]
 size = Vector2(1600, 48)
@@ -34,11 +32,11 @@ script = ExtResource("1_main")
 
 [node name="Backdrop" type="Sprite2D" parent="."]
 texture = ExtResource("3_backdrop")
-# O fundo tem 320px de largura e é escalado 3×. A sala mede 1600px;
-# duas cópias adjacentes evitam que a câmera revele o vazio depois de x=800.
+# Uma única família de ruínas sustenta a leitura da sala. Duas cópias em
+# espelho cobrem o percurso sem a colagem de fundos opacos concorrentes.
 position = Vector2(480, 180)
 scale = Vector2(3.0, 3.0)
-modulate = Color(0.3, 0.54, 0.48, 0.68)
+modulate = Color(0.52, 0.63, 0.66, 0.94)
 texture_filter = 1
 z_index = -7
 
@@ -46,44 +44,10 @@ z_index = -7
 texture = ExtResource("3_backdrop")
 position = Vector2(1440, 180)
 scale = Vector2(3.0, 3.0)
-modulate = Color(0.3, 0.54, 0.48, 0.68)
+flip_h = true
+modulate = Color(0.4, 0.5, 0.54, 0.78)
 texture_filter = 1
 z_index = -7
-
-[node name="MoonVeil" type="Sprite2D" parent="."]
-texture = ExtResource("10_moon")
-position = Vector2(480, 180)
-scale = Vector2(3.0, 3.0)
-modulate = Color(0.34, 0.68, 0.63, 0.47)
-texture_filter = 1
-z_index = -6
-
-[node name="MoonVeilRepeat" type="Sprite2D" parent="."]
-texture = ExtResource("10_moon")
-position = Vector2(1440, 180)
-scale = Vector2(3.0, 3.0)
-modulate = Color(0.34, 0.68, 0.63, 0.47)
-texture_filter = 1
-z_index = -6
-
-[node name="GardenRuins" type="Sprite2D" parent="."]
-# Camada curada do Jardim das Moiras: raízes, colunas e uma cabeça funerária
-# comunicam deuses mortos antes de qualquer texto ou inimigo.
-texture = ExtResource("14_gardens_ruins")
-position = Vector2(480, 180)
-scale = Vector2(3.0, 3.0)
-modulate = Color(0.64, 0.82, 0.76, 0.92)
-texture_filter = 1
-z_index = -5
-
-[node name="GardenRuinsRepeat" type="Sprite2D" parent="."]
-texture = ExtResource("14_gardens_ruins")
-position = Vector2(1440, 180)
-scale = Vector2(3.0, 3.0)
-flip_h = true
-modulate = Color(0.56, 0.74, 0.68, 0.82)
-texture_filter = 1
-z_index = -5
 
 [node name="World" type="Node2D" parent="."]
 

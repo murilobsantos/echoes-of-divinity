@@ -340,6 +340,20 @@
       "tile_x": true,
       "model": "RD_FLUX"
     },
+    "gardens-ruin-midground-v2": {
+      "prompt": "Side-view 16-bit pixel art background for a dark Greek mythology platformer: a compact section of decaying ruined Ionic columns, shattered marble architecture, dry thorny roots and a distant headless colossal statue silhouette in blue-gray fog. Reserve the lower-middle band as an empty, dark, readable gameplay plane. Muted weathered marble, dark teal and tarnished bronze only. No characters, no UI, no text, no altar, no glowing crystal, no purple neon. Crisp hard pixels; cinematic but quiet composition.",
+      "prompt_style": "rd_fast__default",
+      "width": 320,
+      "height": 180,
+      "model": "RD_FLUX"
+    },
+    "sanctuary-last-herald-arena-v1": {
+      "prompt": "Side-view 16-bit pixel art boss arena background for Echoes of Divinity. A vast ruined Greek sanctuary built for a fallen sacred executioner: broken marble colonnades, a gigantic cracked bull-mask relief embedded in the far wall, suspended iron chains, toppled bronze standards, stone dust and thin cold fog. Leave the entire lower third dark and open for a boss fight; the boss must not appear in the background. Dramatic moonlight from a shattered oculus, weathered marble gray, dark teal, muted bronze, a restrained warm gold glint only inside cracks. No characters, no UI, no text, no purple neon, no glowing portals. Crisp high-contrast 16-bit pixels, solemn monumental composition.",
+      "prompt_style": "rd_fast__default",
+      "width": 320,
+      "height": 180,
+      "model": "RD_FLUX"
+    },
     "gardens-ruin-parallax-foreground": {
       "prompt": "Seamless side-scrolling 16-bit pixel art foreground silhouette layer for Echoes of Divinity: broken Greek stone balustrade, dead reeds, thorny roots, scattered marble fragments and sparse cyan fireflies, empty center for player readability, no characters, no UI, no text. Transparent-looking dark foreground composition, dark teal, charcoal, muted bronze and small cyan accents. Crisp pixels, no blur, no anti-aliasing.",
       "prompt_style": "rd_fast__default",

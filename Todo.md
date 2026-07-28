@@ -180,6 +180,13 @@ sistemas reutilizáveis e em uma primeira sala que pareça produto, não debug.
   retorno após morte.
 - [x] Corrigir composição horizontal dos Jardins Mortos: o plano de fundo agora
   cobre os 1600px da sala sem a câmera revelar vazio à direita.
+- [x] Unificar a composição dos Jardins Mortos: os fundos opacos concorrentes
+  foram retirados e substituídos por uma família única de ruínas greco-rompidas,
+  curada no Retro Diffusion em 320×180. Raízes, relicário e guarda agora leem
+  como elementos do mesmo mundo, não como camadas de packs diferentes.
+- [x] Dar ao Santuário Final uma arena própria: o plano lunar genérico foi
+  substituído por prisão de colunatas, correntes e relevo bovino destruído. O
+  Último Arauto passa a ser o único corpo vivo de escala dominante na luta.
 
 **Regra de escopo:** as cinco áreas são a meta do MVP; cada nova área só entra depois
 que movimento, ataque, inimigo-base e escolha de Eco passarem por teste manual.
