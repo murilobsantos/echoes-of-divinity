@@ -5,7 +5,9 @@ extends Node2D
 ## O Vaso cruza o primeiro plano; a estátua e correntes vivem no plano médio.
 
 func _ready() -> void:
-	z_index = -3
+	# O fundo base ocupa z=0. A composição precisa ficar acima dele, mas abaixo do
+	# mundo físico; o valor anterior (-3) a escondia quase por completo.
+	z_index = -4
 	queue_redraw()
 
 func _draw() -> void:
