@@ -578,7 +578,9 @@ body{min-height:100vh}
 /* A sombra fica na base física (8px acima do fundo visual transparente). */
 .platform-player::after{content:"";position:absolute;width:24px;height:6px;background:rgba(0,0,0,.4);border-radius:50%;bottom:8px;left:50%;transform:translateX(-50%);z-index:-1;filter:blur(.5px)}
 .player-sprite{width:96px;height:96px;background-image:url('./assets/sprites/player-sheet-64.png');background-size:480px 1152px;background-repeat:no-repeat;image-rendering:pixelated;image-rendering:crisp-edges;transform-origin:center bottom;filter:drop-shadow(0 6px 3px rgba(0,0,0,.75));animation:platformFrames .7s steps(5,end) infinite}
-.anim-idle{background-position:0 0;animation-duration:.78s}
+/* A primeira linha veio de uma folha top-down e seus cinco quadros parecem
+   caminhada para baixo. No plataforma, idle é uma pose estável: não avance X. */
+.player-sprite.anim-idle{background-position:0 0;animation:none}
 .anim-walk{background-position-y:-96px;animation-duration:.42s}
 /* Ataque: exclusivamente a folha extraída da spritesheet original do herói.
    Frames nativos 64x64; o renderer aplica escala visual de 1,5×. */
