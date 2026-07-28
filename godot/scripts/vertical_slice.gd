@@ -34,7 +34,7 @@ func _ready() -> void:
 	altar.body_exited.connect(_on_altar_body_exited)
 	player.attack_active.connect(_on_player_attack_active)
 	player.attack_connected.connect(_on_player_attack_connected)
-	player.echo_ability_active.connect(_resolve_echo_ability)
+	player.echo_connected.connect(_on_echo_connected)
 	player.damage_received.connect(_on_player_damage_received)
 	player.landed.connect(_on_player_landed)
 	player.died.connect(_on_player_died)
@@ -105,24 +105,9 @@ func _on_player_attack_connected(damage: int) -> void:
 	impact.play()
 	_shake_camera(3.0 if damage == 1 else 5.0)
 
-func _resolve_echo_ability(origin: Vector2, facing_direction: float, echo_name: String, damage: int, reach: float, hit_behind: bool) -> void:
-	var connected := _resolve_damage(origin, facing_direction, damage, reach, hit_behind)
-	if connected:
-		impact.play()
-		_shake_camera(5.0 if echo_name == "Ordem" else 3.0)
-
-func _resolve_damage(origin: Vector2, facing_direction: float, damage: int, reach: float, hit_behind: bool) -> bool:
-	var connected := false
-	for enemy_node in get_tree().get_nodes_in_group("enemies"):
-		var enemy := enemy_node as Node2D
-		if enemy == null or bool(enemy.get("is_defeated")):
-			continue
-		var horizontal_distance: float = enemy.global_position.x - origin.x
-		var is_in_front: bool = horizontal_distance * facing_direction > -8.0
-		if (hit_behind or is_in_front) and absf(horizontal_distance) < reach and absf(enemy.global_position.y - origin.y) < 112.0:
-			enemy.call("take_hit", facing_direction, damage)
-			connected = true
-	return connected
+func _on_echo_connected(echo_name: String, _damage: int) -> void:
+	impact.play()
+	_shake_camera(5.0 if echo_name == "Ordem" else 3.0)
 
 func _on_player_damage_received(_amount: int) -> void:
 	hurt.play()

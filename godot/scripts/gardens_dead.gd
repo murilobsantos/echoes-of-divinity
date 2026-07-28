@@ -18,7 +18,7 @@ func _ready() -> void:
 	return_gate.body_entered.connect(_on_return_gate_entered)
 	shrine.body_entered.connect(_on_shrine_entered)
 	player.attack_connected.connect(_on_player_attack_connected)
-	player.echo_ability_active.connect(_resolve_echo_ability)
+	player.echo_connected.connect(_on_echo_connected)
 	player.damage_received.connect(_on_player_damage_received)
 	sentinel.defeated.connect(_on_sentinel_defeated)
 	sentinel.attack_telegraphed.connect(_on_sentinel_telegraph)
@@ -45,18 +45,8 @@ func _on_shrine_entered(body: Node2D) -> void:
 func _on_player_attack_connected(damage: int) -> void:
 	_shake_camera(3.0 if damage == 1 else 5.0)
 
-func _resolve_echo_ability(origin: Vector2, facing: float, _echo_name: String, damage: int, reach: float, hit_behind: bool) -> void:
-	_resolve_damage(origin, facing, damage, reach, hit_behind)
-
-func _resolve_damage(origin: Vector2, facing: float, damage: int, reach: float, hit_behind: bool) -> void:
-	for enemy_node in get_tree().get_nodes_in_group("enemies"):
-		var enemy := enemy_node as Node2D
-		if enemy == null or bool(enemy.get("is_defeated")):
-			continue
-		var distance_x := enemy.global_position.x - origin.x
-		var in_front := distance_x * facing > -8.0
-		if (hit_behind or in_front) and absf(distance_x) < reach and absf(enemy.global_position.y - origin.y) < 110.0:
-			enemy.call("take_hit", facing, damage)
+func _on_echo_connected(echo_name: String, _damage: int) -> void:
+	_shake_camera(5.0 if echo_name == "Ordem" else 3.0)
 
 func _on_sentinel_defeated(_sentinel: CharacterBody2D) -> void:
 	hint.text = "A Sentinela de Mármore silencia. As raízes se abrem adiante."

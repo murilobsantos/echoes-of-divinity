@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://godot/scripts/player.gd" id="1_player"]
 [ext_resource type="Script" path="res://godot/scripts/camera_director.gd" id="2_camera"]
@@ -9,6 +9,12 @@ size = Vector2(34, 62)
 
 [sub_resource type="RectangleShape2D" id="PlayerAttackShape"]
 size = Vector2(88, 58)
+
+[sub_resource type="RectangleShape2D" id="EchoFrontShape"]
+size = Vector2(142, 72)
+
+[sub_resource type="RectangleShape2D" id="EchoBurstShape"]
+size = Vector2(236, 118)
 
 [node name="Player" type="CharacterBody2D" groups=["player"]]
 script = ExtResource("1_player")
@@ -32,6 +38,26 @@ target_group = "enemies"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AttackHitbox"]
 position = Vector2(0, -34)
 shape = SubResource("PlayerAttackShape")
+
+[node name="EchoFrontHitbox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 1
+script = ExtResource("3_hitbox")
+target_group = "enemies"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EchoFrontHitbox"]
+position = Vector2(0, -36)
+shape = SubResource("EchoFrontShape")
+
+[node name="EchoBurstHitbox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 1
+script = ExtResource("3_hitbox")
+target_group = "enemies"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EchoBurstHitbox"]
+position = Vector2(0, -42)
+shape = SubResource("EchoBurstShape")
 
 [node name="Camera2D" type="Camera2D" parent="."]
 position = Vector2(105, -34)

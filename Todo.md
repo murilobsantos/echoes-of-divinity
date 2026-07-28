@@ -122,6 +122,9 @@ sistemas reutilizáveis e em uma primeira sala que pareça produto, não debug.
 - [x] Migrar O Último Arauto para `CombatActor`, `AttackTimeline` e
   `CombatHitbox`. A fase dois alterna golpe ritual e investida telegrafada,
   mudando posicionamento e decisão do jogador em vez de só acelerar o chefe.
+- [x] Remover o último resolvedor global de dano: Ruptura (Ordem) e Revelação
+  (Memória) usam hitboxes físicas próprias; Liberdade preserva o papel puro de
+  mobilidade, conforme a identidade dos Ecos.
 - [ ] Transformar Câmara do Despertar em abertura dirigida, com HUD reutilizável
   e narrativa ambiental.
 - [ ] Reconstruir Jardins Mortos como micro-loop explorável antes de adicionar

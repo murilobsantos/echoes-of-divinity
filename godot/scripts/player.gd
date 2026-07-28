@@ -5,7 +5,7 @@ signal attack_connected(damage: int)
 signal damage_received(amount: int)
 signal died
 signal landed(world_position: Vector2, intensity: float)
-signal echo_ability_active(origin: Vector2, facing_direction: float, echo_name: String, damage: int, reach: float, hit_behind: bool)
+signal echo_connected(echo_name: String, damage: int)
 
 const SPEED := 230.0
 const DASH_SPEED := 560.0
@@ -50,6 +50,8 @@ const AttackTimelineScript := preload("res://godot/scripts/combat/attack_timelin
 
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var attack_hitbox: CombatHitbox = $AttackHitbox
+@onready var echo_front_hitbox: CombatHitbox = $EchoFrontHitbox
+@onready var echo_burst_hitbox: CombatHitbox = $EchoBurstHitbox
 
 var max_health := 30
 var health := 30
@@ -75,6 +77,8 @@ var attack_timeline
 
 func _ready() -> void:
 	attack_hitbox.connected.connect(_on_attack_connected)
+	echo_front_hitbox.connected.connect(_on_echo_front_connected)
+	echo_burst_hitbox.connected.connect(_on_echo_burst_connected)
 
 func set_echo(echo_name: String) -> void:
 	active_echo = echo_name
@@ -212,16 +216,22 @@ func _begin_attack_timeline() -> void:
 func _on_attack_connected(_target: Node2D, damage: int) -> void:
 	attack_connected.emit(damage)
 
+func _on_echo_front_connected(_target: Node2D, damage: int) -> void:
+	echo_connected.emit("Ordem", damage)
+
+func _on_echo_burst_connected(_target: Node2D, damage: int) -> void:
+	echo_connected.emit("Memória", damage)
+
 func use_echo_ability() -> void:
 	energy -= 5.0
 	match active_echo:
 		"Memória":
-			echo_ability_active.emit(global_position, facing, active_echo, 1, 220.0, true)
+			echo_burst_hitbox.begin_strike(self, 1, facing, 0.18, Vector2(0.0, -42.0))
 			spawn_effect(HADES_REVELATION, Vector2(0.0, -58.0), Vector2(0.48, 0.48), 0.52)
 		"Liberdade":
 			start_dash(0.0)
 		"Ordem", _:
-			echo_ability_active.emit(global_position, facing, "Ordem", 2, 138.0, false)
+			echo_front_hitbox.begin_strike(self, 2, facing, 0.16, Vector2(82.0, -36.0))
 			spawn_effect(ATHENA_RUPTURE, Vector2(54.0 * facing, -55.0), Vector2(0.39, 0.39), 0.52)
 
 func take_damage(amount: int, source_direction: float) -> void:
