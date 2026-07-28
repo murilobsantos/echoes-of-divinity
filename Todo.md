@@ -58,7 +58,7 @@ combate, navegação ou reação do mundo — não apenas números.
 - [x] Dar vida contínua à arena do Arauto com chuva de cinzas e névoa em camadas, sem depender de assets de licença indefinida.
 - [x] Integrar feedback sonoro licenciado para preparação de espada, dano, absorção de Eco, portal e tentativa de portal bloqueado.
 - [x] Corrigir orientação nativa invertida do Arauto, promover classes de tipo no renderer e reancorar Hoplita/Sentinela pelos pixels opacos reais. Ecos voltaram a ser aura/habilidade até as variantes visuais passarem por revisão de silhueta.
-- [ ] Quando possível, adicionar uma entrada "cinematica" na luta contra o arauto, e um surgimento especial no começo do jogo para o Vaso, não somente "apertou enter e começou a andar"
+- [x] Adicionar entrada cinematográfica curta ao Arauto e surgimento especial do Vaso: fade, trava breve de controle, título, silêncio/transição de trilha e retorno ao jogo.
 ## Sprint 5 — O Vaso Divino
 
 - [x] Definir que o protagonista mantém a mesma silhueta e é invadido por Marcas Divinas, em vez de receber skins ou upgrades tradicionais.
@@ -78,6 +78,7 @@ combate, navegação ou reação do mundo — não apenas números.
 - [x] Integrar o primeiro passe de feedback nativo: ambiente, som de corte/acerto/dano e tremor curto de câmera em impactos.
 - [x] Levar o primeiro chefe para a cena Godot: limiar de despertar, HUD próprio, ciclo pesado de aproximação/golpe e segunda fase de velocidade.
 - [x] Adicionar estado nativo persistente: Eco escolhido, checkpoint do altar, morte/renascimento e chefe derrotado são salvos em `user://`.
+- [x] Fazer os Ecos alterarem gameplay no runtime nativo: Ordem usa Ruptura frontal, Memória usa Revelação em área e Liberdade converte `Q` em Eco Dash.
 - [ ] Transportar salas, inimigos, altar de escolhas, áudio e persistência do vertical slice para cenas/sistemas Godot.
 - [ ] Configurar export Windows/Steamworks somente após a paridade de gameplay e uma build desktop reproduzível.
 

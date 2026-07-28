@@ -11,22 +11,27 @@ extends Node2D
 @onready var swing: AudioStreamPlayer = $Audio/Swing
 @onready var impact: AudioStreamPlayer = $Audio/Impact
 @onready var hurt: AudioStreamPlayer = $Audio/Hurt
+@onready var boss_theme: AudioStreamPlayer = $Audio/BossTheme
 @onready var boss: LastHerald = $World/LastHerald
 @onready var boss_trigger: Area2D = $World/BossTrigger
 @onready var boss_hud: Control = $CanvasLayer/BossHUD
 @onready var boss_health: ProgressBar = $CanvasLayer/BossHUD/Health
+@onready var intro: Control = $CanvasLayer/Intro
+@onready var boss_reveal: Control = $CanvasLayer/BossReveal
 @onready var game_state: Node = get_node("/root/GameState")
 
 var near_altar := false
 var dialogue_open := false
 var shake_strength := 0.0
 var is_respawning := false
+var boss_intro_started := false
 
 func _ready() -> void:
 	RenderingServer.set_default_clear_color(Color("080b18"))
 	altar.body_entered.connect(_on_altar_body_entered)
 	altar.body_exited.connect(_on_altar_body_exited)
 	player.attack_active.connect(_resolve_player_attack)
+	player.echo_ability_active.connect(_resolve_echo_ability)
 	player.damage_received.connect(_on_player_damage_received)
 	player.died.connect(_on_player_died)
 	boss_trigger.body_entered.connect(_on_boss_trigger_body_entered)
@@ -39,6 +44,17 @@ func _ready() -> void:
 		boss.disable_from_save()
 		boss_trigger.monitoring = false
 	ambient.play()
+	player.controls_locked = true
+	call_deferred("_play_opening")
+
+func _play_opening() -> void:
+	await get_tree().create_timer(0.8).timeout
+	var tween := create_tween()
+	tween.tween_property(intro, "modulate:a", 0.0, 1.1)
+	await tween.finished
+	intro.visible = false
+	player.controls_locked = false
+	hint.text = "A/D mover · Espaço pular · F atacar · Q usar Eco · Shift dash"
 
 func _process(_delta: float) -> void:
 	stats.text = "ESSÊNCIA %d/%d   VIGOR %d/%d   ·   ECO: %s" % [player.health, player.max_health, player.energy, player.max_energy, player.active_echo]
@@ -85,10 +101,22 @@ func _choose_echo(echo_name: String) -> void:
 	game_state.call("set_checkpoint", scene_file_path, altar.global_position + Vector2(-78.0, 0.0))
 	dialogue_open = false
 	dialogue.visible = false
-	hint.text = "Eco de %s aceito · E no altar para escolher novamente" % echo_name
+	hint.text = "Eco de %s aceito · Q: %s · E no altar para trocar" % [echo_name, _echo_ability_label(echo_name)]
 
 func _resolve_player_attack(origin: Vector2, facing_direction: float, damage: int) -> void:
 	swing.play()
+	var connected := _resolve_damage(origin, facing_direction, damage, 124.0, false)
+	if connected:
+		impact.play()
+		_shake_camera(3.0 if damage == 1 else 5.0)
+
+func _resolve_echo_ability(origin: Vector2, facing_direction: float, echo_name: String, damage: int, reach: float, hit_behind: bool) -> void:
+	var connected := _resolve_damage(origin, facing_direction, damage, reach, hit_behind)
+	if connected:
+		impact.play()
+		_shake_camera(5.0 if echo_name == "Ordem" else 3.0)
+
+func _resolve_damage(origin: Vector2, facing_direction: float, damage: int, reach: float, hit_behind: bool) -> bool:
 	var connected := false
 	for enemy_node in get_tree().get_nodes_in_group("enemies"):
 		var enemy := enemy_node as Node2D
@@ -96,12 +124,10 @@ func _resolve_player_attack(origin: Vector2, facing_direction: float, damage: in
 			continue
 		var horizontal_distance: float = enemy.global_position.x - origin.x
 		var is_in_front: bool = horizontal_distance * facing_direction > -8.0
-		if is_in_front and absf(horizontal_distance) < 124.0 and absf(enemy.global_position.y - origin.y) < 92.0:
+		if (hit_behind or is_in_front) and absf(horizontal_distance) < reach and absf(enemy.global_position.y - origin.y) < 112.0:
 			enemy.call("take_hit", facing_direction, damage)
 			connected = true
-	if connected:
-		impact.play()
-		_shake_camera(3.0 if damage == 1 else 5.0)
+	return connected
 
 func _on_player_damage_received(_amount: int) -> void:
 	hurt.play()
@@ -111,12 +137,29 @@ func _shake_camera(strength: float) -> void:
 	shake_strength = maxf(shake_strength, strength)
 
 func _on_boss_trigger_body_entered(body: Node2D) -> void:
-	if body != player or boss.active:
+	if body != player or boss.active or boss_intro_started:
 		return
+	boss_intro_started = true
+	boss_trigger.monitoring = false
+	_start_boss_encounter()
+
+func _start_boss_encounter() -> void:
+	player.controls_locked = true
+	boss_reveal.visible = true
+	boss_reveal.modulate.a = 1.0
+	var fade_ambient := create_tween()
+	fade_ambient.tween_property(ambient, "volume_db", -35.0, 0.6)
+	await get_tree().create_timer(1.25).timeout
 	boss.awaken()
 	boss_hud.visible = true
 	boss_health.max_value = boss.max_health
 	boss_health.value = boss.health
+	boss_theme.play()
+	var reveal_tween := create_tween()
+	reveal_tween.tween_property(boss_reveal, "modulate:a", 0.0, 0.75)
+	await reveal_tween.finished
+	boss_reveal.visible = false
+	player.controls_locked = false
 	hint.text = "O ÚLTIMO ARAUTO · corte, recue e sobreviva"
 	_shake_camera(2.0)
 
@@ -127,6 +170,9 @@ func _on_boss_health_changed(current: int, maximum: int) -> void:
 func _on_boss_defeated(_boss: LastHerald) -> void:
 	game_state.call("mark_boss_defeated", "last_herald")
 	boss_hud.visible = false
+	boss_theme.stop()
+	ambient.volume_db = -17.0
+	ambient.play()
 	hint.text = "O Arauto caiu. O Eco aguarda além da arena."
 	_shake_camera(7.0)
 
@@ -139,3 +185,9 @@ func _on_player_died() -> void:
 	player.respawn(game_state.call("get_checkpoint", scene_file_path, Vector2(130.0, 240.0)))
 	hint.text = "A/D mover · Espaço pular · F atacar · Q Ruptura · Shift dash"
 	is_respawning = false
+
+func _echo_ability_label(echo_name: String) -> String:
+	match echo_name:
+		"Memória": return "Revelação"
+		"Liberdade": return "Eco Dash"
+		_: return "Ruptura"
