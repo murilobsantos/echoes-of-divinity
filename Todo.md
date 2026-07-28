@@ -154,6 +154,10 @@ sistemas reutilizáveis e em uma primeira sala que pareça produto, não debug.
 - [x] Criar a primeira recompensa de exploração: a Memória da Coroa exige a
   altura opcional, persiste no save e entrega uma linha ambiental sem conceder
   poder obrigatório.
+- [x] Remover a composição provisória da Câmara que não passava em captura:
+  estátua/correntes geométricas, plataformas com fundo opaco e Hoplita fora de
+  contexto saíram da abertura pública. O HUD nativo também deixou as barras
+  padrão cinzas e passou a usar painéis compactos próprios.
 - [x] Criar o Santuário Final como arena própria do Último Arauto e conectar os
   Jardins a ele após a derrota da Sentinela; tutorial, guarda e clímax deixam
   de competir pela mesma cena.

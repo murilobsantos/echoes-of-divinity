@@ -231,6 +231,20 @@ ancoragem das plataformas, contraste da rota alta e retorno após morrer. Se
 qualquer elemento não tiver leitura clara em 640×360, ele será corrigido ou
 retirado antes de uma nova área entrar.
 
+## Correção de apresentação — Câmara e HUD (28/07)
+
+Uma captura do runtime expôs falhas que o smoke test não enxerga: o kit de
+plataforma trazia fundo opaco, a composição manual de estátua/correntes parecia
+placeholder e um inimigo deslocado contaminava a abertura. Todos foram
+removidos da cena pública; a Câmara volta a usar o fundo de ruína aprovado,
+altar, Vaso e poucas massas de navegação. O HUD passou de barras cinzas nativas
+para painéis e preenchimentos próprios, menores e menos invasivos.
+
+**Quality gate adicionado:** nenhum asset visual entra no runtime somente porque
+o PNG é legível isoladamente. Ele deve ser avaliado na cena, em 640×360, contra
+três bloqueios: alpha/fundo correto, escala/pivô coerentes e função compositiva
+clara. Falhar em um deles implica rejeição ou retorno a `artifacts/`.
+
 ## Regra de saída para a demo
 
 Nenhuma nova sala, inimigo ou habilidade entra apenas porque funciona. Para ser
