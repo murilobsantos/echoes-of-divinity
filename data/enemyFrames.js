@@ -22,6 +22,7 @@ const HOPLITE = Object.freeze({
   walk: { frames: hopliteFrames('walk', 9), duration: 780 },
   attack: { frames: hopliteFrames('attack', 9), duration: 690 },
   hurt: { frames: hopliteFrames('hurt', 5), duration: 150 },
+  death: { frames: hopliteFrames('death', 9), duration: 760 },
 });
 
 // A preparação ocupa mais da metade do ataque: os quadros 1–9 seguram o peso
@@ -29,9 +30,9 @@ const HOPLITE = Object.freeze({
 // com a janela de dano da IA.
 export function enemyFrameFor(enemy, time) {
   if (enemy.type === 'hoplite') {
-    const animationName = enemy.attack ? 'attack' : enemy.action === 'walk' ? 'walk' : enemy.action === 'hurt' ? 'hurt' : 'idle';
+    const animationName = enemy.dying ? 'death' : enemy.attack ? 'attack' : enemy.action === 'walk' ? 'walk' : enemy.action === 'hurt' ? 'hurt' : 'idle';
     const animation = HOPLITE[animationName];
-    const startedAt = enemy.attack?.startedAt ?? enemy.actionStartedAt ?? time;
+    const startedAt = enemy.dying?.startedAt ?? enemy.attack?.startedAt ?? enemy.actionStartedAt ?? time;
     const elapsed = Math.max(0, time - startedAt);
     const progress = animationName === 'attack'
       ? Math.min(0.999, elapsed / animation.duration)

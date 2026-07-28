@@ -67,8 +67,10 @@ test('hoplita corrompido sincroniza patrulha, lança e reação de dano', () => 
   const walk = enemyFrameFor({ type: 'hoplite', action: 'walk', actionStartedAt: 0 }, 390);
   const strike = enemyFrameFor({ type: 'hoplite', action: 'telegraph', attack: { startedAt: 0 } }, 390);
   const hurt = enemyFrameFor({ type: 'hoplite', action: 'hurt', actionStartedAt: 0 }, 80);
+  const death = enemyFrameFor({ type: 'hoplite', action: 'death', dying: { startedAt: 0 } }, 700);
   assert.match(idle, /hoplite\/idle\/00\.png$/);
   assert.match(walk, /hoplite\/walk\/0\d\.png$/);
   assert.match(strike, /hoplite\/attack\/0\d\.png$/);
   assert.match(hurt, /hoplite\/hurt\/0\d\.png$/);
+  assert.match(death, /hoplite\/death\/0\d\.png$/);
 });

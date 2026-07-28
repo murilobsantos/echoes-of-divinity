@@ -52,6 +52,7 @@ combate, navegação ou reação do mundo — não apenas números.
 - [x] Usar a camada neutra de lua/nuvens no Limiar da Liberdade, preservando a direção grega e lateral.
 - [x] Separar a fila de arte própria do vertical slice por impacto, finalidade e rota de produção.
 - [x] Consumir a recarga do PixelLab com uma biblioteca de produção rastreável: 40/40 gerações aplicadas a Hoplita, chefes, NPCs, relíquias, inimigos, cenários, UI, VFX e Ecos. Somente o Hoplita aprovado foi promovido ao runtime.
+- [x] Substituir a dissipação abrupta do Hoplita por uma morte lateral completa, mantendo os demais inimigos na dissipação até terem animações próprias aprovadas.
 - [ ] Recolorir ou gerar um primeiro conjunto de impactos compatível com cada afinidade; VFX quentes do pack serão referência do Arauto, não efeito genérico do jogador.
 - [x] Produzir e revisar uma primeira criatura exclusiva antes de ampliar o número de inimigos. **Hoplita Corrompido** entrou no Arquivo da Memória com idle, patrulha, investida de lança e reação a dano; animação de morte continua sendo melhoria visual, não bloqueio de gameplay.
 

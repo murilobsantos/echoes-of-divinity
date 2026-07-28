@@ -7,7 +7,7 @@
 | Sample idle & walk | Animação fluida, mas o personagem e licença não conversam com o protagonista ritualístico. | Referência de timing; não integrar. |
 | Pixel Crawler Free Pack | Licença interna compatível, porém direcionado a mapas top-down. | Referência de paleta/props; não misturar ao cenário lateral. |
 | Eco da Ordem — PixelLab | Variante do Viajante ritualístico, revisada em 128×128 com idle e caminhada laterais. | Promovida em `assets/sprites/ritual/order/`; somente ações com animações aprovadas usam a variante. |
-| Hoplita Corrompido — PixelLab | Inimigo lateral próprio, 96×128, com identidade estável entre idle, caminhada, lança e dano. | Promovido para `assets/sprites/hoplite/` e colocado no Arquivo da Memória. A morte gerada não passou na revisão de leitura e não entra no runtime. |
+| Hoplita Corrompido — PixelLab | Inimigo lateral próprio, 96×128, com identidade estável entre idle, caminhada, lança, dano e morte. | Promovido para `assets/sprites/hoplite/` e colocado no Arquivo da Memória. A morte lateral revisada permanece em cena até o corpo se dissipar. |
 | Cemitério — Anokolisa | Lua, nuvens, vegetação e peças modulares laterais; parte do pack usa iconografia cristã explícita. | Promovida somente a camada neutra `Background_0` para o Limiar da Liberdade. Cruzes/capela ficam como referência, nunca como cenário final sem releitura grega. |
 | Effect and FX Pixel All Free | Grande biblioteca de VFX quentes (laranja/rosa), útil para estudar impacto, poeira e quebra de pedra. | Referência para impactos do Arauto; qualquer promoção para o Viajante exige recoloração/edição para as paletas Ordem, Memória ou Liberdade. |
 

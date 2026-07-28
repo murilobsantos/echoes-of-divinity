@@ -22,7 +22,7 @@ function spawnEnemy(template) {
   }
   return enemy;
 }
-function activeEnemies() { return (room().enemies || []).map(spawnEnemy).filter(Boolean); }
+function activeEnemies() { return (room().enemies || []).map(spawnEnemy).filter((enemy) => enemy && !enemy.dying); }
 function playerBox() {
   const p = STATE.player;
   // A transparência abaixo das botas não participa da física. A base real
@@ -251,6 +251,21 @@ function updateAttackCharge() {
 }
 
 function defeatEnemy(enemy) {
+  if (STATE.world.defeatedEnemies.has(enemy.id) || enemy.dying) return;
+  // O Hoplita possui uma queda aprovada e precisa existir durante a animação.
+  // Os demais inimigos preservam a dissipação imediata até terem morte própria.
+  if (enemy.type === 'hoplite') {
+    enemy.attack = null;
+    enemy.dying = { startedAt: now(), endAt: now() + 760 };
+    setEnemyAction(enemy, 'death');
+    STATE.cameraShakeUntil = now() + 100;
+    effect('hit', enemy.x + enemy.w / 2, enemy.y + 68, 160);
+    return;
+  }
+  finalizeEnemyDefeat(enemy);
+}
+
+function finalizeEnemyDefeat(enemy) {
   if (STATE.world.defeatedEnemies.has(enemy.id)) return;
   STATE.world.defeatedEnemies.add(enemy.id);
   effect('enemyBreak', enemy.x + enemy.w / 2, enemy.y + 38, 720);
@@ -261,6 +276,12 @@ function defeatEnemy(enemy) {
   if (enemy.id === 'ultimo-arauto') {
     STATE.phase = 'victory';
     STATE.effects = [];
+  }
+}
+
+function updateDyingEnemies() {
+  for (const enemy of STATE.world.enemies.values()) {
+    if (enemy.dying && now() >= enemy.dying.endAt) finalizeEnemyDefeat(enemy);
   }
 }
 
@@ -464,6 +485,7 @@ function loop() {
     updateAttack();
     activeEnemies().forEach((enemy) => updateEnemy(enemy, t - last));
   }
+  updateDyingEnemies();
   updateDialogue();
   updateContextPrompt();
   last = t;
