@@ -245,6 +245,12 @@ o PNG é legível isoladamente. Ele deve ser avaliado na cena, em 640×360, cont
 três bloqueios: alpha/fundo correto, escala/pivô coerentes e função compositiva
 clara. Falhar em um deles implica rejeição ou retorno a `artifacts/`.
 
+O primeiro ativo aprovado sob essa regra é o **Atlas de Ruínas da Câmara** do
+PixelLab: 16 tiles laterais transparentes de 32px. Ele é montado por
+`RuinTerrain`, célula a célula, nas faixas físicas já definidas pelas salas;
+assim o mesmo PNG não é escalado como uma miniatura de cenário nem decide
+colisão por conta própria.
+
 ## Regra de saída para a demo
 
 Nenhuma nova sala, inimigo ou habilidade entra apenas porque funciona. Para ser
