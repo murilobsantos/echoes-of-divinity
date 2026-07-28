@@ -63,10 +63,9 @@ combate, navegação ou reação do mundo — não apenas números.
 
 - [x] Definir que o protagonista mantém a mesma silhueta e é invadido por Marcas Divinas, em vez de receber skins ou upgrades tradicionais.
 - [x] Consolidar a referência visual aprovada: máscara branca quebrada, capa vinho, armadura azul-petróleo/bronze e espadão único; cada marco altera no máximo duas camadas legíveis.
-- [x] Criar a primeira sobreposição de máscara/olho para o Fragmento do Arauto, sem substituir o sprite-base.
-- [x] Conectar o drop do Arauto a uma cicatriz persistente de fim de demo.
-- [x] Fazer a escolha de Ordem conceder a Marca de Atena: olho dourado e runa mínima no peitoral, como camadas independentes da animação.
-- [x] Fazer as escolhas de Memória e Liberdade deixarem, respectivamente, uma fissura violeta de Hades e um sinal de vento ciano de Hermes sem sobrepor a espada ou os pés.
+- [x] Conectar o drop do Arauto e as escolhas de Eco a Marcas persistentes de estado, sem substituir sprite-base, arma ou hitbox.
+- [ ] Produzir sobreposições de máscara/armadura com assets dedicados e referência do Viajante; os rascunhos CSS foram removidos por não passarem na revisão visual.
+- [x] Recriar os VFX de combate: corte ritual, Ruptura de Atena, Revelação de Hades e Dash de Hermes usam assets isolados, em vez de gradientes ou armas duplicadas.
 - [ ] Produzir, uma por vez, as marcas de Atena, Hermes, Ares, Hades, Atlas e Cronos com referências do Viajante e revisão de animação.
 - [ ] Recolorir ou gerar um primeiro conjunto de impactos compatível com cada afinidade; VFX quentes do pack serão referência do Arauto, não efeito genérico do jogador.
 - [x] Produzir e revisar uma primeira criatura exclusiva antes de ampliar o número de inimigos. **Hoplita Corrompido** entrou no Arquivo da Memória com idle, patrulha, investida de lança e reação a dano; animação de morte continua sendo melhoria visual, não bloqueio de gameplay.

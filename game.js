@@ -454,7 +454,8 @@ function skill() {
   p.energy -= 5;
   p.cooldown.skill = now() + 900;
   setAction('skill', 430);
-  effect('skill', p.x + p.w / 2, p.y + 30, 520);
+  if (hasOrder) effect('athenaRupture', p.x + p.w / 2 - 48, p.y + 12, 520, { facing: p.facing });
+  if (hasMemory) effect('hadesRevelation', p.x + p.w / 2 - 44, p.y + 4, 520, { facing: p.facing });
   if (hasOrder) {
     const range = { x: p.x - 88, y: p.y - 4, w: p.w + 176, h: p.h + 12 };
     for (const enemy of activeEnemies()) if (now() >= enemy.invulnerableUntil && overlaps(range, enemy)) {
@@ -479,7 +480,7 @@ function echoDash() {
   p.dashDirection = p.facing === 'right' ? 1 : -1;
   p.dashUntil = now() + 180;
   setAction('dash', 180);
-  effect('skill', p.x + p.w / 2, p.y + 36, 220);
+  effect('hermesDash', p.x + (p.dashDirection > 0 ? -54 : p.w - 18), p.y + 26, 220, { facing: p.facing });
 }
 
 function handleKey(event, down) {

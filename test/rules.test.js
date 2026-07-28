@@ -42,7 +42,8 @@ test('carga de ataque só fica completa após o limiar configurado', () => {
 test('frames ritualísticos respeitam estado e duração da ação', () => {
   const attack = { action: 'attack', actionStartedAt: 1_000, actionDuration: 520 };
   assert.match(playerFrameFor(attack, 1_000), /ritual\/attack\/0\.png$/);
-  assert.match(playerFrameFor(attack, 1_300), /ritual\/attack\/5\.png$/);
+  assert.match(playerFrameFor(attack, 1_300), /ritual\/attack\/4\.png$/);
+  assert.doesNotMatch(playerFrameFor(attack, 1_300), /ritual\/attack\/6\.png$/);
   assert.match(playerFrameFor({ action: 'dash', actionStartedAt: 1_000, actionDuration: 180 }, 1_160), /ritual\/dash\/5\.png$/);
   assert.match(playerFrameFor({ action: 'jump' }, 1_000), /ritual\/idle\//);
 });

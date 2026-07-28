@@ -65,6 +65,53 @@
       "height": 128,
       "remove_bg": true
     },
+    "ritual-attack-ritual-v2": {
+      "prompt": "Eight-frame 4 by 2 pixel art spritesheet, each cell exactly 128 by 128 pixels. Preserve the supplied protagonist: one masked ritual knight, dark teal and aged bronze armor, torn plum cape, one massive silver greatsword only. Side-view heavy execution slash animation. Frames 1-3: long deliberate anticipation, sword pulled behind and body twisted. Frames 4-5: explosive broad diagonal cut, front foot sliding and cape reacting. Frame 6: impact hold. Frames 7-8: tired recovery into guard. Same character, same scale and feet baseline in every cell. Strict 16-bit dark Greek myth pixel art, high contrast, crisp hard pixels. Transparent background. No second sword, no duplicate character, no text, no UI, no motion blur, no anti-aliasing",
+      "prompt_style": "rd_animation__four_angle_walking",
+      "width": 512,
+      "height": 256,
+      "return_spritesheet": true,
+      "input_image": "assets/sprites/ritual/idle/0.png",
+      "denoising_strength": 0.65,
+      "remove_background": true,
+      "model": "RD_FLUX"
+    },
+    "vfx-ritual-cleave-v2": {
+      "prompt": "Horizontal five-frame pixel art VFX spritesheet, exactly 5 equal 64x64 cells. A broad silver-white crescent air cut from a heavy greatsword, beginning faint, expanding into a huge diagonal ritual arc, then breaking into small cyan-white sparks. No sword, no handle, no character, no projectile arrow, no text. Transparent background. 16-bit dark fantasy game effect, sharp crisp pixels, strict dark teal, silver, cyan palette",
+      "prompt_style": "rd_fast__default",
+      "width": 320,
+      "height": 64,
+      "return_spritesheet": true,
+      "remove_background": true,
+      "model": "RD_FLUX"
+    },
+    "vfx-athena-rupture": {
+      "prompt": "Horizontal five-frame pixel art VFX spritesheet, exactly 5 equal 64x64 cells. Golden geometric divine rupture: thin Athena-inspired runic lines assemble into a small shield-like sigil, flash, fracture outward as gold sparks and fade. No character, no weapon, no letters, no UI. Transparent background. 16-bit dark Greek myth game effect, crisp hard pixels, restrained gold and white only",
+      "prompt_style": "rd_fast__default",
+      "width": 320,
+      "height": 64,
+      "return_spritesheet": true,
+      "remove_background": true,
+      "model": "RD_FLUX"
+    },
+    "vfx-hades-revelation": {
+      "prompt": "Horizontal five-frame pixel art VFX spritesheet, exactly 5 equal 64x64 cells. Violet divine memory revelation: a fractured eye-shaped rune opens through low black-violet smoke, releases three violet motes, then collapses. No character, no weapon, no text, no UI. Transparent background. 16-bit dark Greek myth game effect, crisp hard pixels, deep violet and pale lilac palette",
+      "prompt_style": "rd_fast__default",
+      "width": 320,
+      "height": 64,
+      "return_spritesheet": true,
+      "remove_background": true,
+      "model": "RD_FLUX"
+    },
+    "vfx-hermes-dash": {
+      "prompt": "Horizontal five-frame pixel art VFX spritesheet, exactly 5 equal 64x64 cells. Cyan divine wind dash trail: torn ribbon-like gusts and three tiny golden feather motes stretch horizontally, dissipate into sharp cyan pixels. No character, no weapon, no text, no UI. Transparent background. 16-bit dark Greek myth game effect, crisp hard pixels, cyan and restrained gold palette",
+      "prompt_style": "rd_fast__default",
+      "width": 320,
+      "height": 64,
+      "return_spritesheet": true,
+      "remove_background": true,
+      "model": "RD_FLUX"
+    },
     "ritual-air-suite-12": {
       "prompt": "4 by 2 pixel art spritesheet grid with 8 frames, same dark fantasy ritual knight with greatsword: crouch jump start, ascending with knees bent and sword behind, falling pose, heavy landing with sword touching ground, transparent background, 16-bit game asset, crisp edges, no text, no watermark",
       "prompt_style": "rd_fast__default",

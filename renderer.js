@@ -62,7 +62,7 @@ function syncPlayer(player) {
   if (!playerNode || !actors.contains(playerNode)) {
     playerNode = document.createElement('div');
     playerNode.className = 'platform-player';
-    playerNode.innerHTML = '<img class="player-sprite ritual-sprite" alt=""><span class="vessel-mark vessel-mark-arauto" aria-hidden="true"></span><span class="vessel-mark vessel-mark-athena" aria-hidden="true"></span><span class="vessel-rune vessel-rune-athena" aria-hidden="true"></span><span class="vessel-mark vessel-mark-hermes" aria-hidden="true"></span><span class="vessel-mark vessel-mark-hades" aria-hidden="true"></span>';
+    playerNode.innerHTML = '<img class="player-sprite ritual-sprite" alt="">';
     actors.appendChild(playerNode);
   }
   // Arredondamento elimina subpixels que fazem pixels nítidos parecerem vibrar
@@ -173,7 +173,7 @@ function defeat() {
 
 function victory() {
   const screen = el('screen');
-  if (screen) screen.innerHTML = '<section class="title-screen victory-screen"><p class="eyebrow">O ÚLTIMO ARAUTO CAIU</p><span class="mark-preview mark-arauto" aria-hidden="true"></span><h1>O vazio agora <em>escuta</em>.</h1><p class="title-copy">Uma fissura nova atravessa a máscara. O Vaso aceitou a primeira marca — e a próxima divindade ainda é uma escolha.</p><p class="press-enter">PRESSIONE <b>ENTER</b> PARA RECOMEÇAR</p></section>';
+  if (screen) screen.innerHTML = '<section class="title-screen victory-screen"><p class="eyebrow">O ÚLTIMO ARAUTO CAIU</p><h1>O vazio agora <em>escuta</em>.</h1><p class="title-copy">Uma fissura nova atravessa a máscara. O Vaso aceitou a primeira marca — e a próxima divindade ainda é uma escolha.</p><p class="press-enter">PRESSIONE <b>ENTER</b> PARA RECOMEÇAR</p></section>';
 }
 
 export function render(state, rooms) {

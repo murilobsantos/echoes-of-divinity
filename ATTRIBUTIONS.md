@@ -14,6 +14,7 @@
 - `exemplos assets/cemiterio assets`: pack de Anokolisa; o arquivo incluído `Final/Social/Autor_note.txt` declara uso comercial gratuito e crédito opcional. A camada neutra de lua/nuvens foi promovida como `assets/backgrounds/jardins-mortos-moon.png`; iconografia cristã do pack não é usada no jogo.
 - `exemplos assets/Effect and FX Pixel All Free`: pack recebido como livre/licenciado pelo titular do projeto. Está em curadoria e ainda não foi promovido para o runtime; manter a origem registrada antes de qualquer uso final.
 - `PixelLab`: protagonista de Ordem e **Hoplita Corrompido** foram gerados na conta do projeto e revisados antes da promoção. Conceitos de chefes, NPCs, relíquias e cenários ficam em `artifacts/` até possuírem função de jogo e nova revisão.
+- `OpenAI Image Generation`: VFX autorais `ritual-cleave.png`, `athena-rupture.png`, `hades-revelation.png` e `hermes-dash.png` foram gerados para o projeto, revisados e tiveram fundo croma removido localmente. Não derivam de packs de terceiros.
 - `exemplos assets/assets`: efeitos sonoros livres confirmados pelo titular do projeto. Foram promovidos: `SwordSwoosh.wav`, `hit_player.wav`, `item_pickup.wav`, `dungeon_discovery.wav` e `locked_door.wav`, usados como feedback de combate, Eco e portal.
 
 Todo asset novo deve entrar neste arquivo antes de ser promovido de `artifacts/` ou `exemplos assets/` para `assets/`.
