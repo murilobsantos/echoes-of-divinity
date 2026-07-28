@@ -1,5 +1,6 @@
 import { chargePercent, cooldownPercent, meterPercent } from './data/rules.js';
 import { playerFrameFor } from './data/playerFrames.js';
+import { enemyFrameFor } from './data/enemyFrames.js';
 
 const el = (id) => document.getElementById(id);
 let sceneSignature = '';
@@ -121,11 +122,14 @@ function drawDynamic(state, level) {
   for (const template of level.enemies || []) {
     const enemy = state.world.enemies.get(template.id);
     if (!enemy || state.world.defeatedEnemies.has(enemy.id)) continue;
+    const frame = enemyFrameFor(enemy, time);
     const unit = document.createElement('div');
     unit.className = `enemy-unit enemy-${enemy.action} enemy-facing-${enemy.facing}`;
+    if (enemy.boss) unit.classList.add('enemy-boss');
     Object.assign(unit.style, { left: `${Math.floor(enemy.x)}px`, top: `${Math.floor(enemy.y - 8)}px` });
-    unit.innerHTML = `<img class="platform-enemy" src="./assets/sprites/echo-guardian.png" alt="Sentinela de Pedra hostil"><div class="enemy-health" style="--value:${Math.max(0, Math.round((enemy.hp / enemy.maxHp) * 100))}%"><i></i></div>`;
+    unit.innerHTML = `<img class="platform-enemy" src="${frame}" alt="${enemy.boss ? 'O Último Arauto' : 'Sentinela de Pedra hostil'}"><div class="enemy-health" style="--value:${Math.max(0, Math.round((enemy.hp / enemy.maxHp) * 100))}%"><i></i></div>`;
     entities.appendChild(unit);
+    if (enemy.boss) overlay.insertAdjacentHTML('beforeend', `<section class="boss-health" aria-label="Vida de O Último Arauto"><strong>O ÚLTIMO ARAUTO</strong><i style="--value:${Math.max(0, Math.round((enemy.hp / enemy.maxHp) * 100))}%"></i></section>`);
   }
   runtimeVfx.splice(0, runtimeVfx.length, ...runtimeVfx.filter((item) => item.until > performance.now()));
   for (const item of [...state.effects, ...runtimeVfx]) {
@@ -157,9 +161,15 @@ function defeat() {
   if (screen) screen.innerHTML = '<section class="title-screen defeat-screen"><p class="eyebrow">ECO DISSIPADO</p><h1>A ruína <em>venceu</em>.</h1><p class="title-copy">A Sentinela fragmentou sua forma, mas um Eco ainda pode retornar ao despertar.</p><p class="press-enter">PRESSIONE <b>ENTER</b> PARA RECOMEÇAR</p></section>';
 }
 
+function victory() {
+  const screen = el('screen');
+  if (screen) screen.innerHTML = '<section class="title-screen victory-screen"><p class="eyebrow">O ÚLTIMO ARAUTO CAIU</p><h1>O vazio agora <em>escuta</em>.</h1><p class="title-copy">Ordem, Memória e Liberdade permaneceram na sua lâmina. A próxima divindade ainda é uma escolha.</p><p class="press-enter">PRESSIONE <b>ENTER</b> PARA RECOMEÇAR</p></section>';
+}
+
 export function render(state, rooms) {
   if (state.phase === 'intro') return intro();
   if (state.phase === 'defeat') return defeat();
+  if (state.phase === 'victory') return victory();
   if (!el('world')) initRenderer();
   const level = rooms[state.roomId];
   drawLevel(level);

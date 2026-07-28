@@ -23,7 +23,7 @@ Vertical Slice (MVP 1.0)
 
 - [x] Auditar os assets recebidos e registrar origem, compatibilidade e licença.
 - [x] Integrar somente o áudio de uso comercial verificável: ambiente, confronto e impacto.
-- [ ] Confirmar a origem/licença do minotauro antes de promovê-lo como primeiro chefe.
+- [x] Promover o minotauro licenciado como O Último Arauto: animações completas, IA pesada e barra de chefe.
 - [ ] Revisar os resultados PixelLab pendentes e substituir os placeholders de inimigo.
 
 - [x] Migração para plataforma lateral: gravidade, pulo variável, colisão e câmera horizontal.
@@ -235,7 +235,7 @@ Só silêncio.
 Aqui acontece o chefe.
 
 Chefe
-O Último Arauto
+O Último Arauto — minotauro ritualístico, primeiro chefe totalmente animado do vertical slice.
 
 Não é um deus.
 

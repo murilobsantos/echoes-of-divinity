@@ -16,7 +16,7 @@ function spawnEnemy(template) {
   if (!enemy) {
     enemy = {
       ...template, maxHp: template.hp, spawnX: template.x, facing: 'left', action: 'idle',
-      nextAttackAt: 0, attack: null, invulnerableUntil: 0, patrolDirection: -1,
+      nextAttackAt: 0, attack: null, invulnerableUntil: 0, patrolDirection: -1, actionStartedAt: now(),
     };
     STATE.world.enemies.set(template.id, enemy);
   }
@@ -252,6 +252,10 @@ function defeatEnemy(enemy) {
     STATE.player.abilities.add('sentinela_vencida');
     startDialogue('A Sentinela cai', 'A pedra enfim se cala. O portal adiante reconhece a vitória.');
   }
+  if (enemy.id === 'ultimo-arauto') {
+    STATE.phase = 'victory';
+    STATE.effects = [];
+  }
 }
 
 function updateAttack() {
@@ -308,6 +312,7 @@ function updateEnemy(enemy, deltaMs) {
     if (t >= attack.endAt) {
       enemy.attack = null;
       enemy.action = 'idle';
+      enemy.actionStartedAt = t;
       enemy.nextAttackAt = t + 420;
       return;
     }
@@ -316,7 +321,7 @@ function updateEnemy(enemy, deltaMs) {
       return;
     }
     enemy.action = 'strike';
-    enemy.x += attack.direction * 210 * dt;
+    enemy.x += attack.direction * (enemy.boss ? 150 : 210) * dt;
     if (!attack.didHit && t >= attack.hitAt) {
       attack.didHit = true;
       effect('enemySlash', enemy.x + (attack.direction > 0 ? enemy.w : -36), enemy.y + 26, 180, { facing: enemy.facing });
@@ -329,15 +334,19 @@ function updateEnemy(enemy, deltaMs) {
     enemy.action = 'hurt';
     return;
   }
-  if (gap < 104 && t >= enemy.nextAttackAt) {
-    enemy.attack = { direction: enemy.facing === 'right' ? 1 : -1, strikeAt: t + 380, hitAt: t + 420, endAt: t + 690, didHit: false };
+  const reach = enemy.boss ? 150 : 104;
+  if (gap < reach && t >= enemy.nextAttackAt) {
+    const windup = enemy.boss ? 540 : 380;
+    const recovery = enemy.boss ? 980 : 690;
+    enemy.attack = { direction: enemy.facing === 'right' ? 1 : -1, startedAt: t, strikeAt: t + windup, hitAt: t + windup + 56, endAt: t + recovery, didHit: false };
     enemy.action = 'telegraph';
+    enemy.actionStartedAt = t;
     effect('enemyTell', enemy.x + enemy.w / 2, enemy.y + 34, 390, { facing: enemy.facing });
     return;
   }
   if (gap < 360) {
     enemy.action = 'walk';
-    enemy.x += Math.sign(distance) * 76 * dt;
+    enemy.x += Math.sign(distance) * (enemy.boss ? 52 : 76) * dt;
   } else {
     enemy.action = 'idle';
     const offset = enemy.x - enemy.spawnX;
@@ -367,6 +376,7 @@ function damagePlayer(enemy, distance) {
 function resetRun() {
   const initial = createInitialGameState();
   Object.assign(STATE, initial, { phase: 'playing' });
+  setMusicMood('ambient');
 }
 
 function skill() {
@@ -409,7 +419,7 @@ function handleKey(event, down) {
   const key = event.key.toLowerCase();
   if (STATE.phase !== 'playing') {
     if (down && key === 'enter') {
-      if (STATE.phase === 'defeat') resetRun();
+      if (STATE.phase === 'defeat' || STATE.phase === 'victory') resetRun();
       else STATE.phase = 'playing';
     }
     return;

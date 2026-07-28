@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { advanceTypewriter, affinityReward, chargePercent, cooldownPercent, meterPercent, overlaps } from '../data/rules.js';
 import { playerFrameFor } from '../data/playerFrames.js';
+import { enemyFrameFor } from '../data/enemyFrames.js';
 
 test('AABB detecta toque sem considerar caixas separadas', () => {
   assert.equal(overlaps({ x: 0, y: 0, w: 10, h: 10 }, { x: 9, y: 9, w: 10, h: 10 }), true);
@@ -43,4 +44,13 @@ test('frames ritualísticos respeitam estado e duração da ação', () => {
   assert.match(playerFrameFor(attack, 1_300), /ritual\/attack\/5\.png$/);
   assert.match(playerFrameFor({ action: 'dash', actionStartedAt: 1_000, actionDuration: 180 }, 1_160), /ritual\/dash\/5\.png$/);
   assert.match(playerFrameFor({ action: 'jump' }, 1_000), /ritual\/idle\//);
+});
+
+test('minotauro usa frames distintos para repouso, caminhada e golpe', () => {
+  const idle = enemyFrameFor({ type: 'minotaur', action: 'idle', actionStartedAt: 0 }, 120);
+  const walk = enemyFrameFor({ type: 'minotaur', action: 'walk', actionStartedAt: 0 }, 120);
+  const attack = enemyFrameFor({ type: 'minotaur', action: 'telegraph', attack: { startedAt: 0 } }, 620);
+  assert.match(idle, /minotaur\/idle\/idle_\d+\.png$/);
+  assert.match(walk, /minotaur\/walk\/walk_\d+\.png$/);
+  assert.match(attack, /minotaur\/atk_1\/atk_1_\d+\.png$/);
 });

@@ -2,7 +2,7 @@
 
 | Grupo | Diagnóstico | Decisão |
 | --- | --- | --- |
-| Mino v1.1 Free | Sprites laterais de ótima qualidade: 16 idle, 12 walk, 16 ataque e UI de vida. Licença ausente. | Reservado para o Arauto do Santuário após confirmar origem/licença. |
+| Mino v1.1 Free | Sprites laterais de ótima qualidade: 16 idle, 12 walk, 16 ataque e UI de vida. Licença gratuita confirmada pelo titular do projeto. | Promovido como O Último Arauto no Santuário. |
 | Fantasy RPG Music Vol.3 | OGG pronto para web; página oficial declara uso comercial gratuito. | Integrado com atribuição. |
 | Sample idle & walk | Animação fluida, mas o personagem e licença não conversam com o protagonista ritualístico. | Referência de timing; não integrar. |
 | Pixel Crawler Free Pack | Licença interna compatível, porém direcionado a mapas top-down. | Referência de paleta/props; não misturar ao cenário lateral. |

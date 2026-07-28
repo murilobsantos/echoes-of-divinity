@@ -26,7 +26,7 @@ Abra `http://127.0.0.1:5173`.
 ## Vertical slice
 
 O objetivo é atravessar as cinco salas, absorver ecos para desbloquear
-habilidades, chegar ao Santuário e derrotar o Guardião. A Fase 3 prioriza
+habilidades, chegar ao Santuário e derrotar **O Último Arauto**. A Fase 3 prioriza
 confiabilidade do loop, feedback visual e balanceamento antes de ampliar o
 conteúdo.
 
@@ -121,7 +121,7 @@ serializa ou adiciona a chave aos artefatos gerados.
 2. Absorva o eco com `E` e use o portal.
 3. Na Passagem da Guerra, observe a barra da Sentinela, espere o telegraph e teste ataque, habilidade e dash.
 4. Deixe a Essência chegar a zero para confirmar a tela de derrota; use `Enter` para reiniciar do Despertar.
-5. Chegue ao Santuário e valide o mesmo ciclo contra o Guardião.
+5. Chegue ao Santuário, derrote O Último Arauto e confirme a tela de encerramento.
 
 ### Fluxo da primeira fatia
 

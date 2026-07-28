@@ -55,7 +55,7 @@ export const ROOMS = {
   }),
   sanctum: level({
     id: 'sanctum', name: 'Santuário Final', previous: 'liberdade',
-    enemies: [{ id: 'guardiao-do-eco', type: 'sentinel', x: 1710, y: 472, w: 72, h: 96, hp: 35, dmg: 5 }],
+    enemies: [{ id: 'ultimo-arauto', type: 'minotaur', boss: true, x: 1710, y: 424, w: 150, h: 160, hp: 88, dmg: 7 }],
     platforms: [{ x: 780, y: 420, w: 320, h: 36, kind: 'platform' }, { x: 1370, y: 350, w: 280, h: 36, kind: 'platform' }]
   })
 };
