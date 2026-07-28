@@ -10,6 +10,7 @@
 [ext_resource type="AudioStream" path="res://assets/audio/hit_player.wav" id="9_hurt"]
 [ext_resource type="PackedScene" path="res://godot/scenes/player.tscn" id="12_player"]
 [ext_resource type="PackedScene" path="res://godot/scenes/ui/game_hud.tscn" id="14_hud"]
+[ext_resource type="Script" path="res://godot/scripts/chamber_composition.gd" id="15_composition"]
 
 [sub_resource type="RectangleShape2D" id="GroundShape"]
 size = Vector2(1120, 48)
@@ -35,6 +36,9 @@ position = Vector2(320, 180)
 scale = Vector2(2.75, 2.75)
 modulate = Color(0.45, 0.43, 0.72, 0.72)
 texture_filter = 1
+
+[node name="ChamberComposition" type="Node2D" parent="."]
+script = ExtResource("15_composition")
 
 [node name="World" type="Node2D" parent="."]
 
