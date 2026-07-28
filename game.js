@@ -40,6 +40,12 @@ function setAction(action, duration) {
   p.isMoving = false;
 }
 
+function setEnemyAction(enemy, action) {
+  if (enemy.action === action) return;
+  enemy.action = action;
+  enemy.actionStartedAt = now();
+}
+
 function resolveAxis(axis, amount) {
   const p = STATE.player;
   const level = room();
@@ -288,7 +294,7 @@ function updateAttack() {
   if (enemy) {
     enemy.hp -= attackState.aerial ? 8 : comboDamage;
     enemy.x += p.facing === 'right' ? 20 : -20;
-    enemy.action = 'hurt';
+    setEnemyAction(enemy, 'hurt');
     enemy.invulnerableUntil = now() + 120;
     STATE.hitStopUntil = now() + 65;
     STATE.cameraShakeUntil = now() + 150;
@@ -311,16 +317,15 @@ function updateEnemy(enemy, deltaMs) {
     const attack = enemy.attack;
     if (t >= attack.endAt) {
       enemy.attack = null;
-      enemy.action = 'idle';
-      enemy.actionStartedAt = t;
+      setEnemyAction(enemy, 'idle');
       enemy.nextAttackAt = t + 420;
       return;
     }
     if (t < attack.strikeAt) {
-      enemy.action = 'telegraph';
+      setEnemyAction(enemy, 'telegraph');
       return;
     }
-    enemy.action = 'strike';
+    setEnemyAction(enemy, 'strike');
     enemy.x += attack.direction * (enemy.boss ? 150 : 210) * dt;
     if (!attack.didHit && t >= attack.hitAt) {
       attack.didHit = true;
@@ -331,7 +336,7 @@ function updateEnemy(enemy, deltaMs) {
     return;
   }
   if (t < enemy.invulnerableUntil) {
-    enemy.action = 'hurt';
+    setEnemyAction(enemy, 'hurt');
     return;
   }
   const reach = enemy.boss ? 150 : 104;
@@ -339,20 +344,19 @@ function updateEnemy(enemy, deltaMs) {
     const windup = enemy.boss ? 540 : 380;
     const recovery = enemy.boss ? 980 : 690;
     enemy.attack = { direction: enemy.facing === 'right' ? 1 : -1, startedAt: t, strikeAt: t + windup, hitAt: t + windup + 56, endAt: t + recovery, didHit: false };
-    enemy.action = 'telegraph';
-    enemy.actionStartedAt = t;
+    setEnemyAction(enemy, 'telegraph');
     effect('enemyTell', enemy.x + enemy.w / 2, enemy.y + 34, 390, { facing: enemy.facing });
     return;
   }
   if (gap < 360) {
-    enemy.action = 'walk';
+    setEnemyAction(enemy, 'walk');
     // O Arauto preserva distância de combate. Sem isso, seu collider amplo
     // atravessa o jogador visualmente e dá a impressão de que ele desliza.
     const desiredDistance = enemy.boss ? 126 : 0;
     const direction = gap < desiredDistance ? -Math.sign(distance) : Math.sign(distance);
     enemy.x += direction * (enemy.boss ? 52 : 76) * dt;
   } else {
-    enemy.action = 'idle';
+    setEnemyAction(enemy, 'idle');
     const offset = enemy.x - enemy.spawnX;
     if (Math.abs(offset) > 92) enemy.patrolDirection = offset > 0 ? -1 : 1;
     enemy.x += enemy.patrolDirection * 26 * dt;
@@ -397,7 +401,7 @@ function skill() {
     for (const enemy of activeEnemies()) if (now() >= enemy.invulnerableUntil && overlaps(range, enemy)) {
       enemy.hp -= 12;
       enemy.invulnerableUntil = now() + 180;
-      enemy.action = 'hurt';
+      setEnemyAction(enemy, 'hurt');
       effect('hit', enemy.x + enemy.w / 2, enemy.y + 30);
       if (enemy.hp <= 0) defeatEnemy(enemy);
     }
