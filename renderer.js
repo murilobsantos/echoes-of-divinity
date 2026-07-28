@@ -62,7 +62,7 @@ function syncPlayer(player) {
   if (!playerNode || !actors.contains(playerNode)) {
     playerNode = document.createElement('div');
     playerNode.className = 'platform-player';
-    playerNode.innerHTML = '<img class="player-sprite ritual-sprite" alt=""><span class="vessel-mark" aria-hidden="true"></span>';
+    playerNode.innerHTML = '<img class="player-sprite ritual-sprite" alt=""><span class="vessel-mark vessel-mark-arauto" aria-hidden="true"></span><span class="vessel-mark vessel-mark-athena" aria-hidden="true"></span><span class="vessel-rune vessel-rune-athena" aria-hidden="true"></span>';
     actors.appendChild(playerNode);
   }
   // Arredondamento elimina subpixels que fazem pixels nítidos parecerem vibrar
@@ -70,7 +70,8 @@ function syncPlayer(player) {
   const affinities = Object.entries(player.affinity);
   const [echo, echoLevel] = affinities.reduce((best, current) => current[1] > best[1] ? current : best, ['none', 0]);
   const marks = player.divineMarks || new Set();
-  playerNode.className = `platform-player${echoLevel ? ` echo-form echo-${echo} echo-tier-${Math.min(echoLevel, 3)}` : ''}${marks.has('arauto') ? ' mark-arauto' : ''}`;
+  const markClasses = [...marks].map((mark) => ` mark-${mark}`).join('');
+  playerNode.className = `platform-player${echoLevel ? ` echo-form echo-${echo} echo-tier-${Math.min(echoLevel, 3)}` : ''}${markClasses}`;
   playerNode.dataset.facing = player.facing;
   Object.assign(playerNode.style, { left: `${Math.floor(player.x - 8)}px`, top: `${Math.floor(player.y - 8)}px` });
   const sprite = playerNode.firstElementChild;

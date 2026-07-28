@@ -627,11 +627,14 @@ body{min-height:100vh}
 .player-sprite.ritual-sprite.action-attack,.player-sprite.ritual-sprite.action-airAttack,.player-sprite.ritual-sprite.action-chargedAttack{filter:brightness(1.16) drop-shadow(0 0 7px rgba(103,232,249,.72)) drop-shadow(0 7px 4px rgba(0,0,0,.78))}
 /* Marcas são camadas pequenas, persistentes e independentes das animações. A
    primeira é a fissura dourada do Arauto, não uma segunda arma ou um skin. */
-.vessel-mark{display:none;position:absolute;z-index:9;left:35px;top:29px;width:9px;height:14px;pointer-events:none;transform-origin:center}
-.platform-player.mark-arauto .vessel-mark{display:block;background:linear-gradient(112deg,transparent 0 32%,#f8e4a1 35% 47%,#b9792b 50% 61%,transparent 64%);filter:drop-shadow(0 0 3px rgba(255,202,95,.95));animation:arautoMarkPulse 2.8s ease-in-out infinite}
-.platform-player.mark-arauto .vessel-mark::after{content:"";position:absolute;left:3px;top:4px;width:3px;height:3px;border-radius:50%;background:#fff4ba;box-shadow:0 0 5px 2px rgba(246,190,63,.75)}
-.platform-player.mark-arauto[data-facing="left"] .vessel-mark{transform:scaleX(-1)}
+.vessel-mark{display:none;position:absolute;z-index:9;pointer-events:none;transform-origin:center}.vessel-mark-arauto{left:35px;top:29px;width:9px;height:14px}
+.platform-player.mark-arauto .vessel-mark-arauto{display:block;background:linear-gradient(112deg,transparent 0 32%,#f8e4a1 35% 47%,#b9792b 50% 61%,transparent 64%);filter:drop-shadow(0 0 3px rgba(255,202,95,.95));animation:arautoMarkPulse 2.8s ease-in-out infinite}
+.platform-player.mark-arauto .vessel-mark-arauto::after{content:"";position:absolute;left:3px;top:4px;width:3px;height:3px;border-radius:50%;background:#fff4ba;box-shadow:0 0 5px 2px rgba(246,190,63,.75)}
+.platform-player.mark-arauto[data-facing="left"] .vessel-mark-arauto{transform:scaleX(-1)}
 @keyframes arautoMarkPulse{50%{opacity:.58;filter:drop-shadow(0 0 6px rgba(255,214,115,1))}}
+.vessel-mark-athena{left:38px;top:33px;width:5px;height:5px;border-radius:50%}.platform-player.mark-athena .vessel-mark-athena{display:block;background:#fff5be;box-shadow:0 0 4px 2px rgba(244,198,73,.9);animation:athenaEye 2.2s ease-in-out infinite}.platform-player.mark-athena[data-facing="left"] .vessel-mark-athena{left:21px}
+.vessel-rune-athena{display:none;position:absolute;z-index:8;left:27px;top:63px;width:10px;height:13px;pointer-events:none;background:linear-gradient(90deg,transparent 0 35%,rgba(255,224,143,.84) 37% 55%,transparent 57%),linear-gradient(0deg,transparent 0 43%,rgba(255,224,143,.84) 45% 57%,transparent 59%);clip-path:polygon(50% 0,100% 25%,78% 100%,22% 100%,0 25%);filter:drop-shadow(0 0 3px rgba(244,198,73,.68));opacity:.78}.platform-player.mark-athena .vessel-rune-athena{display:block}.platform-player.mark-athena[data-facing="left"] .vessel-rune-athena{transform:scaleX(-1)}
+@keyframes athenaEye{50%{opacity:.52;box-shadow:0 0 7px 3px rgba(255,216,102,1)}}
 .mark-preview{display:block;width:42px;height:56px;margin:8px auto 3px;border:1px solid rgba(248,228,161,.35);border-radius:48% 48% 42% 42%;background:linear-gradient(135deg,#e8e5d5 0 38%,#3c3342 39% 100%);box-shadow:0 0 20px rgba(231,181,80,.24);position:relative}
 .mark-preview.mark-arauto::before{content:"";position:absolute;left:21px;top:11px;width:5px;height:33px;background:linear-gradient(112deg,transparent 0 30%,#fff0ad 34% 48%,#b9792b 51% 62%,transparent 66%);filter:drop-shadow(0 0 3px #ffd773)}
 /* Altar PixelLab: o Eco deixa de ser uma orbe solta e passa a ter uma âncora

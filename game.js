@@ -6,6 +6,7 @@ import { initAudio, playSfx, setMusicMood } from './audio.js';
 
 const STATE = createInitialGameState();
 const now = () => performance.now();
+const MARK_BY_AFFINITY = Object.freeze({ order: 'athena' });
 
 if (typeof document !== 'undefined') initRenderer();
 
@@ -205,6 +206,8 @@ function chooseEcho(affinity) {
   const p = STATE.player;
   STATE.world.absorbed.add(eco.id);
   p.affinity[affinity] += 1;
+  const mark = MARK_BY_AFFINITY[affinity];
+  if (mark) p.divineMarks.add(mark);
   p.abilities.add('eco_escolhido');
   const reward = affinityReward(affinity);
   if (!reward) return;
