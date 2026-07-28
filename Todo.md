@@ -5,6 +5,10 @@ Vertical Slice (MVP 1.0)
 
 **Status: em andamento (26/07/2026)**
 
+**Direção vigente:** [Bíblia da Vertical Slice](docs/VERTICAL_SLICE_BIBLE.md).
+Ecos Divinos são o gancho central: cada afinidade precisa alterar visual,
+combate, navegação ou reação do mundo — não apenas números.
+
 ## Sprint 2 — Protagonista ritualístico (prioridade visual)
 
 - [x] Criar no PixelLab um protagonista lateral próprio: guerreiro ritualístico,
