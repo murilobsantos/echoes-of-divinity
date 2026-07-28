@@ -56,6 +56,7 @@ combate, navegação ou reação do mundo — não apenas números.
 - [x] Substituir o placeholder da Sentinela de Pedra por uma Sentinela Fragmentada lateral, com passo pesado e soco de preparação longa.
 - [x] Criar a primeira transição cinematográfica de chefe: silêncio ao entrar no Santuário, passos de tensão, revelação do Arauto, título e trilha de confronto somente após a introdução.
 - [x] Dar vida contínua à arena do Arauto com chuva de cinzas e névoa em camadas, sem depender de assets de licença indefinida.
+- [x] Integrar feedback sonoro licenciado para preparação de espada, dano, absorção de Eco, portal e tentativa de portal bloqueado.
 - [ ] Recolorir ou gerar um primeiro conjunto de impactos compatível com cada afinidade; VFX quentes do pack serão referência do Arauto, não efeito genérico do jogador.
 - [x] Produzir e revisar uma primeira criatura exclusiva antes de ampliar o número de inimigos. **Hoplita Corrompido** entrou no Arquivo da Memória com idle, patrulha, investida de lança e reação a dano; animação de morte continua sendo melhoria visual, não bloqueio de gameplay.
 

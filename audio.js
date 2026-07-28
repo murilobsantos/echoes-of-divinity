@@ -6,6 +6,14 @@ const tracks = {
   ambient: createAudio('./assets/audio/ambient-temple.ogg'),
   confrontation: createAudio('./assets/audio/boss-confrontation.ogg'),
 };
+const sfxSources = Object.freeze({
+  impact: './assets/audio/echo-impact.ogg',
+  swing: './assets/audio/SwordSwoosh.wav',
+  hurt: './assets/audio/hit_player.wav',
+  absorb: './assets/audio/item_pickup.wav',
+  discovery: './assets/audio/dungeon_discovery.wav',
+  locked: './assets/audio/locked_door.wav',
+});
 
 for (const track of Object.values(tracks)) {
   if (!track) continue;
@@ -57,8 +65,8 @@ export function setMusicMood(mood) {
 // Instâncias curtas evitam cortar o feedback quando dois impactos acontecem
 // muito próximos. O volume baixo evita competir com a trilha ambiente.
 export function playSfx(name, volume = 0.22) {
-  if (!unlocked || name !== 'impact' || typeof Audio === 'undefined') return;
-  const sfx = createAudio('./assets/audio/echo-impact.ogg');
+  if (!unlocked || !sfxSources[name] || typeof Audio === 'undefined') return;
+  const sfx = createAudio(sfxSources[name]);
   sfx.volume = volume;
   sfx.play().catch(() => {});
 }

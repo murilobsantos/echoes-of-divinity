@@ -194,7 +194,10 @@ function interact() {
     return;
   }
   const portal = nearbyPortal();
-  if (portal && (portal.requires || []).every((id) => STATE.player.abilities.has(id))) enterRoom(portal.toRoom);
+  if (portal && (portal.requires || []).every((id) => STATE.player.abilities.has(id))) {
+    playSfx('discovery', 0.18);
+    enterRoom(portal.toRoom);
+  } else if (portal) playSfx('locked', 0.16);
 }
 function chooseEcho(affinity) {
   const eco = STATE.choice;
@@ -209,6 +212,7 @@ function chooseEcho(affinity) {
   STATE.world.tutorial.choseEcho = true;
   p.energy = clamp(p.energy + 7, 0, p.maxEnergy);
   effect('absorb', eco.x, eco.y, 700, { affinity });
+  playSfx('absorb', 0.22);
   if (affinity === 'memory') STATE.world.revealed.add(STATE.roomId);
   startDialogue('O Eco responde', reward.line);
   STATE.choice = null;
@@ -220,6 +224,7 @@ function startAttack(combo = 1, aerial = false) {
   setAction(aerial ? 'airAttack' : 'attack', duration);
   p.attack = { phase: 'prepare', combo, aerial, queued: false, hitAt: startedAt + (aerial ? 170 : 250), endAt: startedAt + duration, didHit: false };
   effect('preSwing', p.x + p.w / 2, p.y + 34, 130, { facing: p.facing });
+  playSfx('swing', aerial ? 0.18 : 0.16);
 }
 
 function startChargedAttack() {
@@ -231,6 +236,7 @@ function startChargedAttack() {
   setAction('chargedAttack', 760);
   p.attack = { phase: 'prepare', combo: 0, charged: true, queued: false, hitAt: startedAt + 430, endAt: startedAt + 760, didHit: false };
   effect('preSwing', p.x + p.w / 2, p.y + 26, 340, { facing: p.facing });
+  playSfx('swing', 0.24);
 }
 
 function attack() {
@@ -420,6 +426,7 @@ function damagePlayer(enemy, distance) {
   STATE.hitStopUntil = now() + 45;
   STATE.cameraShakeUntil = now() + 140;
   playSfx('impact', 0.18);
+  playSfx('hurt', 0.2);
   effect('hit', p.x + p.w / 2, p.y + 36);
   if (p.hp <= 0) {
     STATE.phase = 'defeat';
