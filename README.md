@@ -101,6 +101,9 @@ O protagonista ritualístico segue a mesma regra: seus frames laterais ficam em
 `assets/sprites/ritual/` e são selecionados pelo adaptador
 `data/playerFrames.js`, em vez de depender de offsets de uma folha top-down.
 Isso permite que cada estado de combate seja promovido e revisado separadamente.
+Quando Ordem é o Eco dominante, idle e caminhada usam a variante aprovada em
+`assets/sprites/ritual/order/`; ações que ainda não têm variante preservam os
+frames base para não quebrar a leitura do combate.
 
 ## Áudio e proveniência
 

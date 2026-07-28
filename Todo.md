@@ -30,7 +30,7 @@ combate, navegação ou reação do mundo — não apenas números.
 - [x] Promover o minotauro licenciado como O Último Arauto: animações completas, IA pesada e barra de chefe.
 - [~] Polir o confronto do Arauto: barra própria sem texto gravado, distância de combate estável e primeira camada visual de afinidade no protagonista.
 - [x] Corrigir ancoragem visual: pés do Viajante e base do Arauto agora usam os offsets transparentes medidos nos PNGs; barra do chefe não sobrepõe o HUD.
-- [~] Variante visual real — Eco da Ordem: geração de alta qualidade do Viajante ritualístico em andamento no PixelLab; promover somente após revisão de identidade, animações e leitura lateral.
+- [~] Variante visual real — Eco da Ordem: idle e caminhada aprovados/promovidos; ataque, pulo e dash ainda usam a forma ritualística base até terem variantes equivalentes.
 - [ ] Revisar os resultados PixelLab pendentes e substituir os placeholders de inimigo.
 
 - [x] Migração para plataforma lateral: gravidade, pulo variável, colisão e câmera horizontal.
