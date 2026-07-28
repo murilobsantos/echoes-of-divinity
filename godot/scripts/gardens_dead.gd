@@ -3,12 +3,14 @@ extends Node2D
 @onready var player: CharacterBody2D = $World/Player
 @onready var return_gate: Area2D = $World/ReturnGate
 @onready var shrine: Area2D = $World/GardenShrine
+@onready var sanctuary_gate: Area2D = $World/SanctuaryGate
 @onready var hud: GameHud = $CanvasLayer/GameHUD
 @onready var sentinel: CharacterBody2D = $World/MarbleSentinel
 @onready var camera = $World/Player/Camera2D
 @onready var game_state: Node = get_node("/root/GameState")
 
 var is_respawning := false
+var sentinel_cleared := false
 
 func _ready() -> void:
 	var saved_profile: Dictionary = game_state.get("profile")
@@ -20,6 +22,7 @@ func _ready() -> void:
 	$World/Player/Camera2D.limit_right = 1600
 	return_gate.body_entered.connect(_on_return_gate_entered)
 	shrine.body_entered.connect(_on_shrine_entered)
+	sanctuary_gate.body_entered.connect(_on_sanctuary_gate_entered)
 	player.attack_connected.connect(_on_player_attack_connected)
 	player.echo_connected.connect(_on_echo_connected)
 	player.damage_received.connect(_on_player_damage_received)
@@ -45,6 +48,15 @@ func _on_shrine_entered(body: Node2D) -> void:
 	game_state.call("set_checkpoint", scene_file_path, Vector2(690.0, 240.0))
 	hud.set_prompt("A raiz recorda seu nome. Checkpoint salvo.")
 
+func _on_sanctuary_gate_entered(body: Node2D) -> void:
+	if body != player:
+		return
+	if not sentinel_cleared:
+		hud.set_prompt("As raízes não cedem enquanto a Sentinela vigia.")
+		return
+	game_state.call("set_checkpoint", "res://godot/scenes/sanctuary_final.tscn", Vector2(150.0, 240.0))
+	get_tree().change_scene_to_file("res://godot/scenes/sanctuary_final.tscn")
+
 func _on_player_attack_connected(damage: int) -> void:
 	_shake_camera(3.0 if damage == 1 else 5.0)
 
@@ -52,6 +64,7 @@ func _on_echo_connected(echo_name: String, _damage: int) -> void:
 	_shake_camera(5.0 if echo_name == "Ordem" else 3.0)
 
 func _on_sentinel_defeated(_sentinel: CharacterBody2D) -> void:
+	sentinel_cleared = true
 	hud.set_prompt("A Sentinela de Mármore silencia. As raízes se abrem adiante.")
 	_shake_camera(5.0)
 

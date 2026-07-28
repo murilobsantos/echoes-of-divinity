@@ -111,6 +111,12 @@ position = Vector2(28, 220)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World/ReturnGate"]
 shape = SubResource("GateShape")
 
+[node name="SanctuaryGate" type="Area2D" parent="World"]
+position = Vector2(1572, 220)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/SanctuaryGate"]
+shape = SubResource("GateShape")
+
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
 [node name="GameHUD" parent="CanvasLayer" instance=ExtResource("9_hud")]
