@@ -138,6 +138,8 @@ sistemas reutilizáveis e em uma primeira sala que pareça produto, não debug.
   e narrativa ambiental.
 - [ ] Reconstruir Jardins Mortos como micro-loop explorável antes de adicionar
   a próxima área ou habilidade.
+- [x] Corrigir composição horizontal dos Jardins Mortos: o plano de fundo agora
+  cobre os 1600px da sala sem a câmera revelar vazio à direita.
 
 **Regra de escopo:** as cinco áreas são a meta do MVP; cada nova área só entra depois
 que movimento, ataque, inimigo-base e escolha de Eco passarem por teste manual.
