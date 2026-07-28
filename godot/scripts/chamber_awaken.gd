@@ -10,6 +10,7 @@ const GARDENS_SCENE := "res://godot/scenes/gardens_dead.tscn"
 @onready var hud: GameHud = $CanvasLayer/GameHUD
 @onready var altar: Area2D = $World/EchoAltar
 @onready var exit_gate: Area2D = $World/GardensExit
+@onready var memory_shard: Area2D = $World/MemoryShard
 @onready var dialogue: Control = $CanvasLayer/Dialogue
 @onready var dialogue_text: Label = $CanvasLayer/Dialogue/Text
 @onready var intro: Control = $CanvasLayer/Intro
@@ -23,6 +24,8 @@ const GARDENS_SCENE := "res://godot/scenes/gardens_dead.tscn"
 var near_altar := false
 var dialogue_open := false
 var is_respawning := false
+var near_memory_shard := false
+const MEMORY_SHARD_ID := "chamber_crown_memory"
 
 func _ready() -> void:
 	RenderingServer.set_default_clear_color(Color("080b18"))
@@ -35,6 +38,8 @@ func _ready() -> void:
 	altar.body_entered.connect(_on_altar_body_entered)
 	altar.body_exited.connect(_on_altar_body_exited)
 	exit_gate.body_entered.connect(_on_exit_gate_entered)
+	memory_shard.body_entered.connect(_on_memory_shard_entered)
+	memory_shard.body_exited.connect(_on_memory_shard_exited)
 	player.attack_active.connect(func(_o, _f, _d): swing.play())
 	player.attack_connected.connect(func(_damage): _impact(3.0))
 	player.echo_connected.connect(func(_echo, _damage): _impact(5.0))
@@ -45,6 +50,8 @@ func _ready() -> void:
 	hud.bind_player(player)
 	hud.set_area("Câmara do Despertar")
 	player.global_position = game_state.get_checkpoint(scene_file_path, Vector2(130.0, 240.0))
+	if game_state.has_collectible(MEMORY_SHARD_ID):
+		memory_shard.queue_free()
 	ambient.play()
 	player.controls_locked = true
 	call_deferred("_play_opening")
@@ -67,6 +74,8 @@ func _process(_delta: float) -> void:
 		return
 	if near_altar and EodInput.interact_just_pressed():
 		_open_altar()
+	elif near_memory_shard and EodInput.interact_just_pressed():
+		_collect_memory_shard()
 
 func _on_altar_body_entered(body: Node2D) -> void:
 	if body == player:
@@ -105,6 +114,26 @@ func _on_exit_gate_entered(body: Node2D) -> void:
 		return
 	game_state.set_checkpoint(GARDENS_SCENE, Vector2(108.0, 240.0))
 	get_tree().change_scene_to_file(GARDENS_SCENE)
+
+func _on_memory_shard_entered(body: Node2D) -> void:
+	if body == player:
+		near_memory_shard = true
+		hud.set_prompt("E · tocar a memória suspensa")
+
+func _on_memory_shard_exited(body: Node2D) -> void:
+	if body == player:
+		near_memory_shard = false
+		if not dialogue_open:
+			hud.set_prompt("F atacar · E no altar · Q usa o Eco escolhido")
+
+func _collect_memory_shard() -> void:
+	if not game_state.collect(MEMORY_SHARD_ID):
+		return
+	near_memory_shard = false
+	impact.play()
+	camera.add_impact(2.0)
+	hud.set_prompt("MEMÓRIA: ‘A coroa nunca teve dono.’")
+	memory_shard.queue_free()
 
 func _impact(strength: float) -> void:
 	impact.play()

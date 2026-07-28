@@ -1,7 +1,7 @@
 extends Node
 
 const SAVE_PATH := "user://echoes_of_divinity_save.json"
-const SAVE_VERSION := 2
+const SAVE_VERSION := 3
 const DEFAULT_CHECKPOINT_SCENE := "res://godot/scenes/vertical_slice.tscn"
 const DEFAULT_CHECKPOINT_POSITION := Vector2(130.0, 240.0)
 
@@ -11,6 +11,7 @@ var profile: Dictionary = {
 	"checkpoint_scene": DEFAULT_CHECKPOINT_SCENE,
 	"checkpoint_position": [DEFAULT_CHECKPOINT_POSITION.x, DEFAULT_CHECKPOINT_POSITION.y],
 	"defeated_bosses": [],
+	"collectibles": [],
 }
 
 func _ready() -> void:
@@ -42,6 +43,8 @@ func _migrate_profile(saved: Dictionary) -> Dictionary:
 		migrated.checkpoint_position = [DEFAULT_CHECKPOINT_POSITION.x, DEFAULT_CHECKPOINT_POSITION.y]
 	var bosses = saved.get("defeated_bosses", [])
 	migrated.defeated_bosses = bosses.filter(func(boss_id): return boss_id is String)
+	var collectibles = saved.get("collectibles", [])
+	migrated.collectibles = collectibles.filter(func(item_id): return item_id is String)
 	migrated.version = SAVE_VERSION
 	if saved_version != SAVE_VERSION:
 		call_deferred("save_profile")
@@ -73,6 +76,16 @@ func mark_boss_defeated(boss_id: String) -> void:
 func is_boss_defeated(boss_id: String) -> bool:
 	return profile.defeated_bosses.has(boss_id)
 
+func collect(item_id: String) -> bool:
+	if item_id.is_empty() or profile.collectibles.has(item_id):
+		return false
+	profile.collectibles.append(item_id)
+	save_profile()
+	return true
+
+func has_collectible(item_id: String) -> bool:
+	return profile.collectibles.has(item_id)
+
 func reset_profile() -> void:
 	# Disponível para o futuro menu de QA/configurações. Não é chamado em runtime
 	# sem intenção explícita do jogador.
@@ -82,5 +95,6 @@ func reset_profile() -> void:
 		"checkpoint_scene": DEFAULT_CHECKPOINT_SCENE,
 		"checkpoint_position": [DEFAULT_CHECKPOINT_POSITION.x, DEFAULT_CHECKPOINT_POSITION.y],
 		"defeated_bosses": [],
+		"collectibles": [],
 	}
 	save_profile()

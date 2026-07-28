@@ -145,6 +145,9 @@ sistemas reutilizáveis e em uma primeira sala que pareça produto, não debug.
   Diffusion já substitui a camada genérica; o kit modular já entrou no salto
   inicial e na primeira altura de combate. Falta validar escala/colisão em jogo
   e transformar a rota opcional em segredo com recompensa real.
+- [x] Criar a primeira recompensa de exploração: a Memória da Coroa exige a
+  altura opcional, persiste no save e entrega uma linha ambiental sem conceder
+  poder obrigatório.
 - [x] Criar o Santuário Final como arena própria do Último Arauto e conectar os
   Jardins a ele após a derrota da Sentinela; tutorial, guarda e clímax deixam
   de competir pela mesma cena.

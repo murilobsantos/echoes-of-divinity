@@ -29,6 +29,9 @@ size = Vector2(74, 42)
 [sub_resource type="RectangleShape2D" id="ObservationLedgeShape"]
 size = Vector2(142, 22)
 
+[sub_resource type="CircleShape2D" id="MemoryShardShape"]
+radius = 19.0
+
 [sub_resource type="RectangleShape2D" id="GardensExitShape"]
 size = Vector2(70, 180)
 
@@ -120,6 +123,20 @@ scale = Vector2(0.25, 0.25)
 modulate = Color(0.52, 0.47, 0.72, 0.72)
 texture_filter = 1
 z_index = 2
+
+[node name="MemoryShard" type="Area2D" parent="World"]
+position = Vector2(690, 167)
+
+[node name="Crystal" type="Polygon2D" parent="World/MemoryShard"]
+polygon = PackedVector2Array(0, -17, 11, -4, 6, 16, -6, 16, -11, -4)
+color = Color(0.67, 0.46, 0.96, 0.95)
+
+[node name="Inner" type="Polygon2D" parent="World/MemoryShard"]
+polygon = PackedVector2Array(0, -10, 5, -2, 2, 9, -2, 9, -5, -2)
+color = Color(0.7, 0.96, 1, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/MemoryShard"]
+shape = SubResource("MemoryShardShape")
 
 [node name="EchoAltar" type="Area2D" parent="World"]
 position = Vector2(488, 250)
