@@ -37,6 +37,14 @@
       "height": 180,
       "tile_x": true
     },
+    "chamber-gritty-ruins-parallax-320": {
+      "prompt": "Pixel art background for a 2D side-scroller stage, dark gritty ancient Greek mythology ruins inside a forgotten sanctuary, decaying crumbled Ionic columns and shattered marble architecture, overgrown with withered thorny vines, a distant colossal headless statue silhouette, gloomy blue-gray fog, muted indigo, weathered marble and tarnished bronze palette, somber atmospheric moonlight, cinematic composition with a clear quiet center for the player and altar, highly detailed 16-bit textures, crisp hard pixels, no characters, no props in the gameplay plane, no UI, no text, no watermark --no bright colors, neon, futuristic, modern, clean, smooth gradient, 3d render, blur, anti-aliasing",
+      "prompt_style": "rd_fast__default",
+      "width": 320,
+      "height": 180,
+      "tile_x": true,
+      "seed": 50731
+    },
     "cyan-sword-slash-vfx-sheet": {
       "prompt": "Horizontal five-frame pixel art spritesheet of a cyan magical sword slash, each frame clearly separated in a 5 by 1 strip, transparent background, dark fantasy 16-bit VFX game asset, bright cyan arc and small sparks, no character, no text, no watermark, crisp edges",
       "prompt_style": "rd_fast__default",

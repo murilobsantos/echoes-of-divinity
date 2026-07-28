@@ -161,6 +161,9 @@ sistemas reutilizáveis e em uma primeira sala que pareça produto, não debug.
 - [x] Promover um atlas lateral transparente do PixelLab e montar o terreno em
   células de 32px por `RuinTerrain`; Câmara e Jardins agora compartilham a
   mesma família de pedra e não escalam imagens-diorama como plataformas.
+- [x] Substituir o plano de fundo lunar excessivamente saturado da Câmara por
+  Ruínas Enevoadas: colunas quebradas, mármore, névoa dessaturada e silhueta
+  divina distante, gerados no PixelLab a partir do briefing de direção de arte.
 - [x] Criar o Santuário Final como arena própria do Último Arauto e conectar os
   Jardins a ele após a derrota da Sentinela; tutorial, guarda e clímax deixam
   de competir pela mesma cena.
