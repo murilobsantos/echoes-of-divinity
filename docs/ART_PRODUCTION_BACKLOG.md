@@ -45,6 +45,19 @@ laranja são reservados a ameaça, impacto do Arauto e fogo hostil.
 5. Só então integrar no `renderer`, em uma sala de teste, com colisão, z-order,
    impacto, som e leitura a 320×180/escala de jogo.
 
+## Lote PixelLab — 28/07/2026
+
+Foram consumidas **40/40 gerações** como biblioteca de pré-produção. Os PNGs
+ficam deliberadamente em `artifacts/`, fora do runtime e do commit de jogo, até
+passarem pelo pipeline acima. O único ativo promovido deste lote é o **Hoplita
+Corrompido**: idle, caminhada, investida de lança e dano estão em
+`assets/sprites/hoplite/` e já possuem encontro no Arquivo da Memória.
+
+O lote contém: Atlas, Eco de Zeus, Atena Caída, Oráculo Cego, Hermes Partido e
+Titã de Cinzas; cinco NPCs; as cinco relíquias prioritárias; quatro inimigos;
+sete cenários/props; moldura de HUD, dois VFX e três espíritos de Eco. A morte
+do Hoplita foi rejeitada visualmente, portanto não foi promovida.
+
 ## Não promover diretamente
 
 - cruzes, capelas ou lápides com simbologia cristã: úteis como composição,

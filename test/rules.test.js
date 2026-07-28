@@ -61,3 +61,14 @@ test('minotauro usa frames distintos para repouso, caminhada e golpe', () => {
   assert.match(walk, /minotaur\/walk\/walk_\d+\.png$/);
   assert.match(attack, /minotaur\/atk_1\/atk_1_\d+\.png$/);
 });
+
+test('hoplita corrompido sincroniza patrulha, lança e reação de dano', () => {
+  const idle = enemyFrameFor({ type: 'hoplite', action: 'idle', actionStartedAt: 0 }, 100);
+  const walk = enemyFrameFor({ type: 'hoplite', action: 'walk', actionStartedAt: 0 }, 390);
+  const strike = enemyFrameFor({ type: 'hoplite', action: 'telegraph', attack: { startedAt: 0 } }, 390);
+  const hurt = enemyFrameFor({ type: 'hoplite', action: 'hurt', actionStartedAt: 0 }, 80);
+  assert.match(idle, /hoplite\/idle\/00\.png$/);
+  assert.match(walk, /hoplite\/walk\/0\d\.png$/);
+  assert.match(strike, /hoplite\/attack\/0\d\.png$/);
+  assert.match(hurt, /hoplite\/hurt\/0\d\.png$/);
+});

@@ -51,8 +51,9 @@ combate, navegação ou reação do mundo — não apenas números.
 - [x] Auditar os novos packs de cemitério e VFX sem promovê-los indiscriminadamente.
 - [x] Usar a camada neutra de lua/nuvens no Limiar da Liberdade, preservando a direção grega e lateral.
 - [x] Separar a fila de arte própria do vertical slice por impacto, finalidade e rota de produção.
+- [x] Consumir a recarga do PixelLab com uma biblioteca de produção rastreável: 40/40 gerações aplicadas a Hoplita, chefes, NPCs, relíquias, inimigos, cenários, UI, VFX e Ecos. Somente o Hoplita aprovado foi promovido ao runtime.
 - [ ] Recolorir ou gerar um primeiro conjunto de impactos compatível com cada afinidade; VFX quentes do pack serão referência do Arauto, não efeito genérico do jogador.
-- [~] Produzir e revisar uma primeira criatura exclusiva antes de ampliar o número de inimigos. O candidato **Hoplita Corrompido** passou na revisão de silhueta e caminhada no PixelLab; ataque e dano ainda são obrigatórios antes de promovê-lo ao runtime.
+- [x] Produzir e revisar uma primeira criatura exclusiva antes de ampliar o número de inimigos. **Hoplita Corrompido** entrou no Arquivo da Memória com idle, patrulha, investida de lança e reação a dano; animação de morte continua sendo melhoria visual, não bloqueio de gameplay.
 
 **Regra de escopo:** as cinco áreas são a meta do MVP; cada nova área só entra depois
 que movimento, ataque, inimigo-base e escolha de Eco passarem por teste manual.

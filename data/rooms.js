@@ -46,6 +46,7 @@ export const ROOMS = {
   memoria: level({
     id: 'memoria', name: 'Arquivo da Memória', next: 'liberdade', previous: 'guerra',
     eco: { id: 'eco-memoria', x: 1430, type: 'memoria' },
+    enemies: [{ id: 'hoplita-corrompido', type: 'hoplite', x: 1770, y: 456, w: 86, h: 120, hp: 28, dmg: 5 }],
     platforms: [{ x: 480, y: 450, w: 224, h: 36, kind: 'platform' }, { x: 920, y: 375, w: 224, h: 36, kind: 'platform' }, { x: 1420, y: 300, w: 224, h: 36, kind: 'platform' }],
     secrets: [{ id: 'memoria-selo', x: 1780, y: 448, kind: 'memory-sigil' }]
   }),
