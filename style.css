@@ -393,6 +393,11 @@ body{
 /* === Direção de arte — Ruínas do Panteão === */
 :root{--tile:32px}
 body{min-height:100vh}
+/* Atmosfera dinâmica e apresentação da arena: independem de packs externos. */
+#world[data-room="sanctum"] .parallax::before{content:"";position:absolute;inset:-20% 0;background:repeating-linear-gradient(102deg,transparent 0 42px,rgba(170,227,255,.17) 43px 44px,transparent 45px 88px);opacity:.25;animation:ashRain 1.35s linear infinite;mix-blend-mode:screen}
+#world[data-room="sanctum"] .parallax::after{content:"";position:absolute;inset:35% -8% 0;background:radial-gradient(ellipse at 54% 72%,rgba(108,62,191,.28),transparent 51%),linear-gradient(90deg,rgba(9,5,25,.75),transparent 30% 72%,rgba(8,4,24,.8));filter:blur(4px);animation:sanctumFog 7s ease-in-out infinite alternate}
+@keyframes ashRain{to{transform:translate(-26px,84px)}}@keyframes sanctumFog{to{transform:translateX(36px);opacity:.68}}
+.boss-intro{position:absolute;z-index:76;inset:0;display:grid;place-content:center;text-align:center;background:rgba(2,1,8,.12);color:#d6d2e9;letter-spacing:.28em;animation:bossPrelude .9s ease-out both;pointer-events:none}.boss-intro strong{margin-top:10px;font:700 clamp(25px,4vw,45px) Georgia,serif;letter-spacing:.14em;color:#fff0d0;text-shadow:0 0 22px rgba(226,179,104,.45),3px 3px #12050c}.boss-intro small{margin-top:12px;letter-spacing:.05em;color:#c9bfdc}.boss-intro:not(.is-revealed) strong,.boss-intro:not(.is-revealed) small{display:none}@keyframes bossPrelude{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:scale(1)}}
 .app::before{content:"";position:fixed;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(3,5,12,.92),rgba(3,5,12,.62),rgba(3,5,12,.92)),url('./assets/art/broken-pantheon-v1.png') center/cover;opacity:.72}
 .app::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(circle at 15% 22%,rgba(103,232,249,.32) 0 1px,transparent 2px),radial-gradient(circle at 82% 76%,rgba(196,181,253,.3) 0 1px,transparent 2px);background-size:180px 180px,240px 240px;opacity:.65;animation:drift 18s linear infinite}
 @keyframes drift{to{background-position:180px -180px,-240px 240px}}

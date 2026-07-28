@@ -132,7 +132,7 @@ function drawDynamic(state, level) {
     Object.assign(unit.style, { left: `${Math.floor(enemy.x)}px`, top: `${Math.floor(enemy.y - 8)}px` });
     unit.innerHTML = `<img class="platform-enemy" src="${frame}" alt="${enemy.boss ? 'O Último Arauto' : 'Sentinela de Pedra hostil'}"><div class="enemy-health" style="--value:${Math.max(0, Math.round((enemy.hp / enemy.maxHp) * 100))}%"><i></i></div>`;
     entities.appendChild(unit);
-    if (enemy.boss) overlay.insertAdjacentHTML('beforeend', `<section class="boss-health" aria-label="Vida de O Último Arauto"><span>CHEFE DO SANTUÁRIO</span><strong>O ÚLTIMO ARAUTO</strong><i style="--value:${Math.max(0, Math.round((enemy.hp / enemy.maxHp) * 100))}%"></i></section>`);
+    if (enemy.boss && state.world.bossAwake) overlay.insertAdjacentHTML('beforeend', `<section class="boss-health" aria-label="Vida de O Último Arauto"><span>CHEFE DO SANTUÁRIO</span><strong>O ÚLTIMO ARAUTO</strong><i style="--value:${Math.max(0, Math.round((enemy.hp / enemy.maxHp) * 100))}%"></i></section>`);
   }
   runtimeVfx.splice(0, runtimeVfx.length, ...runtimeVfx.filter((item) => item.until > performance.now()));
   for (const item of [...state.effects, ...runtimeVfx]) {
@@ -142,6 +142,10 @@ function drawDynamic(state, level) {
   if (state.dialogue) {
     const { speaker, visibleText, complete } = state.dialogue;
     overlay.insertAdjacentHTML('beforeend', `<section class="dialogue-box" role="status"><strong>${speaker}</strong><p>${visibleText}<span class="typing-caret">${complete ? '◆' : '▌'}</span></p><small>${complete ? 'E / Enter para continuar' : ''}</small></section>`);
+  }
+  if (state.bossIntro) {
+    const revealing = performance.now() >= state.bossIntro.revealAt;
+    overlay.insertAdjacentHTML('beforeend', `<section class="boss-intro${revealing ? ' is-revealed' : ''}" aria-live="assertive"><span>${revealing ? 'ECO DA GUERRA' : 'O SANTUÁRIO RESPIRA'}</span>${revealing ? '<strong>O ÚLTIMO ARAUTO</strong><small>O último servo ainda sustenta uma ordem que não existe.</small>' : ''}</section>`);
   }
   if (state.choice) {
     const choices = [

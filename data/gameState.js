@@ -12,12 +12,12 @@ export function createInitialGameState() {
     },
     input: { left: false, right: false, jump: false, jumpPressed: false },
     world: {
-      absorbed: new Set(), defeatedEnemies: new Set(), enemies: new Map(), seenDialogues: new Set(), revealed: new Set(),
+      absorbed: new Set(), defeatedEnemies: new Set(), enemies: new Map(), seenDialogues: new Set(), revealed: new Set(), bossAwake: false,
       tutorial: { moved: false, jumped: false, attacked: false, choseEcho: false },
     },
     choice: null,
     dialogue: null,
     prompt: null,
-    effects: [], cameraX: 0, hitStopUntil: 0, cameraShakeUntil: 0,
+    effects: [], cameraX: 0, hitStopUntil: 0, cameraShakeUntil: 0, bossIntro: null,
   };
 }

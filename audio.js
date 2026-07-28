@@ -19,13 +19,12 @@ let unlocked = false;
 let desiredMood = 'ambient';
 
 function activeTrack() {
-  return tracks[desiredMood];
+  return tracks[desiredMood] || null;
 }
 
 function applyMood() {
   if (!unlocked) return;
   const wanted = activeTrack();
-  if (!wanted) return;
   for (const track of Object.values(tracks)) {
     if (!track) continue;
     if (track === wanted) continue;
@@ -34,6 +33,7 @@ function applyMood() {
       track.currentTime = 0;
     }
   }
+  if (!wanted) return;
   if (wanted.paused) wanted.play().catch(() => {});
 }
 
@@ -48,7 +48,8 @@ export function initAudio() {
 }
 
 export function setMusicMood(mood) {
-  if (!tracks[mood] || mood === desiredMood) return;
+  if (mood !== 'silence' && !tracks[mood]) return;
+  if (mood === desiredMood) return;
   desiredMood = mood;
   applyMood();
 }

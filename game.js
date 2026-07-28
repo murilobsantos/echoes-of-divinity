@@ -22,7 +22,11 @@ function spawnEnemy(template) {
   }
   return enemy;
 }
-function activeEnemies() { return (room().enemies || []).map(spawnEnemy).filter((enemy) => enemy && !enemy.dying); }
+function activeEnemies() {
+  return (room().enemies || []).map(spawnEnemy).filter((enemy) => enemy
+    && !enemy.dying
+    && (!enemy.boss || STATE.world.bossAwake));
+}
 function playerBox() {
   const p = STATE.player;
   // A transparência abaixo das botas não participa da física. A base real
@@ -129,7 +133,9 @@ function enterRoom(id) {
   STATE.roomId = id;
   Object.assign(STATE.player, { x: level.spawn.x, y: level.spawn.y, vx: 0, vy: 0, isGrounded: false, action: 'idle', actionUntil: 0 });
   STATE.cameraX = 0;
-  setMusicMood(id === 'sanctum' ? 'confrontation' : 'ambient');
+  STATE.bossIntro = null;
+  STATE.world.bossAwake = id !== 'sanctum';
+  setMusicMood(id === 'sanctum' ? 'silence' : 'ambient');
   const lines = {
     guerra: ['A Voz das Ruínas', 'A pedra aprendeu a guerrear quando os deuses esqueceram de morrer.'],
     memoria: ['A Voz das Ruínas', 'Memória não é passado. É a ferida que o mundo se recusa a fechar.'],
@@ -140,6 +146,25 @@ function enterRoom(id) {
     STATE.world.seenDialogues.add(id);
     startDialogue(...lines[id]);
   }
+}
+
+function updateBossIntro() {
+  if (STATE.roomId !== 'sanctum' || STATE.world.bossAwake || STATE.bossIntro) return;
+  if (STATE.player.x < 1080) return;
+  const startedAt = now();
+  STATE.bossIntro = { startedAt, revealAt: startedAt + 900, endAt: startedAt + 2150 };
+  STATE.player.vx = 0;
+  STATE.cameraShakeUntil = startedAt + 280;
+  effect('enemyTell', 1790, 420, 800);
+}
+
+function finishBossIntro() {
+  if (!STATE.bossIntro || now() < STATE.bossIntro.endAt) return;
+  STATE.world.bossAwake = true;
+  STATE.bossIntro = null;
+  STATE.cameraShakeUntil = now() + 180;
+  effect('enemyTell', 1790, 404, 460);
+  setMusicMood('confrontation');
 }
 function startDialogue(speaker, text) {
   STATE.dialogue = { speaker, text, visibleText: '', index: 0, lastTick: now(), complete: false };
@@ -479,12 +504,14 @@ function handleKey(event, down) {
 let last = now();
 function loop() {
   const t = now();
-  if (STATE.phase === 'playing' && !STATE.choice && t >= STATE.hitStopUntil) {
+  if (STATE.phase === 'playing' && !STATE.choice && !STATE.bossIntro && t >= STATE.hitStopUntil) {
     updatePhysics(t - last);
     updateAttackCharge();
     updateAttack();
     activeEnemies().forEach((enemy) => updateEnemy(enemy, t - last));
   }
+  updateBossIntro();
+  finishBossIntro();
   updateDyingEnemies();
   updateDialogue();
   updateContextPrompt();
