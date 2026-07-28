@@ -1,9 +1,10 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://godot/scripts/vertical_slice.gd" id="1_main"]
 [ext_resource type="Script" path="res://godot/scripts/player.gd" id="2_player"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/jardins-mortos-moon.png" id="3_backdrop"]
 [ext_resource type="Texture2D" path="res://assets/props/echo-altar.png" id="4_altar"]
+[ext_resource type="Script" path="res://godot/scripts/hoplite.gd" id="5_hoplite"]
 
 [sub_resource type="RectangleShape2D" id="GroundShape"]
 size = Vector2(2200, 48)
@@ -13,6 +14,9 @@ size = Vector2(34, 62)
 
 [sub_resource type="RectangleShape2D" id="AltarAreaShape"]
 size = Vector2(90, 108)
+
+[sub_resource type="RectangleShape2D" id="HopliteShape"]
+size = Vector2(38, 64)
 
 [node name="VerticalSlice" type="Node2D"]
 script = ExtResource("1_main")
@@ -40,7 +44,7 @@ color = Color(0.055, 0.043, 0.11, 1)
 polygon = PackedVector2Array(-1100, -24, 1100, -24, 1100, -18, -1100, -18)
 color = Color(0.49, 0.31, 0.74, 1)
 
-[node name="Player" type="CharacterBody2D" parent="World"]
+[node name="Player" type="CharacterBody2D" parent="World" groups=["player"]]
 position = Vector2(130, 240)
 script = ExtResource("2_player")
 
@@ -71,6 +75,28 @@ texture_filter = 1
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World/EchoAltar"]
 position = Vector2(0, -6)
 shape = SubResource("AltarAreaShape")
+
+[node name="Hoplite" type="CharacterBody2D" parent="World" groups=["enemies"]]
+position = Vector2(770, 298)
+script = ExtResource("5_hoplite")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Hoplite"]
+position = Vector2(0, -32)
+shape = SubResource("HopliteShape")
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Hoplite"]
+position = Vector2(0, -64)
+texture_filter = 1
+
+[node name="HealthBar" type="ProgressBar" parent="World/Hoplite"]
+offset_left = -28.0
+offset_top = -132.0
+offset_right = 28.0
+offset_bottom = -126.0
+theme_override_colors/font_color = Color(0, 0, 0, 0)
+theme_override_styles/background = null
+theme_override_styles/fill = null
+show_percentage = false
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 

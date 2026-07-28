@@ -14,6 +14,7 @@ func _ready() -> void:
 	RenderingServer.set_default_clear_color(Color("080b18"))
 	altar.body_entered.connect(_on_altar_body_entered)
 	altar.body_exited.connect(_on_altar_body_exited)
+	player.attack_active.connect(_resolve_player_attack)
 
 func _process(_delta: float) -> void:
 	stats.text = "ESSÊNCIA %d/%d   VIGOR %d/%d   ·   ECO: %s" % [player.health, player.max_health, player.energy, player.max_energy, player.active_echo]
@@ -54,3 +55,13 @@ func _choose_echo(echo_name: String) -> void:
 	dialogue_open = false
 	dialogue.visible = false
 	hint.text = "Eco de %s aceito · E no altar para escolher novamente" % echo_name
+
+func _resolve_player_attack(origin: Vector2, facing_direction: float, damage: int) -> void:
+	for enemy_node in get_tree().get_nodes_in_group("enemies"):
+		var enemy := enemy_node as Node2D
+		if enemy == null or bool(enemy.get("is_defeated")):
+			continue
+		var horizontal_distance: float = enemy.global_position.x - origin.x
+		var is_in_front: bool = horizontal_distance * facing_direction > -8.0
+		if is_in_front and absf(horizontal_distance) < 124.0 and absf(enemy.global_position.y - origin.y) < 92.0:
+			enemy.call("take_hit", facing_direction, damage)

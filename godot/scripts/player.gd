@@ -1,5 +1,7 @@
 extends CharacterBody2D
 
+signal attack_active(origin: Vector2, facing_direction: float, damage: int)
+
 const SPEED := 230.0
 const DASH_SPEED := 560.0
 const GRAVITY := 1800.0
@@ -40,6 +42,8 @@ var action_elapsed := 0.0
 var dash_remaining := 0.0
 var dash_held := false
 var active_echo := "Nenhum"
+var attack_hit_emitted := false
+var invulnerability := 0.0
 
 func set_echo(echo_name: String) -> void:
 	active_echo = echo_name
@@ -47,6 +51,7 @@ func set_echo(echo_name: String) -> void:
 	# de sprite. Isso preserva a silhueta única do Viajante.
 
 func _physics_process(delta: float) -> void:
+	invulnerability = maxf(0.0, invulnerability - delta)
 	var horizontal := Input.get_axis("ui_left", "ui_right")
 	if Input.is_key_pressed(KEY_A): horizontal = -1.0
 	if Input.is_key_pressed(KEY_D): horizontal = 1.0
@@ -66,6 +71,9 @@ func _physics_process(delta: float) -> void:
 	if action == "attack":
 		action_elapsed += delta
 		velocity.x = move_toward(velocity.x, 0.0, SPEED * 9.0 * delta)
+		if action_elapsed >= 0.24 and not attack_hit_emitted:
+			attack_hit_emitted = true
+			attack_active.emit(global_position, facing, 1)
 		if action_elapsed >= ATTACK_TIME:
 			action = "idle"
 			action_elapsed = 0.0
@@ -86,12 +94,24 @@ func _unhandled_input(event: InputEvent) -> void:
 func start_attack() -> void:
 	action = "attack"
 	action_elapsed = 0.0
+	attack_hit_emitted = false
 	await get_tree().create_timer(0.24).timeout
 	if action == "attack": spawn_effect(CLEAVE, Vector2(54.0 * facing, -56.0), Vector2(0.46, 0.46), 0.22)
 
 func use_rupture() -> void:
 	energy -= 5.0
+	attack_active.emit(global_position, facing, 2)
 	spawn_effect(ATHENA_RUPTURE, Vector2(54.0 * facing, -55.0), Vector2(0.39, 0.39), 0.52)
+
+func take_damage(amount: int, source_direction: float) -> void:
+	if invulnerability > 0.0:
+		return
+	health = max(0, health - amount)
+	invulnerability = 0.55
+	velocity.x = source_direction * 210.0
+	sprite.modulate = Color(1.0, 0.38, 0.55)
+	var tween := create_tween()
+	tween.tween_property(sprite, "modulate", Color.WHITE, 0.16)
 
 func start_dash() -> void:
 	energy -= 4.0
