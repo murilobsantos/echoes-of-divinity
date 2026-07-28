@@ -1,0 +1,122 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://godot/scripts/combat_lab.gd" id="1_main"]
+[ext_resource type="PackedScene" path="res://godot/scenes/player.tscn" id="2_player"]
+[ext_resource type="Script" path="res://godot/scripts/hoplite.gd" id="3_hoplite"]
+[ext_resource type="Script" path="res://godot/scripts/marble_sentinel.gd" id="4_sentinel"]
+[ext_resource type="Texture2D" path="res://assets/sprites/marble_sentinel/character_sheet.png" id="5_sentinel_sheet"]
+[ext_resource type="Script" path="res://godot/scripts/last_herald.gd" id="6_boss"]
+[ext_resource type="Script" path="res://godot/scripts/combat/combat_hitbox.gd" id="7_hitbox"]
+[ext_resource type="PackedScene" path="res://godot/scenes/ui/game_hud.tscn" id="8_hud"]
+
+[sub_resource type="RectangleShape2D" id="GroundShape"]
+size = Vector2(1500, 48)
+
+[sub_resource type="RectangleShape2D" id="HopliteShape"]
+size = Vector2(38, 64)
+
+[sub_resource type="RectangleShape2D" id="SentinelShape"]
+size = Vector2(58, 70)
+
+[sub_resource type="RectangleShape2D" id="SentinelAttackShape"]
+size = Vector2(78, 58)
+
+[sub_resource type="RectangleShape2D" id="BossShape"]
+size = Vector2(98, 88)
+
+[sub_resource type="RectangleShape2D" id="BossAttackShape"]
+size = Vector2(116, 78)
+
+[node name="CombatLab" type="Node2D"]
+script = ExtResource("1_main")
+
+[node name="World" type="Node2D" parent="."]
+
+[node name="Ground" type="StaticBody2D" parent="World"]
+position = Vector2(750, 322)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Ground"]
+shape = SubResource("GroundShape")
+
+[node name="Floor" type="Polygon2D" parent="World/Ground"]
+polygon = PackedVector2Array(-750, -24, 750, -24, 750, 24, -750, 24)
+color = Color(0.055, 0.043, 0.11, 1)
+
+[node name="FloorEdge" type="Polygon2D" parent="World/Ground"]
+polygon = PackedVector2Array(-750, -24, 750, -24, 750, -18, -750, -18)
+color = Color(0.49, 0.31, 0.74, 1)
+
+[node name="Player" parent="World" instance=ExtResource("2_player")]
+position = Vector2(120, 240)
+
+[node name="Hoplite" type="CharacterBody2D" parent="World" groups=["enemies"]]
+position = Vector2(430, 298)
+script = ExtResource("3_hoplite")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Hoplite"]
+position = Vector2(0, -32)
+shape = SubResource("HopliteShape")
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Hoplite"]
+position = Vector2(0, -58)
+texture_filter = 1
+
+[node name="HealthBar" type="ProgressBar" parent="World/Hoplite"]
+offset_left = -28.0
+offset_top = -132.0
+offset_right = 28.0
+offset_bottom = -126.0
+show_percentage = false
+
+[node name="MarbleSentinel" type="CharacterBody2D" parent="World" groups=["enemies"]]
+position = Vector2(720, 298)
+script = ExtResource("4_sentinel")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/MarbleSentinel"]
+position = Vector2(0, -35)
+shape = SubResource("SentinelShape")
+
+[node name="Sprite2D" type="Sprite2D" parent="World/MarbleSentinel"]
+position = Vector2(0, -19)
+texture = ExtResource("5_sentinel_sheet")
+region_enabled = true
+region_rect = Rect2(0, 0, 100, 100)
+scale = Vector2(0.9, 0.9)
+texture_filter = 1
+
+[node name="AttackHitbox" type="Area2D" parent="World/MarbleSentinel"]
+collision_layer = 0
+collision_mask = 1
+script = ExtResource("7_hitbox")
+target_group = "player"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/MarbleSentinel/AttackHitbox"]
+position = Vector2(0, -34)
+shape = SubResource("SentinelAttackShape")
+
+[node name="LastHerald" type="CharacterBody2D" parent="World" groups=["enemies"]]
+position = Vector2(1100, 298)
+script = ExtResource("6_boss")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/LastHerald"]
+position = Vector2(0, -44)
+shape = SubResource("BossShape")
+
+[node name="Sprite2D" type="Sprite2D" parent="World/LastHerald"]
+position = Vector2(0, -80)
+scale = Vector2(0.76, 0.76)
+texture_filter = 1
+
+[node name="AttackHitbox" type="Area2D" parent="World/LastHerald"]
+collision_layer = 0
+collision_mask = 1
+script = ExtResource("7_hitbox")
+target_group = "player"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/LastHerald/AttackHitbox"]
+position = Vector2(0, -42)
+shape = SubResource("BossAttackShape")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="GameHUD" parent="CanvasLayer" instance=ExtResource("8_hud")]

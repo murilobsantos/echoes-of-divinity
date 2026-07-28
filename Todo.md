@@ -128,6 +128,9 @@ sistemas reutilizáveis e em uma primeira sala que pareça produto, não debug.
 - [x] Extrair `GameHUD` para uma cena reutilizável: ele observa o estado do
   Vaso e apresenta área, Eco, Essência, Vigor e prompt; cenas não desenham nem
   atualizam UI de combate diretamente.
+- [x] Criar `combat_lab.tscn`: câmara interna de QA para validar Vaso, Hoplita,
+  Sentinela, Arauto, pivôs, timelines e hitboxes sem contaminar o fluxo público
+  das áreas da vertical slice.
 - [ ] Transformar Câmara do Despertar em abertura dirigida, com HUD reutilizável
   e narrativa ambiental.
 - [ ] Reconstruir Jardins Mortos como micro-loop explorável antes de adicionar
