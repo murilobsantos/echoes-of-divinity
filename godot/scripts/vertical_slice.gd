@@ -32,7 +32,8 @@ func _ready() -> void:
 	RenderingServer.set_default_clear_color(Color("080b18"))
 	altar.body_entered.connect(_on_altar_body_entered)
 	altar.body_exited.connect(_on_altar_body_exited)
-	player.attack_active.connect(_resolve_player_attack)
+	player.attack_active.connect(_on_player_attack_active)
+	player.attack_connected.connect(_on_player_attack_connected)
 	player.echo_ability_active.connect(_resolve_echo_ability)
 	player.damage_received.connect(_on_player_damage_received)
 	player.landed.connect(_on_player_landed)
@@ -97,12 +98,12 @@ func _choose_echo(echo_name: String) -> void:
 	dialogue.visible = false
 	hint.text = "Eco de %s aceito · Q: %s · E no altar para trocar" % [echo_name, _echo_ability_label(echo_name)]
 
-func _resolve_player_attack(origin: Vector2, facing_direction: float, damage: int) -> void:
+func _on_player_attack_active(_origin: Vector2, _facing_direction: float, _damage: int) -> void:
 	swing.play()
-	var connected := _resolve_damage(origin, facing_direction, damage, 124.0, false)
-	if connected:
-		impact.play()
-		_shake_camera(3.0 if damage == 1 else 5.0)
+
+func _on_player_attack_connected(damage: int) -> void:
+	impact.play()
+	_shake_camera(3.0 if damage == 1 else 5.0)
 
 func _resolve_echo_ability(origin: Vector2, facing_direction: float, echo_name: String, damage: int, reach: float, hit_behind: bool) -> void:
 	var connected := _resolve_damage(origin, facing_direction, damage, reach, hit_behind)

@@ -17,7 +17,7 @@ func _ready() -> void:
 	$World/Player/Camera2D.limit_right = 1600
 	return_gate.body_entered.connect(_on_return_gate_entered)
 	shrine.body_entered.connect(_on_shrine_entered)
-	player.attack_active.connect(_resolve_player_attack)
+	player.attack_connected.connect(_on_player_attack_connected)
 	player.echo_ability_active.connect(_resolve_echo_ability)
 	player.damage_received.connect(_on_player_damage_received)
 	sentinel.defeated.connect(_on_sentinel_defeated)
@@ -42,8 +42,8 @@ func _on_shrine_entered(body: Node2D) -> void:
 	game_state.call("set_checkpoint", scene_file_path, Vector2(690.0, 240.0))
 	hint.text = "A raiz recorda seu nome. Checkpoint salvo."
 
-func _resolve_player_attack(origin: Vector2, facing: float, damage: int) -> void:
-	_resolve_damage(origin, facing, damage, 124.0, false)
+func _on_player_attack_connected(damage: int) -> void:
+	_shake_camera(3.0 if damage == 1 else 5.0)
 
 func _resolve_echo_ability(origin: Vector2, facing: float, _echo_name: String, damage: int, reach: float, hit_behind: bool) -> void:
 	_resolve_damage(origin, facing, damage, reach, hit_behind)

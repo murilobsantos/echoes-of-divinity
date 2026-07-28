@@ -113,6 +113,9 @@ sistemas reutilizáveis e em uma primeira sala que pareça produto, não debug.
 - [x] Extrair `CombatActor` nativo e migrar o Hoplita Corrompido como primeiro
   consumidor: vida, dano, knockback, invulnerabilidade e morte deixam de ser
   regras locais duplicadas.
+- [x] Substituir alcance global do ataque básico por `AttackTimeline` e
+  `CombatHitbox`: o Vaso e a Sentinela agora têm startup, janela ativa física,
+  recovery e apenas um acerto por alvo a cada golpe.
 - [ ] Transformar Câmara do Despertar em abertura dirigida, com HUD reutilizável
   e narrativa ambiental.
 - [ ] Reconstruir Jardins Mortos como micro-loop explorável antes de adicionar

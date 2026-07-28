@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene load_steps=12 format=3]
 
 [ext_resource type="Script" path="res://godot/scripts/gardens_dead.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://godot/scenes/player.tscn" id="2_player"]
@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" path="res://assets/props/cyan-torch-64.png" id="5_torch"]
 [ext_resource type="Script" path="res://godot/scripts/marble_sentinel.gd" id="6_sentinel"]
 [ext_resource type="Texture2D" path="res://assets/sprites/marble_sentinel/character_sheet.png" id="7_sentinel_sheet"]
+[ext_resource type="Script" path="res://godot/scripts/combat/combat_hitbox.gd" id="8_hitbox"]
 
 [sub_resource type="RectangleShape2D" id="GroundShape"]
 size = Vector2(1600, 48)
@@ -16,6 +17,9 @@ size = Vector2(56, 180)
 
 [sub_resource type="RectangleShape2D" id="SentinelShape"]
 size = Vector2(58, 70)
+
+[sub_resource type="RectangleShape2D" id="SentinelAttackShape"]
+size = Vector2(78, 58)
 
 [node name="GardensDead" type="Node2D"]
 script = ExtResource("1_main")
@@ -80,6 +84,16 @@ region_enabled = true
 region_rect = Rect2(0, 0, 100, 100)
 scale = Vector2(0.9, 0.9)
 texture_filter = 1
+
+[node name="AttackHitbox" type="Area2D" parent="World/MarbleSentinel"]
+collision_layer = 0
+collision_mask = 1
+script = ExtResource("8_hitbox")
+target_group = "player"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/MarbleSentinel/AttackHitbox"]
+position = Vector2(0, -34)
+shape = SubResource("SentinelAttackShape")
 
 [node name="ReturnGate" type="Area2D" parent="World"]
 position = Vector2(28, 220)

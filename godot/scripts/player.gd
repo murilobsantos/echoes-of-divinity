@@ -1,6 +1,7 @@
 extends CharacterBody2D
 
 signal attack_active(origin: Vector2, facing_direction: float, damage: int)
+signal attack_connected(damage: int)
 signal damage_received(amount: int)
 signal died
 signal landed(world_position: Vector2, intensity: float)
@@ -17,6 +18,7 @@ const DASH_TIME := 0.18
 const LANDING_TIME := 0.13
 const ATTACK_TIMES := [0.66, 0.58, 0.78]
 const ATTACK_HIT_TIMES := [0.32, 0.27, 0.42]
+const ATTACK_ACTIVE_TIMES := [0.11, 0.10, 0.13]
 const ATTACK_DAMAGE := [1, 1, 2]
 
 # PixelLab v4 preserva a máscara, capa e espadão do Vaso. O ataque continua
@@ -44,8 +46,10 @@ const CLEAVE := preload("res://assets/vfx/ritual-cleave.png")
 const ATHENA_RUPTURE := preload("res://assets/vfx/athena-rupture.png")
 const HADES_REVELATION := preload("res://assets/vfx/hades-revelation.png")
 const HERMES_DASH := preload("res://assets/vfx/hermes-dash.png")
+const AttackTimelineScript := preload("res://godot/scripts/combat/attack_timeline.gd")
 
 @onready var sprite: Sprite2D = $Sprite2D
+@onready var attack_hitbox: CombatHitbox = $AttackHitbox
 
 var max_health := 30
 var health := 30
@@ -67,6 +71,10 @@ var combo_index := 0
 var invulnerability := 0.0
 var is_dead := false
 var controls_locked := false
+var attack_timeline
+
+func _ready() -> void:
+	attack_hitbox.connected.connect(_on_attack_connected)
 
 func set_echo(echo_name: String) -> void:
 	active_echo = echo_name
@@ -163,20 +171,20 @@ func _apply_gravity(delta: float) -> void:
 func _update_attack_state(delta: float) -> void:
 	if action != "attack":
 		return
-	action_elapsed += delta
+	var events: Dictionary = attack_timeline.advance(delta)
+	action_elapsed = attack_timeline.elapsed
 	velocity.x = move_toward(velocity.x, 0.0, SPEED * 9.0 * delta)
-	var hit_time: float = ATTACK_HIT_TIMES[combo_index]
-	if action_elapsed >= hit_time and not attack_hit_emitted:
+	if events.active_started and not attack_hit_emitted:
 		attack_hit_emitted = true
 		attack_active.emit(global_position, facing, ATTACK_DAMAGE[combo_index])
+		attack_hitbox.begin_strike(self, ATTACK_DAMAGE[combo_index], facing, ATTACK_ACTIVE_TIMES[combo_index], Vector2(64.0, -34.0))
 		spawn_effect(CLEAVE, Vector2(54.0 * facing, -56.0), Vector2(0.46 + combo_index * 0.04, 0.46 + combo_index * 0.04), 0.22)
-	var attack_time: float = ATTACK_TIMES[combo_index]
-	if action_elapsed < attack_time:
+	if not events.finished:
 		return
 	if attack_queued and combo_index < ATTACK_TIMES.size() - 1:
 		combo_index += 1
 		attack_queued = false
-		action_elapsed = 0.0
+		_begin_attack_timeline()
 		attack_hit_emitted = false
 		return
 	action = "idle"
@@ -189,10 +197,20 @@ func start_attack() -> void:
 		attack_queued = true
 		return
 	action = "attack"
-	action_elapsed = 0.0
 	combo_index = 0
 	attack_hit_emitted = false
 	attack_queued = false
+	_begin_attack_timeline()
+
+func _begin_attack_timeline() -> void:
+	var startup: float = ATTACK_HIT_TIMES[combo_index]
+	var active: float = ATTACK_ACTIVE_TIMES[combo_index]
+	var recovery: float = maxf(0.0, ATTACK_TIMES[combo_index] - startup - active)
+	attack_timeline = AttackTimelineScript.new(startup, active, recovery)
+	action_elapsed = 0.0
+
+func _on_attack_connected(_target: Node2D, damage: int) -> void:
+	attack_connected.emit(damage)
 
 func use_echo_ability() -> void:
 	energy -= 5.0

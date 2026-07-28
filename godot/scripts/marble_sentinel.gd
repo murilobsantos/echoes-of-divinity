@@ -12,6 +12,7 @@ const ATTACK_TIME := 1.05
 const CELL_SIZE := Vector2(100.0, 100.0)
 
 @onready var sprite: Sprite2D = $Sprite2D
+@onready var attack_hitbox: CombatHitbox = $AttackHitbox
 
 var player: CharacterBody2D
 var health := 14
@@ -49,8 +50,7 @@ func _physics_process(delta: float) -> void:
 		if state_elapsed >= 0.66 and not attack_struck:
 			attack_struck = true
 			attack_landed.emit()
-			if absf(distance_x) < ATTACK_RANGE and absf(player.global_position.y - global_position.y) < 90.0:
-				player.take_damage(4, facing)
+			attack_hitbox.begin_strike(self, 4, facing, 0.12, Vector2(56.0, -34.0))
 		if state_elapsed >= ATTACK_TIME:
 			state = "idle"
 			state_elapsed = 0.0
