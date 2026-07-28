@@ -116,6 +116,9 @@ sistemas reutilizáveis e em uma primeira sala que pareça produto, não debug.
 - [x] Substituir alcance global do ataque básico por `AttackTimeline` e
   `CombatHitbox`: o Vaso e a Sentinela agora têm startup, janela ativa física,
   recovery e apenas um acerto por alvo a cada golpe.
+- [x] Migrar a Sentinela de Mármore para `CombatActor`: vida, dano, knockback,
+  morte e limpeza de colisão seguem o mesmo contrato do Hoplita; ela não deixa
+  um corpo invisível e ativo após a dissipação.
 - [ ] Transformar Câmara do Despertar em abertura dirigida, com HUD reutilizável
   e narrativa ambiental.
 - [ ] Reconstruir Jardins Mortos como micro-loop explorável antes de adicionar

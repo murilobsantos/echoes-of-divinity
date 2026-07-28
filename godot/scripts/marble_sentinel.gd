@@ -1,4 +1,4 @@
-extends CharacterBody2D
+extends "res://godot/scripts/combat/combat_actor.gd"
 class_name MarbleSentinel
 
 signal defeated(sentinel: CharacterBody2D)
@@ -15,8 +15,6 @@ const CELL_SIZE := Vector2(100.0, 100.0)
 @onready var attack_hitbox: CombatHitbox = $AttackHitbox
 
 var player: CharacterBody2D
-var health := 14
-var is_defeated := false
 var state := "idle"
 var state_elapsed := 0.0
 var attack_struck := false
@@ -25,10 +23,13 @@ var facing := -1.0
 
 func _ready() -> void:
 	player = get_tree().get_first_node_in_group("player") as CharacterBody2D
+	maximum_health = 14
+	initialize_combat()
 	sprite.region_enabled = true
 	_update_sprite()
 
 func _physics_process(delta: float) -> void:
+	advance_combat(delta)
 	if not is_on_floor():
 		velocity.y += GRAVITY * delta
 	if is_defeated:
@@ -71,18 +72,18 @@ func _physics_process(delta: float) -> void:
 	_update_sprite()
 
 func take_hit(source_direction: float, damage: int) -> void:
-	if is_defeated:
+	if not receive_damage(damage, source_direction, 118.0):
 		return
-	health = max(0, health - damage)
-	velocity.x = source_direction * 118.0
 	sprite.modulate = Color(0.72, 1.0, 0.98)
 	var flash := create_tween()
 	flash.tween_property(sprite, "modulate", Color.WHITE, 0.16)
 	if health == 0:
-		is_defeated = true
+		state = "defeated"
 		$CollisionShape2D.set_deferred("disabled", true)
+		attack_hitbox.monitoring = false
 		var dissolve := create_tween()
 		dissolve.tween_property(sprite, "modulate:a", 0.0, 0.8)
+		dissolve.tween_callback(queue_free)
 		defeated.emit(self)
 
 func _update_sprite() -> void:
