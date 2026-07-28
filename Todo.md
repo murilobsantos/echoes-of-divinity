@@ -82,6 +82,8 @@ combate, navegação ou reação do mundo — não apenas números.
 - [x] Fazer os Ecos alterarem gameplay no runtime nativo: Ordem usa Ruptura frontal, Memória usa Revelação em área e Liberdade converte `Q` em Eco Dash.
 - [x] Criar a primeira transição de áreas Godot: a Câmara do Despertar abre os Jardins Mortos após o Arauto; cada lado salva checkpoint e o Vaso é uma cena reutilizável.
 - [x] Promover a Sentinela de Mármore licenciada nos Jardins Mortos: folha recortada por região, perseguição pesada, telegraph longo, impacto tardio, dano, recuo, tremor de câmera e dissipação.
+- [x] Polir a sensação de controle do Vaso: coyote time, buffer de pulo, queda variável, aterrissagem com poeira/squash/tremor, dash com afterimage e combo de três golpes com startup, janela ativa e recovery próprios.
+- [x] Repassar os Jardins Mortos: ruínas lunares, altar refeito, plataformas decorativas, motas ambientais e importação Godot isolada das bibliotecas de referência.
 - [x] Catalogar a biblioteca Aekashics sem introduzir dependências indevidas: candidatos laterais, referências frontais, risco de matriz RPG Maker/DragonBones e regra de atribuição foram registrados.
 - [ ] Validar a Sentinela de Mármore manualmente antes de promover o Golem Ort reinterpretado como segundo inimigo pesado; nenhum pack entra em massa no runtime.
 - [ ] Transportar salas, inimigos, altar de escolhas, áudio e persistência do vertical slice para cenas/sistemas Godot.

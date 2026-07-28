@@ -72,6 +72,19 @@ Titã de Cinzas; cinco NPCs; as cinco relíquias prioritárias; quatro inimigos;
 sete cenários/props; moldura de HUD, dois VFX e três espíritos de Eco. A morte
 do Hoplita foi rejeitada visualmente, portanto não foi promovida.
 
+## Polimento de movimento e Jardins — 28/07/2026
+
+O Vaso recebeu um segundo passe de animação assistida por PixelLab: idle de
+respiração e caminhada de nove frames foram promovidos, pois mantêm a mesma
+máscara, capa e espada. A tentativa de ataque foi mantida fora do runtime: a
+recuperação perdeu a silhueta e não justifica substituir a folha curada.
+
+O saldo Retro Diffusion foi usado para estudar ambiente, plataforma, altar,
+VFX e poses. Apenas as ruínas lunares, o altar enraizado e o kit de plataforma
+passaram em leitura de cena. A regra continua: geração que traz outro
+personagem, cenário dentro de VFX, perspectiva top-down ou paleta errada é
+referência, não asset de produção.
+
 ## O Último Arauto — bíblia de duas fases
 
 Os conceitos de fase um e dois foram produzidos como **referência de direção**

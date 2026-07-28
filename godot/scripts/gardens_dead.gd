@@ -25,6 +25,8 @@ func _ready() -> void:
 	sentinel.attack_telegraphed.connect(_on_sentinel_telegraph)
 	sentinel.attack_landed.connect(_on_sentinel_impact)
 	player.died.connect(_on_player_died)
+	player.landed.connect(_on_player_landed)
+	_spawn_garden_ambience()
 
 func _process(delta: float) -> void:
 	if shake_strength > 0.0:
@@ -73,6 +75,29 @@ func _on_sentinel_impact() -> void:
 
 func _on_player_damage_received(_damage: int) -> void:
 	_shake_camera(4.0)
+
+func _on_player_landed(_position: Vector2, intensity: float) -> void:
+	_shake_camera(intensity)
+
+func _spawn_garden_ambience() -> void:
+	# Motas ciano-violeta viajam lentamente entre as ruínas. São leves e não
+	# participam da física; a cena não fica morta mesmo quando o Vaso está parado.
+	for index in range(30):
+		var mote := Polygon2D.new()
+		var size := randf_range(0.7, 1.6)
+		mote.polygon = PackedVector2Array([
+			Vector2(-size, 0.0), Vector2(0.0, -size),
+			Vector2(size, 0.0), Vector2(0.0, size),
+		])
+		mote.color = Color(0.38, 0.91, 0.84, randf_range(0.24, 0.62)) if index % 3 else Color(0.69, 0.48, 0.94, randf_range(0.18, 0.46))
+		mote.position = Vector2(randf_range(0.0, 1600.0), randf_range(42.0, 284.0))
+		mote.z_index = -2
+		$World.add_child(mote)
+		var drift := Vector2(randf_range(-80.0, 80.0), randf_range(-34.0, 28.0))
+		var travel_time := randf_range(4.0, 8.0)
+		var drift_tween := create_tween().set_loops()
+		drift_tween.tween_property(mote, "position", mote.position + drift, travel_time)
+		drift_tween.tween_property(mote, "position", mote.position, travel_time)
 
 func _shake_camera(strength: float) -> void:
 	shake_strength = maxf(shake_strength, strength)

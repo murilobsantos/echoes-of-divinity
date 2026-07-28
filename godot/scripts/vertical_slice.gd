@@ -36,6 +36,7 @@ func _ready() -> void:
 	player.attack_active.connect(_resolve_player_attack)
 	player.echo_ability_active.connect(_resolve_echo_ability)
 	player.damage_received.connect(_on_player_damage_received)
+	player.landed.connect(_on_player_landed)
 	player.died.connect(_on_player_died)
 	boss_trigger.body_entered.connect(_on_boss_trigger_body_entered)
 	gardens_exit.body_entered.connect(_on_gardens_exit_entered)
@@ -137,6 +138,9 @@ func _resolve_damage(origin: Vector2, facing_direction: float, damage: int, reac
 func _on_player_damage_received(_amount: int) -> void:
 	hurt.play()
 	_shake_camera(4.0)
+
+func _on_player_landed(_position: Vector2, intensity: float) -> void:
+	_shake_camera(intensity)
 
 func _shake_camera(strength: float) -> void:
 	shake_strength = maxf(shake_strength, strength)

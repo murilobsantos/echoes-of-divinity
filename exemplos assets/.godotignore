@@ -1,0 +1,2 @@
+# Biblioteca de referência e packs-fonte. Assets só entram no runtime após
+# promoção explícita para assets/; o Godot não deve importar milhares de PNGs.

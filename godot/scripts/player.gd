@@ -3,24 +3,34 @@ extends CharacterBody2D
 signal attack_active(origin: Vector2, facing_direction: float, damage: int)
 signal damage_received(amount: int)
 signal died
+signal landed(world_position: Vector2, intensity: float)
 signal echo_ability_active(origin: Vector2, facing_direction: float, echo_name: String, damage: int, reach: float, hit_behind: bool)
 
 const SPEED := 230.0
 const DASH_SPEED := 560.0
 const GRAVITY := 1800.0
+const FALL_GRAVITY := 2460.0
 const JUMP_FORCE := 610.0
-const ATTACK_TIME := 0.62
+const COYOTE_TIME := 0.12
+const JUMP_BUFFER_TIME := 0.12
 const DASH_TIME := 0.18
+const ATTACK_TIMES := [0.66, 0.58, 0.78]
+const ATTACK_HIT_TIMES := [0.32, 0.27, 0.42]
+const ATTACK_DAMAGE := [1, 1, 2]
 
+# PixelLab v4 preserva a máscara, capa e espadão do Vaso. O ataque continua
+# na folha curada anterior até uma sequência nova manter o mesmo arco pesado.
 const IDLE_FRAMES := [
-	preload("res://assets/sprites/ritual/idle/0.png"), preload("res://assets/sprites/ritual/idle/1.png"),
-	preload("res://assets/sprites/ritual/idle/2.png"), preload("res://assets/sprites/ritual/idle/3.png"),
+	preload("res://assets/sprites/ritual_v4/idle/0.png"), preload("res://assets/sprites/ritual_v4/idle/1.png"),
+	preload("res://assets/sprites/ritual_v4/idle/2.png"), preload("res://assets/sprites/ritual_v4/idle/3.png"),
+	preload("res://assets/sprites/ritual_v4/idle/4.png"),
 ]
 const WALK_FRAMES := [
-	preload("res://assets/sprites/ritual/walk/0.png"), preload("res://assets/sprites/ritual/walk/1.png"),
-	preload("res://assets/sprites/ritual/walk/2.png"), preload("res://assets/sprites/ritual/walk/3.png"),
-	preload("res://assets/sprites/ritual/walk/4.png"), preload("res://assets/sprites/ritual/walk/5.png"),
-	preload("res://assets/sprites/ritual/walk/6.png"), preload("res://assets/sprites/ritual/walk/7.png"),
+	preload("res://assets/sprites/ritual_v4/walk/0.png"), preload("res://assets/sprites/ritual_v4/walk/1.png"),
+	preload("res://assets/sprites/ritual_v4/walk/2.png"), preload("res://assets/sprites/ritual_v4/walk/3.png"),
+	preload("res://assets/sprites/ritual_v4/walk/4.png"), preload("res://assets/sprites/ritual_v4/walk/5.png"),
+	preload("res://assets/sprites/ritual_v4/walk/6.png"), preload("res://assets/sprites/ritual_v4/walk/7.png"),
+	preload("res://assets/sprites/ritual_v4/walk/8.png"),
 ]
 const ATTACK_FRAMES := [
 	preload("res://assets/sprites/ritual/attack/0.png"), preload("res://assets/sprites/ritual/attack/1.png"),
@@ -45,78 +55,143 @@ var action := "idle"
 var action_elapsed := 0.0
 var dash_remaining := 0.0
 var dash_held := false
+var jump_held := false
+var coyote_remaining := 0.0
+var jump_buffer_remaining := 0.0
+var dash_afterimage_remaining := 0.0
 var active_echo := "Nenhum"
 var attack_hit_emitted := false
+var attack_queued := false
+var combo_index := 0
 var invulnerability := 0.0
 var is_dead := false
 var controls_locked := false
 
 func set_echo(echo_name: String) -> void:
 	active_echo = echo_name
-	# A afinidade passa a ser uma fonte de regras e VFX, não uma segunda camada
-	# de sprite. Isso preserva a silhueta única do Viajante.
+	# Afinidade altera regras e VFX; não duplica arma nem silhueta.
 
 func _physics_process(delta: float) -> void:
 	if is_dead:
-		if not is_on_floor():
-			velocity.y += GRAVITY * delta
+		_apply_gravity(delta)
 		move_and_slide()
 		return
 	if controls_locked:
-		if not is_on_floor():
-			velocity.y += GRAVITY * delta
+		_apply_gravity(delta)
 		velocity.x = move_toward(velocity.x, 0.0, SPEED * 10.0 * delta)
 		move_and_slide()
 		update_sprite(delta)
 		return
+
+	var was_grounded := is_on_floor()
+	if was_grounded:
+		coyote_remaining = COYOTE_TIME
+	else:
+		coyote_remaining = maxf(0.0, coyote_remaining - delta)
 	invulnerability = maxf(0.0, invulnerability - delta)
+
 	var horizontal := Input.get_axis("ui_left", "ui_right")
 	if Input.is_key_pressed(KEY_A): horizontal = -1.0
 	if Input.is_key_pressed(KEY_D): horizontal = 1.0
 	if horizontal != 0.0 and action != "attack": facing = horizontal
-	if not is_on_floor(): velocity.y += GRAVITY * delta
-	if (Input.is_action_just_pressed("ui_accept") or Input.is_key_pressed(KEY_W)) and is_on_floor() and action != "attack":
+
+	var wants_jump := Input.is_action_just_pressed("ui_accept") or (Input.is_key_pressed(KEY_W) and not jump_held)
+	jump_held = Input.is_action_pressed("ui_accept") or Input.is_key_pressed(KEY_W)
+	if wants_jump:
+		jump_buffer_remaining = JUMP_BUFFER_TIME
+	else:
+		jump_buffer_remaining = maxf(0.0, jump_buffer_remaining - delta)
+	if jump_buffer_remaining > 0.0 and coyote_remaining > 0.0 and action != "attack":
 		velocity.y = -JUMP_FORCE
+		jump_buffer_remaining = 0.0
+		coyote_remaining = 0.0
+		action = "jump"
+		action_elapsed = 0.0
+
+	_apply_gravity(delta)
 	var dash_pressed := Input.is_key_pressed(KEY_SHIFT) and not dash_held
 	dash_held = Input.is_key_pressed(KEY_SHIFT)
 	if dash_pressed and dash_remaining <= 0.0 and action != "attack" and energy >= 4.0:
 		start_dash()
+
 	if dash_remaining > 0.0:
 		dash_remaining -= delta
+		dash_afterimage_remaining -= delta
 		velocity.x = facing * DASH_SPEED
+		if dash_afterimage_remaining <= 0.0:
+			_spawn_afterimage()
+			dash_afterimage_remaining = 0.045
 	else:
 		velocity.x = move_toward(velocity.x, horizontal * SPEED, SPEED * 10.0 * delta)
-	if action == "attack":
-		action_elapsed += delta
-		velocity.x = move_toward(velocity.x, 0.0, SPEED * 9.0 * delta)
-		if action_elapsed >= 0.24 and not attack_hit_emitted:
-			attack_hit_emitted = true
-			attack_active.emit(global_position, facing, 1)
-		if action_elapsed >= ATTACK_TIME:
+
+	_update_attack_state(delta)
+	if action != "attack" and dash_remaining <= 0.0:
+		if not was_grounded:
+			action = "jump"
+		elif absf(velocity.x) > 20.0:
+			action = "walk"
+		else:
 			action = "idle"
-			action_elapsed = 0.0
-	elif dash_remaining > 0.0:
-		action = "dash"
-	else:
-		action = "walk" if absf(velocity.x) > 20.0 and is_on_floor() else "idle"
 		action_elapsed += delta
 	energy = minf(max_energy, energy + 2.4 * delta)
+	var was_falling := velocity.y > 0.0
 	move_and_slide()
+	if not was_grounded and is_on_floor() and was_falling:
+		_on_landed()
 	update_sprite(delta)
+
+func _apply_gravity(delta: float) -> void:
+	if is_on_floor():
+		return
+	var gravity := GRAVITY
+	if velocity.y < 0.0 and not jump_held:
+		gravity = FALL_GRAVITY
+	elif velocity.y > 0.0:
+		gravity = FALL_GRAVITY
+	velocity.y += gravity * delta
+
+func _update_attack_state(delta: float) -> void:
+	if action != "attack":
+		return
+	action_elapsed += delta
+	velocity.x = move_toward(velocity.x, 0.0, SPEED * 9.0 * delta)
+	var hit_time: float = ATTACK_HIT_TIMES[combo_index]
+	if action_elapsed >= hit_time and not attack_hit_emitted:
+		attack_hit_emitted = true
+		attack_active.emit(global_position, facing, ATTACK_DAMAGE[combo_index])
+		spawn_effect(CLEAVE, Vector2(54.0 * facing, -56.0), Vector2(0.46 + combo_index * 0.04, 0.46 + combo_index * 0.04), 0.22)
+	var attack_time: float = ATTACK_TIMES[combo_index]
+	if action_elapsed < attack_time:
+		return
+	if attack_queued and combo_index < ATTACK_TIMES.size() - 1:
+		combo_index += 1
+		attack_queued = false
+		action_elapsed = 0.0
+		attack_hit_emitted = false
+		return
+	action = "idle"
+	action_elapsed = 0.0
+	combo_index = 0
+	attack_queued = false
 
 func _unhandled_input(event: InputEvent) -> void:
 	if controls_locked or is_dead:
 		return
 	if event is InputEventKey and event.pressed and not event.echo:
-		if event.keycode == KEY_F and action != "attack": start_attack()
-		if event.keycode == KEY_Q and energy >= 5.0 and action != "attack": use_echo_ability()
+		if event.keycode == KEY_F:
+			start_attack()
+		if event.keycode == KEY_Q and energy >= 5.0 and action != "attack":
+			use_echo_ability()
 
 func start_attack() -> void:
+	if action == "attack":
+		attack_queued = true
+		return
 	action = "attack"
 	action_elapsed = 0.0
+	combo_index = 0
 	attack_hit_emitted = false
-	await get_tree().create_timer(0.24).timeout
-	if action == "attack": spawn_effect(CLEAVE, Vector2(54.0 * facing, -56.0), Vector2(0.46, 0.46), 0.22)
+	attack_queued = false
 
 func use_echo_ability() -> void:
 	energy -= 5.0
@@ -160,9 +235,52 @@ func respawn(at_position: Vector2) -> void:
 func start_dash(cost: float = 4.0) -> void:
 	energy -= cost
 	dash_remaining = DASH_TIME
+	dash_afterimage_remaining = 0.0
 	action = "dash"
 	action_elapsed = 0.0
 	spawn_effect(HERMES_DASH, Vector2(-38.0 * facing, -48.0), Vector2(0.46, 0.46), DASH_TIME)
+
+func _on_landed() -> void:
+	action = "landing"
+	action_elapsed = 0.0
+	landed.emit(global_position, 4.0)
+	_spawn_landing_dust()
+	var squash := create_tween()
+	sprite.scale = Vector2(1.12, 0.86)
+	squash.tween_property(sprite, "scale", Vector2.ONE, 0.12)
+
+func _spawn_afterimage() -> void:
+	var ghost := Sprite2D.new()
+	ghost.texture = sprite.texture
+	ghost.global_position = sprite.global_position
+	ghost.flip_h = sprite.flip_h
+	ghost.scale = sprite.scale
+	ghost.modulate = Color(0.28, 0.88, 1.0, 0.42)
+	ghost.z_index = sprite.z_index - 1
+	ghost.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	get_parent().add_child(ghost)
+	var fade := create_tween()
+	fade.tween_property(ghost, "modulate:a", 0.0, 0.16)
+	fade.tween_callback(ghost.queue_free)
+
+func _spawn_landing_dust() -> void:
+	var dust := Node2D.new()
+	dust.global_position = global_position + Vector2(0.0, -2.0)
+	dust.z_index = -1
+	get_parent().add_child(dust)
+	for index in range(7):
+		var chip := Polygon2D.new()
+		var size := randf_range(1.2, 3.4)
+		chip.polygon = PackedVector2Array([Vector2(-size, 0.0), Vector2(0.0, -size), Vector2(size, 0.0)])
+		chip.color = Color(0.48, 0.62, 0.63, 0.75)
+		chip.position = Vector2(randf_range(-11.0, 11.0), randf_range(-2.0, 3.0))
+		dust.add_child(chip)
+		var tween := create_tween().set_parallel(true)
+		tween.tween_property(chip, "position", chip.position + Vector2(randf_range(-24.0, 24.0), randf_range(-7.0, -18.0)), 0.22)
+		tween.tween_property(chip, "modulate:a", 0.0, 0.24)
+	var cleanup := create_tween()
+	cleanup.tween_interval(0.28)
+	cleanup.tween_callback(dust.queue_free)
 
 func spawn_effect(texture: Texture2D, offset: Vector2, effect_scale: Vector2, lifetime: float) -> void:
 	var effect := Sprite2D.new()
@@ -177,18 +295,24 @@ func spawn_effect(texture: Texture2D, offset: Vector2, effect_scale: Vector2, li
 	tween.parallel().tween_property(effect, "modulate:a", 0.0, lifetime)
 	tween.tween_callback(effect.queue_free)
 
-func update_sprite(delta: float) -> void:
+func update_sprite(_delta: float) -> void:
 	var frames: Array = IDLE_FRAMES
-	var cadence := 1.2
+	var cadence := 1.45
 	if action == "walk":
 		frames = WALK_FRAMES
-		cadence = 0.68
+		cadence = 0.78
 	elif action == "attack":
 		frames = ATTACK_FRAMES
-		cadence = ATTACK_TIME
+		cadence = ATTACK_TIMES[combo_index]
 	elif action == "dash":
 		frames = WALK_FRAMES
 		cadence = DASH_TIME
+	elif action == "jump":
+		frames = IDLE_FRAMES
+		cadence = 0.4
+	elif action == "landing":
+		frames = IDLE_FRAMES
+		cadence = 0.18
 	var frame_index := int(floor(fmod(action_elapsed, cadence) / cadence * frames.size()))
 	frame_index = clampi(frame_index, 0, frames.size() - 1)
 	sprite.texture = frames[frame_index]

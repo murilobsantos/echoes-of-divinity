@@ -301,6 +301,78 @@
       "denoising_strength": 0.55,
       "remove_background": true,
       "model": "RD_FLUX"
+    },
+    "ritual-dash-six-frame": {
+      "prompt": "Six-frame 3 by 2 side-view pixel art spritesheet, each cell exactly 128 by 128 pixels. Preserve the supplied masked ritual knight: dark teal and aged bronze armor, torn plum cape, one massive silver greatsword. A heavy knight dash: crouch low, push off the ground, burst forward, a short trailing afterimage, slide, then rise into guard. Feet share one baseline; sword stays singular and follows body mass; cape trails backward. Strict 16-bit dark Greek myth pixel art, transparent background, crisp pixels. No duplicate character, no second sword, no text, no UI, no blur, no anti-aliasing.",
+      "prompt_style": "rd_fast__default",
+      "width": 384,
+      "height": 256,
+      "return_spritesheet": true,
+      "input_image": "assets/sprites/ritual/idle/0.png",
+      "denoising_strength": 0.45,
+      "remove_background": true,
+      "model": "RD_FLUX"
+    },
+    "ritual-air-suite-v3": {
+      "prompt": "Eight-frame 4 by 2 side-view pixel art spritesheet, each cell exactly 128 by 128 pixels. Preserve the supplied masked ritual knight with dark teal bronze armor, torn plum cape and one silver greatsword. Frames 1-2: crouched jump preparation. Frames 3-4: ascent, knees bent, sword behind. Frames 5-6: falling, legs extended, cape descending. Frames 7-8: heavy landing, knees compressed, sword near ground and dust implied. Same character scale and exact feet baseline. Transparent background. Strict crisp 16-bit dark Greek myth pixels, no duplicate, no second weapon, no text, no UI, no blur.",
+      "prompt_style": "rd_fast__default",
+      "width": 512,
+      "height": 256,
+      "return_spritesheet": true,
+      "input_image": "assets/sprites/ritual/idle/0.png",
+      "denoising_strength": 0.45,
+      "remove_background": true,
+      "model": "RD_FLUX"
+    },
+    "gardens-ruin-parallax-mid": {
+      "prompt": "Seamless side-scrolling 16-bit pixel art midground for Echoes of Divinity: dead Greek gardens on a cliff, colossal broken marble columns, tangled black roots, a decapitated divine statue half-hidden in blue fog, distant violet storm, no characters, no UI, no text. Low contrast layered silhouettes for parallax, dark teal, weathered marble gray, muted bronze, cyan moonlight and restrained violet. Crisp pixels, no blur, no anti-aliasing.",
+      "prompt_style": "rd_fast__default",
+      "width": 512,
+      "height": 288,
+      "tile_x": true,
+      "model": "RD_FLUX"
+    },
+    "gardens-ruin-parallax-foreground": {
+      "prompt": "Seamless side-scrolling 16-bit pixel art foreground silhouette layer for Echoes of Divinity: broken Greek stone balustrade, dead reeds, thorny roots, scattered marble fragments and sparse cyan fireflies, empty center for player readability, no characters, no UI, no text. Transparent-looking dark foreground composition, dark teal, charcoal, muted bronze and small cyan accents. Crisp pixels, no blur, no anti-aliasing.",
+      "prompt_style": "rd_fast__default",
+      "width": 512,
+      "height": 144,
+      "tile_x": true,
+      "model": "RD_FLUX"
+    },
+    "gardens-platform-kit": {
+      "prompt": "Side-view 16-bit pixel art modular platform kit for Echoes of Divinity, 4 by 2 grid of equal 64 by 64 tiles: dark broken Greek marble platform tops, cracked bronze edge, tangled roots, small moss patches, a damaged end cap and a support pillar. No characters, no UI, no text. Strict dark teal, marble gray, oxidized bronze, subtle cyan rune accents. Crisp pixels, no blur, no anti-aliasing.",
+      "prompt_style": "rd_fast__default",
+      "width": 256,
+      "height": 128,
+      "return_spritesheet": true,
+      "model": "RD_FLUX"
+    },
+    "vfx-landing-stone-dust": {
+      "prompt": "Horizontal six-frame 16-bit pixel art VFX spritesheet, exactly 6 equal 64 by 64 cells. Heavy knight landing dust: small gray marble chips, muted gold spark, cyan Echo mote; burst starts compact at ground, expands low and fades. No character, no sword, no scenery, no UI, no text. Transparent background, crisp dark Greek myth game effect, no blur, no anti-aliasing.",
+      "prompt_style": "rd_fast__default",
+      "width": 384,
+      "height": 64,
+      "return_spritesheet": true,
+      "remove_background": true,
+      "model": "RD_FLUX"
+    },
+    "vfx-heavy-impact": {
+      "prompt": "Horizontal six-frame 16-bit pixel art VFX spritesheet, exactly 6 equal 64 by 64 cells. Heavy greatsword impact: silver-white sparks mixed with small marble fragments and restrained cyan Divine Echo particles, no weapon, no character, no scenery, no UI, no text. Each frame is isolated on transparent background, crisp pixels, no glow gradients, no blur, no anti-aliasing.",
+      "prompt_style": "rd_fast__default",
+      "width": 384,
+      "height": 64,
+      "return_spritesheet": true,
+      "remove_background": true,
+      "model": "RD_FLUX"
+    },
+    "echo-altar-ruined-gardens": {
+      "prompt": "Side-view 16-bit pixel art prop for Echoes of Divinity: a broken Greek marble altar wrapped in dark roots, holding a suspended cyan Echo shard; one weathered bronze laurel ring, a few violet runes, no characters, no UI, no text. Isolated transparent background, crisp readable silhouette, dark teal, marble gray, oxidized bronze, cyan and restrained violet, no blur, no anti-aliasing.",
+      "prompt_style": "rd_fast__default",
+      "width": 192,
+      "height": 192,
+      "remove_background": true,
+      "model": "RD_FLUX"
     }
   }
 }
