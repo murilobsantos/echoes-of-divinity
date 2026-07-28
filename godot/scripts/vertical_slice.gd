@@ -64,19 +64,12 @@ func _play_opening() -> void:
 func _process(_delta: float) -> void:
 	stats.text = "ESSÊNCIA %d/%d   VIGOR %d/%d   ·   ECO: %s" % [player.health, player.max_health, player.energy, player.max_energy, player.active_echo]
 	camera.set_look_direction(player.facing)
-
-func _unhandled_input(event: InputEvent) -> void:
-	if not (event is InputEventKey and event.pressed and not event.echo):
-		return
 	if dialogue_open:
-		if event.keycode == KEY_1:
-			_choose_echo("Ordem")
-		elif event.keycode == KEY_2:
-			_choose_echo("Memória")
-		elif event.keycode == KEY_3:
-			_choose_echo("Liberdade")
+		var echo_choice := EodInput.selected_echo()
+		if not echo_choice.is_empty():
+			_choose_echo(echo_choice)
 		return
-	if event.keycode == KEY_E and near_altar:
+	if EodInput.interact_just_pressed() and near_altar:
 		_open_altar()
 
 func _on_altar_body_entered(body: Node2D) -> void:

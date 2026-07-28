@@ -10,6 +10,7 @@ config/features=PackedStringArray("4.7", "GL Compatibility")
 
 [autoload]
 GameState="*res://godot/scripts/game_state.gd"
+InputManager="*res://godot/scripts/input_manager.gd"
 
 [display]
 window/size/viewport_width=640

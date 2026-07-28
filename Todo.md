@@ -98,6 +98,9 @@ sistemas reutilizáveis e em uma primeira sala que pareça produto, não debug.
 
 - [x] Auditar runtime Godot, scripts, cenas, assets ativos, testes e documentação.
 - [ ] Declarar Godot como fonte única de verdade e isolar o protótipo web legado.
+- [x] Centralizar os comandos nativos em `InputManager`, seguindo o Volume X da
+  Bíblia: Player e UI não interpretam teclas diretamente; bindings ficam prontos
+  para remapeamento e gamepad.
 - [ ] Criar contratos nativos reutilizáveis para ator, combate, animação,
   hitbox/hurtbox, pivô visual e câmera.
 - [x] Substituir o tremor aleatório duplicado por `CameraDirector`, com

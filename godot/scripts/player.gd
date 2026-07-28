@@ -91,13 +91,11 @@ func _physics_process(delta: float) -> void:
 		coyote_remaining = maxf(0.0, coyote_remaining - delta)
 	invulnerability = maxf(0.0, invulnerability - delta)
 
-	var horizontal := Input.get_axis("ui_left", "ui_right")
-	if Input.is_key_pressed(KEY_A): horizontal = -1.0
-	if Input.is_key_pressed(KEY_D): horizontal = 1.0
+	var horizontal := EodInput.move_axis()
 	if horizontal != 0.0 and action != "attack": facing = horizontal
 
-	var wants_jump := Input.is_action_just_pressed("ui_accept") or (Input.is_key_pressed(KEY_W) and not jump_held)
-	jump_held = Input.is_action_pressed("ui_accept") or Input.is_key_pressed(KEY_W)
+	var wants_jump := EodInput.jump_just_pressed()
+	jump_held = EodInput.jump_pressed()
 	if wants_jump:
 		jump_buffer_remaining = JUMP_BUFFER_TIME
 	else:
@@ -110,10 +108,14 @@ func _physics_process(delta: float) -> void:
 		action_elapsed = 0.0
 
 	_apply_gravity(delta)
-	var dash_pressed := Input.is_key_pressed(KEY_SHIFT) and not dash_held
-	dash_held = Input.is_key_pressed(KEY_SHIFT)
+	var dash_pressed := EodInput.dash_just_pressed()
+	dash_held = Input.is_action_pressed("eod_dash")
 	if dash_pressed and dash_remaining <= 0.0 and action != "attack" and energy >= 4.0:
 		start_dash()
+	if EodInput.attack_just_pressed():
+		start_attack()
+	if EodInput.echo_just_pressed() and energy >= 5.0 and action != "attack":
+		use_echo_ability()
 
 	if dash_remaining > 0.0:
 		dash_remaining -= delta
@@ -181,15 +183,6 @@ func _update_attack_state(delta: float) -> void:
 	action_elapsed = 0.0
 	combo_index = 0
 	attack_queued = false
-
-func _unhandled_input(event: InputEvent) -> void:
-	if controls_locked or is_dead:
-		return
-	if event is InputEventKey and event.pressed and not event.echo:
-		if event.keycode == KEY_F:
-			start_attack()
-		if event.keycode == KEY_Q and energy >= 5.0 and action != "attack":
-			use_echo_ability()
 
 func start_attack() -> void:
 	if action == "attack":
