@@ -346,7 +346,11 @@ function updateEnemy(enemy, deltaMs) {
   }
   if (gap < 360) {
     enemy.action = 'walk';
-    enemy.x += Math.sign(distance) * (enemy.boss ? 52 : 76) * dt;
+    // O Arauto preserva distância de combate. Sem isso, seu collider amplo
+    // atravessa o jogador visualmente e dá a impressão de que ele desliza.
+    const desiredDistance = enemy.boss ? 126 : 0;
+    const direction = gap < desiredDistance ? -Math.sign(distance) : Math.sign(distance);
+    enemy.x += direction * (enemy.boss ? 52 : 76) * dt;
   } else {
     enemy.action = 'idle';
     const offset = enemy.x - enemy.spawnX;

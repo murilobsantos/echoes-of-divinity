@@ -67,6 +67,9 @@ function syncPlayer(player) {
   }
   // Arredondamento elimina subpixels que fazem pixels nítidos parecerem vibrar
   // durante queda, pouso e deslocamento da câmera.
+  const affinities = Object.entries(player.affinity);
+  const [echo, echoLevel] = affinities.reduce((best, current) => current[1] > best[1] ? current : best, ['none', 0]);
+  playerNode.className = `platform-player${echoLevel ? ` echo-form echo-${echo} echo-tier-${Math.min(echoLevel, 3)}` : ''}`;
   Object.assign(playerNode.style, { left: `${Math.floor(player.x - 8)}px`, top: `${Math.floor(player.y - 8)}px` });
   const sprite = playerNode.firstElementChild;
   const action = player.action;
@@ -129,7 +132,7 @@ function drawDynamic(state, level) {
     Object.assign(unit.style, { left: `${Math.floor(enemy.x)}px`, top: `${Math.floor(enemy.y - 8)}px` });
     unit.innerHTML = `<img class="platform-enemy" src="${frame}" alt="${enemy.boss ? 'O Último Arauto' : 'Sentinela de Pedra hostil'}"><div class="enemy-health" style="--value:${Math.max(0, Math.round((enemy.hp / enemy.maxHp) * 100))}%"><i></i></div>`;
     entities.appendChild(unit);
-    if (enemy.boss) overlay.insertAdjacentHTML('beforeend', `<section class="boss-health" aria-label="Vida de O Último Arauto"><strong>O ÚLTIMO ARAUTO</strong><i style="--value:${Math.max(0, Math.round((enemy.hp / enemy.maxHp) * 100))}%"></i></section>`);
+    if (enemy.boss) overlay.insertAdjacentHTML('beforeend', `<section class="boss-health" aria-label="Vida de O Último Arauto"><span>CHEFE DO SANTUÁRIO</span><strong>O ÚLTIMO ARAUTO</strong><i style="--value:${Math.max(0, Math.round((enemy.hp / enemy.maxHp) * 100))}%"></i></section>`);
   }
   runtimeVfx.splice(0, runtimeVfx.length, ...runtimeVfx.filter((item) => item.until > performance.now()));
   for (const item of [...state.effects, ...runtimeVfx]) {
