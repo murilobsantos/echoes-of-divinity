@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { advanceTypewriter, affinityReward, cooldownPercent, meterPercent, overlaps } from '../data/rules.js';
+import { advanceTypewriter, affinityReward, chargePercent, cooldownPercent, meterPercent, overlaps } from '../data/rules.js';
 
 test('AABB detecta toque sem considerar caixas separadas', () => {
   assert.equal(overlaps({ x: 0, y: 0, w: 10, h: 10 }, { x: 9, y: 9, w: 10, h: 10 }), true);
@@ -28,4 +28,10 @@ test('cada afinidade entrega uma habilidade imediata e exclusiva', () => {
   assert.equal(affinityReward('memory').ability, 'revelar_segredos');
   assert.equal(affinityReward('freedom').ability, 'eco_dash');
   assert.equal(affinityReward('inexistente'), null);
+});
+
+test('carga de ataque só fica completa após o limiar configurado', () => {
+  assert.equal(chargePercent(1_000, 1_180), 50);
+  assert.equal(chargePercent(1_000, 1_360), 100);
+  assert.equal(chargePercent(0, 1_360), 0);
 });

@@ -14,7 +14,7 @@ Vertical Slice (MVP 1.0)
 - [x] Cobertura inicial de regras puras e HUD de teste: colisão AABB, typewriter, medidores, cooldowns, afinidades e prompts contextuais.
 - [x] Corrigir arquitetura de interface: HUD, diálogo, prompts e escolhas vivem em overlay fixo e não acompanham a câmera horizontal.
 - [x] Primeira microprogressão fechada: tutorial de controles, escolha obrigatória de Eco, recompensa imediata por afinidade, portal inicial bloqueado e Sentinela como confronto de passagem.
-- [~] Formalizar ataque carregado, ataque aéreo e dash como estados distintos (combo de 3 golpes e ataque aéreo entregues; ataque carregado permanece pendente).
+- [x] Formalizar ataque carregado, ataque aéreo e dash como estados distintos (combo de 3 golpes, golpe descendente, Eco Dash e ataque carregado com preparação concluídos).
 - [~] Teste manual de combate ponta a ponta e ajuste de alcance, dano e tempos antes de ampliar conteúdo. O ciclo de derrota, reinício e barra de vida da Sentinela já está disponível para essa validação.
 - [ ] Promover, após inspeção, as molduras de barra de vida e diálogo que o provedor recusou nesta tentativa; os fallbacks já mantêm o jogo utilizável.
 

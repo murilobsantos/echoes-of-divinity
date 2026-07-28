@@ -1,7 +1,7 @@
 import { ROOMS } from './data/rooms.js';
 import { createInitialGameState } from './data/gameState.js';
 import { initRenderer, render } from './renderer.js';
-import { advanceTypewriter, affinityReward, clamp, overlaps } from './data/rules.js';
+import { advanceTypewriter, affinityReward, chargePercent, clamp, overlaps } from './data/rules.js';
 
 const STATE = createInitialGameState();
 const now = () => performance.now();
@@ -187,6 +187,17 @@ function startAttack(combo = 1, aerial = false) {
   effect('preSwing', p.x + p.w / 2, p.y + 34, 130, { facing: p.facing });
 }
 
+function startChargedAttack() {
+  const p = STATE.player;
+  const startedAt = now();
+  p.charging = false;
+  p.attackInputStarted = 0;
+  p.chargeEffectPlayed = false;
+  setAction('chargedAttack', 620);
+  p.attack = { phase: 'prepare', combo: 0, charged: true, queued: false, hitAt: startedAt + 355, endAt: startedAt + 620, didHit: false };
+  effect('preSwing', p.x + p.w / 2, p.y + 26, 340, { facing: p.facing });
+}
+
 function attack() {
   const p = STATE.player;
   if (p.attack && p.action === 'attack' && now() >= p.attack.hitAt) {
@@ -198,6 +209,35 @@ function attack() {
   if (!p.isGrounded) return startAttack(1, true);
   const combo = now() <= (p.comboWindowUntil || 0) ? Math.min((p.lastCombo || 0) + 1, 3) : 1;
   startAttack(combo);
+}
+
+function beginAttackInput() {
+  const p = STATE.player;
+  if (p.actionUntil > now() || p.attackInputStarted) return;
+  p.attackInputStarted = now();
+}
+
+function releaseAttackInput() {
+  const p = STATE.player;
+  if (!p.attackInputStarted) return;
+  const charged = p.charging && chargePercent(p.attackInputStarted, now()) >= 100;
+  p.attackInputStarted = 0;
+  p.charging = false;
+  p.chargeEffectPlayed = false;
+  if (charged) startChargedAttack();
+  else attack();
+}
+
+function updateAttackCharge() {
+  const p = STATE.player;
+  if (!p.attackInputStarted || p.attack || p.actionUntil > now()) return;
+  if (chargePercent(p.attackInputStarted, now()) < 100) return;
+  p.charging = true;
+  setAction('charge', 70);
+  if (!p.chargeEffectPlayed) {
+    p.chargeEffectPlayed = true;
+    effect('skill', p.x + p.w / 2, p.y + 26, 360);
+  }
 }
 
 function defeatEnemy(enemy) {
@@ -228,13 +268,14 @@ function updateAttack() {
   attackState.phase = t >= attackState.hitAt ? 'swing' : 'prepare';
   if (attackState.didHit || t < attackState.hitAt) return;
   attackState.didHit = true;
-  const comboDamage = [0, 6, 7, 10][attackState.combo];
-  p.attackDrift = p.facing === 'right' ? 120 + attackState.combo * 20 : -(120 + attackState.combo * 20);
+  const comboDamage = attackState.charged ? 18 : [0, 6, 7, 10][attackState.combo];
+  const drift = attackState.charged ? 250 : 120 + attackState.combo * 20;
+  p.attackDrift = p.facing === 'right' ? drift : -drift;
   p.attackDriftUntil = t + 95;
   effect('slash', p.x + (p.facing === 'right' ? p.w - 4 : -60), p.y + 28, 150, { facing: p.facing });
   const range = attackState.aerial
     ? { x: p.x - 10, y: p.y + p.h - 32, w: p.w + 20, h: 72 }
-    : { x: p.facing === 'right' ? p.x + p.w : p.x - (76 + attackState.combo * 8), y: p.y + 18, w: 76 + attackState.combo * 8, h: 58 };
+    : { x: p.facing === 'right' ? p.x + p.w : p.x - (76 + attackState.combo * 8 + (attackState.charged ? 38 : 0)), y: p.y + 12, w: 76 + attackState.combo * 8 + (attackState.charged ? 38 : 0), h: attackState.charged ? 72 : 58 };
   const enemy = activeEnemies().find((candidate) => now() >= candidate.invulnerableUntil && overlaps(range, candidate));
   if (enemy) {
     enemy.hp -= attackState.aerial ? 8 : comboDamage;
@@ -381,7 +422,11 @@ function handleKey(event, down) {
   if ((key === 'w' || key === 'arrowup' || key === ' ') && down && !STATE.input.jump) STATE.input.jumpPressed = true;
   if (key === 'w' || key === 'arrowup' || key === ' ') STATE.input.jump = down;
   if (down && key === 'e') interact();
-  if (down && key === 'f') attack();
+  if (key === 'f') {
+    event.preventDefault();
+    if (down && !event.repeat) beginAttackInput();
+    if (!down) releaseAttackInput();
+  }
   if (down && (key === 'shift' || key === 'c')) echoDash();
   if (down && (key === 'q' || key === 'r')) skill();
 }
@@ -391,6 +436,7 @@ function loop() {
   const t = now();
   if (STATE.phase === 'playing' && !STATE.choice && t >= STATE.hitStopUntil) {
     updatePhysics(t - last);
+    updateAttackCharge();
     updateAttack();
     activeEnemies().forEach((enemy) => updateEnemy(enemy, t - last));
   }

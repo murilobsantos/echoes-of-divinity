@@ -1,4 +1,4 @@
-import { cooldownPercent, meterPercent } from './data/rules.js';
+import { chargePercent, cooldownPercent, meterPercent } from './data/rules.js';
 
 const el = (id) => document.getElementById(id);
 let sceneSignature = '';
@@ -75,7 +75,7 @@ function syncPlayer(player) {
   // 1,5×). Compensamos visualmente sem alterar a hitbox física dos pés.
   // O ataque foi recortado em 64px nativos; escalamos apenas sua apresentação
   // para preservar a imponência visual de 96px do personagem no mundo.
-  const attackScale = ['attack', 'airAttack'].includes(action) ? ' scale(1.5)' : '';
+  const attackScale = ['attack', 'airAttack', 'chargedAttack'].includes(action) ? ' scale(1.5)' : '';
   sprite.style.transform = `translateY(18px) scaleX(${player.facing === 'left' ? -1 : 1})${attackScale}`;
 }
 
@@ -90,6 +90,7 @@ function drawDynamic(state, level) {
   const time = performance.now();
   const skillCooldown = cooldownPercent(time, state.player.cooldown.skill, 900);
   const dashCooldown = cooldownPercent(time, state.player.cooldown.dash, 600);
+  const charge = chargePercent(state.player.attackInputStarted, time);
   const affinity = state.player.affinity;
   const tutorial = state.world.tutorial;
   const tutorialStep = !tutorial.moved ? 'A/D · mover' : !tutorial.jumped ? 'W ou Espaço · pular' : !tutorial.attacked ? 'F · atacar' : !tutorial.choseEcho ? 'E · tocar o Altar' : 'Siga o brilho do portal';
@@ -97,7 +98,7 @@ function drawDynamic(state, level) {
   const skillClass = `${skillUnlocked ? '' : ' locked'} cooldown-${skillCooldown > 0}`;
   const dashClass = `${state.player.abilities.has('eco_dash') ? '' : ' locked'} cooldown-${dashCooldown > 0}`;
   const prompt = state.prompt ? `<div class="context-prompt"><kbd>${state.prompt.key}</kbd><span>${state.prompt.text}</span></div>` : '';
-  overlay.innerHTML = `<div class="world-hud hud-retro"><div class="hud-title"><span>LOCAL ATUAL</span><strong>${level.name}</strong></div><div class="ornate-meter health" style="--value:${hp}%"><span>ESSÊNCIA</span><b>${state.player.hp}/${state.player.maxHp}</b><i></i></div><div class="ornate-meter energy" style="--value:${vigor}%"><span>VIGOR</span><b>${Math.floor(state.player.energy)}/${state.player.maxEnergy}</b><i></i></div><div class="hud-abilities" aria-label="Habilidades"><em title="F: Corte ritual">F</em><em class="${skillClass}" style="--cooldown:${skillCooldown}%" title="Q: Ruptura / Revelação">Q</em><em class="${dashClass}" style="--cooldown:${dashCooldown}%" title="Shift/C: Eco Dash">⇧</em></div><div class="hud-affinities" aria-label="Afinidades"><span>◈ ${affinity.order}</span><span>◉ ${affinity.memory}</span><span>✦ ${affinity.freedom}</span></div><small class="tutorial-step">${level.id === 'despertar' ? tutorialStep : 'F: combo · Q: poder do Eco · Shift/C: dash'}</small></div>${prompt}`;
+  overlay.innerHTML = `<div class="world-hud hud-retro"><div class="hud-title"><span>LOCAL ATUAL</span><strong>${level.name}</strong></div><div class="ornate-meter health" style="--value:${hp}%"><span>ESSÊNCIA</span><b>${state.player.hp}/${state.player.maxHp}</b><i></i></div><div class="ornate-meter energy" style="--value:${vigor}%"><span>VIGOR</span><b>${Math.floor(state.player.energy)}/${state.player.maxEnergy}</b><i></i></div><div class="hud-abilities" aria-label="Habilidades"><em class="charge-${charge > 0}" style="--charge:${charge}%" title="F: toque para corte; segure para golpe pesado">F</em><em class="${skillClass}" style="--cooldown:${skillCooldown}%" title="Q: Ruptura / Revelação">Q</em><em class="${dashClass}" style="--cooldown:${dashCooldown}%" title="Shift/C: Eco Dash">⇧</em></div><div class="hud-affinities" aria-label="Afinidades"><span>◈ ${affinity.order}</span><span>◉ ${affinity.memory}</span><span>✦ ${affinity.freedom}</span></div><small class="tutorial-step">${level.id === 'despertar' ? tutorialStep : 'F: toque para corte; segure para golpe pesado · Q: poder do Eco · Shift/C: dash'}</small></div>${prompt}`;
   for (const eco of level.ecos) if (!state.world.absorbed.has(eco.id)) {
     const node = document.createElement('div'); node.className = `platform-eco eco-${eco.type}`;
     Object.assign(node.style, { left: `${eco.x}px`, top: `${eco.y}px` }); entities.appendChild(node);

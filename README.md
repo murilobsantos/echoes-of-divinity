@@ -17,7 +17,7 @@ Abra `http://127.0.0.1:5173`.
 - `A/D` ou setas laterais: mover
 - `W`, seta para cima ou espaço: pular (segurar prolonga o arco)
 - `E`: abrir o altar de um eco ou usar portal
-- `F`: ataque básico
+- `F`: toque para o ataque básico; segure para preparar e soltar um golpe pesado
 - `Q/R`: habilidade desbloqueada
 - `Shift/C`: Eco Dash quando desbloqueado
 - `1/2/3`: escolher Ordem, Memória ou Liberdade no altar
@@ -107,9 +107,10 @@ serializa ou adiciona a chave aos artefatos gerados.
 Na Câmara do Despertar, o HUD guia movimento, pulo, ataque e a interação com o
 Altar. A escolha não é cosmética: Ordem libera Ruptura em `Q`, Memória revela
 selos ocultos e Liberdade libera Eco Dash em `Shift/C`. O primeiro portal só
-abre após a escolha; o seguinte só abre após a queda da Sentinela. `F` permite
-um combo de até três cortes quando pressionado novamente na janela correta e,
-no ar, vira um golpe descendente.
+abre após a escolha; o seguinte só abre após a queda da Sentinela. Um toque em
+`F` permite um combo de até três cortes quando pressionado novamente na janela
+correta; segurar e soltar `F` prepara um golpe pesado; no ar, `F` vira um golpe
+descendente.
 
 ## Teste automatizado
 

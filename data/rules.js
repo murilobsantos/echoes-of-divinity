@@ -29,3 +29,8 @@ export function affinityReward(affinity) {
     freedom: { ability: 'eco_dash', line: 'Liberdade rompe o intervalo entre dois passos. Eco Dash foi despertado.' },
   }[affinity] || null;
 }
+
+export function chargePercent(startedAt, now, threshold = 360) {
+  if (!startedAt) return 0;
+  return clamp(Math.round(((now - startedAt) / threshold) * 100), 0, 100);
+}
