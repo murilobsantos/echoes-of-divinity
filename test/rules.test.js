@@ -62,6 +62,15 @@ test('minotauro usa frames distintos para repouso, caminhada e golpe', () => {
   assert.match(attack, /minotaur\/atk_1\/atk_1_\d+\.png$/);
 });
 
+test('sentinela fragmentada usa sprite próprio para passo e soco', () => {
+  const idle = enemyFrameFor({ type: 'sentinel', action: 'idle', actionStartedAt: 0 }, 100);
+  const walk = enemyFrameFor({ type: 'sentinel', action: 'walk', actionStartedAt: 0 }, 420);
+  const attack = enemyFrameFor({ type: 'sentinel', action: 'telegraph', attack: { startedAt: 0 } }, 420);
+  assert.match(idle, /sentinel\/idle\/00\.png$/);
+  assert.match(walk, /sentinel\/walk\/0\d\.png$/);
+  assert.match(attack, /sentinel\/attack\/0\d\.png$/);
+});
+
 test('hoplita corrompido sincroniza patrulha, lança e reação de dano', () => {
   const idle = enemyFrameFor({ type: 'hoplite', action: 'idle', actionStartedAt: 0 }, 100);
   const walk = enemyFrameFor({ type: 'hoplite', action: 'walk', actionStartedAt: 0 }, 390);

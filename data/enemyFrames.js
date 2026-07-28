@@ -25,10 +25,31 @@ const HOPLITE = Object.freeze({
   death: { frames: hopliteFrames('death', 9), duration: 760 },
 });
 
+const sentinelFrames = (action, count) => Array.from(
+  { length: count },
+  (_, index) => `./assets/sprites/sentinel/${action}/${String(index).padStart(2, '0')}.png`,
+);
+
+const SENTINEL = Object.freeze({
+  idle: { frames: sentinelFrames('idle', 1), duration: 1200 },
+  walk: { frames: sentinelFrames('walk', 9), duration: 860 },
+  attack: { frames: sentinelFrames('attack', 9), duration: 690 },
+});
+
 // A preparação ocupa mais da metade do ataque: os quadros 1–9 seguram o peso
 // do machado, e a investida só começa no quadro 10. Isso casa a leitura visual
 // com a janela de dano da IA.
 export function enemyFrameFor(enemy, time) {
+  if (enemy.type === 'sentinel') {
+    const animationName = enemy.attack ? 'attack' : enemy.action === 'walk' ? 'walk' : 'idle';
+    const animation = SENTINEL[animationName];
+    const startedAt = enemy.attack?.startedAt ?? enemy.actionStartedAt ?? time;
+    const elapsed = Math.max(0, time - startedAt);
+    const progress = animationName === 'attack'
+      ? Math.min(0.999, elapsed / animation.duration)
+      : (elapsed % animation.duration) / animation.duration;
+    return animation.frames[Math.min(animation.frames.length - 1, Math.floor(progress * animation.frames.length))];
+  }
   if (enemy.type === 'hoplite') {
     const animationName = enemy.dying ? 'death' : enemy.attack ? 'attack' : enemy.action === 'walk' ? 'walk' : enemy.action === 'hurt' ? 'hurt' : 'idle';
     const animation = HOPLITE[animationName];

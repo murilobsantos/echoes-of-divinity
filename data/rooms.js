@@ -40,7 +40,7 @@ export const ROOMS = {
     id: 'guerra', name: 'Passagem da Guerra', next: 'memoria', previous: 'despertar',
     eco: { id: 'eco-guerra', x: 1260, type: 'guerra' },
     nextRequires: ['sentinela_vencida'],
-    enemies: [{ id: 'inimigo-mordaz', type: 'sentinel', x: 1530, y: 472, w: 62, h: 88, hp: 22, dmg: 4 }],
+    enemies: [{ id: 'inimigo-mordaz', type: 'sentinel', x: 1530, y: 448, w: 86, h: 128, hp: 22, dmg: 4 }],
     platforms: [{ x: 600, y: 430, w: 190, h: 36, kind: 'platform' }, { x: 1040, y: 356, w: 240, h: 36, kind: 'platform' }]
   }),
   memoria: level({
