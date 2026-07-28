@@ -58,6 +58,23 @@ Titã de Cinzas; cinco NPCs; as cinco relíquias prioritárias; quatro inimigos;
 sete cenários/props; moldura de HUD, dois VFX e três espíritos de Eco. A morte
 do Hoplita foi rejeitada visualmente, portanto não foi promovida.
 
+## O Último Arauto — bíblia de duas fases
+
+Os conceitos de fase um e dois foram produzidos como **referência de direção**
+em `artifacts/retro-diffusion/`; eles não entram diretamente no jogo. A geração
+automática preserva a paleta e a tragédia do personagem, mas não garante a
+âncora dos pés, o enquadramento ou os 12 frames que o combate já usa.
+
+| Fase | Leitura | Arte de produção exigida |
+| --- | --- | --- |
+| I — Guardião | General ritualístico controlado; bronze, mármore, ouro gasto, pano carmesim e um chifre partido. | Releitura Img2Img de `idle_1..12`, `walk_1..12` e `atk_1_1..12`, mantendo 288×160, pivô e silhueta da base licenciada. |
+| II — Prisão rompida | As correntes caem; as fissuras deixam ouro e violeta escapar. Continua reconhecivelmente o mesmo minotauro, não outro personagem. | Mesmo conjunto e mesmas âncoras da fase I; pedra solta, energia violeta e núcleo do machado devem ser mudanças locais, nunca um PNG inteiro sobreposto. |
+
+Para cada frame, usar a arte correspondente do Mino v1.1 como `input_image`,
+paleta `bronze/mármore/carmesim/ouro/violeta`, `denoising_strength` próximo de
+`0.65`, fundo removido e revisão manual de alpha. Só promover após um contact
+sheet comprovar que a animação não gira, troca de lado ou flutua.
+
 ## Não promover diretamente
 
 - cruzes, capelas ou lápides com simbologia cristã: úteis como composição,

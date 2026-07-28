@@ -3,6 +3,7 @@ class_name LastHerald
 
 signal health_changed(current: int, maximum: int)
 signal defeated(boss: CharacterBody2D)
+signal phase_changed(phase: int)
 
 const GRAVITY := 1800.0
 const WALK_SPEED := 72.0
@@ -44,6 +45,8 @@ var state := "dormant"
 var state_elapsed := 0.0
 var attack_struck := false
 var facing := -1.0
+var phase_two := false
+var phase_transition := false
 
 func _ready() -> void:
 	player = get_tree().get_first_node_in_group("player") as Node2D
@@ -63,10 +66,20 @@ func disable_from_save() -> void:
 	visible = false
 	$CollisionShape2D.set_deferred("disabled", true)
 
+func complete_phase_transition() -> void:
+	phase_transition = false
+	state = "idle"
+	state_elapsed = 0.0
+
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity.y += GRAVITY * delta
 	if not active or is_defeated:
+		move_and_slide()
+		_update_sprite()
+		return
+	if phase_transition:
+		velocity.x = move_toward(velocity.x, 0.0, WALK_SPEED * 10.0 * delta)
 		move_and_slide()
 		_update_sprite()
 		return
@@ -90,7 +103,7 @@ func _physics_process(delta: float) -> void:
 			attack_struck = false
 		elif absf(distance_x) < 470.0:
 			state = "walk"
-			var phase_multiplier := 1.25 if health <= max_health / 2 else 1.0
+			var phase_multiplier := 1.25 if phase_two else 1.0
 			velocity.x = move_toward(velocity.x, facing * WALK_SPEED * phase_multiplier, WALK_SPEED * 5.0 * delta)
 		else:
 			state = "idle"
@@ -108,6 +121,18 @@ func take_hit(source_direction: float, damage: int) -> void:
 	sprite.modulate = Color(1.0, 0.42, 0.48)
 	var tween := create_tween()
 	tween.tween_property(sprite, "modulate", Color.WHITE, 0.14)
+	if health > 0 and health <= max_health / 2 and not phase_two:
+		phase_two = true
+		phase_transition = true
+		state = "idle"
+		state_elapsed = 0.0
+		velocity = Vector2.ZERO
+		# A prisão racha antes de o Arauto voltar a agir: é uma pausa de leitura,
+		# não um simples multiplicador invisível de velocidade.
+		var rupture_tween := create_tween()
+		rupture_tween.tween_property(sprite, "modulate", Color(1.0, 0.72, 1.0), 0.08)
+		rupture_tween.tween_property(sprite, "modulate", Color(0.92, 0.78, 1.0), 0.26)
+		phase_changed.emit(2)
 	if health == 0:
 		is_defeated = true
 		state = "defeated"

@@ -18,6 +18,8 @@ extends Node2D
 @onready var boss_health: ProgressBar = $CanvasLayer/BossHUD/Health
 @onready var intro: Control = $CanvasLayer/Intro
 @onready var boss_reveal: Control = $CanvasLayer/BossReveal
+@onready var boss_reveal_title: Label = $CanvasLayer/BossReveal/Title
+@onready var boss_reveal_subtitle: Label = $CanvasLayer/BossReveal/Subtitle
 @onready var gardens_exit: Area2D = $World/GardensExit
 @onready var game_state: Node = get_node("/root/GameState")
 
@@ -38,6 +40,7 @@ func _ready() -> void:
 	boss_trigger.body_entered.connect(_on_boss_trigger_body_entered)
 	gardens_exit.body_entered.connect(_on_gardens_exit_entered)
 	boss.health_changed.connect(_on_boss_health_changed)
+	boss.phase_changed.connect(_on_boss_phase_changed)
 	boss.defeated.connect(_on_boss_defeated)
 	var saved_profile: Dictionary = game_state.get("profile")
 	player.set_echo(str(saved_profile.get("echo", "Nenhum")))
@@ -147,6 +150,8 @@ func _on_boss_trigger_body_entered(body: Node2D) -> void:
 
 func _start_boss_encounter() -> void:
 	player.controls_locked = true
+	boss_reveal_title.text = "O ÚLTIMO ARAUTO"
+	boss_reveal_subtitle.text = "CHEFE DO SANTUÁRIO"
 	boss_reveal.visible = true
 	boss_reveal.modulate.a = 1.0
 	var fade_ambient := create_tween()
@@ -168,6 +173,25 @@ func _start_boss_encounter() -> void:
 func _on_boss_health_changed(current: int, maximum: int) -> void:
 	boss_health.max_value = maximum
 	boss_health.value = current
+
+func _on_boss_phase_changed(_phase: int) -> void:
+	# A segunda fase é anunciada e trava os dois combatentes por um instante.
+	# Isso torna a quebra da "armadura-prisão" legível e dá espaço para os
+	# futuros sprites de fase dois, sem duplicar ou trocar o personagem atual.
+	player.controls_locked = true
+	boss_reveal_title.text = "A PRISÃO SE ROMPE"
+	boss_reveal_subtitle.text = "O ECO DEVORA O ARAUTO"
+	boss_reveal.visible = true
+	boss_reveal.modulate.a = 1.0
+	_shake_camera(7.0)
+	await get_tree().create_timer(0.7).timeout
+	boss.complete_phase_transition()
+	var reveal_tween := create_tween()
+	reveal_tween.tween_property(boss_reveal, "modulate:a", 0.0, 0.5)
+	await reveal_tween.finished
+	boss_reveal.visible = false
+	player.controls_locked = false
+	hint.text = "O Arauto se desfaz. Seus golpes aceleram."
 
 func _on_boss_defeated(_boss: LastHerald) -> void:
 	game_state.call("mark_boss_defeated", "last_herald")

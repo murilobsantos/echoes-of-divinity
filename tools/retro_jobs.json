@@ -254,6 +254,26 @@
       "height": 128,
       "remove_background": true,
       "model": "RD_FLUX"
+    },
+    "last-herald-phase-one-concept": {
+      "prompt": "Side-view 16-bit pixel-art boss idle frame for Echoes of Divinity. Preserve the supplied Minotaur silhouette, proportions, right-facing pose and readable feet baseline. Transform only the design into The Last Herald, an ancient sacred Greek executioner carried by a Divine Echo for centuries. Massive petrified flesh and weathered marble, dark bronze ceremonial armor fused into the body, restrained crimson ritual cloth, broken laurel wreath, one broken horn and one cracked white marble horn, tiny burning gold eyes, broken mask fragments and ritual beard. Replace the generic axe with one huge sacred execution weapon fused to the right arm: half stone, half celestial bronze metal, divine runes, cracked golden core and a few orbiting gold fragments. Deep body cracks leak muted gold light, sparse violet Echo motes and small stone debris. Ancient, noble, tragic, monumental; strict crisp 16-bit pixel art, transparent background, fixed side view, dark bronze, ash gray, marble white, weathered gold, restrained purple. Preserve one character only and one weapon only. No UI, no text, no watermark, no blur, no anti-aliasing",
+      "prompt_style": "rd_fast__default",
+      "width": 288,
+      "height": 160,
+      "input_image": "assets/sprites/minotaur/idle/idle_1.png",
+      "denoising_strength": 0.65,
+      "remove_background": true,
+      "model": "RD_FLUX"
+    },
+    "last-herald-phase-two-concept": {
+      "prompt": "Side-view 16-bit pixel-art boss phase-two attack frame for Echoes of Divinity. Preserve the supplied Minotaur silhouette, proportions, right-facing combat pose and readable feet baseline. Transform only the design into The Last Herald after his prison armour breaks at half health. The same sacred Greek executioner is partially collapsing: chest split open by divine cracks, ruptured chains, broken bronze and marble plates falling away, golden light and violet Echo energy holding petrified flesh together. One horn broken, the other marble and cracked, tiny burning gold eyes, mask shards and ritual beard. Keep one massive execution weapon fused to the right arm, now absorbing the Echo through a cracked gold-violet core and a few orbiting stone fragments. He must remain a clear side-view Minotaur boss, not a second character or abstract monster. Strict crisp 16-bit pixel art, transparent background, dark bronze, ash gray, marble white, weathered gold, restrained crimson, gold and violet. No UI, no text, no watermark, no blur, no anti-aliasing",
+      "prompt_style": "rd_fast__default",
+      "width": 288,
+      "height": 160,
+      "input_image": "assets/sprites/minotaur/atk_1/atk_1_5.png",
+      "denoising_strength": 0.65,
+      "remove_background": true,
+      "model": "RD_FLUX"
     }
   }
 }
