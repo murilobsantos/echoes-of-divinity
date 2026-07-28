@@ -5,9 +5,11 @@ extends Node2D
 @onready var shrine: Area2D = $World/GardenShrine
 @onready var hint: Label = $CanvasLayer/HUD/Hint
 @onready var sentinel: CharacterBody2D = $World/MarbleSentinel
+@onready var camera: Camera2D = $World/Player/Camera2D
 @onready var game_state: Node = get_node("/root/GameState")
 
 var is_respawning := false
+var shake_strength := 0.0
 
 func _ready() -> void:
 	var saved_profile: Dictionary = game_state.get("profile")
@@ -18,8 +20,18 @@ func _ready() -> void:
 	shrine.body_entered.connect(_on_shrine_entered)
 	player.attack_active.connect(_resolve_player_attack)
 	player.echo_ability_active.connect(_resolve_echo_ability)
+	player.damage_received.connect(_on_player_damage_received)
 	sentinel.defeated.connect(_on_sentinel_defeated)
+	sentinel.attack_telegraphed.connect(_on_sentinel_telegraph)
+	sentinel.attack_landed.connect(_on_sentinel_impact)
 	player.died.connect(_on_player_died)
+
+func _process(delta: float) -> void:
+	if shake_strength > 0.0:
+		camera.offset = Vector2(randf_range(-shake_strength, shake_strength), randf_range(-shake_strength, shake_strength))
+		shake_strength = move_toward(shake_strength, 0.0, 36.0 * delta)
+	else:
+		camera.offset = Vector2.ZERO
 
 func _on_return_gate_entered(body: Node2D) -> void:
 	if body != player:
@@ -51,6 +63,19 @@ func _resolve_damage(origin: Vector2, facing: float, damage: int, reach: float, 
 
 func _on_sentinel_defeated(_sentinel: CharacterBody2D) -> void:
 	hint.text = "A Sentinela de Mármore silencia. As raízes se abrem adiante."
+	_shake_camera(5.0)
+
+func _on_sentinel_telegraph() -> void:
+	hint.text = "A Sentinela ergue o punho. Afaste-se."
+
+func _on_sentinel_impact() -> void:
+	_shake_camera(4.0)
+
+func _on_player_damage_received(_damage: int) -> void:
+	_shake_camera(4.0)
+
+func _shake_camera(strength: float) -> void:
+	shake_strength = maxf(shake_strength, strength)
 
 func _on_player_died() -> void:
 	if is_respawning:

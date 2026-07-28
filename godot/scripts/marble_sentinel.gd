@@ -2,6 +2,8 @@ extends CharacterBody2D
 class_name MarbleSentinel
 
 signal defeated(sentinel: CharacterBody2D)
+signal attack_telegraphed
+signal attack_landed
 
 const GRAVITY := 1800.0
 const WALK_SPEED := 54.0
@@ -17,6 +19,7 @@ var is_defeated := false
 var state := "idle"
 var state_elapsed := 0.0
 var attack_struck := false
+var attack_announced := false
 var facing := -1.0
 
 func _ready() -> void:
@@ -39,9 +42,13 @@ func _physics_process(delta: float) -> void:
 	if state == "attack":
 		state_elapsed += delta
 		velocity.x = move_toward(velocity.x, 0.0, WALK_SPEED * 9.0 * delta)
+		if state_elapsed >= 0.32 and not attack_announced:
+			attack_announced = true
+			attack_telegraphed.emit()
 		# O soco existe no fim da preparação, não no primeiro quadro.
 		if state_elapsed >= 0.66 and not attack_struck:
 			attack_struck = true
+			attack_landed.emit()
 			if absf(distance_x) < ATTACK_RANGE and absf(player.global_position.y - global_position.y) < 90.0:
 				player.take_damage(4, facing)
 		if state_elapsed >= ATTACK_TIME:
@@ -52,6 +59,7 @@ func _physics_process(delta: float) -> void:
 			state = "attack"
 			state_elapsed = 0.0
 			attack_struck = false
+			attack_announced = false
 		elif absf(distance_x) < 380.0:
 			state = "walk"
 			velocity.x = move_toward(velocity.x, facing * WALK_SPEED, WALK_SPEED * 4.0 * delta)
