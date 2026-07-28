@@ -80,6 +80,7 @@ combate, navegação ou reação do mundo — não apenas números.
 - [x] Adicionar estado nativo persistente: Eco escolhido, checkpoint do altar, morte/renascimento e chefe derrotado são salvos em `user://`.
 - [x] Fazer os Ecos alterarem gameplay no runtime nativo: Ordem usa Ruptura frontal, Memória usa Revelação em área e Liberdade converte `Q` em Eco Dash.
 - [x] Criar a primeira transição de áreas Godot: a Câmara do Despertar abre os Jardins Mortos após o Arauto; cada lado salva checkpoint e o Vaso é uma cena reutilizável.
+- [x] Promover a Sentinela de Mármore licenciada nos Jardins Mortos: folha recortada por região, perseguição pesada, telegraph longo, impacto tardio, dano, recuo e dissipação.
 - [ ] Transportar salas, inimigos, altar de escolhas, áudio e persistência do vertical slice para cenas/sistemas Godot.
 - [ ] Configurar export Windows/Steamworks somente após a paridade de gameplay e uma build desktop reproduzível.
 
