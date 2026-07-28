@@ -101,3 +101,12 @@ serializa ou adiciona a chave aos artefatos gerados.
 3. Na Passagem da Guerra, observe a barra da Sentinela, espere o telegraph e teste ataque, habilidade e dash.
 4. Deixe a Essência chegar a zero para confirmar a tela de derrota; use `Enter` para reiniciar do Despertar.
 5. Chegue ao Santuário e valide o mesmo ciclo contra o Guardião.
+
+## Teste automatizado
+
+```powershell
+node --test test/rules.test.js
+```
+
+Esse conjunto cobre colisão AABB, limite dos medidores, cooldowns e a cadência
+do efeito de digitação sem exigir o navegador.

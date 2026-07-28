@@ -1,3 +1,5 @@
+import { cooldownPercent, meterPercent } from './data/rules.js';
+
 const el = (id) => document.getElementById(id);
 let sceneSignature = '';
 let playerNode;
@@ -81,9 +83,15 @@ function drawDynamic(state, level) {
   const entities = el('entities');
   const effects = el('effects');
   entities.innerHTML = '';
-  const hp = Math.round((state.player.hp / state.player.maxHp) * 100);
-  const vigor = Math.round((state.player.energy / state.player.maxEnergy) * 100);
-  effects.innerHTML = `<div class="world-hud hud-retro"><div class="hud-title"><span>LOCAL ATUAL</span><strong>${level.name}</strong></div><div class="ornate-meter health" style="--value:${hp}%"><span>ESSÊNCIA</span><b>${state.player.hp}/${state.player.maxHp}</b><i></i></div><div class="ornate-meter energy" style="--value:${vigor}%"><span>VIGOR</span><b>${Math.floor(state.player.energy)}/${state.player.maxEnergy}</b><i></i></div><div class="hud-abilities" aria-label="Habilidades"><em>F</em><em>Q</em><em>⇧</em></div><small>A/D mover · W/↑/Espaço pular · F atacar · Q/R skill · E interagir</small></div>`;
+  const hp = meterPercent(state.player.hp, state.player.maxHp);
+  const vigor = meterPercent(state.player.energy, state.player.maxEnergy);
+  const time = performance.now();
+  const skillCooldown = cooldownPercent(time, state.player.cooldown.skill, 900);
+  const dashCooldown = cooldownPercent(time, state.player.cooldown.dash, 600);
+  const affinity = state.player.affinity;
+  const dashClass = `${state.player.abilities.has('eco_dash') ? '' : ' locked'} cooldown-${dashCooldown > 0}`;
+  const prompt = state.prompt ? `<div class="context-prompt"><kbd>${state.prompt.key}</kbd><span>${state.prompt.text}</span></div>` : '';
+  effects.innerHTML = `<div class="world-hud hud-retro"><div class="hud-title"><span>LOCAL ATUAL</span><strong>${level.name}</strong></div><div class="ornate-meter health" style="--value:${hp}%"><span>ESSÊNCIA</span><b>${state.player.hp}/${state.player.maxHp}</b><i></i></div><div class="ornate-meter energy" style="--value:${vigor}%"><span>VIGOR</span><b>${Math.floor(state.player.energy)}/${state.player.maxEnergy}</b><i></i></div><div class="hud-abilities" aria-label="Habilidades"><em title="F: Corte ritual">F</em><em class="cooldown-${skillCooldown > 0}" style="--cooldown:${skillCooldown}%" title="Q: Ruptura">Q</em><em class="${dashClass}" style="--cooldown:${dashCooldown}%" title="Shift/C: Eco Dash">⇧</em></div><div class="hud-affinities" aria-label="Afinidades"><span>◈ ${affinity.order}</span><span>◉ ${affinity.memory}</span><span>✦ ${affinity.freedom}</span></div><small>A/D mover · W/↑/Espaço pular · F atacar · Q/R skill · E interagir</small></div>${prompt}`;
   for (const eco of level.ecos) if (!state.world.absorbed.has(eco.id)) {
     const node = document.createElement('div'); node.className = `platform-eco eco-${eco.type}`;
     Object.assign(node.style, { left: `${eco.x}px`, top: `${eco.y}px` }); entities.appendChild(node);

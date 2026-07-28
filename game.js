@@ -1,11 +1,10 @@
 import { ROOMS } from './data/rooms.js';
 import { createInitialGameState } from './data/gameState.js';
 import { initRenderer, render } from './renderer.js';
+import { advanceTypewriter, clamp, overlaps } from './data/rules.js';
 
 const STATE = createInitialGameState();
 const now = () => performance.now();
-const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
-const overlaps = (a, b) => a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
 
 if (typeof document !== 'undefined') initRenderer();
 
@@ -101,6 +100,14 @@ function nearbyPortal() {
   const p = playerBox();
   return [room().portal, room().returnPortal].filter(Boolean).find((portal) => overlaps(p, { x: portal.x - 28, y: portal.y, w: portal.w + 56, h: portal.h }));
 }
+function updateContextPrompt() {
+  if (STATE.dialogue || STATE.choice || STATE.phase !== 'playing') return STATE.prompt = null;
+  const eco = nearbyEco();
+  if (eco) return STATE.prompt = { key: 'E', text: 'Tocar o Altar de Eco' };
+  const portal = nearbyPortal();
+  if (portal) return STATE.prompt = { key: 'E', text: 'Cruzar o portal' };
+  STATE.prompt = null;
+}
 function enterRoom(id) {
   const level = ROOMS[id];
   STATE.roomId = id;
@@ -123,12 +130,11 @@ function startDialogue(speaker, text) {
 function updateDialogue() {
   const dialogue = STATE.dialogue;
   if (!dialogue || dialogue.complete) return;
-  const characters = Math.max(1, Math.floor((now() - dialogue.lastTick) / 20));
-  if (characters < 1) return;
-  dialogue.index = Math.min(dialogue.text.length, dialogue.index + characters);
-  dialogue.visibleText = dialogue.text.slice(0, dialogue.index);
+  const elapsed = now() - dialogue.lastTick;
+  const updated = advanceTypewriter(dialogue, elapsed);
+  if (updated === dialogue) return;
+  Object.assign(dialogue, updated);
   dialogue.lastTick = now();
-  dialogue.complete = dialogue.index >= dialogue.text.length;
 }
 function advanceDialogue() {
   const dialogue = STATE.dialogue;
@@ -282,16 +288,18 @@ function resetRun() {
 
 function skill() {
   const p = STATE.player;
-  if (p.energy < 5 || p.actionUntil > now()) return;
+  if (p.energy < 5 || p.actionUntil > now() || p.cooldown.skill > now()) return;
   p.energy -= 5;
+  p.cooldown.skill = now() + 900;
   setAction('skill', 430);
   effect('skill', p.x + p.w / 2, p.y + 30, 520);
 }
 
 function echoDash() {
   const p = STATE.player;
-  if (!p.abilities.has('eco_dash') || p.energy < 4 || p.dashUntil > now()) return;
+  if (!p.abilities.has('eco_dash') || p.energy < 4 || p.dashUntil > now() || p.cooldown.dash > now()) return;
   p.energy -= 4;
+  p.cooldown.dash = now() + 600;
   p.dashDirection = p.facing === 'right' ? 1 : -1;
   p.dashUntil = now() + 180;
   setAction('skill', 180);
@@ -335,6 +343,7 @@ function loop() {
     activeEnemies().forEach((enemy) => updateEnemy(enemy, t - last));
   }
   updateDialogue();
+  updateContextPrompt();
   last = t;
   STATE.effects = STATE.effects.filter((item) => item.until > t);
   render(STATE, ROOMS);

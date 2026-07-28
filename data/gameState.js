@@ -12,6 +12,7 @@ export function createInitialGameState() {
     world: { absorbed: new Set(), defeatedEnemies: new Set(), enemies: new Map(), seenDialogues: new Set() },
     choice: null,
     dialogue: null,
+    prompt: null,
     effects: [], cameraX: 0, hitStopUntil: 0, cameraShakeUntil: 0,
   };
 }

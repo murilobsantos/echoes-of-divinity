@@ -12,6 +12,7 @@ Vertical Slice (MVP 1.0)
 - [x] Implementar a Sentinela de Pedra como inimigo-base: patrulha, perseguição, aviso, investida, hitbox e reação a dano.
 - [x] Preparar a primeira escolha de Eco em altar: Dominar (Ordem), Purificar (Memória) ou Despedaçar (Liberdade).
 - [x] Base de produção visual: gateway local Retro Diffusion, catálogo seguro de jobs, spawn múltiplo de inimigos, HUD ornamental, diálogo com efeito de digitação e VFX extensível.
+- [x] Cobertura inicial de regras puras e HUD de teste: colisão AABB, typewriter, medidores, cooldowns, afinidades e prompts contextuais.
 - [~] Teste manual de combate ponta a ponta e ajuste de alcance, dano e tempos antes de ampliar conteúdo. O ciclo de derrota, reinício e barra de vida da Sentinela já está disponível para essa validação.
 - [ ] Promover, após inspeção, as molduras de barra de vida e diálogo que o provedor recusou nesta tentativa; os fallbacks já mantêm o jogo utilizável.
 
