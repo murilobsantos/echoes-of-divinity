@@ -57,8 +57,8 @@ func _on_shrine_entered(body: Node2D) -> void:
 	hud.set_prompt("A raiz recorda seu nome. Checkpoint salvo.")
 
 func _prepare_memory_shard() -> void:
-	# A recompensa da rota alta é narrativa e persistente: não infla números,
-	# mas torna a exploração parte da memória do Vaso.
+	# A recompensa escondida entre raízes é narrativa e persistente: não infla
+	# números, mas torna a exploração parte da memória do Vaso.
 	if game_state.call("has_collectible", MEMORY_SHARD_ID):
 		memory_shard.queue_free()
 		return

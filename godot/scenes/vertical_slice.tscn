@@ -1,8 +1,8 @@
-[gd_scene load_steps=12 format=3]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="Script" path="res://godot/scripts/chamber_awaken.gd" id="1_main"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/chamber-gritty-ruins.png" id="3_backdrop"]
-[ext_resource type="Texture2D" path="res://assets/props/echo-altar.png" id="4_altar"]
+[ext_resource type="Texture2D" path="res://assets/props/rootbound-reliquary-altar-v1.png" id="4_altar"]
 [ext_resource type="AudioStream" path="res://assets/audio/ambient-temple.ogg" id="6_ambient"]
 [ext_resource type="AudioStream" path="res://assets/audio/SwordSwoosh.wav" id="7_swing"]
 [ext_resource type="AudioStream" path="res://assets/audio/echo-impact.ogg" id="8_impact"]
@@ -15,13 +15,7 @@
 size = Vector2(1120, 48)
 
 [sub_resource type="RectangleShape2D" id="AltarAreaShape"]
-size = Vector2(90, 108)
-
-[sub_resource type="RectangleShape2D" id="RuinStepShape"]
-size = Vector2(74, 42)
-
-[sub_resource type="RectangleShape2D" id="ObservationLedgeShape"]
-size = Vector2(142, 22)
+size = Vector2(122, 110)
 
 [sub_resource type="CircleShape2D" id="MemoryShardShape"]
 radius = 19.0
@@ -70,56 +64,31 @@ tint = Color(0.68, 0.75, 0.9, 1)
 
 [node name="Edge" type="Polygon2D" parent="World/Ground"]
 polygon = PackedVector2Array(-560, -24, 560, -24, 560, -18, -560, -18)
-color = Color(0.49, 0.31, 0.74, 1)
+color = Color(0.34, 0.38, 0.47, 1)
 
 [node name="Player" parent="World" instance=ExtResource("12_player")]
 position = Vector2(130, 240)
 
-[node name="BrokenDais" type="StaticBody2D" parent="World"]
-position = Vector2(330, 277)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="World/BrokenDais"]
-shape = SubResource("RuinStepShape")
-
-[node name="RuinTerrain" type="Node2D" parent="World/BrokenDais"]
-script = ExtResource("16_terrain")
-width_tiles = 3
-height_tiles = 2
-surface_y = -24.0
-tint = Color(0.72, 0.83, 0.92, 1)
-
-[node name="ObservationLedge" type="StaticBody2D" parent="World"]
-position = Vector2(690, 232)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="World/ObservationLedge"]
-shape = SubResource("ObservationLedgeShape")
-
-[node name="RuinTerrain" type="Node2D" parent="World/ObservationLedge"]
-script = ExtResource("16_terrain")
-width_tiles = 5
-height_tiles = 2
-surface_y = -11.0
-tint = Color(0.62, 0.78, 0.82, 1)
-
 [node name="MemoryShard" type="Area2D" parent="World"]
-position = Vector2(690, 167)
+position = Vector2(728, 272)
 
-[node name="Crystal" type="Polygon2D" parent="World/MemoryShard"]
-polygon = PackedVector2Array(0, -17, 11, -4, 6, 16, -6, 16, -11, -4)
-color = Color(0.67, 0.46, 0.96, 0.95)
+[node name="MemoryEtching" type="Polygon2D" parent="World/MemoryShard"]
+polygon = PackedVector2Array(0, -13, 9, -5, 7, 11, 0, 16, -7, 11, -9, -5)
+color = Color(0.53, 0.43, 0.26, 0.95)
 
 [node name="Inner" type="Polygon2D" parent="World/MemoryShard"]
-polygon = PackedVector2Array(0, -10, 5, -2, 2, 9, -2, 9, -5, -2)
-color = Color(0.7, 0.96, 1, 1)
+polygon = PackedVector2Array(0, -8, 4, -2, 2, 8, -2, 8, -4, -2)
+color = Color(0.92, 0.7, 0.31, 0.96)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World/MemoryShard"]
 shape = SubResource("MemoryShardShape")
 
 [node name="EchoAltar" type="Area2D" parent="World"]
-position = Vector2(488, 250)
+position = Vector2(488, 241)
 
 [node name="Sprite2D" type="Sprite2D" parent="World/EchoAltar"]
 texture = ExtResource("4_altar")
+scale = Vector2(0.12, 0.12)
 texture_filter = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World/EchoAltar"]

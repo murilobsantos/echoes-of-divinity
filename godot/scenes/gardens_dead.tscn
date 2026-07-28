@@ -1,9 +1,9 @@
-[gd_scene load_steps=18 format=3]
+[gd_scene load_steps=16 format=3]
 
 [ext_resource type="Script" path="res://godot/scripts/gardens_dead.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://godot/scenes/player.tscn" id="2_player"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/abyss-ruins-parallax-320.png" id="3_backdrop"]
-[ext_resource type="Texture2D" path="res://assets/props/echo-altar.png" id="4_shrine"]
+[ext_resource type="Texture2D" path="res://assets/props/rootbound-reliquary-altar-v1.png" id="4_shrine"]
 [ext_resource type="Texture2D" path="res://assets/props/cyan-torch-64.png" id="5_torch"]
 [ext_resource type="Script" path="res://godot/scripts/marble_sentinel.gd" id="6_sentinel"]
 [ext_resource type="Texture2D" path="res://assets/sprites/marble_sentinel/character_sheet.png" id="7_sentinel_sheet"]
@@ -18,19 +18,13 @@
 size = Vector2(1600, 48)
 
 [sub_resource type="RectangleShape2D" id="GateShape"]
-size = Vector2(56, 180)
+size = Vector2(122, 112)
 
 [sub_resource type="RectangleShape2D" id="SentinelShape"]
 size = Vector2(58, 70)
 
 [sub_resource type="RectangleShape2D" id="SentinelAttackShape"]
 size = Vector2(78, 58)
-
-[sub_resource type="RectangleShape2D" id="RootLedgeShape"]
-size = Vector2(170, 30)
-
-[sub_resource type="RectangleShape2D" id="BrokenWalkShape"]
-size = Vector2(112, 26)
 
 [sub_resource type="CircleShape2D" id="MemoryShape"]
 radius = 30.0
@@ -105,7 +99,7 @@ color = Color(0.035, 0.075, 0.068, 1)
 
 [node name="RootEdge" type="Polygon2D" parent="World/Ground"]
 polygon = PackedVector2Array(-800, -24, 800, -24, 800, -17, -800, -17)
-color = Color(0.18, 0.48, 0.4, 1)
+color = Color(0.25, 0.38, 0.34, 1)
 
 [node name="RuinTerrain" type="Node2D" parent="World/Ground"]
 script = ExtResource("11_terrain")
@@ -113,32 +107,6 @@ width_tiles = 50
 height_tiles = 2
 surface_y = -24.0
 tint = Color(0.5, 0.75, 0.68, 1)
-
-[node name="BrokenWalk" type="StaticBody2D" parent="World"]
-position = Vector2(476, 272)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="World/BrokenWalk"]
-shape = SubResource("BrokenWalkShape")
-
-[node name="RuinTerrain" type="Node2D" parent="World/BrokenWalk"]
-script = ExtResource("11_terrain")
-width_tiles = 4
-height_tiles = 2
-surface_y = -13.0
-tint = Color(0.58, 0.82, 0.72, 1)
-
-[node name="RootLedge" type="StaticBody2D" parent="World"]
-position = Vector2(840, 242)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="World/RootLedge"]
-shape = SubResource("RootLedgeShape")
-
-[node name="RuinTerrain" type="Node2D" parent="World/RootLedge"]
-script = ExtResource("11_terrain")
-width_tiles = 6
-height_tiles = 2
-surface_y = -15.0
-tint = Color(0.5, 0.78, 0.67, 1)
 
 [node name="BrokenRootMass" type="Polygon2D" parent="World"]
 polygon = PackedVector2Array(750, 297, 778, 278, 804, 285, 824, 270, 848, 279, 875, 270, 910, 295, 910, 303, 750, 303)
@@ -157,18 +125,19 @@ color = Color(0.16, 0.38, 0.29, 0.9)
 position = Vector2(108, 240)
 
 [node name="GardenShrine" type="Area2D" parent="World"]
-position = Vector2(690, 250)
+position = Vector2(690, 241)
 
 [node name="Sprite2D" type="Sprite2D" parent="World/GardenShrine"]
 texture = ExtResource("4_shrine")
-modulate = Color(0.6, 0.94, 0.73, 1)
+scale = Vector2(0.12, 0.12)
+modulate = Color(0.72, 0.78, 0.68, 1)
 texture_filter = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World/GardenShrine"]
 shape = SubResource("GateShape")
 
 [node name="MemoryShard" type="Area2D" parent="World"]
-position = Vector2(840, 175)
+position = Vector2(840, 266)
 
 [node name="Aura" type="Polygon2D" parent="World/MemoryShard"]
 polygon = PackedVector2Array(0, -18, 11, 0, 0, 18, -11, 0)

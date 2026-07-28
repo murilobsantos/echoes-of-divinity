@@ -164,14 +164,20 @@ sistemas reutilizáveis e em uma primeira sala que pareça produto, não debug.
 - [x] Substituir o plano de fundo lunar excessivamente saturado da Câmara por
   Ruínas Enevoadas: colunas quebradas, mármore, névoa dessaturada e silhueta
   divina distante, gerados no PixelLab a partir do briefing de direção de arte.
+- [x] Limpar os últimos marcadores visuais explícitos da abertura: o altar
+  roxo/ciano foi trocado por uma relíquia de mármore tomada por raízes, a memória
+  virou uma marca âmbar discreta junto ao solo e os degraus/platôs avulsos saíram
+  da Câmara e dos Jardins. A exploração opcional continua ambiental, sem parecer
+  uma sequência de blocos do editor.
 - [x] Criar o Santuário Final como arena própria do Último Arauto e conectar os
   Jardins a ele após a derrota da Sentinela; tutorial, guarda e clímax deixam
   de competir pela mesma cena.
 - [~] Reconstruir Jardins Mortos como micro-loop explorável antes de adicionar
   a próxima área ou habilidade. A rota principal agora tem santuário de
-  checkpoint, Sentinela de passagem e portão do Santuário; a rota alta exige
-  pulo e entrega a memória persistente **Raiz no Mármore**. Falta a validação
-  manual da geometria, da leitura visual em 640×360 e do retorno após morte.
+  checkpoint, Sentinela de passagem e portão do Santuário; raízes no próprio
+  trajeto escondem a memória persistente **Raiz no Mármore**, sem um platô
+  artificial. Falta a validação manual da leitura visual em 640×360 e do
+  retorno após morte.
 - [x] Corrigir composição horizontal dos Jardins Mortos: o plano de fundo agora
   cobre os 1600px da sala sem a câmera revelar vazio à direita.
 

@@ -221,15 +221,15 @@ orçamento de performance.
 
 O diagnóstico A5 começou a ser tratado sem ampliar o escopo de conteúdo. A sala
 deixou de ser apenas uma travessia plana: o caminho principal contém o santuário
-de checkpoint, a Sentinela que guarda a saída e o portão para o Santuário;
-uma plataforma de raízes acima do trajeto principal exige uso deliberado do
-pulo e abriga a memória persistente **Raiz no Mármore**. O nível também recebeu
-dois planos de fundo, piso modular e ruínas/raízes de primeiro plano.
+de checkpoint, a Sentinela que guarda a saída e o portão para o Santuário; as
+raízes junto ao percurso escondem a memória persistente **Raiz no Mármore** sem
+recorrer a uma plataforma de editor. O nível também recebeu dois planos de
+fundo, piso modular e ruínas/raízes de primeiro plano.
 
-Isso ainda não encerra A5: a próxima revisão manual deve medir alcance de pulo,
-ancoragem das plataformas, contraste da rota alta e retorno após morrer. Se
-qualquer elemento não tiver leitura clara em 640×360, ele será corrigido ou
-retirado antes de uma nova área entrar.
+Isso ainda não encerra A5: a próxima revisão manual deve medir ancoragem do
+piso, contraste da descoberta e retorno após morrer. Se qualquer elemento não
+tiver leitura clara em 640×360, ele será corrigido ou retirado antes de uma
+nova área entrar.
 
 ## Correção de apresentação — Câmara e HUD (28/07)
 
