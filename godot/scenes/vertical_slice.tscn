@@ -1,27 +1,21 @@
-[gd_scene load_steps=14 format=3]
+[gd_scene load_steps=12 format=3]
 
 [ext_resource type="Script" path="res://godot/scripts/chamber_awaken.gd" id="1_main"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/chamber-lunar-ruins.png" id="3_backdrop"]
 [ext_resource type="Texture2D" path="res://assets/props/echo-altar.png" id="4_altar"]
-[ext_resource type="Script" path="res://godot/scripts/hoplite.gd" id="5_hoplite"]
 [ext_resource type="AudioStream" path="res://assets/audio/ambient-temple.ogg" id="6_ambient"]
 [ext_resource type="AudioStream" path="res://assets/audio/SwordSwoosh.wav" id="7_swing"]
 [ext_resource type="AudioStream" path="res://assets/audio/echo-impact.ogg" id="8_impact"]
 [ext_resource type="AudioStream" path="res://assets/audio/hit_player.wav" id="9_hurt"]
 [ext_resource type="PackedScene" path="res://godot/scenes/player.tscn" id="12_player"]
 [ext_resource type="PackedScene" path="res://godot/scenes/ui/game_hud.tscn" id="14_hud"]
-[ext_resource type="Script" path="res://godot/scripts/chamber_composition.gd" id="15_composition"]
 [ext_resource type="Texture2D" path="res://assets/tiles/stone-floor-64.png" id="16_stone_tile"]
-[ext_resource type="Texture2D" path="res://assets/tiles/chamber-platform-kit.png" id="17_platform_kit"]
 
 [sub_resource type="RectangleShape2D" id="GroundShape"]
 size = Vector2(1120, 48)
 
 [sub_resource type="RectangleShape2D" id="AltarAreaShape"]
 size = Vector2(90, 108)
-
-[sub_resource type="RectangleShape2D" id="HopliteShape"]
-size = Vector2(38, 64)
 
 [sub_resource type="RectangleShape2D" id="RuinStepShape"]
 size = Vector2(74, 42)
@@ -53,9 +47,6 @@ scale = Vector2(2.0, 2.0)
 modulate = Color(0.68, 0.6, 0.86, 0.82)
 texture_filter = 1
 z_index = -6
-
-[node name="ChamberComposition" type="Node2D" parent="."]
-script = ExtResource("15_composition")
 
 [node name="World" type="Node2D" parent="."]
 
@@ -91,18 +82,12 @@ position = Vector2(330, 277)
 shape = SubResource("RuinStepShape")
 
 [node name="Stone" type="Polygon2D" parent="World/BrokenDais"]
-polygon = PackedVector2Array(-37, -21, 37, -21, 37, 21, -37, 21)
-color = Color(0.075, 0.061, 0.14, 1)
+polygon = PackedVector2Array(-37, -21, -22, -25, 1, -22, 20, -27, 37, -20, 37, 20, 21, 17, 8, 23, -12, 18, -27, 22, -37, 14)
+color = Color(0.09, 0.12, 0.19, 1)
 
-[node name="TileSurface" type="Sprite2D" parent="World/BrokenDais"]
-texture = ExtResource("17_platform_kit")
-position = Vector2(0, 5)
-scale = Vector2(0.44, 0.44)
-texture_filter = 1
-
-[node name="Rift" type="Polygon2D" parent="World/BrokenDais"]
-polygon = PackedVector2Array(-37, -21, 37, -21, 37, -16, -37, -16)
-color = Color(0.4, 0.23, 0.68, 1)
+[node name="Lichen" type="Polygon2D" parent="World/BrokenDais"]
+polygon = PackedVector2Array(-31, -21, -12, -23, -2, -20, 10, -24, 28, -20, 21, -17, 4, -19, -11, -17, -29, -18)
+color = Color(0.21, 0.43, 0.39, 0.82)
 
 [node name="ObservationLedge" type="StaticBody2D" parent="World"]
 position = Vector2(690, 232)
@@ -110,19 +95,14 @@ position = Vector2(690, 232)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World/ObservationLedge"]
 shape = SubResource("ObservationLedgeShape")
 
-[node name="TileSurface" type="Sprite2D" parent="World/ObservationLedge"]
-texture = ExtResource("17_platform_kit")
-position = Vector2(0, 20)
-scale = Vector2(0.58, 0.58)
-texture_filter = 1
+[node name="RuinMass" type="Polygon2D" parent="World/ObservationLedge"]
+polygon = PackedVector2Array(-71, -11, -53, -18, -33, -14, -18, -21, 5, -16, 27, -24, 48, -17, 71, -11, 71, 11, 52, 8, 33, 14, 10, 9, -12, 15, -34, 9, -55, 14, -71, 8)
+color = Color(0.075, 0.11, 0.16, 1)
 
-[node name="ForegroundRubble" type="Sprite2D" parent="World"]
-texture = ExtResource("17_platform_kit")
-position = Vector2(932, 291)
-scale = Vector2(0.25, 0.25)
-modulate = Color(0.52, 0.47, 0.72, 0.72)
-texture_filter = 1
-z_index = 2
+[node name="RootLine" type="Line2D" parent="World/ObservationLedge"]
+points = PackedVector2Array(-63, -10, -33, -15, -8, -12, 16, -17, 42, -13, 64, -10)
+width = 3.0
+default_color = Color(0.25, 0.48, 0.39, 0.85)
 
 [node name="MemoryShard" type="Area2D" parent="World"]
 position = Vector2(690, 167)
@@ -148,29 +128,6 @@ texture_filter = 1
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World/EchoAltar"]
 position = Vector2(0, -6)
 shape = SubResource("AltarAreaShape")
-
-[node name="Hoplite" type="CharacterBody2D" parent="World" groups=["enemies"]]
-position = Vector2(770, 298)
-script = ExtResource("5_hoplite")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Hoplite"]
-position = Vector2(0, -32)
-shape = SubResource("HopliteShape")
-
-[node name="Sprite2D" type="Sprite2D" parent="World/Hoplite"]
-# A borda opaca do frame idle termina em y=122 (canvas 128px).
-position = Vector2(0, -58)
-texture_filter = 1
-
-[node name="HealthBar" type="ProgressBar" parent="World/Hoplite"]
-offset_left = -28.0
-offset_top = -132.0
-offset_right = 28.0
-offset_bottom = -126.0
-theme_override_colors/font_color = Color(0, 0, 0, 0)
-theme_override_styles/background = null
-theme_override_styles/fill = null
-show_percentage = false
 
 [node name="GardensExit" type="Area2D" parent="World"]
 position = Vector2(1040, 220)

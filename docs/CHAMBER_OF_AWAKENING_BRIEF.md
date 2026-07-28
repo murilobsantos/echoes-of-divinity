@@ -39,7 +39,7 @@ escolha de Eco sem explicar a queda dos deuses em texto. A pergunta visual é:
 
 | Asset | Função | Origem preferida | Estado |
 | --- | --- | --- | --- |
-| Tiles lateral de pedra, bordas quebradas e musgo seco | solo/plataforma repetível | PixelLab `create_sidescroller_tileset` | gerar para `artifacts/` |
+| Tiles lateral de pedra, bordas quebradas e musgo seco | solo/plataforma repetível | PixelLab `create_sidescroller_tileset` | gerar para `artifacts/`; não promover imagem com fundo opaco ou perspectiva de diorama |
 | Altar acorrentado / raiz de checkpoint | landmark e escolha | asset atual + PixelLab/Retro somente se falhar leitura | revisar |
 | Silhueta de estátua/coroa colossal | narrativa do plano médio | PixelLab objeto/Retro | gerar depois do tileset |
 | Painel HUD discreto | apresentação, sem competir com a cena | PixelLab UI | gerar depois do contraste da sala |

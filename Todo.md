@@ -147,9 +147,10 @@ sistemas reutilizáveis e em uma primeira sala que pareça produto, não debug.
   transição aos Jardins; o corredor/chefe legado foi removido do enquadramento.
   A primeira composição de três planos, luz-guia, correntes e estátua sem rosto
   foi implementada manualmente. O primeiro fundo lateral aprovado pelo Retro
-  Diffusion já substitui a camada genérica; o kit modular já entrou no salto
-  inicial e na primeira altura de combate. Falta validar escala/colisão em jogo
-  e transformar a rota opcional em segredo com recompensa real.
+  Diffusion já substitui a camada genérica. O kit modular foi retirado da cena
+  pública após revelar fundo opaco e escala incompatível; o salto inicial e a
+  altura opcional agora usam geometria de ruína sem assets com caixa preta.
+  Falta validar escala/colisão em jogo.
 - [x] Criar a primeira recompensa de exploração: a Memória da Coroa exige a
   altura opcional, persiste no save e entrega uma linha ambiental sem conceder
   poder obrigatório.
