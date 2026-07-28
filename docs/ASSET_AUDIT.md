@@ -7,5 +7,7 @@
 | Sample idle & walk | Animação fluida, mas o personagem e licença não conversam com o protagonista ritualístico. | Referência de timing; não integrar. |
 | Pixel Crawler Free Pack | Licença interna compatível, porém direcionado a mapas top-down. | Referência de paleta/props; não misturar ao cenário lateral. |
 | Eco da Ordem — PixelLab | Variante do Viajante ritualístico, revisada em 128×128 com idle e caminhada laterais. | Promovida em `assets/sprites/ritual/order/`; somente ações com animações aprovadas usam a variante. |
+| Cemitério — Anokolisa | Lua, nuvens, vegetação e peças modulares laterais; parte do pack usa iconografia cristã explícita. | Promovida somente a camada neutra `Background_0` para o Limiar da Liberdade. Cruzes/capela ficam como referência, nunca como cenário final sem releitura grega. |
+| Effect and FX Pixel All Free | Grande biblioteca de VFX quentes (laranja/rosa), útil para estudar impacto, poeira e quebra de pedra. | Referência para impactos do Arauto; qualquer promoção para o Viajante exige recoloração/edição para as paletas Ordem, Memória ou Liberdade. |
 
-Próxima promoção de arte: concluir a revisão das animações PixelLab pendentes (pulo do protagonista e Sentinela Fragmentada) e somente então substituir os placeholders do combate.
+Próxima promoção de arte: concluir a revisão das animações PixelLab pendentes (pulo do protagonista e Sentinela Fragmentada) e somente então substituir os placeholders do combate. A fila de arte única do vertical slice está em [`ART_PRODUCTION_BACKLOG.md`](ART_PRODUCTION_BACKLOG.md).

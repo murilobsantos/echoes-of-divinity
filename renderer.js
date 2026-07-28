@@ -175,6 +175,9 @@ export function render(state, rooms) {
   if (state.phase === 'victory') return victory();
   if (!el('world')) initRenderer();
   const level = rooms[state.roomId];
+  // A arte de fundo pode variar por sala sem contaminar a lógica de colisão.
+  // O atributo também torna cada futura região um ponto de composição próprio.
+  el('world').dataset.room = level.id;
   drawLevel(level);
   syncPlayer(state.player);
   drawDynamic(state, level);

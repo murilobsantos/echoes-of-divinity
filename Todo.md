@@ -46,6 +46,14 @@ combate, navegação ou reação do mundo — não apenas números.
 - [~] Teste manual de combate ponta a ponta e ajuste de alcance, dano e tempos antes de ampliar conteúdo. O ciclo de derrota, reinício e barra de vida da Sentinela já está disponível para essa validação.
 - [ ] Promover, após inspeção, as molduras de barra de vida e diálogo que o provedor recusou nesta tentativa; os fallbacks já mantêm o jogo utilizável.
 
+## Sprint 4 — Direção de arte única e curadoria de referências
+
+- [x] Auditar os novos packs de cemitério e VFX sem promovê-los indiscriminadamente.
+- [x] Usar a camada neutra de lua/nuvens no Limiar da Liberdade, preservando a direção grega e lateral.
+- [x] Separar a fila de arte própria do vertical slice por impacto, finalidade e rota de produção.
+- [ ] Recolorir ou gerar um primeiro conjunto de impactos compatível com cada afinidade; VFX quentes do pack serão referência do Arauto, não efeito genérico do jogador.
+- [ ] Produzir e revisar uma primeira criatura exclusiva (Hoplita Corrompido ou Estátua Viva) antes de ampliar o número de inimigos.
+
 **Regra de escopo:** as cinco áreas são a meta do MVP; cada nova área só entra depois
 que movimento, ataque, inimigo-base e escolha de Eco passarem por teste manual.
 

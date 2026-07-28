@@ -11,5 +11,7 @@
 - `Mino v1.1 Free`: promovido para `assets/sprites/minotaur/` como **O Último Arauto**, com idle, caminhada, ataque e moldura de vida. O titular do projeto confirmou em 27/07/2026 que o pack foi obtido gratuitamente no itch.io e permite uso no projeto.
 - `sample(idle&walk)`: referência útil de cadência de animação. O titular do projeto confirmou a mesma origem/licença; não entra como personagem jogável porque conflita com a identidade do protagonista ritualístico.
 - `exemplos assets/Pixel Crawler - Free Pack 2.11`: os termos internos permitem uso em produtos funcionais, inclusive comerciais, mas proíbem revenda do pacote. É top-down; será usado apenas como referência até existir uma necessidade lateral compatível.
+- `exemplos assets/cemiterio assets`: pack de Anokolisa; o arquivo incluído `Final/Social/Autor_note.txt` declara uso comercial gratuito e crédito opcional. A camada neutra de lua/nuvens foi promovida como `assets/backgrounds/jardins-mortos-moon.png`; iconografia cristã do pack não é usada no jogo.
+- `exemplos assets/Effect and FX Pixel All Free`: pack recebido como livre/licenciado pelo titular do projeto. Está em curadoria e ainda não foi promovido para o runtime; manter a origem registrada antes de qualquer uso final.
 
 Todo asset novo deve entrar neste arquivo antes de ser promovido de `artifacts/` ou `exemplos assets/` para `assets/`.
