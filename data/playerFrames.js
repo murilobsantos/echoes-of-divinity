@@ -33,10 +33,11 @@ export function playerFrameFor(player, time) {
   const animationName = ['attack', 'airAttack', 'chargedAttack'].includes(player.action)
     ? 'attack'
     : ['walk', 'dash', 'hit'].includes(player.action) ? player.action : 'idle';
-  const [affinity, level] = dominantAffinity(player.affinity);
-  const animation = affinity === 'order' && level > 0 && ORDER_ANIMATIONS[animationName]
-    ? ORDER_ANIMATIONS[animationName]
-    : PLAYER_ANIMATIONS[animationName];
+  // A variante Ordem aprovada ainda introduz uma segunda leitura de lâmina em
+  // escala de jogo. Transformação não pode trocar a silhueta nem competir com
+  // animações de ataque: por enquanto, Ecos alteram aura/filtro e habilidades.
+  // Os frames da variante permanecem guardados para uma revisão manual futura.
+  const animation = PLAYER_ANIMATIONS[animationName];
   const duration = animation.loop ? animation.duration : (player.actionDuration || animation.duration);
   const elapsed = animation.loop ? time : Math.max(0, time - (player.actionStartedAt || time));
   const progress = animation.loop

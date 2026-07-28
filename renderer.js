@@ -127,7 +127,7 @@ function drawDynamic(state, level) {
     if (!enemy || state.world.defeatedEnemies.has(enemy.id)) continue;
     const frame = enemyFrameFor(enemy, time);
     const unit = document.createElement('div');
-    unit.className = `enemy-unit enemy-${enemy.action} enemy-facing-${enemy.facing}`;
+    unit.className = `enemy-unit enemy-${enemy.type} enemy-${enemy.action} enemy-facing-${enemy.facing}`;
     if (enemy.boss) unit.classList.add('enemy-boss');
     Object.assign(unit.style, { left: `${Math.floor(enemy.x)}px`, top: `${Math.floor(enemy.y - 8)}px` });
     unit.innerHTML = `<img class="platform-enemy" src="${frame}" alt="${enemy.boss ? 'O Último Arauto' : 'Sentinela de Pedra hostil'}"><div class="enemy-health" style="--value:${Math.max(0, Math.round((enemy.hp / enemy.maxHp) * 100))}%"><i></i></div>`;

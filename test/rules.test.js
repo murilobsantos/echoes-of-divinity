@@ -46,10 +46,10 @@ test('frames ritualísticos respeitam estado e duração da ação', () => {
   assert.match(playerFrameFor({ action: 'jump' }, 1_000), /ritual\/idle\//);
 });
 
-test('Ordem troca apenas os estados que possuem variante aprovada', () => {
+test('Ecos não trocam a silhueta do protagonista durante o combate', () => {
   const order = { action: 'idle', affinity: { order: 1, memory: 0, freedom: 0 } };
-  assert.match(playerFrameFor(order, 1_000), /ritual\/order\/idle\/\d+\.png$/);
-  assert.match(playerFrameFor({ ...order, action: 'walk' }, 1_000), /ritual\/order\/walk\/\d+\.png$/);
+  assert.match(playerFrameFor(order, 1_000), /ritual\/idle\/\d+\.png$/);
+  assert.match(playerFrameFor({ ...order, action: 'walk' }, 1_000), /ritual\/walk\/\d+\.png$/);
   assert.match(playerFrameFor({ ...order, action: 'attack', actionStartedAt: 900, actionDuration: 620 }, 1_000), /ritual\/attack\/\d+\.png$/);
 });
 
