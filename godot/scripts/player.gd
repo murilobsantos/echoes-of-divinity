@@ -1,6 +1,7 @@
 extends CharacterBody2D
 
 signal attack_active(origin: Vector2, facing_direction: float, damage: int)
+signal damage_received(amount: int)
 
 const SPEED := 230.0
 const DASH_SPEED := 560.0
@@ -107,6 +108,7 @@ func take_damage(amount: int, source_direction: float) -> void:
 	if invulnerability > 0.0:
 		return
 	health = max(0, health - amount)
+	damage_received.emit(amount)
 	invulnerability = 0.55
 	velocity.x = source_direction * 210.0
 	sprite.modulate = Color(1.0, 0.38, 0.55)

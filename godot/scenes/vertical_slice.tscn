@@ -1,10 +1,14 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=13 format=3]
 
 [ext_resource type="Script" path="res://godot/scripts/vertical_slice.gd" id="1_main"]
 [ext_resource type="Script" path="res://godot/scripts/player.gd" id="2_player"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/jardins-mortos-moon.png" id="3_backdrop"]
 [ext_resource type="Texture2D" path="res://assets/props/echo-altar.png" id="4_altar"]
 [ext_resource type="Script" path="res://godot/scripts/hoplite.gd" id="5_hoplite"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambient-temple.ogg" id="6_ambient"]
+[ext_resource type="AudioStream" path="res://assets/audio/SwordSwoosh.wav" id="7_swing"]
+[ext_resource type="AudioStream" path="res://assets/audio/echo-impact.ogg" id="8_impact"]
+[ext_resource type="AudioStream" path="res://assets/audio/hit_player.wav" id="9_hurt"]
 
 [sub_resource type="RectangleShape2D" id="GroundShape"]
 size = Vector2(2200, 48)
@@ -97,6 +101,25 @@ theme_override_colors/font_color = Color(0, 0, 0, 0)
 theme_override_styles/background = null
 theme_override_styles/fill = null
 show_percentage = false
+
+[node name="Audio" type="Node" parent="."]
+
+[node name="Ambient" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("6_ambient")
+volume_db = -17.0
+autoplay = false
+
+[node name="Swing" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("7_swing")
+volume_db = -10.0
+
+[node name="Impact" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("8_impact")
+volume_db = -8.0
+
+[node name="Hurt" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("9_hurt")
+volume_db = -9.0
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
