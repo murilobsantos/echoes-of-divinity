@@ -52,7 +52,7 @@ combate, navegação ou reação do mundo — não apenas números.
 - [x] Usar a camada neutra de lua/nuvens no Limiar da Liberdade, preservando a direção grega e lateral.
 - [x] Separar a fila de arte própria do vertical slice por impacto, finalidade e rota de produção.
 - [ ] Recolorir ou gerar um primeiro conjunto de impactos compatível com cada afinidade; VFX quentes do pack serão referência do Arauto, não efeito genérico do jogador.
-- [ ] Produzir e revisar uma primeira criatura exclusiva (Hoplita Corrompido ou Estátua Viva) antes de ampliar o número de inimigos.
+- [~] Produzir e revisar uma primeira criatura exclusiva antes de ampliar o número de inimigos. O candidato **Hoplita Corrompido** passou na revisão de silhueta e caminhada no PixelLab; ataque e dano ainda são obrigatórios antes de promovê-lo ao runtime.
 
 **Regra de escopo:** as cinco áreas são a meta do MVP; cada nova área só entra depois
 que movimento, ataque, inimigo-base e escolha de Eco passarem por teste manual.

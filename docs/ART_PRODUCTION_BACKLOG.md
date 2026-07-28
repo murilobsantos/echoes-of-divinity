@@ -18,7 +18,7 @@ laranja são reservados a ameaça, impacto do Arauto e fogo hostil.
 | --- | --- | --- | --- |
 | Viajante, variantes de Eco | A forma do jogador comunica a escolha dominante. | **IA (PixelLab Img2Img)** sobre a forma aprovada; edição manual de paleta e VFX. | Idle, caminhada, ataque, pulo e dash coerentes para uma afinidade por vez. |
 | O Último Arauto | Chefe final: cadáver ritualístico, touro, correntes e armadura quebrada. | **itch.io** para base licenciada já integrada; **IA** apenas para arena, efeitos e possível releitura visual. | Idle, passo, telegrafia, golpe, dano/morte e UI sem texto embutido. |
-| Hoplita Corrompido | Primeiro inimigo exclusivo recorrente; ensina bloqueio/contra-ataque. | **IA (Img2Img)** com paleta rígida sobre silhueta revisada. | Patrulha, ataque de lança, dano e morte; hitbox legível. |
+| Hoplita Corrompido | Primeiro inimigo exclusivo recorrente; ensina bloqueio/contra-ataque. | **IA (PixelLab)** para a silhueta e caminhada; próxima recarga deve gerar ataque de lança e dano a partir da mesma base. | Patrulha aprovada em artefato; ataque de lança, dano e morte ainda bloqueiam a promoção. |
 | Estátua Viva | Inimigo lento de peso; reforça ruínas divinas. | **IA** para conceito/sprite ou criação manual de 4–6 frames. | Dorme, desperta, golpe de braço e quebra. |
 | Criança dos Ecos | NPC curto que introduz escolha sem exposição longa. | **IA** para retrato/sprite; caixa de diálogo manual. | Idle, olhar e uma pose de apontar para altar. |
 | Fragmento do Arauto | Recompensa e escolha pós-chefe; centro do gancho dos Ecos. | **IA** para relíquia isolada com transparência. | 1 sprite, brilho e três variações de cor por escolha. |
