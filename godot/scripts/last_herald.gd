@@ -111,6 +111,9 @@ func take_hit(source_direction: float, damage: int) -> void:
 	if health == 0:
 		is_defeated = true
 		state = "defeated"
+		$CollisionShape2D.set_deferred("disabled", true)
+		var death_tween := create_tween()
+		death_tween.tween_property(sprite, "modulate:a", 0.0, 1.2)
 		defeated.emit(self)
 
 func _update_sprite() -> void:

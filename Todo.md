@@ -79,6 +79,7 @@ combate, navegação ou reação do mundo — não apenas números.
 - [x] Levar o primeiro chefe para a cena Godot: limiar de despertar, HUD próprio, ciclo pesado de aproximação/golpe e segunda fase de velocidade.
 - [x] Adicionar estado nativo persistente: Eco escolhido, checkpoint do altar, morte/renascimento e chefe derrotado são salvos em `user://`.
 - [x] Fazer os Ecos alterarem gameplay no runtime nativo: Ordem usa Ruptura frontal, Memória usa Revelação em área e Liberdade converte `Q` em Eco Dash.
+- [x] Criar a primeira transição de áreas Godot: a Câmara do Despertar abre os Jardins Mortos após o Arauto; cada lado salva checkpoint e o Vaso é uma cena reutilizável.
 - [ ] Transportar salas, inimigos, altar de escolhas, áudio e persistência do vertical slice para cenas/sistemas Godot.
 - [ ] Configurar export Windows/Steamworks somente após a paridade de gameplay e uma build desktop reproduzível.
 

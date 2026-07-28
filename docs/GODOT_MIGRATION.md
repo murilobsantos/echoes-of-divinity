@@ -11,6 +11,7 @@ Essa mudança remove limitações que já estavam aparecendo no protótipo web: 
 - Entrada: `project.godot`
 - Cena jogável: `godot/scenes/vertical_slice.tscn`
 - Jogador: `godot/scripts/player.gd`
+- Cena reutilizável do jogador: `godot/scenes/player.tscn`
 - HUD da cena: `godot/scripts/vertical_slice.gd`
 - Assets: a pasta existente `assets/`, sem duplicação.
 
@@ -19,7 +20,7 @@ O runtime usa sprites individuais já aprovados, física `CharacterBody2D`, coli
 ## Marcos de migração
 
 1. **Fundação nativa** — movimento, pulo, ataque, dash, habilidade e HUD na cena Godot. Em andamento.
-2. **Paridade de slice** — inimigo-base, chefe, diálogo, altar/Ecos e uma sala conectada executando no Godot. Hoplita, Arauto, altar, persistência, Ecos funcionais e o primeiro passe de áudio já foram transportados; salas conectadas e acabamento de produção continuam pendentes.
+2. **Paridade de slice** — inimigo-base, chefe, diálogo, altar/Ecos e uma sala conectada executando no Godot. Hoplita, Arauto, altar, persistência, Ecos funcionais, áudio inicial e a primeira rota Câmara → Jardins Mortos já foram transportados; as demais salas e o acabamento de produção continuam pendentes.
 3. **Polimento de produção** — AnimationPlayer/AnimationTree, áudio, partículas, câmera de impacto, checkpoints e telas de menu.
 4. **Empacotamento** — presets de exportação Windows, Steamworks somente quando houver App ID e uma demo validada.
 

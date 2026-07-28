@@ -18,6 +18,7 @@ extends Node2D
 @onready var boss_health: ProgressBar = $CanvasLayer/BossHUD/Health
 @onready var intro: Control = $CanvasLayer/Intro
 @onready var boss_reveal: Control = $CanvasLayer/BossReveal
+@onready var gardens_exit: Area2D = $World/GardensExit
 @onready var game_state: Node = get_node("/root/GameState")
 
 var near_altar := false
@@ -35,6 +36,7 @@ func _ready() -> void:
 	player.damage_received.connect(_on_player_damage_received)
 	player.died.connect(_on_player_died)
 	boss_trigger.body_entered.connect(_on_boss_trigger_body_entered)
+	gardens_exit.body_entered.connect(_on_gardens_exit_entered)
 	boss.health_changed.connect(_on_boss_health_changed)
 	boss.defeated.connect(_on_boss_defeated)
 	var saved_profile: Dictionary = game_state.get("profile")
@@ -175,6 +177,15 @@ func _on_boss_defeated(_boss: LastHerald) -> void:
 	ambient.play()
 	hint.text = "O Arauto caiu. O Eco aguarda além da arena."
 	_shake_camera(7.0)
+
+func _on_gardens_exit_entered(body: Node2D) -> void:
+	if body != player:
+		return
+	if not boss.is_defeated:
+		hint.text = "Uma força antiga fecha o caminho. O Arauto ainda vigia."
+		return
+	game_state.call("set_checkpoint", "res://godot/scenes/gardens_dead.tscn", Vector2(108.0, 240.0))
+	get_tree().change_scene_to_file("res://godot/scenes/gardens_dead.tscn")
 
 func _on_player_died() -> void:
 	if is_respawning:
