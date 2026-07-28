@@ -119,6 +119,9 @@ sistemas reutilizáveis e em uma primeira sala que pareça produto, não debug.
 - [x] Migrar a Sentinela de Mármore para `CombatActor`: vida, dano, knockback,
   morte e limpeza de colisão seguem o mesmo contrato do Hoplita; ela não deixa
   um corpo invisível e ativo após a dissipação.
+- [x] Migrar O Último Arauto para `CombatActor`, `AttackTimeline` e
+  `CombatHitbox`. A fase dois alterna golpe ritual e investida telegrafada,
+  mudando posicionamento e decisão do jogador em vez de só acelerar o chefe.
 - [ ] Transformar Câmara do Despertar em abertura dirigida, com HUD reutilizável
   e narrativa ambiental.
 - [ ] Reconstruir Jardins Mortos como micro-loop explorável antes de adicionar

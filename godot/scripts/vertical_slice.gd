@@ -152,7 +152,7 @@ func _start_boss_encounter() -> void:
 	await get_tree().create_timer(1.25).timeout
 	boss.awaken()
 	boss_hud.visible = true
-	boss_health.max_value = boss.max_health
+	boss_health.max_value = boss.maximum_health
 	boss_health.value = boss.health
 	boss_theme.play()
 	var reveal_tween := create_tween()
