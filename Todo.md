@@ -19,6 +19,13 @@ Vertical Slice (MVP 1.0)
   inimigo-base estático após a conclusão da fundação do protagonista.
 - [ ] Testar manualmente idle, caminhada, ataque, pulo, dash e altar no navegador.
 
+## Sprint 3 — Curadoria de assets e presença sonora
+
+- [x] Auditar os assets recebidos e registrar origem, compatibilidade e licença.
+- [x] Integrar somente o áudio de uso comercial verificável: ambiente, confronto e impacto.
+- [ ] Confirmar a origem/licença do minotauro antes de promovê-lo como primeiro chefe.
+- [ ] Revisar os resultados PixelLab pendentes e substituir os placeholders de inimigo.
+
 - [x] Migração para plataforma lateral: gravidade, pulo variável, colisão e câmera horizontal.
 - [x] Sprite, ataque básico, VFX de corte, poeira de salto/pouso e kit visual inicial gerado via Retro Diffusion.
 - [x] Adicionar hit-stop, recuo e tremor de câmera em impactos.

@@ -2,6 +2,7 @@ import { ROOMS } from './data/rooms.js';
 import { createInitialGameState } from './data/gameState.js';
 import { initRenderer, render } from './renderer.js';
 import { advanceTypewriter, affinityReward, chargePercent, clamp, overlaps } from './data/rules.js';
+import { initAudio, playSfx, setMusicMood } from './audio.js';
 
 const STATE = createInitialGameState();
 const now = () => performance.now();
@@ -122,6 +123,7 @@ function enterRoom(id) {
   STATE.roomId = id;
   Object.assign(STATE.player, { x: level.spawn.x, y: level.spawn.y, vx: 0, vy: 0, isGrounded: false, action: 'idle', actionUntil: 0 });
   STATE.cameraX = 0;
+  setMusicMood(id === 'sanctum' ? 'confrontation' : 'ambient');
   const lines = {
     guerra: ['A Voz das Ruínas', 'A pedra aprendeu a guerrear quando os deuses esqueceram de morrer.'],
     memoria: ['A Voz das Ruínas', 'Memória não é passado. É a ferida que o mundo se recusa a fechar.'],
@@ -286,6 +288,7 @@ function updateAttack() {
     enemy.invulnerableUntil = now() + 120;
     STATE.hitStopUntil = now() + 65;
     STATE.cameraShakeUntil = now() + 150;
+    playSfx('impact', attackState.charged ? 0.36 : 0.24);
     effect('hit', enemy.x + 22, enemy.y + 34);
     if (enemy.hp <= 0) defeatEnemy(enemy);
   }
@@ -353,6 +356,7 @@ function damagePlayer(enemy, distance) {
   setAction('hit', 180);
   STATE.hitStopUntil = now() + 45;
   STATE.cameraShakeUntil = now() + 140;
+  playSfx('impact', 0.18);
   effect('hit', p.x + p.w / 2, p.y + 36);
   if (p.hp <= 0) {
     STATE.phase = 'defeat';
@@ -450,6 +454,7 @@ function loop() {
   requestAnimationFrame(loop);
 }
 if (typeof document !== 'undefined') {
+  initAudio();
   document.addEventListener('keydown', (event) => handleKey(event, true));
   document.addEventListener('keyup', (event) => handleKey(event, false));
   window.addEventListener('echo-choice', (event) => chooseEcho(event.detail));

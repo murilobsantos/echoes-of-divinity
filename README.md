@@ -35,12 +35,13 @@ horizontal. A primeira Sentinela de Pedra possui patrulha, perseguição,
 telegrafia, investida, hitbox e reação a golpes. Os ecos são ativados em altares:
 cada escolha aumenta uma afinidade persistente em vez de conceder XP.
 
-## Spritesheet do jogador
+## Animações do jogador
 
-`assets/sprites/player-sheet-64.png` é uma matriz de 5 colunas por 12 linhas,
-com frames de 64×64 px e sem interpolação. As linhas usadas pelo vertical slice
-são: `idle` (0), `walk` (1), `attack` (2), `jump` (3) e `hit` (4). O arquivo
-original anexado permanece como fonte; a cópia normalizada é a usada pelo jogo.
+O jogo ativo usa frames laterais individuais em `assets/sprites/ritual/`,
+selecionados por `data/playerFrames.js`. Isso evita reutilizar a antiga
+spritesheet top-down e permite revisar/promover cada estado de animação sem
+alterar física, hitbox ou câmera. A folha legada é apenas referência técnica e
+não deve voltar a ser ligada ao renderer.
 
 ## Automação de arte (Retro Diffusion)
 
@@ -100,6 +101,15 @@ O protagonista ritualístico segue a mesma regra: seus frames laterais ficam em
 `assets/sprites/ritual/` e são selecionados pelo adaptador
 `data/playerFrames.js`, em vez de depender de offsets de uma folha top-down.
 Isso permite que cada estado de combate seja promovido e revisado separadamente.
+
+## Áudio e proveniência
+
+O primeiro passe de áudio toca ambiente após a primeira interação do jogador,
+troca para confronto no Santuário e usa impacto nos acertos. Os arquivos e seus
+direitos estão documentados em [ATTRIBUTIONS.md](./ATTRIBUTIONS.md). Consulte
+também [docs/ASSET_AUDIT.md](./docs/ASSET_AUDIT.md) antes de promover qualquer
+arquivo de `exemplos assets/`: material sem origem/licença verificável não entra
+no build distribuível.
 
 Para a automação local, defina `RD_API_KEY` no ambiente ou crie um `.env`
 ignorado pelo Git com `RD_API_KEY=sua_chave`. A ferramenta nunca imprime,

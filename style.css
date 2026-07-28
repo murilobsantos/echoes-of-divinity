@@ -458,8 +458,9 @@ body{min-height:100vh}
 .character-sprite-enemy{width:70px;height:70px;bottom:-4px}
 @media(max-width:640px){.character-sprite{width:52px;height:52px;bottom:-2px}.character-sprite-enemy{width:57px;height:57px;bottom:-3px}}
 
-/* === Viajante do Eco — matriz 5x12, 64px por frame ===
-   A linha escolhe a ação (Y); a animação percorre as colunas (X). */
+/* Compatibilidade da folha top-down legada. O renderer ativo usa as regras
+   `.ritual-sprite` ao fim deste arquivo; não reative estes offsets em novos
+   estados de jogo. */
 .layer-entities{z-index:2}
 .layer-actors{z-index:3;position:relative}
 .player-sprite{
@@ -468,7 +469,7 @@ body{min-height:100vh}
   bottom:0;
   width:96px;
   height:96px;
-  background-image:url('./assets/sprites/player-sheet-64.png');
+  /* O sprite lateral ativo define sua própria imagem em `.ritual-sprite`. */
   background-repeat:no-repeat;
   background-size:480px 1152px;
   background-position-x:0;
@@ -494,7 +495,7 @@ body{min-height:100vh}
 /* Estado/ação: cada classe mexe apenas no eixo vertical da folha. */
 .action-idle{background-position-y:0}
 .action-walk{background-position-y:-96px}
-.action-attack{background-image:url('./assets/player_attack.png');background-position:0 0}
+.action-attack{background-position:0 0}
 .action-jump{background-position-y:-288px;--motion-transform:translateY(-7px) scale(.8,1.2)}
 .action-hit{background-position-y:-384px;--motion-transform:translateY(2px) scale(1.12,.88)}
 
@@ -577,17 +578,16 @@ body{min-height:100vh}
 .platform-player{position:absolute;width:64px;height:96px;z-index:8;pointer-events:none}
 /* A sombra fica na base física (8px acima do fundo visual transparente). */
 .platform-player::after{content:"";position:absolute;width:24px;height:6px;background:rgba(0,0,0,.4);border-radius:50%;bottom:8px;left:50%;transform:translateX(-50%);z-index:-1;filter:blur(.5px)}
-.player-sprite{width:96px;height:96px;background-image:url('./assets/sprites/player-sheet-64.png');background-size:480px 1152px;background-repeat:no-repeat;image-rendering:pixelated;image-rendering:crisp-edges;transform-origin:center bottom;filter:drop-shadow(0 6px 3px rgba(0,0,0,.75));animation:platformFrames .7s steps(5,end) infinite}
+.player-sprite{width:96px;height:96px;background-size:480px 1152px;background-repeat:no-repeat;image-rendering:pixelated;image-rendering:crisp-edges;transform-origin:center bottom;filter:drop-shadow(0 6px 3px rgba(0,0,0,.75));animation:platformFrames .7s steps(5,end) infinite}
 /* A primeira linha veio de uma folha top-down e seus cinco quadros parecem
    caminhada para baixo. No plataforma, idle é uma pose estável: não avance X. */
 .player-sprite.anim-idle{background-position:0 0;animation:none}
 .anim-walk{background-position-y:-96px;animation-duration:.42s}
-/* Ataque: exclusivamente a folha extraída da spritesheet original do herói.
-   Frames nativos 64x64; o renderer aplica escala visual de 1,5×. */
-.player-sprite.action-attack,.player-sprite.anim-attack,.player-sprite.action-airAttack,.player-sprite.anim-airAttack{width:64px;height:64px;background-image:url('./assets/player_attack.png');background-size:192px 64px;background-position:0 0;background-repeat:no-repeat;animation:attackFrames 300ms steps(3,end) forwards;filter:drop-shadow(0 6px 3px rgba(0,0,0,.75))}
+/* Ataques usam os frames laterais individuais de `ritual/attack`; nenhuma
+   folha externa é permitida neste estado, evitando troca de personagem. */
 .player-sprite.anim-attack.phase-swing{filter:drop-shadow(0 0 7px rgba(142,239,255,.8)) drop-shadow(0 6px 3px rgba(0,0,0,.75))}
 .player-sprite.anim-charge{background-position:0 0;animation:none;filter:brightness(1.35) drop-shadow(0 0 8px #a78bfa)}
-.player-sprite.action-chargedAttack,.player-sprite.anim-chargedAttack{width:64px;height:64px;background-image:url('./assets/player_attack.png');background-size:192px 64px;background-position:0 0;background-repeat:no-repeat;animation:attackFrames 620ms steps(3,end) forwards;filter:brightness(1.55) drop-shadow(0 0 10px #67e8f9)}
+.player-sprite.action-chargedAttack,.player-sprite.anim-chargedAttack{filter:brightness(1.55) drop-shadow(0 0 10px #67e8f9)}
 @keyframes attackFrames{from{background-position-x:0px}to{background-position-x:-192px}}
 .anim-jump{background-position-y:-288px;animation-duration:.26s;animation-iteration-count:1}
 .anim-hit{background-position-y:-384px;animation-duration:.18s;animation-iteration-count:1}
