@@ -144,7 +144,9 @@ def generate(args: argparse.Namespace) -> int:
         images = result.get("base64_images", [])
         if not images:
             raise RuntimeError(f"{name}: resposta sem imagens: {result}")
-        stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+        # Variações de uma mesma peça podem concluir no mesmo segundo. Microssegundos
+        # evitam sobrescrever o artifact anterior antes da etapa de curadoria.
+        stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
         for index, encoded in enumerate(images, start=1):
             output = ARTIFACT_DIR / f"{name}-{stamp}-{index}.png"
             output.write_bytes(base64.b64decode(encoded))

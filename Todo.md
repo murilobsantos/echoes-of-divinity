@@ -141,8 +141,9 @@ sistemas reutilizáveis e em uma primeira sala que pareça produto, não debug.
   e narrativa ambiental. O fluxo público agora termina na escolha de Eco e na
   transição aos Jardins; o corredor/chefe legado foi removido do enquadramento.
   A primeira composição de três planos, luz-guia, correntes e estátua sem rosto
-  foi implementada manualmente. Falta substituir esta composição por assets
-  finais aprovados e expandir a geometria conforme a ficha visual.
+  foi implementada manualmente. O primeiro fundo lateral aprovado pelo Retro
+  Diffusion já substitui a camada genérica; falta expandir a geometria com o
+  kit modular ainda em curadoria e validar o resultado em jogo.
 - [x] Criar o Santuário Final como arena própria do Último Arauto e conectar os
   Jardins a ele após a derrota da Sentinela; tutorial, guarda e clímax deixam
   de competir pela mesma cena.
