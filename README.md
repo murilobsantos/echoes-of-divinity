@@ -153,7 +153,8 @@ serializa ou adiciona a chave aos artefatos gerados.
 
 1. Inicie com `Enter` e confirme que a Câmara do Despertar aparece.
 2. Absorva o eco com `E` e use o portal.
-3. Na Passagem da Guerra, observe a barra da Sentinela, espere o telegraph e teste ataque, habilidade e dash.
+3. Nos Jardins Mortos, salve no santuário, alcance a rota alta opcional e então
+   enfrente a Sentinela; observe o telegraph e teste ataque, habilidade e dash.
 4. Deixe a Essência chegar a zero para confirmar a tela de derrota; use `Enter` para reiniciar do Despertar.
 5. Chegue ao Santuário, derrote O Último Arauto e confirme a tela de encerramento.
 

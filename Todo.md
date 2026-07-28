@@ -151,8 +151,11 @@ sistemas reutilizáveis e em uma primeira sala que pareça produto, não debug.
 - [x] Criar o Santuário Final como arena própria do Último Arauto e conectar os
   Jardins a ele após a derrota da Sentinela; tutorial, guarda e clímax deixam
   de competir pela mesma cena.
-- [ ] Reconstruir Jardins Mortos como micro-loop explorável antes de adicionar
-  a próxima área ou habilidade.
+- [~] Reconstruir Jardins Mortos como micro-loop explorável antes de adicionar
+  a próxima área ou habilidade. A rota principal agora tem santuário de
+  checkpoint, Sentinela de passagem e portão do Santuário; a rota alta exige
+  pulo e entrega a memória persistente **Raiz no Mármore**. Falta a validação
+  manual da geometria, da leitura visual em 640×360 e do retorno após morte.
 - [x] Corrigir composição horizontal dos Jardins Mortos: o plano de fundo agora
   cobre os 1600px da sala sem a câmera revelar vazio à direita.
 

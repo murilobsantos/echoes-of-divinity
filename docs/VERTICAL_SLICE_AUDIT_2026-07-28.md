@@ -215,6 +215,20 @@ orçamento de performance.
 - Aviso de recursos em uso no encerramento headless: investigar ao introduzir
   a suíte Godot; não é aceito como sinal verde de qualidade final.
 
+## Atualização de reconstrução — Jardins Mortos (28/07)
+
+O diagnóstico A5 começou a ser tratado sem ampliar o escopo de conteúdo. A sala
+deixou de ser apenas uma travessia plana: o caminho principal contém o santuário
+de checkpoint, a Sentinela que guarda a saída e o portão para o Santuário;
+uma plataforma de raízes acima do trajeto principal exige uso deliberado do
+pulo e abriga a memória persistente **Raiz no Mármore**. O nível também recebeu
+dois planos de fundo, piso modular e ruínas/raízes de primeiro plano.
+
+Isso ainda não encerra A5: a próxima revisão manual deve medir alcance de pulo,
+ancoragem das plataformas, contraste da rota alta e retorno após morrer. Se
+qualquer elemento não tiver leitura clara em 640×360, ele será corrigido ou
+retirado antes de uma nova área entrar.
+
 ## Regra de saída para a demo
 
 Nenhuma nova sala, inimigo ou habilidade entra apenas porque funciona. Para ser

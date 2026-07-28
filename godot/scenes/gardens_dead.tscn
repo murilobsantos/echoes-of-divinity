@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3]
+[gd_scene load_steps=18 format=3]
 
 [ext_resource type="Script" path="res://godot/scripts/gardens_dead.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://godot/scenes/player.tscn" id="2_player"]
@@ -9,6 +9,10 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/marble_sentinel/character_sheet.png" id="7_sentinel_sheet"]
 [ext_resource type="Script" path="res://godot/scripts/combat/combat_hitbox.gd" id="8_hitbox"]
 [ext_resource type="PackedScene" path="res://godot/scenes/ui/game_hud.tscn" id="9_hud"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/jardins-mortos-moon.png" id="10_moon"]
+[ext_resource type="Texture2D" path="res://assets/tiles/chamber-platform-kit.png" id="11_platform_kit"]
+[ext_resource type="Texture2D" path="res://assets/tiles/stone-floor-64.png" id="12_stone_floor"]
+[ext_resource type="Texture2D" path="res://assets/props/obsidian-pillar-64.png" id="13_pillar"]
 
 [sub_resource type="RectangleShape2D" id="GroundShape"]
 size = Vector2(1600, 48)
@@ -22,6 +26,15 @@ size = Vector2(58, 70)
 [sub_resource type="RectangleShape2D" id="SentinelAttackShape"]
 size = Vector2(78, 58)
 
+[sub_resource type="RectangleShape2D" id="RootLedgeShape"]
+size = Vector2(170, 30)
+
+[sub_resource type="RectangleShape2D" id="BrokenWalkShape"]
+size = Vector2(112, 26)
+
+[sub_resource type="CircleShape2D" id="MemoryShape"]
+radius = 30.0
+
 [node name="GardensDead" type="Node2D"]
 script = ExtResource("1_main")
 
@@ -33,6 +46,7 @@ position = Vector2(480, 180)
 scale = Vector2(3.0, 3.0)
 modulate = Color(0.3, 0.54, 0.48, 0.68)
 texture_filter = 1
+z_index = -7
 
 [node name="BackdropRepeat" type="Sprite2D" parent="."]
 texture = ExtResource("3_backdrop")
@@ -40,6 +54,23 @@ position = Vector2(1440, 180)
 scale = Vector2(3.0, 3.0)
 modulate = Color(0.3, 0.54, 0.48, 0.68)
 texture_filter = 1
+z_index = -7
+
+[node name="MoonVeil" type="Sprite2D" parent="."]
+texture = ExtResource("10_moon")
+position = Vector2(480, 180)
+scale = Vector2(3.0, 3.0)
+modulate = Color(0.34, 0.68, 0.63, 0.47)
+texture_filter = 1
+z_index = -6
+
+[node name="MoonVeilRepeat" type="Sprite2D" parent="."]
+texture = ExtResource("10_moon")
+position = Vector2(1440, 180)
+scale = Vector2(3.0, 3.0)
+modulate = Color(0.34, 0.68, 0.63, 0.47)
+texture_filter = 1
+z_index = -6
 
 [node name="World" type="Node2D" parent="."]
 
@@ -57,6 +88,55 @@ color = Color(0.035, 0.075, 0.068, 1)
 polygon = PackedVector2Array(-800, -24, 800, -24, 800, -17, -800, -17)
 color = Color(0.18, 0.48, 0.4, 1)
 
+[node name="TileSurface" type="Sprite2D" parent="World/Ground"]
+texture = ExtResource("12_stone_floor")
+region_enabled = true
+region_rect = Rect2(0, 0, 1600, 48)
+texture_repeat = 2
+modulate = Color(0.28, 0.52, 0.46, 0.82)
+texture_filter = 1
+
+[node name="BrokenWalk" type="StaticBody2D" parent="World"]
+position = Vector2(476, 272)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/BrokenWalk"]
+shape = SubResource("BrokenWalkShape")
+
+[node name="TileSurface" type="Sprite2D" parent="World/BrokenWalk"]
+texture = ExtResource("11_platform_kit")
+region_enabled = true
+region_rect = Rect2(0, 0, 112, 26)
+texture_repeat = 2
+modulate = Color(0.72, 0.86, 0.75, 1)
+texture_filter = 1
+
+[node name="RootLedge" type="StaticBody2D" parent="World"]
+position = Vector2(840, 242)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/RootLedge"]
+shape = SubResource("RootLedgeShape")
+
+[node name="TileSurface" type="Sprite2D" parent="World/RootLedge"]
+texture = ExtResource("11_platform_kit")
+region_enabled = true
+region_rect = Rect2(0, 0, 170, 30)
+texture_repeat = 2
+modulate = Color(0.62, 0.88, 0.71, 1)
+texture_filter = 1
+
+[node name="BrokenRootMass" type="Polygon2D" parent="World"]
+polygon = PackedVector2Array(750, 297, 778, 278, 804, 285, 824, 270, 848, 279, 875, 270, 910, 295, 910, 303, 750, 303)
+color = Color(0.08, 0.2, 0.17, 1)
+z_index = -1
+
+[node name="RootTendrilA" type="Polygon2D" parent="World"]
+polygon = PackedVector2Array(794, 286, 812, 272, 831, 272, 842, 296, 833, 296, 821, 281, 804, 294)
+color = Color(0.22, 0.48, 0.35, 0.9)
+
+[node name="RootTendrilB" type="Polygon2D" parent="World"]
+polygon = PackedVector2Array(862, 293, 881, 269, 903, 265, 894, 297, 883, 297, 887, 278, 872, 293)
+color = Color(0.16, 0.38, 0.29, 0.9)
+
 [node name="Player" parent="World" instance=ExtResource("2_player")]
 position = Vector2(108, 240)
 
@@ -70,6 +150,36 @@ texture_filter = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World/GardenShrine"]
 shape = SubResource("GateShape")
+
+[node name="MemoryShard" type="Area2D" parent="World"]
+position = Vector2(840, 175)
+
+[node name="Aura" type="Polygon2D" parent="World/MemoryShard"]
+polygon = PackedVector2Array(0, -18, 11, 0, 0, 18, -11, 0)
+color = Color(0.5, 0.96, 0.78, 0.94)
+
+[node name="Core" type="Polygon2D" parent="World/MemoryShard"]
+polygon = PackedVector2Array(0, -10, 6, 0, 0, 10, -6, 0)
+color = Color(0.89, 1, 0.94, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/MemoryShard"]
+shape = SubResource("MemoryShape")
+
+[node name="PillarLeft" type="Sprite2D" parent="World"]
+position = Vector2(602, 265)
+texture = ExtResource("13_pillar")
+scale = Vector2(1.25, 1.25)
+modulate = Color(0.38, 0.7, 0.6, 0.88)
+texture_filter = 1
+z_index = -1
+
+[node name="PillarRightBroken" type="Sprite2D" parent="World"]
+position = Vector2(1338, 275)
+texture = ExtResource("13_pillar")
+scale = Vector2(0.82, 0.82)
+modulate = Color(0.27, 0.55, 0.47, 0.74)
+texture_filter = 1
+z_index = -1
 
 [node name="Torch" type="Sprite2D" parent="World"]
 position = Vector2(980, 266)
