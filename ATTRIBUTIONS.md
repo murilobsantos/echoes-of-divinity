@@ -17,5 +17,6 @@
 - `OpenAI Image Generation`: VFX autorais `ritual-cleave.png`, `athena-rupture.png`, `hades-revelation.png` e `hermes-dash.png` foram gerados para o projeto, revisados e tiveram fundo croma removido localmente. Não derivam de packs de terceiros.
 - `exemplos assets/assets`: efeitos sonoros livres confirmados pelo titular do projeto. Foram promovidos: `SwordSwoosh.wav`, `hit_player.wav`, `item_pickup.wav`, `dungeon_discovery.wav` e `locked_door.wav`, usados como feedback de combate, Eco e portal.
 - `exemplos assets/Mecha-stone Golem 0.1`: folha gratuita fornecida pelo titular do projeto; `character_sheet.png` foi promovida como base técnica da **Sentinela de Mármore**. A integração mantém o crédito e a rastreabilidade do pack; a releitura futura deverá afastar a linguagem robótica em favor de mármore, bronze e Eco ciano.
+- `exemplos assets/Aekashics Librarium*`: bibliotecas Static, RPG Maker MV Animated Sideview, DragonBones e Big Monster Frontview, distribuídas com arquivos locais que remetem aos termos de uso de Aekashics/Librarium. O titular do projeto confirmou a origem gratuita. Nenhum arquivo foi promovido ainda; antes de qualquer uso comercial, confirmar os termos vigentes no site do autor e registrar a data/URL nesta seção.
 
 Todo asset novo deve entrar neste arquivo antes de ser promovido de `artifacts/` ou `exemplos assets/` para `assets/`.
