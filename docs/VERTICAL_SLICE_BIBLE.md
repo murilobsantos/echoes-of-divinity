@@ -22,9 +22,10 @@ mecânica e narrativa.
 | Memória | Preservar o que caiu | revela selos, memórias e atalhos ilusórios | violeta rúnico, inscrições suspensas |
 | Liberdade | Recusar correntes | Eco Dash e rotas de mobilidade | ciano, fragmentos e capa mais solta |
 
-O Eco dominante muda pequenos diálogos, portas de afinidade, VFX de espada e a
-variante visual do protagonista. Essa é a promessa jogável de *Echoes of
-Divinity*, não um modificador numérico escondido.
+O Eco dominante muda pequenos diálogos, portas de afinidade e VFX de espada.
+Sua leitura visual segue a regra do **Vaso Divino**: marcas cumulativas em
+máscara, olho, capa, lâmina e armadura; nunca uma troca total de roupa ou uma
+segunda arma. Veja [`DIVINE_VESSEL_BIBLE.md`](DIVINE_VESSEL_BIBLE.md).
 
 ## Estrutura da demo
 

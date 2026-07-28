@@ -58,6 +58,13 @@ combate, navegação ou reação do mundo — não apenas números.
 - [x] Dar vida contínua à arena do Arauto com chuva de cinzas e névoa em camadas, sem depender de assets de licença indefinida.
 - [x] Integrar feedback sonoro licenciado para preparação de espada, dano, absorção de Eco, portal e tentativa de portal bloqueado.
 - [x] Corrigir orientação nativa invertida do Arauto, promover classes de tipo no renderer e reancorar Hoplita/Sentinela pelos pixels opacos reais. Ecos voltaram a ser aura/habilidade até as variantes visuais passarem por revisão de silhueta.
+
+## Sprint 5 — O Vaso Divino
+
+- [x] Definir que o protagonista mantém a mesma silhueta e é invadido por Marcas Divinas, em vez de receber skins ou upgrades tradicionais.
+- [ ] Criar a primeira sobreposição de máscara/olho para o Fragmento do Arauto, sem substituir o sprite-base.
+- [ ] Conectar o drop do Arauto a uma cicatriz persistente de fim de demo.
+- [ ] Produzir, uma por vez, as marcas de Atena, Hermes, Ares, Hades, Atlas e Cronos com referências do Viajante e revisão de animação.
 - [ ] Recolorir ou gerar um primeiro conjunto de impactos compatível com cada afinidade; VFX quentes do pack serão referência do Arauto, não efeito genérico do jogador.
 - [x] Produzir e revisar uma primeira criatura exclusiva antes de ampliar o número de inimigos. **Hoplita Corrompido** entrou no Arquivo da Memória com idle, patrulha, investida de lança e reação a dano; animação de morte continua sendo melhoria visual, não bloqueio de gameplay.
 
