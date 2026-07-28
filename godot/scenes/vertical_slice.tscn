@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" path="res://godot/scenes/ui/game_hud.tscn" id="14_hud"]
 [ext_resource type="Script" path="res://godot/scripts/chamber_composition.gd" id="15_composition"]
 [ext_resource type="Texture2D" path="res://assets/tiles/stone-floor-64.png" id="16_stone_tile"]
+[ext_resource type="Texture2D" path="res://assets/tiles/chamber-platform-kit.png" id="17_platform_kit"]
 
 [sub_resource type="RectangleShape2D" id="GroundShape"]
 size = Vector2(1120, 48)
@@ -24,6 +25,9 @@ size = Vector2(38, 64)
 
 [sub_resource type="RectangleShape2D" id="RuinStepShape"]
 size = Vector2(74, 42)
+
+[sub_resource type="RectangleShape2D" id="ObservationLedgeShape"]
+size = Vector2(142, 22)
 
 [sub_resource type="RectangleShape2D" id="GardensExitShape"]
 size = Vector2(70, 180)
@@ -88,16 +92,34 @@ polygon = PackedVector2Array(-37, -21, 37, -21, 37, 21, -37, 21)
 color = Color(0.075, 0.061, 0.14, 1)
 
 [node name="TileSurface" type="Sprite2D" parent="World/BrokenDais"]
-texture = ExtResource("16_stone_tile")
-region_enabled = true
-region_rect = Rect2(0, 0, 96, 48)
-texture_repeat = 2
-modulate = Color(0.63, 0.51, 0.8, 0.92)
+texture = ExtResource("17_platform_kit")
+position = Vector2(0, 5)
+scale = Vector2(0.44, 0.44)
 texture_filter = 1
 
 [node name="Rift" type="Polygon2D" parent="World/BrokenDais"]
 polygon = PackedVector2Array(-37, -21, 37, -21, 37, -16, -37, -16)
 color = Color(0.4, 0.23, 0.68, 1)
+
+[node name="ObservationLedge" type="StaticBody2D" parent="World"]
+position = Vector2(690, 232)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/ObservationLedge"]
+shape = SubResource("ObservationLedgeShape")
+
+[node name="TileSurface" type="Sprite2D" parent="World/ObservationLedge"]
+texture = ExtResource("17_platform_kit")
+position = Vector2(0, 20)
+scale = Vector2(0.58, 0.58)
+texture_filter = 1
+
+[node name="ForegroundRubble" type="Sprite2D" parent="World"]
+texture = ExtResource("17_platform_kit")
+position = Vector2(932, 291)
+scale = Vector2(0.25, 0.25)
+modulate = Color(0.52, 0.47, 0.72, 0.72)
+texture_filter = 1
+z_index = 2
 
 [node name="EchoAltar" type="Area2D" parent="World"]
 position = Vector2(488, 250)
