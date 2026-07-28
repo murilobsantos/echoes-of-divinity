@@ -77,6 +77,7 @@ combate, navegação ou reação do mundo — não apenas números.
 - [x] Transferir o inimigo-base para o runtime nativo: Hoplita Corrompido com perseguição, ataque com janela ativa, dano, recuo, vida e morte.
 - [x] Integrar o primeiro passe de feedback nativo: ambiente, som de corte/acerto/dano e tremor curto de câmera em impactos.
 - [x] Levar o primeiro chefe para a cena Godot: limiar de despertar, HUD próprio, ciclo pesado de aproximação/golpe e segunda fase de velocidade.
+- [x] Adicionar estado nativo persistente: Eco escolhido, checkpoint do altar, morte/renascimento e chefe derrotado são salvos em `user://`.
 - [ ] Transportar salas, inimigos, altar de escolhas, áudio e persistência do vertical slice para cenas/sistemas Godot.
 - [ ] Configurar export Windows/Steamworks somente após a paridade de gameplay e uma build desktop reproduzível.
 

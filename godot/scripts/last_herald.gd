@@ -57,6 +57,12 @@ func awaken() -> void:
 	state = "idle"
 	state_elapsed = 0.0
 
+func disable_from_save() -> void:
+	is_defeated = true
+	active = false
+	visible = false
+	$CollisionShape2D.set_deferred("disabled", true)
+
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity.y += GRAVITY * delta

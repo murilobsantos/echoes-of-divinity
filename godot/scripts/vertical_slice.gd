@@ -15,10 +15,12 @@ extends Node2D
 @onready var boss_trigger: Area2D = $World/BossTrigger
 @onready var boss_hud: Control = $CanvasLayer/BossHUD
 @onready var boss_health: ProgressBar = $CanvasLayer/BossHUD/Health
+@onready var game_state: Node = get_node("/root/GameState")
 
 var near_altar := false
 var dialogue_open := false
 var shake_strength := 0.0
+var is_respawning := false
 
 func _ready() -> void:
 	RenderingServer.set_default_clear_color(Color("080b18"))
@@ -26,9 +28,16 @@ func _ready() -> void:
 	altar.body_exited.connect(_on_altar_body_exited)
 	player.attack_active.connect(_resolve_player_attack)
 	player.damage_received.connect(_on_player_damage_received)
+	player.died.connect(_on_player_died)
 	boss_trigger.body_entered.connect(_on_boss_trigger_body_entered)
 	boss.health_changed.connect(_on_boss_health_changed)
 	boss.defeated.connect(_on_boss_defeated)
+	var saved_profile: Dictionary = game_state.get("profile")
+	player.set_echo(str(saved_profile.get("echo", "Nenhum")))
+	player.global_position = game_state.call("get_checkpoint", scene_file_path, player.global_position)
+	if bool(game_state.call("is_boss_defeated", "last_herald")):
+		boss.disable_from_save()
+		boss_trigger.monitoring = false
 	ambient.play()
 
 func _process(_delta: float) -> void:
@@ -72,6 +81,8 @@ func _open_altar() -> void:
 
 func _choose_echo(echo_name: String) -> void:
 	player.set_echo(echo_name)
+	game_state.call("set_echo", echo_name)
+	game_state.call("set_checkpoint", scene_file_path, altar.global_position + Vector2(-78.0, 0.0))
 	dialogue_open = false
 	dialogue.visible = false
 	hint.text = "Eco de %s aceito · E no altar para escolher novamente" % echo_name
@@ -114,5 +125,17 @@ func _on_boss_health_changed(current: int, maximum: int) -> void:
 	boss_health.value = current
 
 func _on_boss_defeated(_boss: LastHerald) -> void:
+	game_state.call("mark_boss_defeated", "last_herald")
+	boss_hud.visible = false
 	hint.text = "O Arauto caiu. O Eco aguarda além da arena."
 	_shake_camera(7.0)
+
+func _on_player_died() -> void:
+	if is_respawning:
+		return
+	is_respawning = true
+	hint.text = "O Vaso se desfaz. O altar chama de volta..."
+	await get_tree().create_timer(1.15).timeout
+	player.respawn(game_state.call("get_checkpoint", scene_file_path, Vector2(130.0, 240.0)))
+	hint.text = "A/D mover · Espaço pular · F atacar · Q Ruptura · Shift dash"
+	is_respawning = false

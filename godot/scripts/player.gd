@@ -2,6 +2,7 @@ extends CharacterBody2D
 
 signal attack_active(origin: Vector2, facing_direction: float, damage: int)
 signal damage_received(amount: int)
+signal died
 
 const SPEED := 230.0
 const DASH_SPEED := 560.0
@@ -45,6 +46,7 @@ var dash_held := false
 var active_echo := "Nenhum"
 var attack_hit_emitted := false
 var invulnerability := 0.0
+var is_dead := false
 
 func set_echo(echo_name: String) -> void:
 	active_echo = echo_name
@@ -52,6 +54,11 @@ func set_echo(echo_name: String) -> void:
 	# de sprite. Isso preserva a silhueta única do Viajante.
 
 func _physics_process(delta: float) -> void:
+	if is_dead:
+		if not is_on_floor():
+			velocity.y += GRAVITY * delta
+		move_and_slide()
+		return
 	invulnerability = maxf(0.0, invulnerability - delta)
 	var horizontal := Input.get_axis("ui_left", "ui_right")
 	if Input.is_key_pressed(KEY_A): horizontal = -1.0
@@ -109,11 +116,27 @@ func take_damage(amount: int, source_direction: float) -> void:
 		return
 	health = max(0, health - amount)
 	damage_received.emit(amount)
+	if health == 0:
+		is_dead = true
+		velocity = Vector2.ZERO
+		action = "idle"
+		died.emit()
+		return
 	invulnerability = 0.55
 	velocity.x = source_direction * 210.0
 	sprite.modulate = Color(1.0, 0.38, 0.55)
 	var tween := create_tween()
 	tween.tween_property(sprite, "modulate", Color.WHITE, 0.16)
+
+func respawn(at_position: Vector2) -> void:
+	global_position = at_position
+	velocity = Vector2.ZERO
+	health = max_health
+	energy = max_energy
+	is_dead = false
+	invulnerability = 1.0
+	action = "idle"
+	sprite.modulate = Color.WHITE
 
 func start_dash() -> void:
 	energy -= 4.0
