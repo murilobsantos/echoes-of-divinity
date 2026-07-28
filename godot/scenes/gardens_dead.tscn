@@ -72,7 +72,9 @@ position = Vector2(0, -35)
 shape = SubResource("SentinelShape")
 
 [node name="Sprite2D" type="Sprite2D" parent="World/MarbleSentinel"]
-position = Vector2(0, -50)
+# A primeira célula 100x100 termina visualmente em y=69; ancorar pela base
+# evita que a Sentinela pareça pairar sobre o piso.
+position = Vector2(0, -19)
 texture = ExtResource("7_sentinel_sheet")
 region_enabled = true
 region_rect = Rect2(0, 0, 100, 100)

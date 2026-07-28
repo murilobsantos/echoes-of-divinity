@@ -85,6 +85,7 @@ combate, navegação ou reação do mundo — não apenas números.
 - [x] Polir a sensação de controle do Vaso: coyote time, buffer de pulo, queda variável, aterrissagem com poeira/squash/tremor, dash com afterimage e combo de três golpes com startup, janela ativa e recovery próprios.
 - [x] Repassar os Jardins Mortos: motas ambientais e importação Godot isolada das bibliotecas de referência. Ruínas, altar e plataformas gerados foram rejeitados após teste real por alpha/composição inadequados.
 - [x] Catalogar a biblioteca Aekashics sem introduzir dependências indevidas: candidatos laterais, referências frontais, risco de matriz RPG Maker/DragonBones e regra de atribuição foram registrados.
+- [x] Corrigir a apresentação da build Godot: Vaso, Hoplita e Sentinela foram reancorados pela borda opaca dos PNGs; o Hoplita agora conclui a animação de morte, desabilita colisão e sai da cena em vez de congelar no primeiro quadro.
 - [ ] Validar a Sentinela de Mármore manualmente antes de promover o Golem Ort reinterpretado como segundo inimigo pesado; nenhum pack entra em massa no runtime.
 - [ ] Transportar salas, inimigos, altar de escolhas, áudio e persistência do vertical slice para cenas/sistemas Godot.
 - [ ] Configurar export Windows/Steamworks somente após a paridade de gameplay e uma build desktop reproduzível.

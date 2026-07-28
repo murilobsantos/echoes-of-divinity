@@ -13,7 +13,9 @@ position = Vector2(0, -31)
 shape = SubResource("PlayerShape")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-position = Vector2(0, -66)
+# Os PNGs do Vaso têm 34px transparentes abaixo dos pés. Este pivô usa a
+# borda opaca real, não o limite do canvas 128x128, para assentá-lo no chão.
+position = Vector2(0, -30)
 texture_filter = 1
 
 [node name="Camera2D" type="Camera2D" parent="."]

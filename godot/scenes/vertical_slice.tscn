@@ -79,7 +79,8 @@ position = Vector2(0, -32)
 shape = SubResource("HopliteShape")
 
 [node name="Sprite2D" type="Sprite2D" parent="World/Hoplite"]
-position = Vector2(0, -64)
+# A borda opaca do frame idle termina em y=122 (canvas 128px).
+position = Vector2(0, -58)
 texture_filter = 1
 
 [node name="HealthBar" type="ProgressBar" parent="World/Hoplite"]

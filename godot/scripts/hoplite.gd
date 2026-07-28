@@ -44,6 +44,7 @@ var state := "idle"
 var state_elapsed := 0.0
 var attack_struck := false
 var is_defeated := false
+var death_cleanup_started := false
 var facing := -1.0
 
 func _ready() -> void:
@@ -55,9 +56,14 @@ func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity.y += GRAVITY * delta
 	if is_defeated:
+		# A morte é uma animação finita. Sem este relógio o inimigo ficava
+		# eternamente preso no primeiro frame do estado "death".
+		state_elapsed += delta
 		velocity.x = move_toward(velocity.x, 0.0, WALK_SPEED * 4.0 * delta)
 		move_and_slide()
 		_update_sprite(delta)
+		if state_elapsed >= 0.64 and not death_cleanup_started:
+			_finish_death()
 		return
 	if player == null:
 		return
@@ -131,6 +137,15 @@ func _update_sprite(_delta: float) -> void:
 			cadence = 0.64
 	var frame_index := int(floor(fmod(state_elapsed, cadence) / cadence * frames.size()))
 	if state == "death":
-		frame_index = mini(frame_index, frames.size() - 1)
+		# Morte não entra em loop: mantém o último quadro até o dissolve.
+		frame_index = int(floor(clampf(state_elapsed / cadence, 0.0, 0.999) * frames.size()))
 	sprite.texture = frames[clampi(frame_index, 0, frames.size() - 1)]
 	sprite.flip_h = facing > 0.0
+
+func _finish_death() -> void:
+	death_cleanup_started = true
+	health_bar.visible = false
+	$CollisionShape2D.set_deferred("disabled", true)
+	var dissolve := create_tween()
+	dissolve.tween_property(sprite, "modulate:a", 0.0, 0.36)
+	dissolve.tween_callback(queue_free)
