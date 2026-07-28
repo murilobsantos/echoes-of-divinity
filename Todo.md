@@ -15,6 +15,8 @@ Vertical Slice (MVP 1.0)
 - [~] Remover a dependência visual da folha top-down legada sem quebrar hitbox,
   HUD, combate, escolhas ou o ciclo de salas. O renderer já usa frames laterais
   individuais; falta promover o pulo e executar a validação manual completa.
+- [~] Gerar e revisar a Sentinela Fragmentada no PixelLab para substituir o
+  inimigo-base estático após a conclusão da fundação do protagonista.
 - [ ] Testar manualmente idle, caminhada, ataque, pulo, dash e altar no navegador.
 
 - [x] Migração para plataforma lateral: gravidade, pulo variável, colisão e câmera horizontal.
