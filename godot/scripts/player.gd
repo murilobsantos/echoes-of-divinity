@@ -39,6 +39,12 @@ var action := "idle"
 var action_elapsed := 0.0
 var dash_remaining := 0.0
 var dash_held := false
+var active_echo := "Nenhum"
+
+func set_echo(echo_name: String) -> void:
+	active_echo = echo_name
+	# A afinidade passa a ser uma fonte de regras e VFX, não uma segunda camada
+	# de sprite. Isso preserva a silhueta única do Viajante.
 
 func _physics_process(delta: float) -> void:
 	var horizontal := Input.get_axis("ui_left", "ui_right")

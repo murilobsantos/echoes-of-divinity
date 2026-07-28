@@ -73,7 +73,7 @@ combate, navegação ou reação do mundo — não apenas números.
 ## Sprint 6 — Migração nativa para Steam
 
 - [x] Escolher Godot 4 como runtime principal para a publicação desktop, mantendo o protótipo DOM como referência temporária.
-- [x] Criar a primeira sala nativa: `CharacterBody2D`, gravidade, pulo, colisão, câmera, HUD e efeitos de ataque/Eco.
+- [x] Criar a primeira sala nativa: `CharacterBody2D`, gravidade, pulo, colisão, câmera, HUD, efeitos de ataque/Eco e altar interativo com escolha de afinidade.
 - [ ] Transportar salas, inimigos, altar de escolhas, áudio e persistência do vertical slice para cenas/sistemas Godot.
 - [ ] Configurar export Windows/Steamworks somente após a paridade de gameplay e uma build desktop reproduzível.
 

@@ -14,7 +14,7 @@ Essa mudança remove limitações que já estavam aparecendo no protótipo web: 
 - HUD da cena: `godot/scripts/vertical_slice.gd`
 - Assets: a pasta existente `assets/`, sem duplicação.
 
-O runtime usa sprites individuais já aprovados, física `CharacterBody2D`, colisor separado do visual, câmera nativa e filtro nearest-neighbor.
+O runtime usa sprites individuais já aprovados, física `CharacterBody2D`, colisor separado do visual, câmera nativa, filtro nearest-neighbor e um altar `Area2D` com escolha de Ordem, Memória ou Liberdade.
 
 ## Marcos de migração
 

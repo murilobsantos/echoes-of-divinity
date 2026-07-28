@@ -1,14 +1,18 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://godot/scripts/vertical_slice.gd" id="1_main"]
 [ext_resource type="Script" path="res://godot/scripts/player.gd" id="2_player"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/jardins-mortos-moon.png" id="3_backdrop"]
+[ext_resource type="Texture2D" path="res://assets/props/echo-altar.png" id="4_altar"]
 
 [sub_resource type="RectangleShape2D" id="GroundShape"]
 size = Vector2(2200, 48)
 
 [sub_resource type="RectangleShape2D" id="PlayerShape"]
 size = Vector2(34, 62)
+
+[sub_resource type="RectangleShape2D" id="AltarAreaShape"]
+size = Vector2(90, 108)
 
 [node name="VerticalSlice" type="Node2D"]
 script = ExtResource("1_main")
@@ -57,6 +61,17 @@ limit_top = 0
 limit_right = 2200
 limit_bottom = 360
 
+[node name="EchoAltar" type="Area2D" parent="World"]
+position = Vector2(488, 250)
+
+[node name="Sprite2D" type="Sprite2D" parent="World/EchoAltar"]
+texture = ExtResource("4_altar")
+texture_filter = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/EchoAltar"]
+position = Vector2(0, -6)
+shape = SubResource("AltarAreaShape")
+
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
 [node name="HUD" type="Control" parent="CanvasLayer"]
@@ -91,3 +106,41 @@ offset_top = 328.0
 theme_override_colors/font_color = Color(0.78, 0.76, 0.9, 1)
 theme_override_font_sizes/font_size = 13
 text = "A/D mover · Espaço pular · F atacar · Q Ruptura · Shift dash"
+
+[node name="Dialogue" type="Control" parent="CanvasLayer"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Panel" type="ColorRect" parent="CanvasLayer/Dialogue"]
+layout_mode = 0
+offset_left = 58.0
+offset_top = 190.0
+offset_right = 582.0
+offset_bottom = 322.0
+color = Color(0.028, 0.024, 0.08, 0.94)
+
+[node name="Border" type="ReferenceRect" parent="CanvasLayer/Dialogue/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+border_color = Color(0.35, 0.72, 0.92, 0.9)
+border_width = 2.0
+
+[node name="Text" type="Label" parent="CanvasLayer/Dialogue"]
+layout_mode = 0
+offset_left = 78.0
+offset_top = 205.0
+offset_right = 562.0
+offset_bottom = 310.0
+theme_override_colors/font_color = Color(0.9, 0.91, 1, 1)
+theme_override_font_sizes/font_size = 13
+autowrap_mode = 2
