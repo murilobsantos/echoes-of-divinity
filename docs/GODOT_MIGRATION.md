@@ -19,7 +19,7 @@ O runtime usa sprites individuais já aprovados, física `CharacterBody2D`, coli
 ## Marcos de migração
 
 1. **Fundação nativa** — movimento, pulo, ataque, dash, habilidade e HUD na cena Godot. Em andamento.
-2. **Paridade de slice** — inimigo-base, chefe, diálogo, altar/Ecos e uma sala conectada executando no Godot. O Hoplita Corrompido já foi transportado; chefe, áudio e persistência continuam pendentes.
+2. **Paridade de slice** — inimigo-base, chefe, diálogo, altar/Ecos e uma sala conectada executando no Godot. Hoplita, Arauto, altar e o primeiro passe de áudio já foram transportados; persistência e a arena com acabamento de produção continuam pendentes.
 3. **Polimento de produção** — AnimationPlayer/AnimationTree, áudio, partículas, câmera de impacto, checkpoints e telas de menu.
 4. **Empacotamento** — presets de exportação Windows, Steamworks somente quando houver App ID e uma demo validada.
 

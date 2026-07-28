@@ -11,6 +11,10 @@ extends Node2D
 @onready var swing: AudioStreamPlayer = $Audio/Swing
 @onready var impact: AudioStreamPlayer = $Audio/Impact
 @onready var hurt: AudioStreamPlayer = $Audio/Hurt
+@onready var boss: LastHerald = $World/LastHerald
+@onready var boss_trigger: Area2D = $World/BossTrigger
+@onready var boss_hud: Control = $CanvasLayer/BossHUD
+@onready var boss_health: ProgressBar = $CanvasLayer/BossHUD/Health
 
 var near_altar := false
 var dialogue_open := false
@@ -22,6 +26,9 @@ func _ready() -> void:
 	altar.body_exited.connect(_on_altar_body_exited)
 	player.attack_active.connect(_resolve_player_attack)
 	player.damage_received.connect(_on_player_damage_received)
+	boss_trigger.body_entered.connect(_on_boss_trigger_body_entered)
+	boss.health_changed.connect(_on_boss_health_changed)
+	boss.defeated.connect(_on_boss_defeated)
 	ambient.play()
 
 func _process(_delta: float) -> void:
@@ -91,3 +98,21 @@ func _on_player_damage_received(_amount: int) -> void:
 
 func _shake_camera(strength: float) -> void:
 	shake_strength = maxf(shake_strength, strength)
+
+func _on_boss_trigger_body_entered(body: Node2D) -> void:
+	if body != player or boss.active:
+		return
+	boss.awaken()
+	boss_hud.visible = true
+	boss_health.max_value = boss.max_health
+	boss_health.value = boss.health
+	hint.text = "O ÚLTIMO ARAUTO · corte, recue e sobreviva"
+	_shake_camera(2.0)
+
+func _on_boss_health_changed(current: int, maximum: int) -> void:
+	boss_health.max_value = maximum
+	boss_health.value = current
+
+func _on_boss_defeated(_boss: LastHerald) -> void:
+	hint.text = "O Arauto caiu. O Eco aguarda além da arena."
+	_shake_camera(7.0)
