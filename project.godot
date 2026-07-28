@@ -1,0 +1,25 @@
+; Echoes of Divinity — projeto nativo Godot 4.
+; O protótipo DOM permanece no repositório durante a migração, mas esta é a
+; raiz de execução e exportação futura para Steam/Windows.
+config_version=5
+
+[application]
+config/name="Echoes of Divinity"
+run/main_scene="res://godot/scenes/vertical_slice.tscn"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+
+[display]
+window/size/viewport_width=640
+window/size/viewport_height=360
+window/size/window_width_override=1280
+window/size/window_height_override=720
+window/stretch/mode="canvas_items"
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/default_filters/use_nearest_mipmap_filter=false
+textures/canvas_textures/default_texture_filter=0
+
+[physics]
+common/enable_pause_aware_picking=true

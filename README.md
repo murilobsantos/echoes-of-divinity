@@ -2,6 +2,16 @@
 
 Protótipo de ação e exploração em plataforma lateral 2D sobre ecos, afinidades e escolhas permanentes.
 
+## Runtime principal — Godot 4
+
+O projeto entrou em migração para **Godot 4.7** visando builds desktop e Steam.
+Abra [project.godot](./project.godot) pelo editor Godot e execute a cena principal.
+O primeiro marco nativo já possui movimento, pulo, colisão, câmera, HUD, ataque,
+Ruptura de Atena e Eco Dash usando os mesmos assets revisados do projeto.
+
+O código web abaixo continua disponível somente como referência durante a paridade
+de migração; ele não será a base do lançamento Steam.
+
 ## Executar
 
 Requer Node.js. Na pasta do projeto, execute:
@@ -101,9 +111,10 @@ O protagonista ritualístico segue a mesma regra: seus frames laterais ficam em
 `assets/sprites/ritual/` e são selecionados pelo adaptador
 `data/playerFrames.js`, em vez de depender de offsets de uma folha top-down.
 Isso permite que cada estado de combate seja promovido e revisado separadamente.
-Quando Ordem é o Eco dominante, idle e caminhada usam a variante aprovada em
-`assets/sprites/ritual/order/`; ações que ainda não têm variante preservam os
-frames base para não quebrar a leitura do combate.
+Os Ecos não trocam a folha-base do Viajante durante uma ação. A marca
+permanente e as variações visuais serão promovidas somente quando cada uma
+tiver arte sobreposta própria e aprovada; até lá, os Ecos se expressam por
+VFX, habilidades e escolhas de rota, sem duplicar armas ou personagens.
 
 ## Áudio e proveniência
 

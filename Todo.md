@@ -70,6 +70,13 @@ combate, navegação ou reação do mundo — não apenas números.
 - [ ] Recolorir ou gerar um primeiro conjunto de impactos compatível com cada afinidade; VFX quentes do pack serão referência do Arauto, não efeito genérico do jogador.
 - [x] Produzir e revisar uma primeira criatura exclusiva antes de ampliar o número de inimigos. **Hoplita Corrompido** entrou no Arquivo da Memória com idle, patrulha, investida de lança e reação a dano; animação de morte continua sendo melhoria visual, não bloqueio de gameplay.
 
+## Sprint 6 — Migração nativa para Steam
+
+- [x] Escolher Godot 4 como runtime principal para a publicação desktop, mantendo o protótipo DOM como referência temporária.
+- [x] Criar a primeira sala nativa: `CharacterBody2D`, gravidade, pulo, colisão, câmera, HUD e efeitos de ataque/Eco.
+- [ ] Transportar salas, inimigos, altar de escolhas, áudio e persistência do vertical slice para cenas/sistemas Godot.
+- [ ] Configurar export Windows/Steamworks somente após a paridade de gameplay e uma build desktop reproduzível.
+
 **Regra de escopo:** as cinco áreas são a meta do MVP; cada nova área só entra depois
 que movimento, ataque, inimigo-base e escolha de Eco passarem por teste manual.
 

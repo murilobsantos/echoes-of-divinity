@@ -2,6 +2,8 @@ node_modules/
 .DS_Store
 *.log
 __pycache__/
+.godot/
+*.import
 *.py[cod]
 .env
 .env.*

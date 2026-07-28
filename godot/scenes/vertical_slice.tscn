@@ -1,0 +1,93 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://godot/scripts/vertical_slice.gd" id="1_main"]
+[ext_resource type="Script" path="res://godot/scripts/player.gd" id="2_player"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/jardins-mortos-moon.png" id="3_backdrop"]
+
+[sub_resource type="RectangleShape2D" id="GroundShape"]
+size = Vector2(2200, 48)
+
+[sub_resource type="RectangleShape2D" id="PlayerShape"]
+size = Vector2(34, 62)
+
+[node name="VerticalSlice" type="Node2D"]
+script = ExtResource("1_main")
+
+[node name="Backdrop" type="Sprite2D" parent="."]
+texture = ExtResource("3_backdrop")
+position = Vector2(320, 180)
+scale = Vector2(2.75, 2.75)
+modulate = Color(0.45, 0.43, 0.72, 0.72)
+texture_filter = 1
+
+[node name="World" type="Node2D" parent="."]
+
+[node name="Ground" type="StaticBody2D" parent="World"]
+position = Vector2(1100, 322)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Ground"]
+shape = SubResource("GroundShape")
+
+[node name="Stone" type="Polygon2D" parent="World/Ground"]
+polygon = PackedVector2Array(-1100, -24, 1100, -24, 1100, 24, -1100, 24)
+color = Color(0.055, 0.043, 0.11, 1)
+
+[node name="Edge" type="Polygon2D" parent="World/Ground"]
+polygon = PackedVector2Array(-1100, -24, 1100, -24, 1100, -18, -1100, -18)
+color = Color(0.49, 0.31, 0.74, 1)
+
+[node name="Player" type="CharacterBody2D" parent="World"]
+position = Vector2(130, 240)
+script = ExtResource("2_player")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Player"]
+position = Vector2(0, -31)
+shape = SubResource("PlayerShape")
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Player"]
+position = Vector2(0, -66)
+texture_filter = 1
+
+[node name="Camera2D" type="Camera2D" parent="World/Player"]
+position = Vector2(105, -34)
+position_smoothing_enabled = true
+position_smoothing_speed = 8.0
+limit_left = 0
+limit_top = 0
+limit_right = 2200
+limit_bottom = 360
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="HUD" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="CanvasLayer/HUD"]
+offset_left = 18.0
+offset_top = 14.0
+theme_override_colors/font_color = Color(0.82, 0.9, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 18
+text = "CÂMARA DO DESPERTAR"
+
+[node name="Stats" type="Label" parent="CanvasLayer/HUD"]
+offset_left = 18.0
+offset_top = 42.0
+theme_override_colors/font_color = Color(0.5, 0.9, 0.98, 1)
+theme_override_font_sizes/font_size = 14
+text = "ESSÊNCIA 30/30   VIGOR 20/20"
+
+[node name="Hint" type="Label" parent="CanvasLayer/HUD"]
+offset_left = 18.0
+offset_top = 328.0
+theme_override_colors/font_color = Color(0.78, 0.76, 0.9, 1)
+theme_override_font_sizes/font_size = 13
+text = "A/D mover · Espaço pular · F atacar · Q Ruptura · Shift dash"
