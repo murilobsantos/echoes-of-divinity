@@ -140,8 +140,8 @@ sistemas reutilizáveis e em uma primeira sala que pareça produto, não debug.
 - [~] Transformar Câmara do Despertar em abertura dirigida, com HUD reutilizável
   e narrativa ambiental. O fluxo público agora termina na escolha de Eco e na
   transição aos Jardins; o corredor/chefe legado foi removido do enquadramento.
-  Falta recompor a geometria da Câmara conforme a ficha visual e substituir os
-  nós de chefe legados que ainda permanecem fora do enquadramento técnico.
+  Falta recompor a geometria da Câmara conforme a ficha visual; os nós e
+  recursos legados do Arauto foram removidos dela após a promoção do Santuário.
 - [x] Criar o Santuário Final como arena própria do Último Arauto e conectar os
   Jardins a ele após a derrota da Sentinela; tutorial, guarda e clímax deixam
   de competir pela mesma cena.

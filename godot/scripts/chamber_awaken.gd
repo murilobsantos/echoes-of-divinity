@@ -56,7 +56,7 @@ func _play_opening() -> void:
 	await fade.finished
 	intro.visible = false
 	player.controls_locked = false
-	hud.set_prompt("A/D mover · Espaço pular · F atacar · E no altar")
+	hud.set_prompt("A/D mover · Espaço pular · atravesse a ruína")
 
 func _process(_delta: float) -> void:
 	camera.set_look_direction(player.facing)
@@ -77,7 +77,7 @@ func _on_altar_body_exited(body: Node2D) -> void:
 	if body == player:
 		near_altar = false
 		if not dialogue_open:
-			hud.set_prompt("A/D mover · Espaço pular · F atacar · Q usar Eco")
+			hud.set_prompt("F atacar · E no altar · Q usa o Eco escolhido")
 
 func _open_altar() -> void:
 	dialogue_open = true
