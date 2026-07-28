@@ -131,6 +131,9 @@ sistemas reutilizáveis e em uma primeira sala que pareça produto, não debug.
 - [x] Criar `combat_lab.tscn`: câmara interna de QA para validar Vaso, Hoplita,
   Sentinela, Arauto, pivôs, timelines e hitboxes sem contaminar o fluxo público
   das áreas da vertical slice.
+- [x] Versionar e migrar o perfil salvo: checkpoints, Eco e derrotas passam por
+  validação defensiva; um save antigo/inválido não aponta a build para cena ou
+  posição inexistentes.
 - [x] Registrar checklist manual reproduzível para a Câmara de QA: presença,
   janelas de dano, Ecos, IA, câmera, HUD, áudio e limpeza de morte têm critério
   de aceite antes de qualquer promoção de sala ou asset.
