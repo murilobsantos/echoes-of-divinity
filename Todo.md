@@ -187,6 +187,12 @@ sistemas reutilizáveis e em uma primeira sala que pareça produto, não debug.
 - [x] Dar ao Santuário Final uma arena própria: o plano lunar genérico foi
   substituído por prisão de colunatas, correntes e relevo bovino destruído. O
   Último Arauto passa a ser o único corpo vivo de escala dominante na luta.
+- [x] Fazer a arena reagir ao Arauto: poeira de mármore e cinzas frias ocupam o
+  espaço vazio; a ruptura de fase derruba fragmentos e altera a luz do santuário.
+  O encontro comunica prisão se rompendo também fora da barra de vida.
+- [x] Conectar telegraph e impacto do Último Arauto à arena: a preparação do
+  golpe dá aviso curto e o acerto move câmera, áudio e poeira de pedra. O chefe
+  passa a ensinar leitura antes de punir, com massa perceptível no mundo.
 
 **Regra de escopo:** as cinco áreas são a meta do MVP; cada nova área só entra depois
 que movimento, ataque, inimigo-base e escolha de Eco passarem por teste manual.

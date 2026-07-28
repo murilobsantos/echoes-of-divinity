@@ -3,6 +3,8 @@ class_name LastHerald
 
 signal defeated(boss: CharacterBody2D)
 signal phase_changed(phase: int)
+signal attack_telegraphed(mode: String)
+signal attack_landed(mode: String)
 
 const GRAVITY := 1800.0
 const WALK_SPEED := 72.0
@@ -108,6 +110,7 @@ func _physics_process(delta: float) -> void:
 			var active_time := CHARGE_ACTIVE if attack_mode == "charge" else CLEAVE_ACTIVE
 			var reach := 94.0 if attack_mode == "charge" else 82.0
 			attack_hitbox.begin_strike(self, damage, facing, active_time, Vector2(reach, -42.0))
+			attack_landed.emit(attack_mode)
 		if events.finished:
 			state = "idle"
 			state_elapsed = 0.0
@@ -158,6 +161,7 @@ func _begin_attack(mode: String) -> void:
 	state = "attack"
 	state_elapsed = 0.0
 	phase_attack_counter += 1
+	attack_telegraphed.emit(mode)
 	if mode == "charge":
 		attack_timeline = AttackTimelineScript.new(CHARGE_STARTUP, CHARGE_ACTIVE, CHARGE_RECOVERY)
 	else:
