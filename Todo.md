@@ -100,6 +100,9 @@ sistemas reutilizáveis e em uma primeira sala que pareça produto, não debug.
 - [ ] Declarar Godot como fonte única de verdade e isolar o protótipo web legado.
 - [ ] Criar contratos nativos reutilizáveis para ator, combate, animação,
   hitbox/hurtbox, pivô visual e câmera.
+- [x] Substituir o tremor aleatório duplicado por `CameraDirector`, com
+  look-ahead e impacto determinístico reutilizáveis; preservar a landing por
+  uma janela real em vez de apagá-la no mesmo tick.
 - [ ] Reconstruir o Vaso com estados completos e uma única família visual;
   validar movimentação, ataque, hitstop e aterrissagem em sala de teste.
 - [ ] Portar o primeiro inimigo ao novo contrato e validar IA, telegraph,

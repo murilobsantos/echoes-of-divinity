@@ -1,6 +1,7 @@
 [gd_scene load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://godot/scripts/player.gd" id="1_player"]
+[ext_resource type="Script" path="res://godot/scripts/camera_director.gd" id="2_camera"]
 
 [sub_resource type="RectangleShape2D" id="PlayerShape"]
 size = Vector2(34, 62)
@@ -26,3 +27,4 @@ limit_left = 0
 limit_top = 0
 limit_right = 2200
 limit_bottom = 360
+script = ExtResource("2_camera")

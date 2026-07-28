@@ -14,6 +14,7 @@ const JUMP_FORCE := 610.0
 const COYOTE_TIME := 0.12
 const JUMP_BUFFER_TIME := 0.12
 const DASH_TIME := 0.18
+const LANDING_TIME := 0.13
 const ATTACK_TIMES := [0.66, 0.58, 0.78]
 const ATTACK_HIT_TIMES := [0.32, 0.27, 0.42]
 const ATTACK_DAMAGE := [1, 1, 2]
@@ -125,7 +126,14 @@ func _physics_process(delta: float) -> void:
 		velocity.x = move_toward(velocity.x, horizontal * SPEED, SPEED * 10.0 * delta)
 
 	_update_attack_state(delta)
-	if action != "attack" and dash_remaining <= 0.0:
+	# Landing tem uma janela curta própria. Antes esta ação era criada e apagada
+	# no mesmo tick por esta seleção genérica, tornando o pouso sem peso visual.
+	if action == "landing":
+		action_elapsed += delta
+		if action_elapsed >= LANDING_TIME:
+			action = "idle"
+			action_elapsed = 0.0
+	elif action != "attack" and dash_remaining <= 0.0:
 		if not was_grounded:
 			action = "jump"
 		elif absf(velocity.x) > 20.0:
@@ -312,7 +320,7 @@ func update_sprite(_delta: float) -> void:
 		cadence = 0.4
 	elif action == "landing":
 		frames = IDLE_FRAMES
-		cadence = 0.18
+		cadence = LANDING_TIME
 	var frame_index := int(floor(fmod(action_elapsed, cadence) / cadence * frames.size()))
 	frame_index = clampi(frame_index, 0, frames.size() - 1)
 	sprite.texture = frames[frame_index]

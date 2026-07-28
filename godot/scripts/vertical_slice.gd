@@ -6,7 +6,7 @@ extends Node2D
 @onready var altar: Area2D = $World/EchoAltar
 @onready var dialogue: Control = $CanvasLayer/Dialogue
 @onready var dialogue_text: Label = $CanvasLayer/Dialogue/Text
-@onready var camera: Camera2D = $World/Player/Camera2D
+@onready var camera = $World/Player/Camera2D
 @onready var ambient: AudioStreamPlayer = $Audio/Ambient
 @onready var swing: AudioStreamPlayer = $Audio/Swing
 @onready var impact: AudioStreamPlayer = $Audio/Impact
@@ -25,7 +25,6 @@ extends Node2D
 
 var near_altar := false
 var dialogue_open := false
-var shake_strength := 0.0
 var is_respawning := false
 var boss_intro_started := false
 
@@ -64,11 +63,7 @@ func _play_opening() -> void:
 
 func _process(_delta: float) -> void:
 	stats.text = "ESSÊNCIA %d/%d   VIGOR %d/%d   ·   ECO: %s" % [player.health, player.max_health, player.energy, player.max_energy, player.active_echo]
-	if shake_strength > 0.0:
-		camera.offset = Vector2(randf_range(-shake_strength, shake_strength), randf_range(-shake_strength, shake_strength))
-		shake_strength = move_toward(shake_strength, 0.0, 36.0 * _delta)
-	else:
-		camera.offset = Vector2.ZERO
+	camera.set_look_direction(player.facing)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not (event is InputEventKey and event.pressed and not event.echo):
@@ -143,7 +138,7 @@ func _on_player_landed(_position: Vector2, intensity: float) -> void:
 	_shake_camera(intensity)
 
 func _shake_camera(strength: float) -> void:
-	shake_strength = maxf(shake_strength, strength)
+	camera.add_impact(strength)
 
 func _on_boss_trigger_body_entered(body: Node2D) -> void:
 	if body != player or boss.active or boss_intro_started:

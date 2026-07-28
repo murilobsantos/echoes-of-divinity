@@ -5,11 +5,10 @@ extends Node2D
 @onready var shrine: Area2D = $World/GardenShrine
 @onready var hint: Label = $CanvasLayer/HUD/Hint
 @onready var sentinel: CharacterBody2D = $World/MarbleSentinel
-@onready var camera: Camera2D = $World/Player/Camera2D
+@onready var camera = $World/Player/Camera2D
 @onready var game_state: Node = get_node("/root/GameState")
 
 var is_respawning := false
-var shake_strength := 0.0
 
 func _ready() -> void:
 	var saved_profile: Dictionary = game_state.get("profile")
@@ -28,12 +27,8 @@ func _ready() -> void:
 	player.landed.connect(_on_player_landed)
 	_spawn_garden_ambience()
 
-func _process(delta: float) -> void:
-	if shake_strength > 0.0:
-		camera.offset = Vector2(randf_range(-shake_strength, shake_strength), randf_range(-shake_strength, shake_strength))
-		shake_strength = move_toward(shake_strength, 0.0, 36.0 * delta)
-	else:
-		camera.offset = Vector2.ZERO
+func _process(_delta: float) -> void:
+	camera.set_look_direction(player.facing)
 
 func _on_return_gate_entered(body: Node2D) -> void:
 	if body != player:
@@ -100,7 +95,7 @@ func _spawn_garden_ambience() -> void:
 		drift_tween.tween_property(mote, "position", mote.position, travel_time)
 
 func _shake_camera(strength: float) -> void:
-	shake_strength = maxf(shake_strength, strength)
+	camera.add_impact(strength)
 
 func _on_player_died() -> void:
 	if is_respawning:
