@@ -625,6 +625,15 @@ body{min-height:100vh}
    A caixa física está no chão; este offset traz os pés opacos até ela. */
 .player-sprite.ritual-sprite{position:absolute!important;left:50%!important;bottom:-25px!important;width:128px!important;height:128px!important;display:block;object-fit:contain;background:none!important;background-image:none!important;animation:none!important;image-rendering:pixelated;image-rendering:crisp-edges;transform-origin:center bottom;filter:drop-shadow(0 7px 4px rgba(0,0,0,.78))}
 .player-sprite.ritual-sprite.action-attack,.player-sprite.ritual-sprite.action-airAttack,.player-sprite.ritual-sprite.action-chargedAttack{filter:brightness(1.16) drop-shadow(0 0 7px rgba(103,232,249,.72)) drop-shadow(0 7px 4px rgba(0,0,0,.78))}
+/* Marcas são camadas pequenas, persistentes e independentes das animações. A
+   primeira é a fissura dourada do Arauto, não uma segunda arma ou um skin. */
+.vessel-mark{display:none;position:absolute;z-index:9;left:35px;top:29px;width:9px;height:14px;pointer-events:none;transform-origin:center}
+.platform-player.mark-arauto .vessel-mark{display:block;background:linear-gradient(112deg,transparent 0 32%,#f8e4a1 35% 47%,#b9792b 50% 61%,transparent 64%);filter:drop-shadow(0 0 3px rgba(255,202,95,.95));animation:arautoMarkPulse 2.8s ease-in-out infinite}
+.platform-player.mark-arauto .vessel-mark::after{content:"";position:absolute;left:3px;top:4px;width:3px;height:3px;border-radius:50%;background:#fff4ba;box-shadow:0 0 5px 2px rgba(246,190,63,.75)}
+.platform-player.mark-arauto[data-facing="left"] .vessel-mark{transform:scaleX(-1)}
+@keyframes arautoMarkPulse{50%{opacity:.58;filter:drop-shadow(0 0 6px rgba(255,214,115,1))}}
+.mark-preview{display:block;width:42px;height:56px;margin:8px auto 3px;border:1px solid rgba(248,228,161,.35);border-radius:48% 48% 42% 42%;background:linear-gradient(135deg,#e8e5d5 0 38%,#3c3342 39% 100%);box-shadow:0 0 20px rgba(231,181,80,.24);position:relative}
+.mark-preview.mark-arauto::before{content:"";position:absolute;left:21px;top:11px;width:5px;height:33px;background:linear-gradient(112deg,transparent 0 30%,#fff0ad 34% 48%,#b9792b 51% 62%,transparent 66%);filter:drop-shadow(0 0 3px #ffd773)}
 /* Altar PixelLab: o Eco deixa de ser uma orbe solta e passa a ter uma âncora
    ritualística no mundo. As cores ainda comunicam a afinidade escolhida. */
 .platform-eco{--eco-glow:rgba(73,227,255,.62);width:64px;height:96px;border-radius:0;background:url('./assets/props/echo-altar.png') center bottom/64px 96px no-repeat;box-shadow:none;animation:altarBreath 1.8s ease-in-out infinite}

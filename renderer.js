@@ -62,14 +62,16 @@ function syncPlayer(player) {
   if (!playerNode || !actors.contains(playerNode)) {
     playerNode = document.createElement('div');
     playerNode.className = 'platform-player';
-    playerNode.innerHTML = '<img class="player-sprite ritual-sprite" alt="">';
+    playerNode.innerHTML = '<img class="player-sprite ritual-sprite" alt=""><span class="vessel-mark" aria-hidden="true"></span>';
     actors.appendChild(playerNode);
   }
   // Arredondamento elimina subpixels que fazem pixels nítidos parecerem vibrar
   // durante queda, pouso e deslocamento da câmera.
   const affinities = Object.entries(player.affinity);
   const [echo, echoLevel] = affinities.reduce((best, current) => current[1] > best[1] ? current : best, ['none', 0]);
-  playerNode.className = `platform-player${echoLevel ? ` echo-form echo-${echo} echo-tier-${Math.min(echoLevel, 3)}` : ''}`;
+  const marks = player.divineMarks || new Set();
+  playerNode.className = `platform-player${echoLevel ? ` echo-form echo-${echo} echo-tier-${Math.min(echoLevel, 3)}` : ''}${marks.has('arauto') ? ' mark-arauto' : ''}`;
+  playerNode.dataset.facing = player.facing;
   Object.assign(playerNode.style, { left: `${Math.floor(player.x - 8)}px`, top: `${Math.floor(player.y - 8)}px` });
   const sprite = playerNode.firstElementChild;
   const action = player.action;
@@ -170,7 +172,7 @@ function defeat() {
 
 function victory() {
   const screen = el('screen');
-  if (screen) screen.innerHTML = '<section class="title-screen victory-screen"><p class="eyebrow">O ÚLTIMO ARAUTO CAIU</p><h1>O vazio agora <em>escuta</em>.</h1><p class="title-copy">Ordem, Memória e Liberdade permaneceram na sua lâmina. A próxima divindade ainda é uma escolha.</p><p class="press-enter">PRESSIONE <b>ENTER</b> PARA RECOMEÇAR</p></section>';
+  if (screen) screen.innerHTML = '<section class="title-screen victory-screen"><p class="eyebrow">O ÚLTIMO ARAUTO CAIU</p><span class="mark-preview mark-arauto" aria-hidden="true"></span><h1>O vazio agora <em>escuta</em>.</h1><p class="title-copy">Uma fissura nova atravessa a máscara. O Vaso aceitou a primeira marca — e a próxima divindade ainda é uma escolha.</p><p class="press-enter">PRESSIONE <b>ENTER</b> PARA RECOMEÇAR</p></section>';
 }
 
 export function render(state, rooms) {

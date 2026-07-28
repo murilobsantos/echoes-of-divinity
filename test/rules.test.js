@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { advanceTypewriter, affinityReward, chargePercent, cooldownPercent, meterPercent, overlaps } from '../data/rules.js';
 import { playerFrameFor } from '../data/playerFrames.js';
 import { enemyFrameFor } from '../data/enemyFrames.js';
+import { createInitialGameState } from '../data/gameState.js';
 
 test('AABB detecta toque sem considerar caixas separadas', () => {
   assert.equal(overlaps({ x: 0, y: 0, w: 10, h: 10 }, { x: 9, y: 9, w: 10, h: 10 }), true);
@@ -51,6 +52,14 @@ test('Ecos não trocam a silhueta do protagonista durante o combate', () => {
   assert.match(playerFrameFor(order, 1_000), /ritual\/idle\/\d+\.png$/);
   assert.match(playerFrameFor({ ...order, action: 'walk' }, 1_000), /ritual\/walk\/\d+\.png$/);
   assert.match(playerFrameFor({ ...order, action: 'attack', actionStartedAt: 900, actionDuration: 620 }, 1_000), /ritual\/attack\/\d+\.png$/);
+});
+
+test('o Vaso começa sem marcas e aceita cicatrizes persistentes', () => {
+  const state = createInitialGameState();
+  assert.equal(state.player.divineMarks instanceof Set, true);
+  assert.equal(state.player.divineMarks.size, 0);
+  state.player.divineMarks.add('arauto');
+  assert.equal(state.player.divineMarks.has('arauto'), true);
 });
 
 test('minotauro usa frames distintos para repouso, caminhada e golpe', () => {

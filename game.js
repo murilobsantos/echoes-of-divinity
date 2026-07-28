@@ -305,6 +305,9 @@ function finalizeEnemyDefeat(enemy) {
     startDialogue('A Sentinela cai', 'A pedra enfim se cala. O portal adiante reconhece a vitória.');
   }
   if (enemy.id === 'ultimo-arauto') {
+    // A primeira vitória não troca roupa nem arma: deixa uma cicatriz no mesmo Vaso.
+    STATE.player.divineMarks.add('arauto');
+    playSfx('absorb', .3);
     STATE.phase = 'victory';
     STATE.effects = [];
   }

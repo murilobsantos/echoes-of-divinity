@@ -8,7 +8,7 @@ export function createInitialGameState() {
       attack: null, attackInputStarted: 0, charging: false, chargeEffectPlayed: false,
       comboWindowUntil: 0, lastCombo: 0, attackDrift: 0, attackDriftUntil: 0,
       hp: 30, maxHp: 30, energy: 20, maxEnergy: 20,
-      abilities: new Set(), cooldown: {}, affinity: { order: 0, memory: 0, freedom: 0 }
+      abilities: new Set(), divineMarks: new Set(), cooldown: {}, affinity: { order: 0, memory: 0, freedom: 0 }
     },
     input: { left: false, right: false, jump: false, jumpPressed: false },
     world: {
