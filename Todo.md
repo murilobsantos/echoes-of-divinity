@@ -87,7 +87,10 @@ combate, navegação ou reação do mundo — não apenas números.
 - [x] Catalogar a biblioteca Aekashics sem introduzir dependências indevidas: candidatos laterais, referências frontais, risco de matriz RPG Maker/DragonBones e regra de atribuição foram registrados.
 - [x] Corrigir a apresentação da build Godot: Vaso, Hoplita e Sentinela foram reancorados pela borda opaca dos PNGs; o Hoplita agora conclui a animação de morte, desabilita colisão e sai da cena em vez de congelar no primeiro quadro.
 - [ ] Validar a Sentinela de Mármore manualmente antes de promover o Golem Ort reinterpretado como segundo inimigo pesado; nenhum pack entra em massa no runtime.
-- [ ] Transportar salas, inimigos, altar de escolhas, áudio e persistência do vertical slice para cenas/sistemas Godot.
+- [~] Completar a paridade das salas da vertical slice no Godot. Câmara,
+  Jardins, altar, persistência, combate, áudio inicial e Santuário já são
+  nativos; Arquivo da Memória e Limiar da Liberdade ainda não entram até a
+  validação manual do micro-loop e do encontro de referência.
 - [ ] Configurar export Windows/Steamworks somente após a paridade de gameplay e uma build desktop reproduzível.
 
 ## Sprint 7 — Reconstrução de Vertical Slice (quality gate)

@@ -117,10 +117,10 @@ e decoração usam `remove_background` e o pipeline traduz isso para o parâmetr
 compatível da API. Resultados são inicialmente gravados em `artifacts/`; apenas
 assets aprovados visualmente são promovidos para `assets/`.
 
-O HUD tem fallback CSS, aceita molduras geradas em `--asset-ui-*` e já utiliza
-os ícones e o impacto VFX aprovados em `assets/ui/` e `assets/vfx/`. O renderer
-expõe `spawnVfx()` e `generateDevAsset()` como pontos de extensão, sem acoplar a
-lógica de jogo a um arquivo de imagem específico.
+No runtime ativo, o HUD é a cena reutilizável
+[`godot/scenes/ui/game_hud.tscn`](godot/scenes/ui/game_hud.tscn); VFX e efeitos
+visuais são instanciados pelos atores nativos. O protótipo CSS preserva seus
+adapters apenas dentro de `legacy/web-prototype/`.
 
 O projeto também pode usar o MCP do PixelLab para assets pontuais. O primeiro
 asset aprovado por esse fluxo é `assets/props/echo-altar.png`: um altar de Eco
@@ -128,14 +128,12 @@ asset aprovado por esse fluxo é `assets/props/echo-altar.png`: um altar de Eco
 devem sempre ir primeiro para `artifacts/pixellab/`; só arquivos aprovados são
 promovidos para `assets/`.
 
-O protagonista ritualístico segue a mesma regra: seus frames laterais ficam em
-`assets/sprites/ritual/` e são selecionados pelo adaptador
-`data/playerFrames.js`, em vez de depender de offsets de uma folha top-down.
-Isso permite que cada estado de combate seja promovido e revisado separadamente.
-Os Ecos não trocam a folha-base do Viajante durante uma ação. A marca
-permanente e as variações visuais serão promovidas somente quando cada uma
-tiver arte sobreposta própria e aprovada; até lá, os Ecos se expressam por
-VFX, habilidades e escolhas de rota, sem duplicar armas ou personagens.
+O protagonista ritualístico segue a mesma regra: as sequências laterais são
+promovidas uma a uma e sua seleção fica no `player.gd`, não em offsets de uma
+folha top-down. Os Ecos não trocam a folha-base do Vaso durante uma ação. A
+marca permanente e as variações visuais só entram quando houver uma sobreposição
+própria aprovada; até lá, os Ecos se expressam por VFX, habilidades e escolhas
+de rota, sem duplicar armas ou personagens.
 
 ## Áudio e proveniência
 

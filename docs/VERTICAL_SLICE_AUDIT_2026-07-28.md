@@ -209,7 +209,8 @@ orçamento de performance.
 
 ## Estado da validação desta auditoria
 
-- `node --test test/rules.test.js`: **11/11 aprovados**, porém legado web.
+- `node --test legacy/web-prototype/test/rules.test.js`: **11/11 aprovados**,
+  porém legado web.
 - `player.gd --check-only`: **aprovado**.
 - Smoke test headless de `vertical_slice.tscn` e `gardens_dead.tscn`: **abre
   sem erro fatal**.
