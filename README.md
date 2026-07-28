@@ -102,6 +102,15 @@ serializa ou adiciona a chave aos artefatos gerados.
 4. Deixe a Essência chegar a zero para confirmar a tela de derrota; use `Enter` para reiniciar do Despertar.
 5. Chegue ao Santuário e valide o mesmo ciclo contra o Guardião.
 
+### Fluxo da primeira fatia
+
+Na Câmara do Despertar, o HUD guia movimento, pulo, ataque e a interação com o
+Altar. A escolha não é cosmética: Ordem libera Ruptura em `Q`, Memória revela
+selos ocultos e Liberdade libera Eco Dash em `Shift/C`. O primeiro portal só
+abre após a escolha; o seguinte só abre após a queda da Sentinela. `F` permite
+um combo de até três cortes quando pressionado novamente na janela correta e,
+no ar, vira um golpe descendente.
+
 ## Teste automatizado
 
 ```powershell

@@ -9,7 +9,10 @@ export function createInitialGameState() {
       abilities: new Set(), cooldown: {}, affinity: { order: 0, memory: 0, freedom: 0 }
     },
     input: { left: false, right: false, jump: false, jumpPressed: false },
-    world: { absorbed: new Set(), defeatedEnemies: new Set(), enemies: new Map(), seenDialogues: new Set() },
+    world: {
+      absorbed: new Set(), defeatedEnemies: new Set(), enemies: new Map(), seenDialogues: new Set(), revealed: new Set(),
+      tutorial: { moved: false, jumped: false, attacked: false, choseEcho: false },
+    },
     choice: null,
     dialogue: null,
     prompt: null,

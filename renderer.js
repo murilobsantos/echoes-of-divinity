@@ -75,7 +75,7 @@ function syncPlayer(player) {
   // 1,5×). Compensamos visualmente sem alterar a hitbox física dos pés.
   // O ataque foi recortado em 64px nativos; escalamos apenas sua apresentação
   // para preservar a imponência visual de 96px do personagem no mundo.
-  const attackScale = action === 'attack' ? ' scale(1.5)' : '';
+  const attackScale = ['attack', 'airAttack'].includes(action) ? ' scale(1.5)' : '';
   sprite.style.transform = `translateY(18px) scaleX(${player.facing === 'left' ? -1 : 1})${attackScale}`;
 }
 
@@ -89,12 +89,22 @@ function drawDynamic(state, level) {
   const skillCooldown = cooldownPercent(time, state.player.cooldown.skill, 900);
   const dashCooldown = cooldownPercent(time, state.player.cooldown.dash, 600);
   const affinity = state.player.affinity;
+  const tutorial = state.world.tutorial;
+  const tutorialStep = !tutorial.moved ? 'A/D · mover' : !tutorial.jumped ? 'W ou Espaço · pular' : !tutorial.attacked ? 'F · atacar' : !tutorial.choseEcho ? 'E · tocar o Altar' : 'Siga o brilho do portal';
+  const skillUnlocked = state.player.abilities.has('ordem_ruptura') || state.player.abilities.has('revelar_segredos');
+  const skillClass = `${skillUnlocked ? '' : ' locked'} cooldown-${skillCooldown > 0}`;
   const dashClass = `${state.player.abilities.has('eco_dash') ? '' : ' locked'} cooldown-${dashCooldown > 0}`;
   const prompt = state.prompt ? `<div class="context-prompt"><kbd>${state.prompt.key}</kbd><span>${state.prompt.text}</span></div>` : '';
-  effects.innerHTML = `<div class="world-hud hud-retro"><div class="hud-title"><span>LOCAL ATUAL</span><strong>${level.name}</strong></div><div class="ornate-meter health" style="--value:${hp}%"><span>ESSÊNCIA</span><b>${state.player.hp}/${state.player.maxHp}</b><i></i></div><div class="ornate-meter energy" style="--value:${vigor}%"><span>VIGOR</span><b>${Math.floor(state.player.energy)}/${state.player.maxEnergy}</b><i></i></div><div class="hud-abilities" aria-label="Habilidades"><em title="F: Corte ritual">F</em><em class="cooldown-${skillCooldown > 0}" style="--cooldown:${skillCooldown}%" title="Q: Ruptura">Q</em><em class="${dashClass}" style="--cooldown:${dashCooldown}%" title="Shift/C: Eco Dash">⇧</em></div><div class="hud-affinities" aria-label="Afinidades"><span>◈ ${affinity.order}</span><span>◉ ${affinity.memory}</span><span>✦ ${affinity.freedom}</span></div><small>A/D mover · W/↑/Espaço pular · F atacar · Q/R skill · E interagir</small></div>${prompt}`;
+  effects.innerHTML = `<div class="world-hud hud-retro"><div class="hud-title"><span>LOCAL ATUAL</span><strong>${level.name}</strong></div><div class="ornate-meter health" style="--value:${hp}%"><span>ESSÊNCIA</span><b>${state.player.hp}/${state.player.maxHp}</b><i></i></div><div class="ornate-meter energy" style="--value:${vigor}%"><span>VIGOR</span><b>${Math.floor(state.player.energy)}/${state.player.maxEnergy}</b><i></i></div><div class="hud-abilities" aria-label="Habilidades"><em title="F: Corte ritual">F</em><em class="${skillClass}" style="--cooldown:${skillCooldown}%" title="Q: Ruptura / Revelação">Q</em><em class="${dashClass}" style="--cooldown:${dashCooldown}%" title="Shift/C: Eco Dash">⇧</em></div><div class="hud-affinities" aria-label="Afinidades"><span>◈ ${affinity.order}</span><span>◉ ${affinity.memory}</span><span>✦ ${affinity.freedom}</span></div><small class="tutorial-step">${level.id === 'despertar' ? tutorialStep : 'F: combo · Q: poder do Eco · Shift/C: dash'}</small></div>${prompt}`;
   for (const eco of level.ecos) if (!state.world.absorbed.has(eco.id)) {
     const node = document.createElement('div'); node.className = `platform-eco eco-${eco.type}`;
     Object.assign(node.style, { left: `${eco.x}px`, top: `${eco.y}px` }); entities.appendChild(node);
+  }
+  if (state.world.revealed.has(level.id)) for (const secret of level.secrets || []) {
+    const node = document.createElement('div');
+    node.className = `revealed-secret secret-${secret.kind}`;
+    Object.assign(node.style, { left: `${secret.x}px`, top: `${secret.y}px` });
+    entities.appendChild(node);
   }
   for (const portal of [level.portal, level.returnPortal].filter(Boolean)) {
     const node = document.createElement('div'); node.className = 'platform-portal';

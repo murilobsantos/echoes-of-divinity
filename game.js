@@ -1,7 +1,7 @@
 import { ROOMS } from './data/rooms.js';
 import { createInitialGameState } from './data/gameState.js';
 import { initRenderer, render } from './renderer.js';
-import { advanceTypewriter, clamp, overlaps } from './data/rules.js';
+import { advanceTypewriter, affinityReward, clamp, overlaps } from './data/rules.js';
 
 const STATE = createInitialGameState();
 const now = () => performance.now();
@@ -69,11 +69,15 @@ function updatePhysics(deltaMs) {
   } else if (!locked) {
     p.vx = direction * p.speed;
     p.isMoving = direction !== 0;
-    if (direction) p.facing = direction < 0 ? 'left' : 'right';
+    if (direction) {
+      p.facing = direction < 0 ? 'left' : 'right';
+      STATE.world.tutorial.moved = true;
+    }
     if (STATE.input.jumpPressed && p.isGrounded) {
       p.vy = -p.jumpForce;
       p.isGrounded = false;
       setAction('jump', 260);
+      STATE.world.tutorial.jumped = true;
       effect('dust', p.x + p.w / 2, p.y + p.h, 260);
     }
   } else {
@@ -105,7 +109,10 @@ function updateContextPrompt() {
   const eco = nearbyEco();
   if (eco) return STATE.prompt = { key: 'E', text: 'Tocar o Altar de Eco' };
   const portal = nearbyPortal();
-  if (portal) return STATE.prompt = { key: 'E', text: 'Cruzar o portal' };
+  if (portal) {
+    const ready = (portal.requires || []).every((id) => STATE.player.abilities.has(id));
+    return STATE.prompt = ready ? { key: 'E', text: 'Cruzar o portal' } : { key: '—', text: 'O portal exige um Eco ou uma vitória' };
+  }
   STATE.prompt = null;
 }
 function enterRoom(id) {
@@ -160,21 +167,47 @@ function chooseEcho(affinity) {
   const p = STATE.player;
   STATE.world.absorbed.add(eco.id);
   p.affinity[affinity] += 1;
-  if (eco.abilityUnlock) p.abilities.add(eco.abilityUnlock);
+  p.abilities.add('eco_escolhido');
+  const reward = affinityReward(affinity);
+  if (!reward) return;
+  p.abilities.add(reward.ability);
+  STATE.world.tutorial.choseEcho = true;
   p.energy = clamp(p.energy + 7, 0, p.maxEnergy);
   effect('absorb', eco.x, eco.y, 700, { affinity });
+  if (affinity === 'memory') STATE.world.revealed.add(STATE.roomId);
+  startDialogue('O Eco responde', reward.line);
   STATE.choice = null;
 }
+function startAttack(combo = 1, aerial = false) {
+  const p = STATE.player;
+  const startedAt = now();
+  const duration = aerial ? 340 : 300;
+  setAction(aerial ? 'airAttack' : 'attack', duration);
+  p.attack = { phase: 'prepare', combo, aerial, queued: false, hitAt: startedAt + 150, endAt: startedAt + duration, didHit: false };
+  effect('preSwing', p.x + p.w / 2, p.y + 34, 130, { facing: p.facing });
+}
+
 function attack() {
   const p = STATE.player;
+  if (p.attack && p.action === 'attack' && now() >= p.attack.hitAt) {
+    p.attack.queued = true;
+    return;
+  }
   if (p.actionUntil > now()) return;
-  const startedAt = now();
-  // A folha correta contém três quadros (preparação, corte e recuperação).
-  // O bloqueio de 300 ms é a fonte única de verdade: locomoção não pode
-  // sobrescrever o ataque enquanto a animação ainda está em andamento.
-  setAction('attack', 300);
-  p.attack = { phase: 'prepare', hitAt: startedAt + 150, endAt: startedAt + 300, didHit: false };
-  effect('preSwing', p.x + p.w / 2, p.y + 34, 130, { facing: p.facing });
+  STATE.world.tutorial.attacked = true;
+  if (!p.isGrounded) return startAttack(1, true);
+  const combo = now() <= (p.comboWindowUntil || 0) ? Math.min((p.lastCombo || 0) + 1, 3) : 1;
+  startAttack(combo);
+}
+
+function defeatEnemy(enemy) {
+  if (STATE.world.defeatedEnemies.has(enemy.id)) return;
+  STATE.world.defeatedEnemies.add(enemy.id);
+  effect('enemyBreak', enemy.x + enemy.w / 2, enemy.y + 38, 720);
+  if (enemy.id === 'inimigo-mordaz') {
+    STATE.player.abilities.add('sentinela_vencida');
+    startDialogue('A Sentinela cai', 'A pedra enfim se cala. O portal adiante reconhece a vitória.');
+  }
 }
 
 function updateAttack() {
@@ -183,32 +216,35 @@ function updateAttack() {
   if (!attackState) return;
   const t = now();
   if (t >= attackState.endAt) {
+    if (attackState.queued && !attackState.aerial && attackState.combo < 3) return startAttack(attackState.combo + 1);
     p.attack = null;
     p.action = 'idle';
     p.actionUntil = 0;
     p.attackDrift = 0;
+    p.lastCombo = attackState.combo;
+    p.comboWindowUntil = t + 380;
     return;
   }
   attackState.phase = t >= attackState.hitAt ? 'swing' : 'prepare';
   if (attackState.didHit || t < attackState.hitAt) return;
   attackState.didHit = true;
-  p.attackDrift = p.facing === 'right' ? 150 : -150;
+  const comboDamage = [0, 6, 7, 10][attackState.combo];
+  p.attackDrift = p.facing === 'right' ? 120 + attackState.combo * 20 : -(120 + attackState.combo * 20);
   p.attackDriftUntil = t + 95;
   effect('slash', p.x + (p.facing === 'right' ? p.w - 4 : -60), p.y + 28, 150, { facing: p.facing });
-  const range = { x: p.facing === 'right' ? p.x + p.w : p.x - 76, y: p.y + 18, w: 76, h: 58 };
+  const range = attackState.aerial
+    ? { x: p.x - 10, y: p.y + p.h - 32, w: p.w + 20, h: 72 }
+    : { x: p.facing === 'right' ? p.x + p.w : p.x - (76 + attackState.combo * 8), y: p.y + 18, w: 76 + attackState.combo * 8, h: 58 };
   const enemy = activeEnemies().find((candidate) => now() >= candidate.invulnerableUntil && overlaps(range, candidate));
   if (enemy) {
-    enemy.hp -= 6;
+    enemy.hp -= attackState.aerial ? 8 : comboDamage;
     enemy.x += p.facing === 'right' ? 20 : -20;
     enemy.action = 'hurt';
     enemy.invulnerableUntil = now() + 120;
     STATE.hitStopUntil = now() + 65;
     STATE.cameraShakeUntil = now() + 150;
     effect('hit', enemy.x + 22, enemy.y + 34);
-    if (enemy.hp <= 0) {
-      STATE.world.defeatedEnemies.add(enemy.id);
-      effect('enemyBreak', enemy.x + enemy.w / 2, enemy.y + 38, 720);
-    }
+    if (enemy.hp <= 0) defeatEnemy(enemy);
   }
 }
 
@@ -288,11 +324,27 @@ function resetRun() {
 
 function skill() {
   const p = STATE.player;
-  if (p.energy < 5 || p.actionUntil > now() || p.cooldown.skill > now()) return;
+  const hasOrder = p.abilities.has('ordem_ruptura');
+  const hasMemory = p.abilities.has('revelar_segredos');
+  if ((!hasOrder && !hasMemory) || p.energy < 5 || p.actionUntil > now() || p.cooldown.skill > now()) return;
   p.energy -= 5;
   p.cooldown.skill = now() + 900;
   setAction('skill', 430);
   effect('skill', p.x + p.w / 2, p.y + 30, 520);
+  if (hasOrder) {
+    const range = { x: p.x - 88, y: p.y - 4, w: p.w + 176, h: p.h + 12 };
+    for (const enemy of activeEnemies()) if (now() >= enemy.invulnerableUntil && overlaps(range, enemy)) {
+      enemy.hp -= 12;
+      enemy.invulnerableUntil = now() + 180;
+      enemy.action = 'hurt';
+      effect('hit', enemy.x + enemy.w / 2, enemy.y + 30);
+      if (enemy.hp <= 0) defeatEnemy(enemy);
+    }
+  }
+  if (hasMemory) {
+    STATE.world.revealed.add(STATE.roomId);
+    effect('absorb', p.x + p.w / 2, p.y + 18, 500);
+  }
 }
 
 function echoDash() {

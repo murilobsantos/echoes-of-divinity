@@ -21,3 +21,11 @@ export function cooldownPercent(now, endsAt, duration) {
   if (!endsAt || now >= endsAt) return 0;
   return clamp(Math.ceil(((endsAt - now) / duration) * 100), 0, 100);
 }
+
+export function affinityReward(affinity) {
+  return {
+    order: { ability: 'ordem_ruptura', line: 'A Ordem pesa em sua lâmina. Ruptura agora pode quebrar a guarda da pedra.' },
+    memory: { ability: 'revelar_segredos', line: 'Memória devolve contornos ao que foi apagado. Um selo oculto reage à sua presença.' },
+    freedom: { ability: 'eco_dash', line: 'Liberdade rompe o intervalo entre dois passos. Eco Dash foi despertado.' },
+  }[affinity] || null;
+}
