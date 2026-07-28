@@ -30,7 +30,7 @@ export function initRenderer() {
   if (!screen) return;
   sceneSignature = '';
   playerNode = null;
-  screen.innerHTML = '<div id="world"><div id="camera"><div class="parallax"></div><div id="terrain"></div><div id="entities"></div><div id="actors"></div><div id="effects"></div></div><div class="game-ambience"></div></div>';
+  screen.innerHTML = '<div id="world"><div id="camera"><div class="parallax"></div><div id="terrain"></div><div id="entities"></div><div id="actors"></div><div id="effects"></div></div><div class="game-ambience"></div><div id="overlay"></div></div>';
 }
 
 function drawLevel(level) {
@@ -82,7 +82,9 @@ function syncPlayer(player) {
 function drawDynamic(state, level) {
   const entities = el('entities');
   const effects = el('effects');
+  const overlay = el('overlay');
   entities.innerHTML = '';
+  overlay.innerHTML = '';
   const hp = meterPercent(state.player.hp, state.player.maxHp);
   const vigor = meterPercent(state.player.energy, state.player.maxEnergy);
   const time = performance.now();
@@ -95,7 +97,7 @@ function drawDynamic(state, level) {
   const skillClass = `${skillUnlocked ? '' : ' locked'} cooldown-${skillCooldown > 0}`;
   const dashClass = `${state.player.abilities.has('eco_dash') ? '' : ' locked'} cooldown-${dashCooldown > 0}`;
   const prompt = state.prompt ? `<div class="context-prompt"><kbd>${state.prompt.key}</kbd><span>${state.prompt.text}</span></div>` : '';
-  effects.innerHTML = `<div class="world-hud hud-retro"><div class="hud-title"><span>LOCAL ATUAL</span><strong>${level.name}</strong></div><div class="ornate-meter health" style="--value:${hp}%"><span>ESSÊNCIA</span><b>${state.player.hp}/${state.player.maxHp}</b><i></i></div><div class="ornate-meter energy" style="--value:${vigor}%"><span>VIGOR</span><b>${Math.floor(state.player.energy)}/${state.player.maxEnergy}</b><i></i></div><div class="hud-abilities" aria-label="Habilidades"><em title="F: Corte ritual">F</em><em class="${skillClass}" style="--cooldown:${skillCooldown}%" title="Q: Ruptura / Revelação">Q</em><em class="${dashClass}" style="--cooldown:${dashCooldown}%" title="Shift/C: Eco Dash">⇧</em></div><div class="hud-affinities" aria-label="Afinidades"><span>◈ ${affinity.order}</span><span>◉ ${affinity.memory}</span><span>✦ ${affinity.freedom}</span></div><small class="tutorial-step">${level.id === 'despertar' ? tutorialStep : 'F: combo · Q: poder do Eco · Shift/C: dash'}</small></div>${prompt}`;
+  overlay.innerHTML = `<div class="world-hud hud-retro"><div class="hud-title"><span>LOCAL ATUAL</span><strong>${level.name}</strong></div><div class="ornate-meter health" style="--value:${hp}%"><span>ESSÊNCIA</span><b>${state.player.hp}/${state.player.maxHp}</b><i></i></div><div class="ornate-meter energy" style="--value:${vigor}%"><span>VIGOR</span><b>${Math.floor(state.player.energy)}/${state.player.maxEnergy}</b><i></i></div><div class="hud-abilities" aria-label="Habilidades"><em title="F: Corte ritual">F</em><em class="${skillClass}" style="--cooldown:${skillCooldown}%" title="Q: Ruptura / Revelação">Q</em><em class="${dashClass}" style="--cooldown:${dashCooldown}%" title="Shift/C: Eco Dash">⇧</em></div><div class="hud-affinities" aria-label="Afinidades"><span>◈ ${affinity.order}</span><span>◉ ${affinity.memory}</span><span>✦ ${affinity.freedom}</span></div><small class="tutorial-step">${level.id === 'despertar' ? tutorialStep : 'F: combo · Q: poder do Eco · Shift/C: dash'}</small></div>${prompt}`;
   for (const eco of level.ecos) if (!state.world.absorbed.has(eco.id)) {
     const node = document.createElement('div'); node.className = `platform-eco eco-${eco.type}`;
     Object.assign(node.style, { left: `${eco.x}px`, top: `${eco.y}px` }); entities.appendChild(node);
@@ -126,7 +128,7 @@ function drawDynamic(state, level) {
   }
   if (state.dialogue) {
     const { speaker, visibleText, complete } = state.dialogue;
-    effects.insertAdjacentHTML('beforeend', `<section class="dialogue-box" role="status"><strong>${speaker}</strong><p>${visibleText}<span class="typing-caret">${complete ? '◆' : '▌'}</span></p><small>${complete ? 'E / Enter para continuar' : ''}</small></section>`);
+    overlay.insertAdjacentHTML('beforeend', `<section class="dialogue-box" role="status"><strong>${speaker}</strong><p>${visibleText}<span class="typing-caret">${complete ? '◆' : '▌'}</span></p><small>${complete ? 'E / Enter para continuar' : ''}</small></section>`);
   }
   if (state.choice) {
     const choices = [
@@ -134,8 +136,8 @@ function drawDynamic(state, level) {
       ['2', 'memory', 'Purificar', 'Memória', 'Guardar a lembrança sem possuir seu poder.'],
       ['3', 'freedom', 'Despedaçar', 'Liberdade', 'Libertar os fragmentos para abrir novos caminhos.'],
     ];
-    effects.insertAdjacentHTML('beforeend', `<section class="echo-choice" role="dialog" aria-label="Escolha de Eco"><p class="choice-eyebrow">ALTAR DOS ECOS</p><h2>O que este fragmento se tornará?</h2><p>Uma decisão molda sua afinidade e permanece na jornada.</p><div class="choice-grid">${choices.map(([key, type, title, label, text]) => `<button class="choice-${type}" data-choice="${type}"><kbd>${key}</kbd><strong>${title}</strong><span>${label}</span><small>${text}</small></button>`).join('')}</div></section>`);
-    effects.querySelectorAll('[data-choice]').forEach((button) => button.addEventListener('click', () => window.dispatchEvent(new CustomEvent('echo-choice', { detail: button.dataset.choice }))));
+    overlay.insertAdjacentHTML('beforeend', `<section class="echo-choice" role="dialog" aria-label="Escolha de Eco"><p class="choice-eyebrow">ALTAR DOS ECOS</p><h2>O que este fragmento se tornará?</h2><p>Uma decisão molda sua afinidade e permanece na jornada.</p><div class="choice-grid">${choices.map(([key, type, title, label, text]) => `<button class="choice-${type}" data-choice="${type}"><kbd>${key}</kbd><strong>${title}</strong><span>${label}</span><small>${text}</small></button>`).join('')}</div></section>`);
+    overlay.querySelectorAll('[data-choice]').forEach((button) => button.addEventListener('click', () => window.dispatchEvent(new CustomEvent('echo-choice', { detail: button.dataset.choice }))));
   }
 }
 
