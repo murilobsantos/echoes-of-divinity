@@ -7,6 +7,12 @@ capa e a espada são a sua única silhueta reconhecível; os Ecos tentam ocupar
 esse mesmo corpo e deixam **Marcas Divinas** cumulativas. O crescimento é uma
 invasão, não uma progressão de equipamento.
 
+**Referência visual aprovada (28/07/2026):** armadura escura azul-petróleo e
+bronze envelhecido; capa vinho/ameixa, longa e rasgada; máscara branca quebrada;
+espadão prateado pesado. O ouro é sagrado, o ciano é mobilidade, o vermelho é
+guerra, o violeta é morte/memória e a pedra cinza é dever/peso. A base deve ser
+reconhecível em todos os estágios, inclusive na Convergência.
+
 O rosto deve ser uma máscara lisa de mármore rachada, com somente um olho
 visível. A máscara é a âncora de identidade: toda transformação começa por
 essa rachadura, nunca por uma skin inteira que apaga o personagem anterior.
@@ -20,6 +26,14 @@ essa rachadura, nunca por uma skin inteira que apaga o personagem anterior.
 | Lâmina | veios, rastro, brilho no impacto e som | silhueta e peso do espadão |
 | Armadura | uma placa, ombro ou runa por marca | corpo-base e leitura de cavaleiro ritualístico |
 | Postura | idle, recuperação e corrida em marcos altos | controles, hitbox e timings fundamentais |
+
+### Limite de leitura
+
+Cada marco adiciona no máximo **duas mudanças legíveis**. A evolução não pode
+cobrir o personagem em partículas até apagar a pose ou a espada. Em 320×180,
+o jogador precisa reconhecer, nesta ordem: máscara/olho, silhueta da capa e
+direção da lâmina. Qualquer detalhe que não sobreviva a essa escala é VFX de
+impacto, não parte permanente do sprite.
 
 Nenhuma camada duplica a espada ou substitui o PNG do jogador no meio de uma
 ação. A troca é feita por sobreposições separadas e só depois que cada marca
@@ -39,6 +53,27 @@ posteriores concedem marcas específicas, e cada marca pertence a uma afinidade.
 | Fragmento de Hades | Memória | fumaça violeta na fissura da máscara | interior da capa estrelado, sombra acompanhante | revelação e invocação |
 | Fragmento de Atlas | Ordem | poeira de pedra no ombro esquerdo | ombro mineral e postura mais firme | resistência/impacto |
 | Fragmento de Cronos | Memória | uma placa de armadura envelhecida | metal em idades conflitantes e runas quebradas | lentidão/eco temporal |
+
+## Sequência visual aprovada
+
+| Marco | Mudança permanente | Feedback efêmero |
+| --- | --- | --- |
+| Início | máscara lisa, olho apagado, capa vinho, lâmina prateada | poeira e respiração discreta |
+| 1º — Atena | fissura/olho esquerdo dourado, runa mínima no peitoral | brilho geométrico no parry/ruptura |
+| 2º — Hermes | borda da capa rasga e recebe um símbolo antigo | vento ciano e rastro curto na corrida |
+| 3º — Ares | um veio vermelho na lâmina, não uma segunda espada | faísca rubra no active frame |
+| 4º — Hades | forro da capa escurece até parecer céu vazio | fumaça violeta baixa, nunca cobrindo pernas |
+| 5º — Atlas | somente o ombro esquerdo mineraliza | poeira/pedras no pouso e golpe pesado |
+| 6º — Cronos | uma placa fica oxidada e outra recém-forjada | partículas de relógio/runa quebrada |
+| 10+ — Convergência | halo incompleto e marcas anteriores em cicatrizes | cores disputam a lâmina no finisher |
+
+## Escala do mundo
+
+O Viajante ocupa pouco espaço em qualquer arena de chefe. Colossos, estátuas,
+rostos enterrados e arquitetura devem ultrapassar a altura de tela; o chefe
+não precisa ser sempre grande, mas a composição deve fazê-lo parecer um Eco de
+algo impossível. A câmera e a luz guiam o olhar para uma fonte dominante — lua,
+altar, chama divina ou fissura — antes do combate começar.
 
 ## Conflito divino
 

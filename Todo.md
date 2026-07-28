@@ -62,6 +62,7 @@ combate, navegação ou reação do mundo — não apenas números.
 ## Sprint 5 — O Vaso Divino
 
 - [x] Definir que o protagonista mantém a mesma silhueta e é invadido por Marcas Divinas, em vez de receber skins ou upgrades tradicionais.
+- [x] Consolidar a referência visual aprovada: máscara branca quebrada, capa vinho, armadura azul-petróleo/bronze e espadão único; cada marco altera no máximo duas camadas legíveis.
 - [ ] Criar a primeira sobreposição de máscara/olho para o Fragmento do Arauto, sem substituir o sprite-base.
 - [ ] Conectar o drop do Arauto a uma cicatriz persistente de fim de demo.
 - [ ] Produzir, uma por vez, as marcas de Atena, Hermes, Ares, Hades, Atlas e Cronos com referências do Viajante e revisão de animação.
