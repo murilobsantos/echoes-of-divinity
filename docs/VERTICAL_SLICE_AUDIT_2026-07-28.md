@@ -30,10 +30,11 @@ Godot, enquanto README e testes ainda tratam partes do fluxo web como atuais.
 Isso cria documentação contraditória, testes que não validam o build e risco de
 editar a implementação errada.
 
-**Decisão:** Godot é a única fonte de verdade jogável. O código web passa a
-`legacy/web-prototype/` numa sprint dedicada, com um README curto explicando
-que ele é histórico. Testes do produto precisam ser Godot/GUT ou testes puros
-GDScript; Node só pode permanecer no pipeline de ferramentas.
+**Decisão aplicada:** Godot é a única fonte de verdade jogável. O código web
+foi movido para `legacy/web-prototype/`, com README que explica seu estado
+histórico. Testes do produto passam a usar smoke tests Godot e checklist
+manual; Node permanece somente no pipeline de ferramentas e na referência
+legada.
 
 ### A2. Player, inimigos e chefe duplicam máquinas de estado
 

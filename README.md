@@ -30,13 +30,14 @@ principal configurada é `godot/scenes/vertical_slice.tscn`.
 
 ## Protótipo web legado
 
-O código web existe somente como referência histórica da migração. Ele não é a
-build de QA, apresentação ou futura Steam; mudanças de gameplay devem ser feitas
-em `godot/`.
+O código web foi isolado em [`legacy/web-prototype/`](legacy/web-prototype/).
+Ele não é a build de QA, apresentação ou futura Steam; mudanças de gameplay
+devem ser feitas em `godot/`.
 
-Requer Node.js. Na pasta do projeto, execute:
+Requer Node.js. A partir da pasta legada, execute:
 
 ```powershell
+cd legacy/web-prototype
 node serve.js
 ```
 
@@ -67,11 +68,11 @@ cada escolha aumenta uma afinidade persistente em vez de conceder XP.
 
 ## Animações do jogador
 
-O jogo ativo usa frames laterais individuais em `assets/sprites/ritual/`,
-selecionados por `data/playerFrames.js`. Isso evita reutilizar a antiga
-spritesheet top-down e permite revisar/promover cada estado de animação sem
-alterar física, hitbox ou câmera. A folha legada é apenas referência técnica e
-não deve voltar a ser ligada ao renderer.
+O jogo ativo usa frames laterais individuais em `assets/sprites/ritual_v4/`
+para idle e caminhada e em `assets/sprites/ritual/attack/` para a sequência de
+ataque curada. A seleção, os pivôs e as timelines vivem em
+[`godot/scripts/player.gd`](godot/scripts/player.gd); a folha top-down e o
+renderer DOM permanecem apenas como referência no legado.
 
 ## Automação de arte (Retro Diffusion)
 
@@ -171,8 +172,13 @@ descendente.
 ## Teste automatizado
 
 ```powershell
-node --test test/rules.test.js
+$godot = "$env:LOCALAPPDATA\Microsoft\WinGet\Packages\GodotEngine.GodotEngine_Microsoft.Winget.Source_8wekyb3d8bbwe\Godot_v4.7.1-stable_win64_console.exe"
+& $godot --headless --path . --scene res://godot/scenes/vertical_slice.tscn --quit-after 1
+& $godot --headless --path . --scene res://godot/scenes/gardens_dead.tscn --quit-after 1
+& $godot --headless --path . --scene res://godot/scenes/sanctuary_final.tscn --quit-after 1
 ```
 
-Esse conjunto cobre colisão AABB, limite dos medidores, cooldowns e a cadência
-do efeito de digitação sem exigir o navegador.
+Os smoke tests verificam carregamento de cenas; o checklist manual de combate e
+presença está em [`docs/QA_COMBAT_CHECKLIST.md`](docs/QA_COMBAT_CHECKLIST.md).
+Os antigos testes Node continuam junto do protótipo legado e não certificam o
+produto Godot.

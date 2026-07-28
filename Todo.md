@@ -97,7 +97,9 @@ Nenhuma expansão de conteúdo começa antes de converter os achados críticos e
 sistemas reutilizáveis e em uma primeira sala que pareça produto, não debug.
 
 - [x] Auditar runtime Godot, scripts, cenas, assets ativos, testes e documentação.
-- [ ] Declarar Godot como fonte única de verdade e isolar o protótipo web legado.
+- [x] Declarar Godot como fonte única de verdade e isolar o protótipo web legado
+  em `legacy/web-prototype/`. O gateway Retro Diffusion e suas ferramentas
+  permanecem na raiz como pipeline de produção, não como runtime jogável.
 - [x] Centralizar os comandos nativos em `InputManager`, seguindo o Volume X da
   Bíblia: Player e UI não interpretam teclas diretamente; bindings ficam prontos
   para remapeamento e gamepad.

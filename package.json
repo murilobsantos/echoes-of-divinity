@@ -1,0 +1,6 @@
+{
+	"type": "module",
+  "dependencies": {
+    "@superbuilders/retrodiffusion": "^0.1.0-beta.7"
+  }
+}
