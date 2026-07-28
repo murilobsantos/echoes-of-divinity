@@ -90,6 +90,25 @@ combate, navegação ou reação do mundo — não apenas números.
 - [ ] Transportar salas, inimigos, altar de escolhas, áudio e persistência do vertical slice para cenas/sistemas Godot.
 - [ ] Configurar export Windows/Steamworks somente após a paridade de gameplay e uma build desktop reproduzível.
 
+## Sprint 7 — Reconstrução de Vertical Slice (quality gate)
+
+**Base de decisão:** [Auditoria de produção](docs/VERTICAL_SLICE_AUDIT_2026-07-28.md).
+Nenhuma expansão de conteúdo começa antes de converter os achados críticos em
+sistemas reutilizáveis e em uma primeira sala que pareça produto, não debug.
+
+- [x] Auditar runtime Godot, scripts, cenas, assets ativos, testes e documentação.
+- [ ] Declarar Godot como fonte única de verdade e isolar o protótipo web legado.
+- [ ] Criar contratos nativos reutilizáveis para ator, combate, animação,
+  hitbox/hurtbox, pivô visual e câmera.
+- [ ] Reconstruir o Vaso com estados completos e uma única família visual;
+  validar movimentação, ataque, hitstop e aterrissagem em sala de teste.
+- [ ] Portar o primeiro inimigo ao novo contrato e validar IA, telegraph,
+  stagger, morte e ancoragem antes de reintroduzir Sentinela e Arauto.
+- [ ] Transformar Câmara do Despertar em abertura dirigida, com HUD reutilizável
+  e narrativa ambiental.
+- [ ] Reconstruir Jardins Mortos como micro-loop explorável antes de adicionar
+  a próxima área ou habilidade.
+
 **Regra de escopo:** as cinco áreas são a meta do MVP; cada nova área só entra depois
 que movimento, ataque, inimigo-base e escolha de Eco passarem por teste manual.
 

@@ -12,7 +12,27 @@ Ruptura de Atena e Eco Dash usando os mesmos assets revisados do projeto.
 O código web abaixo continua disponível somente como referência durante a paridade
 de migração; ele não será a base do lançamento Steam.
 
-## Executar
+## Executar a build atual
+
+O produto em desenvolvimento é exclusivamente a build **Godot**. Feche qualquer
+janela `DEBUG` que já esteja aberta antes de executar de novo: cenas e scripts
+não recebem hot reload em uma sessão em execução.
+
+No Windows, dê duplo clique em `Executar-Godot.cmd`, abra `project.godot` pelo
+editor Godot 4.7 ou execute:
+
+```powershell
+& "$env:LOCALAPPDATA\Microsoft\WinGet\Packages\GodotEngine.GodotEngine_Microsoft.Winget.Source_8wekyb3d8bbwe\Godot_v4.7.1-stable_win64_console.exe" --editor --path .
+```
+
+No editor, use **F6** para a cena atual ou **F5** para a cena principal. A cena
+principal configurada é `godot/scenes/vertical_slice.tscn`.
+
+## Protótipo web legado
+
+O código web existe somente como referência histórica da migração. Ele não é a
+build de QA, apresentação ou futura Steam; mudanças de gameplay devem ser feitas
+em `godot/`.
 
 Requer Node.js. Na pasta do projeto, execute:
 
