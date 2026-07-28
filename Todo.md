@@ -10,7 +10,7 @@ Vertical Slice (MVP 1.0)
 - [x] Adicionar hit-stop, recuo e tremor de câmera em impactos.
 - [x] Implementar a Sentinela de Pedra como inimigo-base: patrulha, perseguição, aviso, investida, hitbox e reação a dano.
 - [x] Preparar a primeira escolha de Eco em altar: Dominar (Ordem), Purificar (Memória) ou Despedaçar (Liberdade).
-- [x] Base de produção visual: gateway local Retro Diffusion, catálogo seguro de jobs, spawn múltiplo de inimigos, HUD ornamental, diálogo com efeito de digitação e VFX extensível.
+- [x] Base de produção visual: gateway local Retro Diffusion e PixelLab, catálogo seguro de jobs, spawn múltiplo de inimigos, HUD ornamental, diálogo com efeito de digitação e VFX extensível. O altar de Eco aprovado foi promovido após revisão visual.
 - [x] Cobertura inicial de regras puras e HUD de teste: colisão AABB, typewriter, medidores, cooldowns, afinidades e prompts contextuais.
 - [x] Corrigir arquitetura de interface: HUD, diálogo, prompts e escolhas vivem em overlay fixo e não acompanham a câmera horizontal.
 - [x] Primeira microprogressão fechada: tutorial de controles, escolha obrigatória de Eco, recompensa imediata por afinidade, portal inicial bloqueado e Sentinela como confronto de passagem.

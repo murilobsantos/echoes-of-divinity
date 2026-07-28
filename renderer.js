@@ -101,7 +101,9 @@ function drawDynamic(state, level) {
   overlay.innerHTML = `<div class="world-hud hud-retro"><div class="hud-title"><span>LOCAL ATUAL</span><strong>${level.name}</strong></div><div class="ornate-meter health" style="--value:${hp}%"><span>ESSÊNCIA</span><b>${state.player.hp}/${state.player.maxHp}</b><i></i></div><div class="ornate-meter energy" style="--value:${vigor}%"><span>VIGOR</span><b>${Math.floor(state.player.energy)}/${state.player.maxEnergy}</b><i></i></div><div class="hud-abilities" aria-label="Habilidades"><em class="charge-${charge > 0}" style="--charge:${charge}%" title="F: toque para corte; segure para golpe pesado">F</em><em class="${skillClass}" style="--cooldown:${skillCooldown}%" title="Q: Ruptura / Revelação">Q</em><em class="${dashClass}" style="--cooldown:${dashCooldown}%" title="Shift/C: Eco Dash">⇧</em></div><div class="hud-affinities" aria-label="Afinidades"><span>◈ ${affinity.order}</span><span>◉ ${affinity.memory}</span><span>✦ ${affinity.freedom}</span></div><small class="tutorial-step">${level.id === 'despertar' ? tutorialStep : 'F: toque para corte; segure para golpe pesado · Q: poder do Eco · Shift/C: dash'}</small></div>${prompt}`;
   for (const eco of level.ecos) if (!state.world.absorbed.has(eco.id)) {
     const node = document.createElement('div'); node.className = `platform-eco eco-${eco.type}`;
-    Object.assign(node.style, { left: `${eco.x}px`, top: `${eco.y}px` }); entities.appendChild(node);
+    // Os dados guardam a altura do brilho/orbe legado. O altar PixelLab é
+    // 50px mais alto e precisa descer para ancorar sua base no terreno.
+    Object.assign(node.style, { left: `${eco.x}px`, top: `${eco.y + 50}px` }); entities.appendChild(node);
   }
   if (state.world.revealed.has(level.id)) for (const secret of level.secrets || []) {
     const node = document.createElement('div');

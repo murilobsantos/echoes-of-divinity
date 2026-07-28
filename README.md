@@ -90,6 +90,12 @@ os ícones e o impacto VFX aprovados em `assets/ui/` e `assets/vfx/`. O renderer
 expõe `spawnVfx()` e `generateDevAsset()` como pontos de extensão, sem acoplar a
 lógica de jogo a um arquivo de imagem específico.
 
+O projeto também pode usar o MCP do PixelLab para assets pontuais. O primeiro
+asset aprovado por esse fluxo é `assets/props/echo-altar.png`: um altar de Eco
+64×96 com transparência, revisado antes de entrar no jogo. Gerações do PixelLab
+devem sempre ir primeiro para `artifacts/pixellab/`; só arquivos aprovados são
+promovidos para `assets/`.
+
 Para a automação local, defina `RD_API_KEY` no ambiente ou crie um `.env`
 ignorado pelo Git com `RD_API_KEY=sua_chave`. A ferramenta nunca imprime,
 serializa ou adiciona a chave aos artefatos gerados.

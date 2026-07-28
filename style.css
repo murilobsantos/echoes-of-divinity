@@ -608,6 +608,14 @@ body{min-height:100vh}
 .defeat-screen{filter:saturate(.65)}.defeat-screen h1 em{color:#fb7185}
 .hud-abilities em.charge-true::after{content:"";position:absolute;inset:auto 0 0;height:var(--charge);background:rgba(4,7,18,.72);border-top:1px solid rgba(165,243,252,.3)}
 .hud-abilities em.charge-true{filter:drop-shadow(0 0 4px #a78bfa)}
+/* Altar PixelLab: o Eco deixa de ser uma orbe solta e passa a ter uma âncora
+   ritualística no mundo. As cores ainda comunicam a afinidade escolhida. */
+.platform-eco{--eco-glow:rgba(73,227,255,.62);width:64px;height:96px;border-radius:0;background:url('./assets/props/echo-altar.png') center bottom/64px 96px no-repeat;box-shadow:none;animation:altarBreath 1.8s ease-in-out infinite}
+.platform-eco.eco-guerra{--eco-glow:rgba(255,78,106,.58)}
+.platform-eco.eco-memoria{--eco-glow:rgba(188,140,255,.62)}
+.platform-eco.eco-liberdade{--eco-glow:rgba(73,227,255,.62)}
+.platform-eco::after{content:"";position:absolute;left:50%;top:5px;width:22px;height:25px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,var(--eco-glow),transparent 70%);filter:blur(3px);mix-blend-mode:screen;pointer-events:none}
+@keyframes altarBreath{50%{transform:translateY(-3px);filter:brightness(1.12)}}
 .echo-choice{position:absolute;z-index:80;left:50%;top:50%;width:min(760px,88vw);transform:translate(-50%,-50%);padding:28px;border:1px solid rgba(196,181,253,.42);border-radius:16px;background:linear-gradient(145deg,rgba(17,13,38,.98),rgba(7,10,25,.97));box-shadow:0 28px 100px rgba(0,0,0,.74),0 0 44px rgba(139,92,246,.2);text-align:center;color:#e9e8ff;pointer-events:auto}.echo-choice h2{margin:4px 0 8px;font-family:Georgia,serif;font-size:32px}.echo-choice>p:not(.choice-eyebrow){margin:0;color:#b9b8d2}.choice-eyebrow{margin:0;color:#67e8f9!important;font-size:10px;letter-spacing:.24em;font-weight:800}.choice-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}.choice-grid button{display:grid;gap:6px;min-height:142px;padding:14px;border:1px solid rgba(255,255,255,.13);border-radius:10px;background:#12172c;color:#f4f4ff;text-align:left;cursor:pointer}.choice-grid button:hover{translate:0 -3px;border-color:#e9d5ff}.choice-grid kbd{width:max-content;padding:3px 6px;border-radius:4px;background:#282b48;color:#fff;font-size:11px}.choice-grid strong{font-size:17px}.choice-grid span{font-size:12px;font-weight:800}.choice-grid small{color:#a8acc5;line-height:1.35}.choice-order:hover{box-shadow:0 0 22px rgba(250,204,21,.24)}.choice-memory:hover{box-shadow:0 0 22px rgba(192,132,252,.24)}.choice-freedom:hover{box-shadow:0 0 22px rgba(34,211,238,.24)}
 @media(max-width:1050px){#world{transform:scale(.7)!important;transform-origin:top center;margin-bottom:-190px!important}}
 
