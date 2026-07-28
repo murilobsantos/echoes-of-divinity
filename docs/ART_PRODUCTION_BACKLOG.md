@@ -80,9 +80,11 @@ máscara, capa e espada. A tentativa de ataque foi mantida fora do runtime: a
 recuperação perdeu a silhueta e não justifica substituir a folha curada.
 
 O saldo Retro Diffusion foi usado para estudar ambiente, plataforma, altar,
-VFX e poses. Apenas as ruínas lunares, o altar enraizado e o kit de plataforma
-passaram em leitura de cena. A regra continua: geração que traz outro
-personagem, cenário dentro de VFX, perspectiva top-down ou paleta errada é
+VFX e poses. A inspeção em cena reprovou também ruínas lunares, altar e kit de
+plataforma: alpha, escala e composição não sobreviveram ao contexto jogável.
+A regra agora é explícita: uma geração só passa após teste dentro da sala, em
+movimento e com HUD. Personagem estranho, cenário dentro de VFX, perspectiva
+top-down, paleta errada, fundo sólido ou vazio de composição significam
 referência, não asset de produção.
 
 ## O Último Arauto — bíblia de duas fases
