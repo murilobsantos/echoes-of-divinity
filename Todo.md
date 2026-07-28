@@ -66,6 +66,7 @@ combate, navegação ou reação do mundo — não apenas números.
 - [x] Criar a primeira sobreposição de máscara/olho para o Fragmento do Arauto, sem substituir o sprite-base.
 - [x] Conectar o drop do Arauto a uma cicatriz persistente de fim de demo.
 - [x] Fazer a escolha de Ordem conceder a Marca de Atena: olho dourado e runa mínima no peitoral, como camadas independentes da animação.
+- [x] Fazer as escolhas de Memória e Liberdade deixarem, respectivamente, uma fissura violeta de Hades e um sinal de vento ciano de Hermes sem sobrepor a espada ou os pés.
 - [ ] Produzir, uma por vez, as marcas de Atena, Hermes, Ares, Hades, Atlas e Cronos com referências do Viajante e revisão de animação.
 - [ ] Recolorir ou gerar um primeiro conjunto de impactos compatível com cada afinidade; VFX quentes do pack serão referência do Arauto, não efeito genérico do jogador.
 - [x] Produzir e revisar uma primeira criatura exclusiva antes de ampliar o número de inimigos. **Hoplita Corrompido** entrou no Arquivo da Memória com idle, patrulha, investida de lança e reação a dano; animação de morte continua sendo melhoria visual, não bloqueio de gameplay.

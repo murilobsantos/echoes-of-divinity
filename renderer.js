@@ -62,7 +62,7 @@ function syncPlayer(player) {
   if (!playerNode || !actors.contains(playerNode)) {
     playerNode = document.createElement('div');
     playerNode.className = 'platform-player';
-    playerNode.innerHTML = '<img class="player-sprite ritual-sprite" alt=""><span class="vessel-mark vessel-mark-arauto" aria-hidden="true"></span><span class="vessel-mark vessel-mark-athena" aria-hidden="true"></span><span class="vessel-rune vessel-rune-athena" aria-hidden="true"></span>';
+    playerNode.innerHTML = '<img class="player-sprite ritual-sprite" alt=""><span class="vessel-mark vessel-mark-arauto" aria-hidden="true"></span><span class="vessel-mark vessel-mark-athena" aria-hidden="true"></span><span class="vessel-rune vessel-rune-athena" aria-hidden="true"></span><span class="vessel-mark vessel-mark-hermes" aria-hidden="true"></span><span class="vessel-mark vessel-mark-hades" aria-hidden="true"></span>';
     actors.appendChild(playerNode);
   }
   // Arredondamento elimina subpixels que fazem pixels nítidos parecerem vibrar

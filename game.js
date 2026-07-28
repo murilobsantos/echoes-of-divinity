@@ -6,7 +6,7 @@ import { initAudio, playSfx, setMusicMood } from './audio.js';
 
 const STATE = createInitialGameState();
 const now = () => performance.now();
-const MARK_BY_AFFINITY = Object.freeze({ order: 'athena' });
+const MARK_BY_AFFINITY = Object.freeze({ order: 'athena', memory: 'hades', freedom: 'hermes' });
 
 if (typeof document !== 'undefined') initRenderer();
 
