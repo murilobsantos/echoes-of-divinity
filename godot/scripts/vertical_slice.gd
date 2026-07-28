@@ -183,6 +183,7 @@ func _on_boss_phase_changed(_phase: int) -> void:
 	boss_reveal_subtitle.text = "O ECO DEVORA O ARAUTO"
 	boss_reveal.visible = true
 	boss_reveal.modulate.a = 1.0
+	_spawn_prison_rupture(boss.global_position + Vector2(0.0, -62.0))
 	_shake_camera(7.0)
 	await get_tree().create_timer(0.7).timeout
 	boss.complete_phase_transition()
@@ -192,6 +193,33 @@ func _on_boss_phase_changed(_phase: int) -> void:
 	boss_reveal.visible = false
 	player.controls_locked = false
 	hint.text = "O Arauto se desfaz. Seus golpes aceleram."
+
+func _spawn_prison_rupture(origin: Vector2) -> void:
+	# A geração de VFX ainda está em revisão. Esta versão procedural entrega leitura
+	# de ruptura (mármore, ouro e Eco violeta) sem introduzir um asset inconsistente.
+	var burst := Node2D.new()
+	burst.name = "PrisonRupture"
+	burst.z_index = 8
+	$World.add_child(burst)
+	for index in range(16):
+		var shard := Polygon2D.new()
+		var size := randf_range(2.0, 5.5)
+		shard.polygon = PackedVector2Array([
+			Vector2(-size, 0.0), Vector2(0.0, -size * 0.65),
+			Vector2(size, 0.0), Vector2(0.0, size * 0.65),
+		])
+		var is_gold := index % 3 == 0
+		shard.color = Color(0.95, 0.69, 0.24, 1.0) if is_gold else Color(0.58, 0.33, 0.84, 1.0)
+		shard.position = origin + Vector2(randf_range(-26.0, 26.0), randf_range(-32.0, 24.0))
+		burst.add_child(shard)
+		var travel := Vector2(randf_range(-86.0, 86.0), randf_range(-102.0, 36.0))
+		var shard_tween := create_tween().set_parallel(true)
+		shard_tween.tween_property(shard, "position", shard.position + travel, randf_range(0.35, 0.64))
+		shard_tween.tween_property(shard, "rotation", randf_range(-5.0, 5.0), 0.5)
+		shard_tween.tween_property(shard, "modulate:a", 0.0, 0.54)
+	var cleanup := create_tween()
+	cleanup.tween_interval(0.72)
+	cleanup.tween_callback(burst.queue_free)
 
 func _on_boss_defeated(_boss: LastHerald) -> void:
 	game_state.call("mark_boss_defeated", "last_herald")

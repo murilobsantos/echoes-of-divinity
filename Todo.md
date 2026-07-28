@@ -55,6 +55,7 @@ combate, navegação ou reação do mundo — não apenas números.
 - [x] Substituir a dissipação abrupta do Hoplita por uma morte lateral completa, mantendo os demais inimigos na dissipação até terem animações próprias aprovadas.
 - [x] Substituir o placeholder da Sentinela de Pedra por uma Sentinela Fragmentada lateral, com passo pesado e soco de preparação longa.
 - [x] Criar a primeira transição cinematográfica de chefe: silêncio ao entrar no Santuário, passos de tensão, revelação do Arauto, título e trilha de confronto somente após a introdução.
+- [x] Tornar a ruptura da segunda fase legível no runtime: explosão procedural de fragmentos de mármore, ouro e Eco violeta, tremor e trava breve de controle; VFX gerado só substitui esta solução após revisão.
 - [x] Dar vida contínua à arena do Arauto com chuva de cinzas e névoa em camadas, sem depender de assets de licença indefinida.
 - [x] Integrar feedback sonoro licenciado para preparação de espada, dano, absorção de Eco, portal e tentativa de portal bloqueado.
 - [x] Corrigir orientação nativa invertida do Arauto, promover classes de tipo no renderer e reancorar Hoplita/Sentinela pelos pixels opacos reais. Ecos voltaram a ser aura/habilidade até as variantes visuais passarem por revisão de silhueta.

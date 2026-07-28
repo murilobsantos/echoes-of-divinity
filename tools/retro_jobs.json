@@ -291,6 +291,16 @@
       "width": 64,
       "height": 64,
       "remove_background": true
+    },
+    "golem-ort-marble-sentinel-concept": {
+      "prompt": "Side-view 16-bit pixel-art concept frame. Preserve the supplied low, broad stone golem silhouette, one large shield-like stone arm and clear feet baseline. Reinterpret it for Echoes of Divinity as the Marble Sentinel: ancient Greek temple guardian made of fractured dark marble and weathered bronze, one broken ceremonial mask, a small cyan Echo core in the chest, restrained violet runes in cracks, tiny falling stone chips, no mechanical parts, no fire palette. It must feel heavy, solemn, sacred and readable as a side-scrolling miniboss. One creature only, no character rider, no weapon duplication, no UI, no text, no watermark, transparent background, hard crisp 16-bit pixels, dark teal, marble gray, oxidized bronze, muted gold, cyan and violet palette.",
+      "prompt_style": "rd_fast__default",
+      "width": 256,
+      "height": 256,
+      "input_image": "artifacts/references/golem-ort-idle-reference.png",
+      "denoising_strength": 0.55,
+      "remove_background": true,
+      "model": "RD_FLUX"
     }
   }
 }
