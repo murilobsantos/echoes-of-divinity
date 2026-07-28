@@ -137,8 +137,11 @@ sistemas reutilizáveis e em uma primeira sala que pareça produto, não debug.
 - [x] Registrar checklist manual reproduzível para a Câmara de QA: presença,
   janelas de dano, Ecos, IA, câmera, HUD, áudio e limpeza de morte têm critério
   de aceite antes de qualquer promoção de sala ou asset.
-- [ ] Transformar Câmara do Despertar em abertura dirigida, com HUD reutilizável
-  e narrativa ambiental.
+- [~] Transformar Câmara do Despertar em abertura dirigida, com HUD reutilizável
+  e narrativa ambiental. O fluxo público agora termina na escolha de Eco e na
+  transição aos Jardins; o corredor/chefe legado foi removido do enquadramento.
+  Falta promover a cena física própria do Santuário e recompor a geometria da
+  Câmara conforme a ficha visual.
 - [ ] Reconstruir Jardins Mortos como micro-loop explorável antes de adicionar
   a próxima área ou habilidade.
 - [x] Corrigir composição horizontal dos Jardins Mortos: o plano de fundo agora

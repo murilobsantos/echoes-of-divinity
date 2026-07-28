@@ -1,6 +1,6 @@
 [gd_scene load_steps=20 format=3]
 
-[ext_resource type="Script" path="res://godot/scripts/vertical_slice.gd" id="1_main"]
+[ext_resource type="Script" path="res://godot/scripts/chamber_awaken.gd" id="1_main"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/jardins-mortos-moon.png" id="3_backdrop"]
 [ext_resource type="Texture2D" path="res://assets/props/echo-altar.png" id="4_altar"]
 [ext_resource type="Script" path="res://godot/scripts/hoplite.gd" id="5_hoplite"]
@@ -100,12 +100,15 @@ show_percentage = false
 
 [node name="BossTrigger" type="Area2D" parent="World"]
 position = Vector2(1280, 220)
+visible = false
+monitoring = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World/BossTrigger"]
 shape = SubResource("BossTriggerShape")
 
 [node name="LastHerald" type="CharacterBody2D" parent="World" groups=["enemies"]]
 position = Vector2(1650, 298)
+visible = false
 script = ExtResource("10_boss")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World/LastHerald"]
@@ -128,7 +131,7 @@ position = Vector2(0, -42)
 shape = SubResource("BossAttackShape")
 
 [node name="GardensExit" type="Area2D" parent="World"]
-position = Vector2(2150, 220)
+position = Vector2(1040, 220)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World/GardensExit"]
 shape = SubResource("GardensExitShape")
