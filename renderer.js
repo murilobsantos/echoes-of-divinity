@@ -1,4 +1,5 @@
 import { chargePercent, cooldownPercent, meterPercent } from './data/rules.js';
+import { playerFrameFor } from './data/playerFrames.js';
 
 const el = (id) => document.getElementById(id);
 let sceneSignature = '';
@@ -60,7 +61,7 @@ function syncPlayer(player) {
   if (!playerNode || !actors.contains(playerNode)) {
     playerNode = document.createElement('div');
     playerNode.className = 'platform-player';
-    playerNode.innerHTML = '<div class="player-sprite"></div>';
+    playerNode.innerHTML = '<img class="player-sprite ritual-sprite" alt="">';
     actors.appendChild(playerNode);
   }
   // Arredondamento elimina subpixels que fazem pixels nítidos parecerem vibrar
@@ -70,13 +71,15 @@ function syncPlayer(player) {
   const action = player.action;
   // className substitui toda a lista anterior atomicamente: uma folha de
   // ataque nunca concorre com idle/walk no mesmo frame.
-  sprite.className = `player-sprite action-${action} anim-${action}${player.attack ? ` phase-${player.attack.phase}` : ''}`;
-  // Os frames têm cerca de 17px de transparência abaixo das botas (em escala
-  // 1,5×). Compensamos visualmente sem alterar a hitbox física dos pés.
-  // O ataque foi recortado em 64px nativos; escalamos apenas sua apresentação
-  // para preservar a imponência visual de 96px do personagem no mundo.
-  const attackScale = ['attack', 'airAttack', 'chargedAttack'].includes(action) ? ' scale(1.5)' : '';
-  sprite.style.transform = `translateY(18px) scaleX(${player.facing === 'left' ? -1 : 1})${attackScale}`;
+  sprite.className = `player-sprite ritual-sprite action-${action} anim-${action}${player.attack ? ` phase-${player.attack.phase}` : ''}`;
+  const frame = playerFrameFor(player, performance.now());
+  if (sprite.dataset.frame !== frame) {
+    sprite.src = frame;
+    sprite.dataset.frame = frame;
+  }
+  // Uma direção do PixelLab é suficiente: o espelhamento preserva a leitura
+  // da espada e evita gerar/armazenar uma segunda versão inconsistente.
+  sprite.style.transform = `translateX(-50%) scaleX(${player.facing === 'left' ? -1 : 1})`;
 }
 
 function drawDynamic(state, level) {

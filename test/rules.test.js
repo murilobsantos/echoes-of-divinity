@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { advanceTypewriter, affinityReward, chargePercent, cooldownPercent, meterPercent, overlaps } from '../data/rules.js';
+import { playerFrameFor } from '../data/playerFrames.js';
 
 test('AABB detecta toque sem considerar caixas separadas', () => {
   assert.equal(overlaps({ x: 0, y: 0, w: 10, h: 10 }, { x: 9, y: 9, w: 10, h: 10 }), true);
@@ -34,4 +35,12 @@ test('carga de ataque só fica completa após o limiar configurado', () => {
   assert.equal(chargePercent(1_000, 1_180), 50);
   assert.equal(chargePercent(1_000, 1_360), 100);
   assert.equal(chargePercent(0, 1_360), 0);
+});
+
+test('frames ritualísticos respeitam estado e duração da ação', () => {
+  const attack = { action: 'attack', actionStartedAt: 1_000, actionDuration: 520 };
+  assert.match(playerFrameFor(attack, 1_000), /ritual\/attack\/0\.png$/);
+  assert.match(playerFrameFor(attack, 1_300), /ritual\/attack\/5\.png$/);
+  assert.match(playerFrameFor({ action: 'dash', actionStartedAt: 1_000, actionDuration: 180 }, 1_160), /ritual\/dash\/5\.png$/);
+  assert.match(playerFrameFor({ action: 'jump' }, 1_000), /ritual\/idle\//);
 });

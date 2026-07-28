@@ -608,6 +608,10 @@ body{min-height:100vh}
 .defeat-screen{filter:saturate(.65)}.defeat-screen h1 em{color:#fb7185}
 .hud-abilities em.charge-true::after{content:"";position:absolute;inset:auto 0 0;height:var(--charge);background:rgba(4,7,18,.72);border-top:1px solid rgba(165,243,252,.3)}
 .hud-abilities em.charge-true{filter:drop-shadow(0 0 4px #a78bfa)}
+/* O protagonista ritualístico usa quadros individuais do PixelLab. Esta regra
+   vence os offsets da antiga folha top-down sem alterar colisão ou câmera. */
+.player-sprite.ritual-sprite{position:absolute!important;left:50%!important;bottom:0!important;width:128px!important;height:128px!important;display:block;object-fit:contain;background:none!important;background-image:none!important;animation:none!important;image-rendering:pixelated;image-rendering:crisp-edges;transform-origin:center bottom;filter:drop-shadow(0 7px 4px rgba(0,0,0,.78))}
+.player-sprite.ritual-sprite.action-attack,.player-sprite.ritual-sprite.action-airAttack,.player-sprite.ritual-sprite.action-chargedAttack{filter:brightness(1.16) drop-shadow(0 0 7px rgba(103,232,249,.72)) drop-shadow(0 7px 4px rgba(0,0,0,.78))}
 /* Altar PixelLab: o Eco deixa de ser uma orbe solta e passa a ter uma âncora
    ritualística no mundo. As cores ainda comunicam a afinidade escolhida. */
 .platform-eco{--eco-glow:rgba(73,227,255,.62);width:64px;height:96px;border-radius:0;background:url('./assets/props/echo-altar.png') center bottom/64px 96px no-repeat;box-shadow:none;animation:altarBreath 1.8s ease-in-out infinite}

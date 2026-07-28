@@ -33,6 +33,8 @@ function effect(type, x, y, duration = 420, meta = {}) { STATE.effects.push({ ty
 function setAction(action, duration) {
   const p = STATE.player;
   p.action = action;
+  p.actionStartedAt = now();
+  p.actionDuration = duration;
   p.actionUntil = now() + duration;
   p.isMoving = false;
 }
@@ -181,9 +183,9 @@ function chooseEcho(affinity) {
 function startAttack(combo = 1, aerial = false) {
   const p = STATE.player;
   const startedAt = now();
-  const duration = aerial ? 340 : 300;
+  const duration = aerial ? 380 : 520;
   setAction(aerial ? 'airAttack' : 'attack', duration);
-  p.attack = { phase: 'prepare', combo, aerial, queued: false, hitAt: startedAt + 150, endAt: startedAt + duration, didHit: false };
+  p.attack = { phase: 'prepare', combo, aerial, queued: false, hitAt: startedAt + (aerial ? 170 : 250), endAt: startedAt + duration, didHit: false };
   effect('preSwing', p.x + p.w / 2, p.y + 34, 130, { facing: p.facing });
 }
 
@@ -193,8 +195,8 @@ function startChargedAttack() {
   p.charging = false;
   p.attackInputStarted = 0;
   p.chargeEffectPlayed = false;
-  setAction('chargedAttack', 620);
-  p.attack = { phase: 'prepare', combo: 0, charged: true, queued: false, hitAt: startedAt + 355, endAt: startedAt + 620, didHit: false };
+  setAction('chargedAttack', 760);
+  p.attack = { phase: 'prepare', combo: 0, charged: true, queued: false, hitAt: startedAt + 430, endAt: startedAt + 760, didHit: false };
   effect('preSwing', p.x + p.w / 2, p.y + 26, 340, { facing: p.facing });
 }
 
@@ -395,7 +397,7 @@ function echoDash() {
   p.cooldown.dash = now() + 600;
   p.dashDirection = p.facing === 'right' ? 1 : -1;
   p.dashUntil = now() + 180;
-  setAction('skill', 180);
+  setAction('dash', 180);
   effect('skill', p.x + p.w / 2, p.y + 36, 220);
 }
 

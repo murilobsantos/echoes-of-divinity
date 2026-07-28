@@ -96,6 +96,11 @@ asset aprovado por esse fluxo é `assets/props/echo-altar.png`: um altar de Eco
 devem sempre ir primeiro para `artifacts/pixellab/`; só arquivos aprovados são
 promovidos para `assets/`.
 
+O protagonista ritualístico segue a mesma regra: seus frames laterais ficam em
+`assets/sprites/ritual/` e são selecionados pelo adaptador
+`data/playerFrames.js`, em vez de depender de offsets de uma folha top-down.
+Isso permite que cada estado de combate seja promovido e revisado separadamente.
+
 Para a automação local, defina `RD_API_KEY` no ambiente ou crie um `.env`
 ignorado pelo Git com `RD_API_KEY=sua_chave`. A ferramenta nunca imprime,
 serializa ou adiciona a chave aos artefatos gerados.

@@ -7,13 +7,14 @@ Vertical Slice (MVP 1.0)
 
 ## Sprint 2 — Protagonista ritualístico (prioridade visual)
 
-- [~] Criar no PixelLab um protagonista lateral próprio: guerreiro ritualístico,
+- [x] Criar no PixelLab um protagonista lateral próprio: guerreiro ritualístico,
   espada pesada, silhueta legível e paleta azul-ciano/roxo.
-- [ ] Revisar a identidade visual antes de qualquer promoção para `assets/`.
-- [ ] Gerar e integrar, na ordem: idle respirando, caminhada pesada e ataque
-  horizontal ritualístico. Estados de pulo/dash/dano ficam previstos no motor.
-- [ ] Remover a dependência visual da folha top-down legada sem quebrar hitbox,
-  HUD, combate, escolhas ou o ciclo de salas.
+- [x] Revisar a identidade visual antes de qualquer promoção para `assets/`.
+- [~] Gerar e integrar idle respirando, caminhada pesada, ataque horizontal
+  ritualístico, dash e dano. A animação de pulo ainda está processando.
+- [~] Remover a dependência visual da folha top-down legada sem quebrar hitbox,
+  HUD, combate, escolhas ou o ciclo de salas. O renderer já usa frames laterais
+  individuais; falta promover o pulo e executar a validação manual completa.
 - [ ] Testar manualmente idle, caminhada, ataque, pulo, dash e altar no navegador.
 
 - [x] Migração para plataforma lateral: gravidade, pulo variável, colisão e câmera horizontal.
