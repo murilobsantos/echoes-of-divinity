@@ -19,7 +19,8 @@ demo em uma sequência de corredores ou de tutoriais escritos.
 
 ## Linguagem visual
 
-- Lua e ruínas em planos separados, com motas ciano-violeta discretas.
+- Lua, raízes, ruínas e a cabeça de uma estátua enterrada em planos separados,
+  com motas ciano-violeta discretas.
 - Piso de pedra coberto por raízes; a geometria alta deve parecer crescimento
   orgânico, não caixa de editor.
 - Pilares de obsidiana e chama ciano são marcos de orientação, nunca obstáculos

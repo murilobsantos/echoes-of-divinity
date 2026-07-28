@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" path="res://assets/tiles/chamber-platform-kit.png" id="11_platform_kit"]
 [ext_resource type="Texture2D" path="res://assets/tiles/stone-floor-64.png" id="12_stone_floor"]
 [ext_resource type="Texture2D" path="res://assets/props/obsidian-pillar-64.png" id="13_pillar"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/gardens-fates-ruins.png" id="14_gardens_ruins"]
 
 [sub_resource type="RectangleShape2D" id="GroundShape"]
 size = Vector2(1600, 48)
@@ -71,6 +72,25 @@ scale = Vector2(3.0, 3.0)
 modulate = Color(0.34, 0.68, 0.63, 0.47)
 texture_filter = 1
 z_index = -6
+
+[node name="GardenRuins" type="Sprite2D" parent="."]
+# Camada curada do Jardim das Moiras: raízes, colunas e uma cabeça funerária
+# comunicam deuses mortos antes de qualquer texto ou inimigo.
+texture = ExtResource("14_gardens_ruins")
+position = Vector2(480, 180)
+scale = Vector2(3.0, 3.0)
+modulate = Color(0.64, 0.82, 0.76, 0.92)
+texture_filter = 1
+z_index = -5
+
+[node name="GardenRuinsRepeat" type="Sprite2D" parent="."]
+texture = ExtResource("14_gardens_ruins")
+position = Vector2(1440, 180)
+scale = Vector2(3.0, 3.0)
+flip_h = true
+modulate = Color(0.56, 0.74, 0.68, 0.82)
+texture_filter = 1
+z_index = -5
 
 [node name="World" type="Node2D" parent="."]
 
