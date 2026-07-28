@@ -16,6 +16,7 @@ import os
 import sys
 import time
 from datetime import datetime, timezone
+from io import BytesIO
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
@@ -84,14 +85,22 @@ def selected_jobs(args: argparse.Namespace) -> list[tuple[str, dict]]:
 
 
 def encode_input_image(value: str) -> str:
-    """Converte apenas arquivos do projeto em data URL para o fluxo Img2Img."""
-    if value.startswith(("data:", "https://", "http://")):
+    """Codifica uma referência Img2Img no formato RGB base64 exigido pela API."""
+    if value.startswith(("https://", "http://")):
         return value
     image_path = (ROOT / value).resolve()
     if ROOT not in image_path.parents or not image_path.is_file():
         raise RuntimeError("input_image precisa apontar para um arquivo existente dentro do projeto.")
-    mime = "image/png" if image_path.suffix.lower() == ".png" else "image/jpeg"
-    return f"data:{mime};base64,{base64.b64encode(image_path.read_bytes()).decode('ascii')}"
+    try:
+        from PIL import Image
+    except ImportError as exc:
+        raise RuntimeError("Img2Img requer Pillow para converter a referência em RGB.") from exc
+    with Image.open(image_path) as source:
+        rgb = source.convert("RGB")
+        buffer = BytesIO()
+        rgb.save(buffer, format="PNG")
+    # A API não aceita prefixo data: e rejeita transparência no input_image.
+    return base64.b64encode(buffer.getvalue()).decode("ascii")
 
 
 def inference_payload(job: dict, check_cost: bool, input_image: str | None = None, denoising_strength: float | None = None) -> dict:
@@ -100,17 +109,18 @@ def inference_payload(job: dict, check_cost: bool, input_image: str | None = Non
     if missing:
         raise RuntimeError(f"Job incompleto: faltam {', '.join(missing)}.")
     payload = {"prompt": job["prompt"], "prompt_style": job["prompt_style"], "width": job["width"], "height": job["height"], "num_images": 1}
-    for optional in ("return_spritesheet", "remove_bg", "seed", "tile_x", "tile_y", "model"):
+    for optional in ("return_spritesheet", "seed", "tile_x", "tile_y", "model"):
         if optional in job:
             payload[optional] = job[optional]
-    # remove_background é o nome de domínio usado pelo jogo; remove_bg é o
-    # campo compatível da API atual.
-    if job.get("remove_background"):
-        payload["remove_bg"] = True
+    # A inferência aceita o pedido de transparência no prompt, mas o campo
+    # remove_bg falha no endpoint de inferência atual. Quando necessário,
+    # removemos o croma depois da geração, sem misturar essa ferramenta ao
+    # contrato de geração de sprites.
     image = input_image or job.get("input_image")
     if image:
         payload["input_image"] = encode_input_image(image)
-        payload["denoising_strength"] = denoising_strength if denoising_strength is not None else job.get("denoising_strength", 0.65)
+        # O contrato Img2Img chama esta intensidade de strength.
+        payload["strength"] = denoising_strength if denoising_strength is not None else job.get("denoising_strength", 0.65)
     if check_cost:
         payload["check_cost"] = True
     return payload

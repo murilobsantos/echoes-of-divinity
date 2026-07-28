@@ -274,6 +274,23 @@
       "denoising_strength": 0.65,
       "remove_background": true,
       "model": "RD_FLUX"
+    },
+    "last-herald-phase-two-idle": {
+      "prompt": "Side-view 16-bit pixel-art idle frame for the same supplied Minotaur, The Last Herald of Echoes of Divinity, after the prison armour breaks. Preserve exact silhouette scale, right-facing neutral stance, pose and feet baseline from the reference. Keep one sacred execution weapon fused to the right arm, one broken horn and one cracked marble horn, dark bronze and marble ceremonial armour, restrained crimson cloth. Add only local phase-two changes: thin broken chains, weathered gold cracks in petrified flesh, sparse violet Echo motes and a faint gold-violet core in the weapon. He is a heavy sacred Greek executioner held together by a dead god, solemn and monumental. One character, one weapon, no new pose, no attack arc, no UI, no text, no watermark, no blur, no anti-aliasing. Transparent background, crisp 16-bit pixels.",
+      "prompt_style": "rd_fast__default",
+      "width": 288,
+      "height": 160,
+      "input_image": "assets/sprites/minotaur/idle/idle_1.png",
+      "denoising_strength": 0.45,
+      "remove_background": true,
+      "model": "RD_FLUX"
+    },
+    "last-herald-prison-rupture-vfx": {
+      "prompt": "Single 64x64 pixel-art visual effect for a sacred ancient prison breaking: a compact burst of weathered gold sparks, violet Echo motes, two tiny broken chain links and gray marble dust. No character, no weapon, no text, no UI, no frame, transparent background. Crisp readable 16-bit dark Greek myth VFX, restrained gold and violet on transparent background.",
+      "prompt_style": "rd_fast__default",
+      "width": 64,
+      "height": 64,
+      "remove_background": true
     }
   }
 }

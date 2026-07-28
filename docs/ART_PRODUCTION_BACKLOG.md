@@ -75,6 +75,11 @@ paleta `bronze/mármore/carmesim/ouro/violeta`, `denoising_strength` próximo de
 `0.65`, fundo removido e revisão manual de alpha. Só promover após um contact
 sheet comprovar que a animação não gira, troca de lado ou flutua.
 
+O script local já normaliza a referência para PNG RGB em base64 puro e usa o
+parâmetro `strength` do contrato Img2Img. A remoção de fundo deve acontecer em
+pós-processamento: o campo `remove_bg` anexado à inferência atual causa falha
+do provedor e não deve ser reintroduzido.
+
 ## Não promover diretamente
 
 - cruzes, capelas ou lápides com simbologia cristã: úteis como composição,
