@@ -107,6 +107,9 @@ sistemas reutilizáveis e em uma primeira sala que pareça produto, não debug.
   validar movimentação, ataque, hitstop e aterrissagem em sala de teste.
 - [ ] Portar o primeiro inimigo ao novo contrato e validar IA, telegraph,
   stagger, morte e ancoragem antes de reintroduzir Sentinela e Arauto.
+- [x] Extrair `CombatActor` nativo e migrar o Hoplita Corrompido como primeiro
+  consumidor: vida, dano, knockback, invulnerabilidade e morte deixam de ser
+  regras locais duplicadas.
 - [ ] Transformar Câmara do Despertar em abertura dirigida, com HUD reutilizável
   e narrativa ambiental.
 - [ ] Reconstruir Jardins Mortos como micro-loop explorável antes de adicionar

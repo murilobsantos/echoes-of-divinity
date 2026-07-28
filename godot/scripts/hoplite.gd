@@ -1,4 +1,4 @@
-extends CharacterBody2D
+extends "res://godot/scripts/combat/combat_actor.gd"
 
 signal defeated(hoplite: CharacterBody2D)
 
@@ -39,20 +39,21 @@ const DEATH := [
 @onready var health_bar: ProgressBar = $HealthBar
 
 var player: CharacterBody2D
-var health := 4
 var state := "idle"
 var state_elapsed := 0.0
 var attack_struck := false
-var is_defeated := false
 var death_cleanup_started := false
 var facing := -1.0
 
 func _ready() -> void:
 	player = get_tree().get_first_node_in_group("player") as CharacterBody2D
-	health_bar.max_value = health
+	maximum_health = 4
+	initialize_combat()
+	health_bar.max_value = maximum_health
 	health_bar.value = health
 
 func _physics_process(delta: float) -> void:
+	advance_combat(delta)
 	if not is_on_floor():
 		velocity.y += GRAVITY * delta
 	if is_defeated:
@@ -102,13 +103,10 @@ func _physics_process(delta: float) -> void:
 	_update_sprite(delta)
 
 func take_hit(source_direction: float, damage: int) -> void:
-	if is_defeated:
+	if not receive_damage(damage, source_direction, 185.0):
 		return
-	health = max(0, health - damage)
 	health_bar.value = health
-	velocity.x = source_direction * 185.0
 	if health == 0:
-		is_defeated = true
 		state = "death"
 		state_elapsed = 0.0
 		defeated.emit(self)
