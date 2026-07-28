@@ -24,6 +24,20 @@ laranja são reservados a ameaça, impacto do Arauto e fogo hostil.
 | Fragmento do Arauto | Recompensa e escolha pós-chefe; centro do gancho dos Ecos. | **IA** para relíquia isolada com transparência. | 1 sprite, brilho e três variações de cor por escolha. |
 | Limiar da Liberdade | Sala de transição com lua, vento e ruína; já ganhou a camada neutra licenciada. | **itch.io** para base neutra; **IA** para colunas/estátua sem iconografia cristã. | Parallax, névoa, duas props e um ponto de luz que guie o portal. |
 
+### Promoção recomendada: Sentinela de Mármore
+
+O pack **Mecha-stone Golem 0.1** substitui a necessidade de gerar essa criatura
+do zero. A direção é convertê-lo em uma sentinela de mármore rachado, com núcleo
+de Eco ciano e detalhes de bronze — não um robô. A primeira implementação deve
+ser um encontro de passagem nos Jardins Mortos, não outro chefe: vida alta,
+avanço lento, telegrafia longa, um golpe de chão e janela de punição.
+
+O Executioner e o Samurai entram apenas como folhas de animação de referência:
+o primeiro define a proporção startup/active/recovery do Arauto; o segundo
+define o espaçamento de quadros do ataque do Vaso. O Flying Demon orienta uma
+Harpia de Mármore/Eco Aéreo posterior, depois que o vertical slice tiver o
+combate terrestre estável.
+
 ## Prioridade B — pós-demo, mas deve orientar o mundo
 
 | Entrega | Papel narrativo | Rota recomendada |
