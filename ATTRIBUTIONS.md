@@ -16,5 +16,6 @@
 - `PixelLab`: protagonista de Ordem e **Hoplita Corrompido** foram gerados na conta do projeto e revisados antes da promoção. Conceitos de chefes, NPCs, relíquias e cenários ficam em `artifacts/` até possuírem função de jogo e nova revisão.
 - `OpenAI Image Generation`: VFX autorais `ritual-cleave.png`, `athena-rupture.png`, `hades-revelation.png` e `hermes-dash.png` foram gerados para o projeto, revisados e tiveram fundo croma removido localmente. Não derivam de packs de terceiros.
 - `exemplos assets/assets`: efeitos sonoros livres confirmados pelo titular do projeto. Foram promovidos: `SwordSwoosh.wav`, `hit_player.wav`, `item_pickup.wav`, `dungeon_discovery.wav` e `locked_door.wav`, usados como feedback de combate, Eco e portal.
+- `exemplos assets/Mecha-stone Golem 0.1`: folha gratuita fornecida pelo titular do projeto; `character_sheet.png` foi promovida como base técnica da **Sentinela de Mármore**. A integração mantém o crédito e a rastreabilidade do pack; a releitura futura deverá afastar a linguagem robótica em favor de mármore, bronze e Eco ciano.
 
 Todo asset novo deve entrar neste arquivo antes de ser promovido de `artifacts/` ou `exemplos assets/` para `assets/`.

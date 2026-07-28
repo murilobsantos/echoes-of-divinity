@@ -4,6 +4,7 @@ extends Node2D
 @onready var return_gate: Area2D = $World/ReturnGate
 @onready var shrine: Area2D = $World/GardenShrine
 @onready var hint: Label = $CanvasLayer/HUD/Hint
+@onready var sentinel: CharacterBody2D = $World/MarbleSentinel
 @onready var game_state: Node = get_node("/root/GameState")
 
 var is_respawning := false
@@ -15,6 +16,9 @@ func _ready() -> void:
 	$World/Player/Camera2D.limit_right = 1600
 	return_gate.body_entered.connect(_on_return_gate_entered)
 	shrine.body_entered.connect(_on_shrine_entered)
+	player.attack_active.connect(_resolve_player_attack)
+	player.echo_ability_active.connect(_resolve_echo_ability)
+	sentinel.defeated.connect(_on_sentinel_defeated)
 	player.died.connect(_on_player_died)
 
 func _on_return_gate_entered(body: Node2D) -> void:
@@ -28,6 +32,25 @@ func _on_shrine_entered(body: Node2D) -> void:
 		return
 	game_state.call("set_checkpoint", scene_file_path, Vector2(690.0, 240.0))
 	hint.text = "A raiz recorda seu nome. Checkpoint salvo."
+
+func _resolve_player_attack(origin: Vector2, facing: float, damage: int) -> void:
+	_resolve_damage(origin, facing, damage, 124.0, false)
+
+func _resolve_echo_ability(origin: Vector2, facing: float, _echo_name: String, damage: int, reach: float, hit_behind: bool) -> void:
+	_resolve_damage(origin, facing, damage, reach, hit_behind)
+
+func _resolve_damage(origin: Vector2, facing: float, damage: int, reach: float, hit_behind: bool) -> void:
+	for enemy_node in get_tree().get_nodes_in_group("enemies"):
+		var enemy := enemy_node as Node2D
+		if enemy == null or bool(enemy.get("is_defeated")):
+			continue
+		var distance_x := enemy.global_position.x - origin.x
+		var in_front := distance_x * facing > -8.0
+		if (hit_behind or in_front) and absf(distance_x) < reach and absf(enemy.global_position.y - origin.y) < 110.0:
+			enemy.call("take_hit", facing, damage)
+
+func _on_sentinel_defeated(_sentinel: CharacterBody2D) -> void:
+	hint.text = "A Sentinela de Mármore silencia. As raízes se abrem adiante."
 
 func _on_player_died() -> void:
 	if is_respawning:

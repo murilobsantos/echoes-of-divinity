@@ -1,0 +1,96 @@
+extends CharacterBody2D
+class_name MarbleSentinel
+
+signal defeated(sentinel: CharacterBody2D)
+
+const GRAVITY := 1800.0
+const WALK_SPEED := 54.0
+const ATTACK_RANGE := 92.0
+const ATTACK_TIME := 1.05
+const CELL_SIZE := Vector2(100.0, 100.0)
+
+@onready var sprite: Sprite2D = $Sprite2D
+
+var player: CharacterBody2D
+var health := 14
+var is_defeated := false
+var state := "idle"
+var state_elapsed := 0.0
+var attack_struck := false
+var facing := -1.0
+
+func _ready() -> void:
+	player = get_tree().get_first_node_in_group("player") as CharacterBody2D
+	sprite.region_enabled = true
+	_update_sprite()
+
+func _physics_process(delta: float) -> void:
+	if not is_on_floor():
+		velocity.y += GRAVITY * delta
+	if is_defeated:
+		velocity.x = move_toward(velocity.x, 0.0, WALK_SPEED * 5.0 * delta)
+		move_and_slide()
+		return
+	if player == null:
+		return
+	var distance_x := player.global_position.x - global_position.x
+	if absf(distance_x) > 1.0:
+		facing = signf(distance_x)
+	if state == "attack":
+		state_elapsed += delta
+		velocity.x = move_toward(velocity.x, 0.0, WALK_SPEED * 9.0 * delta)
+		# O soco existe no fim da preparação, não no primeiro quadro.
+		if state_elapsed >= 0.66 and not attack_struck:
+			attack_struck = true
+			if absf(distance_x) < ATTACK_RANGE and absf(player.global_position.y - global_position.y) < 90.0:
+				player.take_damage(4, facing)
+		if state_elapsed >= ATTACK_TIME:
+			state = "idle"
+			state_elapsed = 0.0
+	else:
+		if absf(distance_x) <= ATTACK_RANGE:
+			state = "attack"
+			state_elapsed = 0.0
+			attack_struck = false
+		elif absf(distance_x) < 380.0:
+			state = "walk"
+			velocity.x = move_toward(velocity.x, facing * WALK_SPEED, WALK_SPEED * 4.0 * delta)
+		else:
+			state = "idle"
+			velocity.x = move_toward(velocity.x, 0.0, WALK_SPEED * 5.0 * delta)
+		state_elapsed += delta
+	move_and_slide()
+	_update_sprite()
+
+func take_hit(source_direction: float, damage: int) -> void:
+	if is_defeated:
+		return
+	health = max(0, health - damage)
+	velocity.x = source_direction * 118.0
+	sprite.modulate = Color(0.72, 1.0, 0.98)
+	var flash := create_tween()
+	flash.tween_property(sprite, "modulate", Color.WHITE, 0.16)
+	if health == 0:
+		is_defeated = true
+		$CollisionShape2D.set_deferred("disabled", true)
+		var dissolve := create_tween()
+		dissolve.tween_property(sprite, "modulate:a", 0.0, 0.8)
+		defeated.emit(self)
+
+func _update_sprite() -> void:
+	var row := 0
+	var frames := 4
+	var cadence := 1.2
+	match state:
+		"walk":
+			row = 1
+			frames = 8
+			cadence = 1.05
+		"attack":
+			row = 2
+			frames = 10
+			cadence = ATTACK_TIME
+	var frame := int(floor(fmod(state_elapsed, cadence) / cadence * frames))
+	sprite.region_rect = Rect2(Vector2(frame * CELL_SIZE.x, row * CELL_SIZE.y), CELL_SIZE)
+	# A folha fonte encara a direita; só espelhar para o alvo que está à esquerda.
+	sprite.flip_h = facing < 0.0

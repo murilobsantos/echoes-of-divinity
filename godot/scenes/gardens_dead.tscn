@@ -1,16 +1,21 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="Script" path="res://godot/scripts/gardens_dead.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://godot/scenes/player.tscn" id="2_player"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/abyss-ruins-parallax-320.png" id="3_backdrop"]
 [ext_resource type="Texture2D" path="res://assets/props/echo-altar.png" id="4_shrine"]
 [ext_resource type="Texture2D" path="res://assets/props/cyan-torch-64.png" id="5_torch"]
+[ext_resource type="Script" path="res://godot/scripts/marble_sentinel.gd" id="6_sentinel"]
+[ext_resource type="Texture2D" path="res://assets/sprites/marble_sentinel/character_sheet.png" id="7_sentinel_sheet"]
 
 [sub_resource type="RectangleShape2D" id="GroundShape"]
 size = Vector2(1600, 48)
 
 [sub_resource type="RectangleShape2D" id="GateShape"]
 size = Vector2(56, 180)
+
+[sub_resource type="RectangleShape2D" id="SentinelShape"]
+size = Vector2(58, 70)
 
 [node name="GardensDead" type="Node2D"]
 script = ExtResource("1_main")
@@ -56,6 +61,22 @@ shape = SubResource("GateShape")
 position = Vector2(980, 266)
 texture = ExtResource("5_torch")
 modulate = Color(0.62, 1, 0.79, 1)
+texture_filter = 1
+
+[node name="MarbleSentinel" type="CharacterBody2D" parent="World" groups=["enemies"]]
+position = Vector2(1120, 298)
+script = ExtResource("6_sentinel")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/MarbleSentinel"]
+position = Vector2(0, -35)
+shape = SubResource("SentinelShape")
+
+[node name="Sprite2D" type="Sprite2D" parent="World/MarbleSentinel"]
+position = Vector2(0, -50)
+texture = ExtResource("7_sentinel_sheet")
+region_enabled = true
+region_rect = Rect2(0, 0, 100, 100)
+scale = Vector2(0.9, 0.9)
 texture_filter = 1
 
 [node name="ReturnGate" type="Area2D" parent="World"]
