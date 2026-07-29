@@ -49,6 +49,7 @@ const HERMES_DASH := preload("res://assets/vfx/hermes-dash.png")
 const AttackTimelineScript := preload("res://godot/scripts/combat/attack_timeline.gd")
 
 @onready var sprite: Sprite2D = $Sprite2D
+@onready var echo_visuals: Node2D = $EchoVisuals
 @onready var attack_hitbox: CombatHitbox = $AttackHitbox
 @onready var echo_front_hitbox: CombatHitbox = $EchoFrontHitbox
 @onready var echo_burst_hitbox: CombatHitbox = $EchoBurstHitbox
@@ -79,10 +80,83 @@ func _ready() -> void:
 	attack_hitbox.connected.connect(_on_attack_connected)
 	echo_front_hitbox.connected.connect(_on_echo_front_connected)
 	echo_burst_hitbox.connected.connect(_on_echo_burst_connected)
+	_refresh_echo_visuals()
 
 func set_echo(echo_name: String) -> void:
 	active_echo = echo_name
-	# Afinidade altera regras e VFX; não duplica arma nem silhueta.
+	# A afinidade altera regras e marcas ao redor da silhueta; ela nunca cria
+	# outra espada ou troca o corpo por um PNG concorrente.
+	if is_node_ready():
+		_refresh_echo_visuals()
+
+func _refresh_echo_visuals() -> void:
+	for child in echo_visuals.get_children():
+		child.queue_free()
+	if active_echo == "Nenhum":
+		return
+	match active_echo:
+		"Ordem":
+			_build_order_marks()
+		"Memória":
+			_build_memory_marks()
+		"Liberdade":
+			_build_freedom_marks()
+
+func _build_order_marks() -> void:
+	# Ordem não clareia a armadura inteira: pequenos fragmentos dourados se
+	# mantêm em órbita disciplinada, como uma geometria tentando ocupar o Vaso.
+	for index in range(5):
+		var mark := Polygon2D.new()
+		var size := 1.6 if index % 2 == 0 else 1.1
+		mark.polygon = PackedVector2Array([
+			Vector2(0.0, -size * 2.0), Vector2(size, 0.0),
+			Vector2(0.0, size * 2.0), Vector2(-size, 0.0),
+		])
+		mark.color = Color(0.86, 0.62, 0.24, 0.66)
+		var angle := TAU * float(index) / 5.0
+		mark.position = Vector2(cos(angle) * 20.0, -58.0 + sin(angle) * 13.0)
+		echo_visuals.add_child(mark)
+		var orbit := create_tween().set_loops()
+		orbit.tween_property(mark, "position:y", mark.position.y - 3.0, 0.9 + index * 0.08)
+		orbit.tween_property(mark, "position:y", mark.position.y, 0.9 + index * 0.08)
+
+func _build_memory_marks() -> void:
+	# Memória é discreta e vertical: inscrições e pequenos ecos índigo escapam
+	# da máscara, em vez de uma segunda capa ou arma espectral.
+	var glyph := Line2D.new()
+	glyph.width = 1.0
+	glyph.default_color = Color(0.55, 0.45, 0.8, 0.5)
+	glyph.points = PackedVector2Array([
+		Vector2(0.0, -78.0), Vector2(5.0, -72.0), Vector2(0.0, -66.0),
+		Vector2(-5.0, -72.0), Vector2(0.0, -78.0),
+	])
+	echo_visuals.add_child(glyph)
+	for index in range(3):
+		var mote := Polygon2D.new()
+		mote.polygon = PackedVector2Array([Vector2(-1.2, 0.0), Vector2(0.0, -1.2), Vector2(1.2, 0.0), Vector2(0.0, 1.2)])
+		mote.color = Color(0.58, 0.5, 0.88, 0.52)
+		mote.position = Vector2(-13.0 + index * 13.0, -48.0 - index * 8.0)
+		echo_visuals.add_child(mote)
+		var drift := create_tween().set_loops()
+		drift.tween_property(mote, "position:y", mote.position.y - 6.0, 1.1 + index * 0.16)
+		drift.tween_property(mote, "position:y", mote.position.y, 1.1 + index * 0.16)
+
+func _build_freedom_marks() -> void:
+	# Liberdade aparece no tecido e no ar atrás do Vaso: traços breves de vento,
+	# não asas nem um clone luminoso do personagem.
+	for index in range(3):
+		var wind := Line2D.new()
+		wind.width = 1.0
+		wind.default_color = Color(0.28, 0.84, 0.91, 0.46)
+		wind.points = PackedVector2Array([
+			Vector2(-8.0 - index * 4.0, -36.0 - index * 10.0),
+			Vector2(-22.0 - index * 8.0, -32.0 - index * 10.0),
+			Vector2(-31.0 - index * 8.0, -35.0 - index * 10.0),
+		])
+		echo_visuals.add_child(wind)
+		var flutter := create_tween().set_loops()
+		flutter.tween_property(wind, "position:x", -4.0, 0.52 + index * 0.11)
+		flutter.tween_property(wind, "position:x", 2.0, 0.52 + index * 0.11)
 
 func _physics_process(delta: float) -> void:
 	if is_dead:

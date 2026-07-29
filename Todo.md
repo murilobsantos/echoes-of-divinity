@@ -196,6 +196,9 @@ sistemas reutilizáveis e em uma primeira sala que pareça produto, não debug.
 - [x] Inserir a Criança dos Ecos nos Jardins Mortos: um NPC de presença curta e
   fala contextual ao Eco escolhido, persistente no save e sem exposição longa.
   Ela completa o primeiro contato humano da região sem parar a exploração.
+- [x] Reestruturar a leitura visual dos Ecos: Ordem, Memória e Liberdade agora
+  deixam marcas sutis atrás do Vaso (ouro, inscrições e vento), sem trocar o
+  sprite base, sobrepor personagem ou duplicar a espada.
 
 **Regra de escopo:** as cinco áreas são a meta do MVP; cada nova área só entra depois
 que movimento, ataque, inimigo-base e escolha de Eco passarem por teste manual.
