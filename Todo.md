@@ -192,6 +192,9 @@ sistemas reutilizáveis e em uma primeira sala que pareça produto, não debug.
   o plano estrutural único da sala; cristais, tocha ciano, pilares isolados,
   linhas verdes e raízes geométricas foram retirados. A memória agora é um
   vestígio âmbar junto ao solo, não um item flutuante de UI.
+- [x] Enquadrar a rota dos Jardins com ruínas orgânicas baixas: colunas
+  quebradas, raízes e detritos de mármore usam alpha validado, ficam atrás dos
+  atores e não acrescentam colisões ou plataformas artificiais.
 - [x] Dar ao Santuário Final uma arena própria: o plano lunar genérico foi
   substituído por prisão de colunatas, correntes e relevo bovino destruído. O
   Último Arauto passa a ser o único corpo vivo de escala dominante na luta.
