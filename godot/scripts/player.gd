@@ -16,6 +16,8 @@ const COYOTE_TIME := 0.12
 const JUMP_BUFFER_TIME := 0.12
 const DASH_TIME := 0.18
 const LANDING_TIME := 0.13
+const JUMP_START_TIME := 0.065
+const HURT_TIME := 0.16
 const ATTACK_TIMES := [0.66, 0.58, 0.78]
 const ATTACK_HIT_TIMES := [0.32, 0.27, 0.42]
 const ATTACK_ACTIVE_TIMES := [0.11, 0.10, 0.13]
@@ -48,6 +50,23 @@ const HADES_REVELATION := preload("res://assets/vfx/hades-revelation.png")
 const HERMES_DASH := preload("res://assets/vfx/hermes-dash.png")
 const AttackTimelineScript := preload("res://godot/scripts/combat/attack_timeline.gd")
 
+## Estados exclusivos do Vaso. O texto `action` é preservado apenas como uma
+## leitura amigável para HUDs e inspeção; a regra de gameplay usa este enum.
+enum PlayerState { IDLE, WALK, JUMP_START, RISE, FALL, LAND, DASH, ATTACK, HURT, DEAD, LOCKED }
+const STATE_LABELS := {
+	PlayerState.IDLE: "idle",
+	PlayerState.WALK: "walk",
+	PlayerState.JUMP_START: "jump_start",
+	PlayerState.RISE: "rise",
+	PlayerState.FALL: "fall",
+	PlayerState.LAND: "landing",
+	PlayerState.DASH: "dash",
+	PlayerState.ATTACK: "attack",
+	PlayerState.HURT: "hurt",
+	PlayerState.DEAD: "dead",
+	PlayerState.LOCKED: "locked",
+}
+
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var echo_visuals: Node2D = $EchoVisuals
 @onready var attack_hitbox: CombatHitbox = $AttackHitbox
@@ -59,10 +78,10 @@ var health := 30
 var max_energy := 20
 var energy := 20.0
 var facing := 1.0
+var state := PlayerState.IDLE
 var action := "idle"
 var action_elapsed := 0.0
 var dash_remaining := 0.0
-var dash_held := false
 var jump_held := false
 var coyote_remaining := 0.0
 var jump_buffer_remaining := 0.0
@@ -81,6 +100,13 @@ func _ready() -> void:
 	echo_front_hitbox.connected.connect(_on_echo_front_connected)
 	echo_burst_hitbox.connected.connect(_on_echo_burst_connected)
 	_refresh_echo_visuals()
+
+func _set_state(next_state: PlayerState) -> void:
+	if state == next_state:
+		return
+	state = next_state
+	action = STATE_LABELS.get(state, "idle")
+	action_elapsed = 0.0
 
 func set_echo(echo_name: String) -> void:
 	active_echo = echo_name
@@ -160,10 +186,12 @@ func _build_freedom_marks() -> void:
 
 func _physics_process(delta: float) -> void:
 	if is_dead:
+		_set_state(PlayerState.DEAD)
 		_apply_gravity(delta)
 		move_and_slide()
 		return
 	if controls_locked:
+		_set_state(PlayerState.LOCKED)
 		_apply_gravity(delta)
 		velocity.x = move_toward(velocity.x, 0.0, SPEED * 10.0 * delta)
 		move_and_slide()
@@ -178,7 +206,8 @@ func _physics_process(delta: float) -> void:
 	invulnerability = maxf(0.0, invulnerability - delta)
 
 	var horizontal := EodInput.move_axis()
-	if horizontal != 0.0 and action != "attack": facing = horizontal
+	if horizontal != 0.0 and state != PlayerState.ATTACK:
+		facing = horizontal
 
 	var wants_jump := EodInput.jump_just_pressed()
 	jump_held = EodInput.jump_pressed()
@@ -186,24 +215,23 @@ func _physics_process(delta: float) -> void:
 		jump_buffer_remaining = JUMP_BUFFER_TIME
 	else:
 		jump_buffer_remaining = maxf(0.0, jump_buffer_remaining - delta)
-	if jump_buffer_remaining > 0.0 and coyote_remaining > 0.0 and action != "attack":
+	if jump_buffer_remaining > 0.0 and coyote_remaining > 0.0 and state != PlayerState.ATTACK:
 		velocity.y = -JUMP_FORCE
 		jump_buffer_remaining = 0.0
 		coyote_remaining = 0.0
-		action = "jump"
-		action_elapsed = 0.0
+		_set_state(PlayerState.JUMP_START)
 
 	_apply_gravity(delta)
 	var dash_pressed := EodInput.dash_just_pressed()
-	dash_held = Input.is_action_pressed("eod_dash")
-	if dash_pressed and dash_remaining <= 0.0 and action != "attack" and energy >= 4.0:
+	if dash_pressed and dash_remaining <= 0.0 and state != PlayerState.ATTACK and state != PlayerState.HURT and energy >= 4.0:
 		start_dash()
-	if EodInput.attack_just_pressed():
+	if EodInput.attack_just_pressed() and dash_remaining <= 0.0 and state != PlayerState.HURT:
 		start_attack()
-	if EodInput.echo_just_pressed() and energy >= 5.0 and action != "attack":
+	if EodInput.echo_just_pressed() and energy >= 5.0 and state != PlayerState.ATTACK and dash_remaining <= 0.0:
 		use_echo_ability()
 
 	if dash_remaining > 0.0:
+		action_elapsed += delta
 		dash_remaining -= delta
 		dash_afterimage_remaining -= delta
 		velocity.x = facing * DASH_SPEED
@@ -216,18 +244,26 @@ func _physics_process(delta: float) -> void:
 	_update_attack_state(delta)
 	# Landing tem uma janela curta própria. Antes esta ação era criada e apagada
 	# no mesmo tick por esta seleção genérica, tornando o pouso sem peso visual.
-	if action == "landing":
+	if state == PlayerState.HURT:
+		action_elapsed += delta
+		velocity.x = move_toward(velocity.x, 0.0, SPEED * 7.0 * delta)
+		if action_elapsed >= HURT_TIME:
+			_set_state(PlayerState.IDLE)
+	elif state == PlayerState.JUMP_START:
+		action_elapsed += delta
+		if action_elapsed >= JUMP_START_TIME:
+			_set_state(PlayerState.RISE)
+	elif state == PlayerState.LAND:
 		action_elapsed += delta
 		if action_elapsed >= LANDING_TIME:
-			action = "idle"
-			action_elapsed = 0.0
-	elif action != "attack" and dash_remaining <= 0.0:
+			_set_state(PlayerState.IDLE)
+	elif state != PlayerState.ATTACK and state != PlayerState.HURT and dash_remaining <= 0.0:
 		if not was_grounded:
-			action = "jump"
+			_set_state(PlayerState.RISE if velocity.y < 0.0 else PlayerState.FALL)
 		elif absf(velocity.x) > 20.0:
-			action = "walk"
+			_set_state(PlayerState.WALK)
 		else:
-			action = "idle"
+			_set_state(PlayerState.IDLE)
 		action_elapsed += delta
 	energy = minf(max_energy, energy + 2.4 * delta)
 	var was_falling := velocity.y > 0.0
@@ -247,7 +283,7 @@ func _apply_gravity(delta: float) -> void:
 	velocity.y += gravity * delta
 
 func _update_attack_state(delta: float) -> void:
-	if action != "attack":
+	if state != PlayerState.ATTACK:
 		return
 	var events: Dictionary = attack_timeline.advance(delta)
 	action_elapsed = attack_timeline.elapsed
@@ -265,16 +301,17 @@ func _update_attack_state(delta: float) -> void:
 		_begin_attack_timeline()
 		attack_hit_emitted = false
 		return
-	action = "idle"
-	action_elapsed = 0.0
+	_set_state(PlayerState.IDLE)
 	combo_index = 0
 	attack_queued = false
 
 func start_attack() -> void:
-	if action == "attack":
+	if state == PlayerState.ATTACK:
 		attack_queued = true
 		return
-	action = "attack"
+	if state == PlayerState.DASH or state == PlayerState.HURT or state == PlayerState.LOCKED:
+		return
+	_set_state(PlayerState.ATTACK)
 	combo_index = 0
 	attack_hit_emitted = false
 	attack_queued = false
@@ -316,11 +353,12 @@ func take_damage(amount: int, source_direction: float) -> void:
 	if health == 0:
 		is_dead = true
 		velocity = Vector2.ZERO
-		action = "idle"
+		_set_state(PlayerState.DEAD)
 		died.emit()
 		return
 	invulnerability = 0.55
 	velocity.x = source_direction * 210.0
+	_set_state(PlayerState.HURT)
 	sprite.modulate = Color(1.0, 0.38, 0.55)
 	var tween := create_tween()
 	tween.tween_property(sprite, "modulate", Color.WHITE, 0.16)
@@ -332,20 +370,18 @@ func respawn(at_position: Vector2) -> void:
 	energy = max_energy
 	is_dead = false
 	invulnerability = 1.0
-	action = "idle"
+	_set_state(PlayerState.IDLE)
 	sprite.modulate = Color.WHITE
 
 func start_dash(cost: float = 4.0) -> void:
 	energy -= cost
 	dash_remaining = DASH_TIME
 	dash_afterimage_remaining = 0.0
-	action = "dash"
-	action_elapsed = 0.0
+	_set_state(PlayerState.DASH)
 	spawn_effect(HERMES_DASH, Vector2(-38.0 * facing, -48.0), Vector2(0.46, 0.46), DASH_TIME)
 
 func _on_landed() -> void:
-	action = "landing"
-	action_elapsed = 0.0
+	_set_state(PlayerState.LAND)
 	landed.emit(global_position, 4.0)
 	_spawn_landing_dust()
 	var squash := create_tween()
@@ -398,25 +434,40 @@ func spawn_effect(texture: Texture2D, offset: Vector2, effect_scale: Vector2, li
 	tween.parallel().tween_property(effect, "modulate:a", 0.0, lifetime)
 	tween.tween_callback(effect.queue_free)
 
-func update_sprite(_delta: float) -> void:
+func update_sprite(delta: float) -> void:
 	var frames: Array = IDLE_FRAMES
 	var cadence := 1.45
-	if action == "walk":
+	var target_scale := Vector2.ONE
+	if state == PlayerState.WALK:
 		frames = WALK_FRAMES
 		cadence = 0.78
-	elif action == "attack":
+	elif state == PlayerState.ATTACK:
 		frames = ATTACK_FRAMES
 		cadence = ATTACK_TIMES[combo_index]
-	elif action == "dash":
+	elif state == PlayerState.DASH:
 		frames = WALK_FRAMES
 		cadence = DASH_TIME
-	elif action == "jump":
+		target_scale = Vector2(1.14, 0.9)
+	elif state == PlayerState.JUMP_START:
+		frames = IDLE_FRAMES
+		cadence = JUMP_START_TIME
+		target_scale = Vector2(1.12, 0.88)
+	elif state == PlayerState.RISE:
 		frames = IDLE_FRAMES
 		cadence = 0.4
-	elif action == "landing":
+		target_scale = Vector2(0.92, 1.08)
+	elif state == PlayerState.FALL:
+		frames = IDLE_FRAMES
+		cadence = 0.4
+		target_scale = Vector2(1.04, 0.97)
+	elif state == PlayerState.LAND:
 		frames = IDLE_FRAMES
 		cadence = LANDING_TIME
+		target_scale = Vector2(1.12, 0.86)
 	var frame_index := int(floor(fmod(action_elapsed, cadence) / cadence * frames.size()))
 	frame_index = clampi(frame_index, 0, frames.size() - 1)
 	sprite.texture = frames[frame_index]
 	sprite.flip_h = facing < 0.0
+	# Mesmo antes de termos frames exclusivos de pulo, a silhueta responde ao arco
+	# físico: comprime antes do salto, estica na subida e pesa no pouso.
+	sprite.scale = sprite.scale.lerp(target_scale, minf(1.0, delta * 18.0))

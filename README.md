@@ -49,8 +49,8 @@ Abra `http://127.0.0.1:5173`.
 - `W`, seta para cima ou espaço: pular (segurar prolonga o arco)
 - `E`: abrir o altar de um eco ou usar portal
 - `F`: toque para o ataque básico; segure para preparar e soltar um golpe pesado
-- `Q/R`: habilidade desbloqueada
-- `Shift/C`: Eco Dash quando desbloqueado
+- `Q`: habilidade do Eco desbloqueado
+- `Shift`: Eco Dash quando desbloqueado
 - `1/2/3`: escolher Ordem, Memória ou Liberdade no altar
 - `Enter`: iniciar ou recomeçar após derrota/final
 

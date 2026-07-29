@@ -111,8 +111,10 @@ sistemas reutilizáveis e em uma primeira sala que pareça produto, não debug.
 - [x] Substituir o tremor aleatório duplicado por `CameraDirector`, com
   look-ahead e impacto determinístico reutilizáveis; preservar a landing por
   uma janela real em vez de apagá-la no mesmo tick.
-- [ ] Reconstruir o Vaso com estados completos e uma única família visual;
-  validar movimentação, ataque, hitstop e aterrissagem em sala de teste.
+- [~] Reconstruir o Vaso com estados completos e uma única família visual: a
+  máquina nativa agora diferencia idle, caminhada, preparação/subida/queda do
+  pulo, aterrissagem, dash, ataque, dano, morte e bloqueio. Falta a validação
+  manual de movimentação, ataque, hitstop e aterrissagem na Câmara de QA.
 - [ ] Portar o primeiro inimigo ao novo contrato e validar IA, telegraph,
   stagger, morte e ancoragem antes de reintroduzir Sentinela e Arauto.
 - [x] Extrair `CombatActor` nativo e migrar o Hoplita Corrompido como primeiro
