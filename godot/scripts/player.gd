@@ -23,8 +23,8 @@ const ATTACK_HIT_TIMES := [0.32, 0.27, 0.42]
 const ATTACK_ACTIVE_TIMES := [0.11, 0.10, 0.13]
 const ATTACK_DAMAGE := [1, 1, 2]
 
-# PixelLab v4 preserva a máscara, capa e espadão do Vaso. O ataque continua
-# na folha curada anterior até uma sequência nova manter o mesmo arco pesado.
+# PixelLab v4 preserva máscara, capa e espadão numa única família lateral.
+# Nenhuma transição usa a antiga folha top-down nem um segundo personagem.
 const IDLE_FRAMES := [
 	preload("res://assets/sprites/ritual_v4/idle/0.png"), preload("res://assets/sprites/ritual_v4/idle/1.png"),
 	preload("res://assets/sprites/ritual_v4/idle/2.png"), preload("res://assets/sprites/ritual_v4/idle/3.png"),
@@ -38,11 +38,21 @@ const WALK_FRAMES := [
 	preload("res://assets/sprites/ritual_v4/walk/8.png"),
 ]
 const ATTACK_FRAMES := [
-	preload("res://assets/sprites/ritual/attack/0.png"), preload("res://assets/sprites/ritual/attack/1.png"),
-	preload("res://assets/sprites/ritual/attack/2.png"), preload("res://assets/sprites/ritual/attack/3.png"),
-	preload("res://assets/sprites/ritual/attack/4.png"), preload("res://assets/sprites/ritual/attack/5.png"),
-	preload("res://assets/sprites/ritual/attack/7.png"), preload("res://assets/sprites/ritual/attack/8.png"),
-	preload("res://assets/sprites/ritual/attack/9.png"), preload("res://assets/sprites/ritual/attack/0.png"),
+	preload("res://assets/sprites/ritual_v4/attack/0.png"), preload("res://assets/sprites/ritual_v4/attack/1.png"),
+	preload("res://assets/sprites/ritual_v4/attack/2.png"), preload("res://assets/sprites/ritual_v4/attack/3.png"),
+	preload("res://assets/sprites/ritual_v4/attack/4.png"), preload("res://assets/sprites/ritual_v4/attack/5.png"),
+	preload("res://assets/sprites/ritual_v4/attack/6.png"), preload("res://assets/sprites/ritual_v4/attack/7.png"),
+	preload("res://assets/sprites/ritual_v4/attack/8.png"),
+]
+const DASH_FRAMES := [
+	preload("res://assets/sprites/ritual/dash/0.png"), preload("res://assets/sprites/ritual/dash/1.png"),
+	preload("res://assets/sprites/ritual/dash/2.png"), preload("res://assets/sprites/ritual/dash/3.png"),
+	preload("res://assets/sprites/ritual/dash/4.png"), preload("res://assets/sprites/ritual/dash/5.png"),
+]
+const HURT_FRAMES := [
+	preload("res://assets/sprites/ritual/hit/0.png"), preload("res://assets/sprites/ritual/hit/1.png"),
+	preload("res://assets/sprites/ritual/hit/2.png"), preload("res://assets/sprites/ritual/hit/3.png"),
+	preload("res://assets/sprites/ritual/hit/4.png"), preload("res://assets/sprites/ritual/hit/5.png"),
 ]
 const CLEAVE := preload("res://assets/vfx/ritual-cleave.png")
 const ATHENA_RUPTURE := preload("res://assets/vfx/athena-rupture.png")
@@ -445,9 +455,13 @@ func update_sprite(delta: float) -> void:
 		frames = ATTACK_FRAMES
 		cadence = ATTACK_TIMES[combo_index]
 	elif state == PlayerState.DASH:
-		frames = WALK_FRAMES
+		frames = DASH_FRAMES
 		cadence = DASH_TIME
 		target_scale = Vector2(1.14, 0.9)
+	elif state == PlayerState.HURT:
+		frames = HURT_FRAMES
+		cadence = HURT_TIME
+		target_scale = Vector2(0.96, 1.04)
 	elif state == PlayerState.JUMP_START:
 		frames = IDLE_FRAMES
 		cadence = JUMP_START_TIME

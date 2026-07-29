@@ -15,7 +15,9 @@ combate, navegação ou reação do mundo — não apenas números.
   espada pesada, silhueta legível e paleta azul-ciano/roxo.
 - [x] Revisar a identidade visual antes de qualquer promoção para `assets/`.
 - [~] Gerar e integrar idle respirando, caminhada pesada, ataque horizontal
-  ritualístico, dash e dano. A animação de pulo ainda está processando.
+  ritualístico, dash e dano. Idle, caminhada, ataque, dash e dano agora usam
+  uma família lateral coerente; pulo ainda usa deformação física até receber
+  frames próprios aprovados.
 - [~] Remover a dependência visual da folha top-down legada sem quebrar hitbox,
   HUD, combate, escolhas ou o ciclo de salas. O renderer já usa frames laterais
   individuais; falta promover o pulo e executar a validação manual completa.
