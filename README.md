@@ -69,8 +69,8 @@ cada escolha aumenta uma afinidade persistente em vez de conceder XP.
 ## Animações do jogador
 
 O jogo ativo usa frames laterais individuais em `assets/sprites/ritual_v4/`
-para idle e caminhada e em `assets/sprites/ritual/attack/` para a sequência de
-ataque curada. A seleção, os pivôs e as timelines vivem em
+para idle, caminhada e ataque; dash e dano usam a família ritualística lateral
+curada. A seleção, os pivôs e as timelines vivem em
 [`godot/scripts/player.gd`](godot/scripts/player.gd); a folha top-down e o
 renderer DOM permanecem apenas como referência no legado.
 
