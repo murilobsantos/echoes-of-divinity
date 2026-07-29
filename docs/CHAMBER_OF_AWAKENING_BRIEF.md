@@ -8,15 +8,15 @@ escolha de Eco sem explicar a queda dos deuses em texto. A pergunta visual é:
 
 ## Leitura em três planos (640×360)
 
-1. **Distante — silêncio e escala:** céu de tempestade fraco, fachada de templo
-   afundada e a cabeça/coroa colossal partida, em azul quase preto. Parallax
-   lento; não recebe colisão.
-2. **Médio — a ruína fala:** colunas quebradas, correntes pendentes e uma
-   inscrição ilegível parcialmente iluminada. Um feixe ciano aponta para o
-   altar, não uma seta de UI.
-3. **Frente — decisão e navegação:** pedra escura modular, raízes, entulho
-   baixo e plataformas que ensinam altura/queda sem parecerem blocos de editor.
-   O altar acorrentado é o único brilho saturado inicial.
+1. **Distante — silêncio e escala:** uma máscara colossal sem rosto está
+   soterrada sob colunatas e uma coroa quebrada. A câmara é uma ilustração
+   contínua, não cópias espelhadas; não recebe colisão.
+2. **Médio — a ruína fala:** pedras partidas, raízes e correntes formam uma
+   arquitetura enterrada. Um feixe âmbar suave atravessa o arco oriental e
+   aponta a saída sem agir como uma seta de UI.
+3. **Frente — decisão e navegação:** pedra modular, entulho baixo e marcas no
+   próprio piso. Não há platôs avulsos: a abertura ensina no solo até a escolha
+   do Eco. O relicário de mármore/raízes é o marco seguro, não um objeto neon.
 
 ## Roteiro espacial
 
@@ -24,16 +24,16 @@ escolha de Eco sem explicar a queda dos deuses em texto. A pergunta visual é:
 | --- | --- | --- | --- |
 | Vigília | caminhar e salto curto | máscara colossal rachada, espada gigante cravada | orientação por luz |
 | Nave central | primeiro corte em selo frágil | correntes partem a arquitetura, não o Vaso | passagem aberta |
-| Altar | interagir e escolher Eco | coroa na mão da estátua sem cabeça | Eco dominante + checkpoint |
+| Altar | interagir e escolher Eco | coroa enterrada ao lado da máscara sem rosto | Eco dominante + checkpoint |
 | Saída | testar habilidade uma vez | o templo se abre para os Jardins Mortos | transição, não texto longo |
 
 ## Paleta e iluminação
 
-- Base: azul-noite, ardósia, violeta apagado e mármore quase preto.
-- Acentos: ciano para orientação/interação; ouro antigo apenas em fissuras,
-  nunca em UI genérica.
-- Fonte principal: altar ciano baixo e feixe lunar oblíquo. Bordas devem cair
-  em sombra; névoa e cinza se movem sem ocultar hitboxes.
+- Base: azul-noite, ardósia, bronze gasto e mármore quase preto.
+- Acentos: ouro antigo apenas em fissuras, raízes e luz de saída; nunca em UI
+  genérica nem em marcadores flutuantes.
+- Fonte principal: feixe âmbar do arco oriental. Bordas caem em sombra; névoa
+  e cinza se movem sem ocultar hitboxes.
 
 ## Produção de assets
 
@@ -41,7 +41,7 @@ escolha de Eco sem explicar a queda dos deuses em texto. A pergunta visual é:
 | --- | --- | --- | --- |
 | Tiles lateral de pedra, bordas quebradas e musgo seco | solo/plataforma repetível | PixelLab `create_sidescroller_tileset` | gerar para `artifacts/`; não promover imagem com fundo opaco ou perspectiva de diorama |
 | Altar acorrentado / raiz de checkpoint | landmark e escolha | asset atual + PixelLab/Retro somente se falhar leitura | revisar |
-| Silhueta de estátua/coroa colossal | narrativa do plano médio | PixelLab objeto/Retro | gerar depois do tileset |
+| Câmara da máscara sem rosto | narrativa de escala e luz-guia | OpenAI Image Generation | aprovada em `assets/backgrounds/chamber-awakening-faceless-v1.png` |
 | Painel HUD discreto | apresentação, sem competir com a cena | PixelLab UI | gerar depois do contraste da sala |
 
 Nada entra em `assets/` sem inspeção em 1×, transparência correta, licença/origem

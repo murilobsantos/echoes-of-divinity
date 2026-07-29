@@ -195,6 +195,9 @@ sistemas reutilizáveis e em uma primeira sala que pareça produto, não debug.
 - [x] Enquadrar a rota dos Jardins com ruínas orgânicas baixas: colunas
   quebradas, raízes e detritos de mármore usam alpha validado, ficam atrás dos
   atores e não acrescentam colisões ou plataformas artificiais.
+- [x] Reenquadrar a Câmara do Despertar como arquitetura única: a máscara
+  soterrada, a coroa quebrada e a luz de saída substituem o fundo repetido; a
+  inscrição opcional agora repousa no piso, em vez de flutuar como marcador.
 - [x] Dar ao Santuário Final uma arena própria: o plano lunar genérico foi
   substituído por prisão de colunatas, correntes e relevo bovino destruído. O
   Último Arauto passa a ser o único corpo vivo de escala dominante na luta.

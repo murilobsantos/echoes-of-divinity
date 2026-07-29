@@ -118,7 +118,7 @@ func _on_exit_gate_entered(body: Node2D) -> void:
 func _on_memory_shard_entered(body: Node2D) -> void:
 	if body == player:
 		near_memory_shard = true
-		hud.set_prompt("E · tocar a memória suspensa")
+		hud.set_prompt("E · tocar a inscrição no mármore")
 
 func _on_memory_shard_exited(body: Node2D) -> void:
 	if body == player:

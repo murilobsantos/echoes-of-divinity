@@ -1,7 +1,7 @@
 [gd_scene load_steps=10 format=3]
 
 [ext_resource type="Script" path="res://godot/scripts/chamber_awaken.gd" id="1_main"]
-[ext_resource type="Texture2D" path="res://assets/backgrounds/chamber-gritty-ruins.png" id="3_backdrop"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/chamber-awakening-faceless-v1.png" id="3_backdrop"]
 [ext_resource type="Texture2D" path="res://assets/props/rootbound-reliquary-altar-v1.png" id="4_altar"]
 [ext_resource type="AudioStream" path="res://assets/audio/ambient-temple.ogg" id="6_ambient"]
 [ext_resource type="AudioStream" path="res://assets/audio/SwordSwoosh.wav" id="7_swing"]
@@ -28,18 +28,11 @@ script = ExtResource("1_main")
 
 [node name="Backdrop" type="Sprite2D" parent="."]
 texture = ExtResource("3_backdrop")
-position = Vector2(320, 180)
-scale = Vector2(2.0, 2.0)
-modulate = Color(0.72, 0.81, 0.88, 0.92)
-texture_filter = 1
-z_index = -6
-
-[node name="BackdropRepeat" type="Sprite2D" parent="."]
-texture = ExtResource("3_backdrop")
-position = Vector2(960, 180)
-scale = Vector2(2.0, 2.0)
-flip_h = true
-modulate = Color(0.57, 0.67, 0.76, 0.84)
+# Uma câmara é uma arquitetura contínua, não duas ilustrações repetidas. A
+# máscara enterrada e a luz de saída formam a leitura oeste→leste da abertura.
+position = Vector2(560, 157)
+scale = Vector2(0.6, 0.6)
+modulate = Color(0.7, 0.74, 0.72, 0.94)
 texture_filter = 1
 z_index = -6
 
@@ -70,7 +63,7 @@ color = Color(0.34, 0.38, 0.47, 1)
 position = Vector2(130, 240)
 
 [node name="MemoryShard" type="Area2D" parent="World"]
-position = Vector2(728, 272)
+position = Vector2(728, 280)
 
 [node name="MemoryEtching" type="Polygon2D" parent="World/MemoryShard"]
 polygon = PackedVector2Array(0, -13, 9, -5, 7, 11, 0, 16, -7, 11, -9, -5)
@@ -89,6 +82,9 @@ position = Vector2(488, 241)
 [node name="Sprite2D" type="Sprite2D" parent="World/EchoAltar"]
 texture = ExtResource("4_altar")
 scale = Vector2(0.12, 0.12)
+# O checkpoint permanece material — mármore e raízes — e não disputa a luz que
+# guia o olhar para a saída.
+modulate = Color(0.66, 0.62, 0.53, 1)
 texture_filter = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World/EchoAltar"]
