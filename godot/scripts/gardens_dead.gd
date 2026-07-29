@@ -183,16 +183,16 @@ func _on_player_landed(_position: Vector2, intensity: float) -> void:
 	_shake_camera(intensity)
 
 func _spawn_garden_ambience() -> void:
-	# Motas ciano-violeta viajam lentamente entre as ruínas. São leves e não
-	# participam da física; a cena não fica morta mesmo quando o Vaso está parado.
-	for index in range(30):
+	# Cinza, pó de mármore e poucas fagulhas de bronze ocupam o ar. A atmosfera
+	# nasce da ruína colossal, sem transformar os Jardins em um campo de neon.
+	for index in range(24):
 		var mote := Polygon2D.new()
 		var size := randf_range(0.7, 1.6)
 		mote.polygon = PackedVector2Array([
 			Vector2(-size, 0.0), Vector2(0.0, -size),
 			Vector2(size, 0.0), Vector2(0.0, size),
 		])
-		mote.color = Color(0.38, 0.91, 0.84, randf_range(0.24, 0.62)) if index % 3 else Color(0.69, 0.48, 0.94, randf_range(0.18, 0.46))
+		mote.color = Color(0.63, 0.66, 0.67, randf_range(0.13, 0.34)) if index % 4 else Color(0.72, 0.52, 0.25, randf_range(0.12, 0.28))
 		mote.position = Vector2(randf_range(0.0, 1600.0), randf_range(42.0, 284.0))
 		mote.z_index = -2
 		$World.add_child(mote)

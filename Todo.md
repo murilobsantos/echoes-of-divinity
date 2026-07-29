@@ -188,6 +188,10 @@ sistemas reutilizáveis e em uma primeira sala que pareça produto, não debug.
   foram retirados e substituídos por uma família única de ruínas greco-rompidas,
   curada no Retro Diffusion em 320×180. Raízes, relicário e guarda agora leem
   como elementos do mesmo mundo, não como camadas de packs diferentes.
+- [x] Reenquadrar os Jardins pela escala do mundo: o Colosso Caído passou a ser
+  o plano estrutural único da sala; cristais, tocha ciano, pilares isolados,
+  linhas verdes e raízes geométricas foram retirados. A memória agora é um
+  vestígio âmbar junto ao solo, não um item flutuante de UI.
 - [x] Dar ao Santuário Final uma arena própria: o plano lunar genérico foi
   substituído por prisão de colunatas, correntes e relevo bovino destruído. O
   Último Arauto passa a ser o único corpo vivo de escala dominante na luta.

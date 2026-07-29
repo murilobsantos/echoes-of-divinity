@@ -2,16 +2,14 @@
 
 [ext_resource type="Script" path="res://godot/scripts/gardens_dead.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://godot/scenes/player.tscn" id="2_player"]
-[ext_resource type="Texture2D" path="res://assets/backgrounds/gardens-dead-ruins-midground-v2.png" id="3_backdrop"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/gardens-fallen-colossus-v1.png" id="3_backdrop"]
 [ext_resource type="Texture2D" path="res://assets/npcs/echo-child-v1.png" id="12_echo_child"]
 [ext_resource type="Texture2D" path="res://assets/props/rootbound-reliquary-altar-v1.png" id="4_shrine"]
-[ext_resource type="Texture2D" path="res://assets/props/cyan-torch-64.png" id="5_torch"]
 [ext_resource type="Script" path="res://godot/scripts/marble_sentinel.gd" id="6_sentinel"]
 [ext_resource type="Texture2D" path="res://assets/sprites/marble_sentinel/character_sheet.png" id="7_sentinel_sheet"]
 [ext_resource type="Script" path="res://godot/scripts/combat/combat_hitbox.gd" id="8_hitbox"]
 [ext_resource type="PackedScene" path="res://godot/scenes/ui/game_hud.tscn" id="9_hud"]
 [ext_resource type="Script" path="res://godot/scripts/world/ruin_terrain.gd" id="11_terrain"]
-[ext_resource type="Texture2D" path="res://assets/props/obsidian-pillar-64.png" id="13_pillar"]
 
 [sub_resource type="RectangleShape2D" id="GroundShape"]
 size = Vector2(1600, 48)
@@ -36,20 +34,11 @@ script = ExtResource("1_main")
 
 [node name="Backdrop" type="Sprite2D" parent="."]
 texture = ExtResource("3_backdrop")
-# Uma única família de ruínas sustenta a leitura da sala. Duas cópias em
-# espelho cobrem o percurso sem a colagem de fundos opacos concorrentes.
-position = Vector2(480, 180)
-scale = Vector2(3.0, 3.0)
-modulate = Color(0.52, 0.63, 0.66, 0.94)
-texture_filter = 1
-z_index = -7
-
-[node name="BackdropRepeat" type="Sprite2D" parent="."]
-texture = ExtResource("3_backdrop")
-position = Vector2(1440, 180)
-scale = Vector2(3.0, 3.0)
-flip_h = true
-modulate = Color(0.4, 0.5, 0.54, 0.78)
+# A ruína é uma presença única: o rosto de uma divindade morta domina o
+# horizonte e dá escala ao Vaso. Não há repetição de diorama na rota pública.
+position = Vector2(800, 90)
+scale = Vector2(0.9, 0.9)
+modulate = Color(0.56, 0.62, 0.66, 0.88)
 texture_filter = 1
 z_index = -7
 
@@ -67,27 +56,14 @@ color = Color(0.035, 0.075, 0.068, 1)
 
 [node name="RootEdge" type="Polygon2D" parent="World/Ground"]
 polygon = PackedVector2Array(-800, -24, 800, -24, 800, -17, -800, -17)
-color = Color(0.25, 0.38, 0.34, 1)
+color = Color(0.32, 0.34, 0.33, 1)
 
 [node name="RuinTerrain" type="Node2D" parent="World/Ground"]
 script = ExtResource("11_terrain")
 width_tiles = 50
 height_tiles = 2
 surface_y = -24.0
-tint = Color(0.5, 0.75, 0.68, 1)
-
-[node name="BrokenRootMass" type="Polygon2D" parent="World"]
-polygon = PackedVector2Array(750, 297, 778, 278, 804, 285, 824, 270, 848, 279, 875, 270, 910, 295, 910, 303, 750, 303)
-color = Color(0.08, 0.2, 0.17, 1)
-z_index = -1
-
-[node name="RootTendrilA" type="Polygon2D" parent="World"]
-polygon = PackedVector2Array(794, 286, 812, 272, 831, 272, 842, 296, 833, 296, 821, 281, 804, 294)
-color = Color(0.22, 0.48, 0.35, 0.9)
-
-[node name="RootTendrilB" type="Polygon2D" parent="World"]
-polygon = PackedVector2Array(862, 293, 881, 269, 903, 265, 894, 297, 883, 297, 887, 278, 872, 293)
-color = Color(0.16, 0.38, 0.29, 0.9)
+tint = Color(0.57, 0.57, 0.52, 1)
 
 [node name="Player" parent="World" instance=ExtResource("2_player")]
 position = Vector2(108, 240)
@@ -116,40 +92,18 @@ texture_filter = 1
 shape = SubResource("GateShape")
 
 [node name="MemoryShard" type="Area2D" parent="World"]
-position = Vector2(840, 266)
+position = Vector2(842, 286)
 
 [node name="Aura" type="Polygon2D" parent="World/MemoryShard"]
-polygon = PackedVector2Array(0, -18, 11, 0, 0, 18, -11, 0)
-color = Color(0.5, 0.96, 0.78, 0.94)
+polygon = PackedVector2Array(-10, 4, -3, -4, 3, -4, 10, 4, 4, 7, -4, 7)
+color = Color(0.56, 0.39, 0.18, 0.74)
 
 [node name="Core" type="Polygon2D" parent="World/MemoryShard"]
-polygon = PackedVector2Array(0, -10, 6, 0, 0, 10, -6, 0)
-color = Color(0.89, 1, 0.94, 1)
+polygon = PackedVector2Array(-4, 2, 0, -5, 4, 2, 0, 5)
+color = Color(0.92, 0.67, 0.27, 0.96)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World/MemoryShard"]
 shape = SubResource("MemoryShape")
-
-[node name="PillarLeft" type="Sprite2D" parent="World"]
-position = Vector2(602, 265)
-texture = ExtResource("13_pillar")
-scale = Vector2(1.25, 1.25)
-modulate = Color(0.38, 0.7, 0.6, 0.88)
-texture_filter = 1
-z_index = -1
-
-[node name="PillarRightBroken" type="Sprite2D" parent="World"]
-position = Vector2(1338, 275)
-texture = ExtResource("13_pillar")
-scale = Vector2(0.82, 0.82)
-modulate = Color(0.27, 0.55, 0.47, 0.74)
-texture_filter = 1
-z_index = -1
-
-[node name="Torch" type="Sprite2D" parent="World"]
-position = Vector2(980, 266)
-texture = ExtResource("5_torch")
-modulate = Color(0.62, 1, 0.79, 1)
-texture_filter = 1
 
 [node name="MarbleSentinel" type="CharacterBody2D" parent="World" groups=["enemies"]]
 position = Vector2(1120, 298)
