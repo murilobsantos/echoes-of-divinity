@@ -9,11 +9,17 @@ extends Node2D
 @onready var camera = $World/Player/Camera2D
 @onready var game_state: Node = get_node("/root/GameState")
 @onready var memory_shard: Area2D = $World/MemoryShard
+@onready var echo_child: Area2D = $World/EchoChild
+@onready var child_dialogue: Control = $CanvasLayer/NpcDialogue
+@onready var child_dialogue_text: Label = $CanvasLayer/NpcDialogue/Text
 
 var is_respawning := false
 var sentinel_cleared := false
 var near_memory_shard := false
+var near_echo_child := false
+var child_dialogue_open := false
 const MEMORY_SHARD_ID := "gardens_root_memory"
+const ECHO_CHILD_ID := "gardens_echo_child"
 
 func _ready() -> void:
 	var saved_profile: Dictionary = game_state.get("profile")
@@ -28,6 +34,8 @@ func _ready() -> void:
 	sanctuary_gate.body_entered.connect(_on_sanctuary_gate_entered)
 	memory_shard.body_entered.connect(_on_memory_shard_entered)
 	memory_shard.body_exited.connect(_on_memory_shard_exited)
+	echo_child.body_entered.connect(_on_echo_child_entered)
+	echo_child.body_exited.connect(_on_echo_child_exited)
 	player.attack_connected.connect(_on_player_attack_connected)
 	player.echo_connected.connect(_on_echo_connected)
 	player.damage_received.connect(_on_player_damage_received)
@@ -38,10 +46,17 @@ func _ready() -> void:
 	player.landed.connect(_on_player_landed)
 	_spawn_garden_ambience()
 	_prepare_memory_shard()
+	_prepare_echo_child()
 
 func _process(_delta: float) -> void:
 	camera.set_look_direction(player.facing)
-	if near_memory_shard and EodInput.interact_just_pressed():
+	if child_dialogue_open:
+		if EodInput.interact_just_pressed():
+			_close_echo_child_dialogue()
+		return
+	if near_echo_child and EodInput.interact_just_pressed():
+		_open_echo_child_dialogue()
+	elif near_memory_shard and EodInput.interact_just_pressed():
 		_collect_memory_shard()
 
 func _on_return_gate_entered(body: Node2D) -> void:
@@ -66,6 +81,15 @@ func _prepare_memory_shard() -> void:
 	pulse.tween_property(memory_shard, "scale", Vector2(1.18, 1.18), 0.72)
 	pulse.tween_property(memory_shard, "scale", Vector2.ONE, 0.72)
 
+func _prepare_echo_child() -> void:
+	# NPC de uma fala: ele não explica o mundo, só devolve a escolha do Eco ao
+	# jogador. O pequeno movimento confirma que é uma presença, não um prop.
+	var bob := create_tween().set_loops()
+	bob.tween_property(echo_child, "position:y", echo_child.position.y - 3.0, 1.5)
+	bob.tween_property(echo_child, "position:y", echo_child.position.y, 1.5)
+	if game_state.call("has_collectible", ECHO_CHILD_ID):
+		echo_child.modulate = Color(0.7, 0.8, 0.8, 0.82)
+
 func _on_memory_shard_entered(body: Node2D) -> void:
 	if body != player:
 		return
@@ -78,6 +102,43 @@ func _on_memory_shard_exited(body: Node2D) -> void:
 	near_memory_shard = false
 	if not game_state.call("has_collectible", MEMORY_SHARD_ID):
 		hud.set_prompt("Jardins Mortos · a Sentinela guarda a passagem oriental")
+
+func _on_echo_child_entered(body: Node2D) -> void:
+	if body != player:
+		return
+	near_echo_child = true
+	hud.set_prompt("E · falar com a Criança dos Ecos")
+
+func _on_echo_child_exited(body: Node2D) -> void:
+	if body != player:
+		return
+	near_echo_child = false
+	if not child_dialogue_open:
+		hud.set_prompt("Jardins Mortos · o santuário repousa entre as raízes")
+
+func _open_echo_child_dialogue() -> void:
+	child_dialogue_open = true
+	player.controls_locked = true
+	child_dialogue.visible = true
+	var echo_name := str(game_state.profile.get("echo", "Nenhum"))
+	var line := "\"Você ainda escuta o vazio entre um passo e outro.\""
+	match echo_name:
+		"Ordem":
+			line = "\"Não chame de dever aquilo que você teme soltar.\""
+		"Memória":
+			line = "\"Toda lembrança quer vestir a sua máscara.\""
+		"Liberdade":
+			line = "\"Correr não é o mesmo que escolher um caminho.\""
+	child_dialogue_text.text = "CRIANÇA DOS ECOS\n\n%s\n\n[E] guardar a voz" % line
+	hud.set_prompt("E · guardar a voz")
+
+func _close_echo_child_dialogue() -> void:
+	game_state.call("collect", ECHO_CHILD_ID)
+	child_dialogue_open = false
+	child_dialogue.visible = false
+	player.controls_locked = false
+	echo_child.modulate = Color(0.7, 0.8, 0.8, 0.82)
+	hud.set_prompt("A criança volta ao silêncio. A Sentinela guarda o leste.")
 
 func _collect_memory_shard() -> void:
 	if not game_state.call("collect", MEMORY_SHARD_ID):

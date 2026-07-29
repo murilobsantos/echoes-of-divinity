@@ -193,6 +193,9 @@ sistemas reutilizáveis e em uma primeira sala que pareça produto, não debug.
 - [x] Conectar telegraph e impacto do Último Arauto à arena: a preparação do
   golpe dá aviso curto e o acerto move câmera, áudio e poeira de pedra. O chefe
   passa a ensinar leitura antes de punir, com massa perceptível no mundo.
+- [x] Inserir a Criança dos Ecos nos Jardins Mortos: um NPC de presença curta e
+  fala contextual ao Eco escolhido, persistente no save e sem exposição longa.
+  Ela completa o primeiro contato humano da região sem parar a exploração.
 
 **Regra de escopo:** as cinco áreas são a meta do MVP; cada nova área só entra depois
 que movimento, ataque, inimigo-base e escolha de Eco passarem por teste manual.

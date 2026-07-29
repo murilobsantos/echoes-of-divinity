@@ -1,8 +1,9 @@
-[gd_scene load_steps=13 format=3]
+[gd_scene load_steps=15 format=3]
 
 [ext_resource type="Script" path="res://godot/scripts/gardens_dead.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://godot/scenes/player.tscn" id="2_player"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/gardens-dead-ruins-midground-v2.png" id="3_backdrop"]
+[ext_resource type="Texture2D" path="res://assets/npcs/echo-child-v1.png" id="12_echo_child"]
 [ext_resource type="Texture2D" path="res://assets/props/rootbound-reliquary-altar-v1.png" id="4_shrine"]
 [ext_resource type="Texture2D" path="res://assets/props/cyan-torch-64.png" id="5_torch"]
 [ext_resource type="Script" path="res://godot/scripts/marble_sentinel.gd" id="6_sentinel"]
@@ -26,6 +27,9 @@ size = Vector2(78, 58)
 
 [sub_resource type="CircleShape2D" id="MemoryShape"]
 radius = 30.0
+
+[sub_resource type="CircleShape2D" id="EchoChildShape"]
+radius = 42.0
 
 [node name="GardensDead" type="Node2D"]
 script = ExtResource("1_main")
@@ -87,6 +91,17 @@ color = Color(0.16, 0.38, 0.29, 0.9)
 
 [node name="Player" parent="World" instance=ExtResource("2_player")]
 position = Vector2(108, 240)
+
+[node name="EchoChild" type="Area2D" parent="World"]
+position = Vector2(428, 274)
+
+[node name="Sprite2D" type="Sprite2D" parent="World/EchoChild"]
+texture = ExtResource("12_echo_child")
+scale = Vector2(0.55, 0.55)
+texture_filter = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/EchoChild"]
+shape = SubResource("EchoChildShape")
 
 [node name="GardenShrine" type="Area2D" parent="World"]
 position = Vector2(690, 241)
@@ -179,6 +194,44 @@ shape = SubResource("GateShape")
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
 [node name="GameHUD" parent="CanvasLayer" instance=ExtResource("9_hud")]
+
+[node name="NpcDialogue" type="Control" parent="CanvasLayer"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Panel" type="ColorRect" parent="CanvasLayer/NpcDialogue"]
+layout_mode = 0
+offset_left = 54.0
+offset_top = 210.0
+offset_right = 586.0
+offset_bottom = 316.0
+color = Color(0.018, 0.027, 0.045, 0.96)
+
+[node name="Border" type="ReferenceRect" parent="CanvasLayer/NpcDialogue/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+border_color = Color(0.36, 0.76, 0.74, 0.74)
+border_width = 2.0
+
+[node name="Text" type="Label" parent="CanvasLayer/NpcDialogue"]
+layout_mode = 0
+offset_left = 74.0
+offset_top = 222.0
+offset_right = 566.0
+offset_bottom = 304.0
+theme_override_colors/font_color = Color(0.83, 0.93, 0.9, 1)
+theme_override_font_sizes/font_size = 12
+autowrap_mode = 2
 
 [node name="HUD" type="Control" parent="CanvasLayer"]
 visible = false
