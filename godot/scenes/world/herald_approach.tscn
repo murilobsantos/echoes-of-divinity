@@ -1,0 +1,31 @@
+[gd_scene load_steps=6 format=3]
+[ext_resource type="Script" path="res://godot/scripts/world/metroidvania_room.gd" id="1"]
+[ext_resource type="PackedScene" path="res://godot/scenes/player.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://godot/scenes/ui/game_hud.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://godot/scenes/world/echo_child_reencounter.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://godot/scenes/world/progression_altar.tscn" id="5"]
+[node name="HeraldApproach" type="Node2D"]
+script = ExtResource("1")
+room_id = "herald_approach"
+area_title = "ADRO DO ÚLTIMO VOTO"
+left_room_id = "freedom"
+right_room_id = "sanctuary"
+atmosphere = Color(0.04, 0.045, 0.06, 1)
+stone = Color(0.16, 0.15, 0.16, 1)
+accent = Color(0.72, 0.3, 0.38, 1)
+landmark = "columns"
+layout = "quiet"
+background_path = "res://assets/backgrounds/sanctuary-last-herald-arena-pixel-v1.png"
+background_position = Vector2(640, 184)
+background_scale = Vector2(0.9347, 0.6012)
+background_tint = Color(0.57, 0.48, 0.53, 0.92)
+floor_tint = Color(0.26, 0.18, 0.21, 1)
+[node name="World" type="Node2D" parent="."]
+[node name="Player" parent="World" instance=ExtResource("2")]
+position = Vector2(112, 304)
+[node name="EchoChildReencounter" parent="World" instance=ExtResource("4")]
+position = Vector2(610, 304)
+[node name="ProgressionAltar" parent="World" instance=ExtResource("5")]
+position = Vector2(960, 268)
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+[node name="GameHUD" parent="CanvasLayer" instance=ExtResource("3")]

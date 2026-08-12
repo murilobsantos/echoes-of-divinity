@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://godot/tests/visual_capture_driver.gd" id="1"]
+
+[node name="CaptureCombatLabExtended" type="Node"]
+script = ExtResource("1")
+target_scene = "res://godot/scenes/dev/combat_lab.tscn"
+output_file = "res://tmp/audit-captures/combat-lab-extended.png"
+player_override = Vector2(2200, 298)
+capture_delay = 1.8

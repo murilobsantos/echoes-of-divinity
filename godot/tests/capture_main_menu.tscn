@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://godot/tests/visual_capture_driver.gd" id="1"]
+
+[node name="CaptureMainMenu" type="Node"]
+script = ExtResource("1")
+target_scene = "res://godot/scenes/ui/main_menu.tscn"
+output_file = "res://tmp/audit-captures/main_menu_options_v3.png"
+capture_delay = 0.5
+method_to_call = "_open_options"

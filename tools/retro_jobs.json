@@ -1,5 +1,23 @@
 {
   "jobs": {
+    "greek-mechanic-promethean-weight-v1": {
+      "prompt": "Side-view metroidvania pixel art game prop, authorial Promethean pendulum weight: a heavy octagonal funerary bronze censer wrapped in dark iron bands, small broken Greek meander engravings, one restrained cyan ember visible through a central crack, stout chain shackle attached at the exact top center, symmetrical readable silhouette, aged oxidized bronze and soot-black iron, high-density 32-bit pixel art, crisp hand-placed pixels, transparent-ready isolated object on perfectly flat solid chroma green background, no cast shadow, no floor, no character, no UI, no text, no watermark, no blur, no gradients, no anti-aliasing, no floating fragments",
+      "prompt_style": "rd_fast__default",
+      "width": 128,
+      "height": 128
+    },
+    "greek-mechanic-memory-root-reliquary-v1": {
+      "prompt": "Side-view metroidvania pixel art game prop, authorial Greek memory collectible socket: a low grounded chunk of cracked white funerary marble clamped by black dead roots, holding a small irregular amber memory shard inside a carved eye-shaped recess, broad stable stone footprint with chipped contact edge, subtle oxidized gold inlay, readable at gameplay scale, high-density 32-bit pixel art, crisp hand-placed pixels, transparent-ready isolated object on perfectly flat solid chroma green background, no cast shadow, no floor, no character, no UI, no text, no watermark, no blur, no gradients, no anti-aliasing, nothing floating above the base",
+      "prompt_style": "rd_fast__default",
+      "width": 128,
+      "height": 128
+    },
+    "greek-mechanic-order-keystone-v1": {
+      "prompt": "Side-view metroidvania pixel art game prop, authorial divine Order bridge keystone: a fractured circular black-marble seal locked into a short architectural cornice, archaic Greek sun and meander relief made of worn old gold, two broken stone sockets at left and right that visually connect to a bridge, heavy chipped masonry, one restrained amber fissure, readable horizontal silhouette, high-density 32-bit pixel art, crisp hand-placed pixels, transparent-ready isolated object on perfectly flat solid chroma green background, no cast shadow, no floor, no character, no UI, no text, no watermark, no blur, no gradients, no anti-aliasing, no floating pieces",
+      "prompt_style": "rd_fast__default",
+      "width": 128,
+      "height": 128
+    },
     "stone-floor-64": {
       "prompt": "Top-down RPG tile, seamless stone dungeon floor, dark purple and black stone bricks, cyber-fantasy aesthetic, neon purple cracks, clean dithering, 16-bit retro game asset, crisp edges, high contrast --no blur, gradients, 3d, anti-aliasing",
       "prompt_style": "rd_fast__default",
@@ -394,6 +412,148 @@
       "width": 192,
       "height": 192,
       "remove_background": true,
+      "model": "RD_FLUX"
+    },
+    "vessel-air-rise-pose-v5": {
+      "prompt": "Single side-view pixel art game sprite. Preserve exactly the supplied masked ritual Vessel: broken white mask, dark teal bronze armor, torn plum cape and one silver greatsword. Dynamic airborne ascent pose, both knees drawn upward, torso leaning into the jump, greatsword trailing behind, cape lifted by momentum. Same character size, palette, outline and feet anchor as reference. Empty plain background, no duplicate body, no second weapon, no text, no UI, crisp hard 16-bit pixels.",
+      "prompt_style": "rd_fast__default",
+      "width": 128,
+      "height": 128,
+      "input_image": "assets/sprites/ritual_v4/idle/0.png",
+      "denoising_strength": 0.58,
+      "model": "RD_FLUX"
+    },
+    "vessel-air-fall-pose-v5": {
+      "prompt": "Single side-view pixel art game sprite. Preserve exactly the supplied masked ritual Vessel: broken white mask, dark teal bronze armor, torn plum cape and one silver greatsword. Controlled falling pose, legs extending toward the ground, shoulders braced, greatsword held low and forward, cape hanging upward from descent. Same character size, palette, outline and feet anchor as reference. Empty plain background, no duplicate body, no second weapon, no text, no UI, crisp hard 16-bit pixels.",
+      "prompt_style": "rd_fast__default",
+      "width": 128,
+      "height": 128,
+      "input_image": "assets/sprites/ritual_v4/idle/0.png",
+      "denoising_strength": 0.58,
+      "model": "RD_FLUX"
+    },
+    "vessel-air-strike-pose-v5": {
+      "prompt": "Single side-view pixel art game sprite. Preserve exactly the supplied masked ritual Vessel: broken white mask, dark teal bronze armor, torn plum cape and one silver greatsword. Committed downward aerial execution strike, body vertical, both hands driving the greatsword toward the floor, legs tucked behind, cape pulled upward. Same character size, palette and outline as reference. Empty plain background, no duplicate body, no second weapon, no text, no UI, crisp hard 16-bit pixels.",
+      "prompt_style": "rd_fast__default",
+      "width": 128,
+      "height": 128,
+      "input_image": "assets/sprites/ritual_v4/idle/0.png",
+      "denoising_strength": 0.62,
+      "model": "RD_FLUX"
+    },
+    "freedom-broken-wing-relic-v1": {
+      "prompt": "Single isolated side-view 16-bit pixel art environmental relic for Echoes of Divinity: a small broken marble wing suspended from one weathered bronze chain, shaped like a solemn Greek votive offering, chipped feather silhouette, one tiny muted cyan wind rune in the center. It is an ancient physical artifact, not an arrow, cursor, icon or UI marker. Dark marble gray, tarnished bronze, restrained cold cyan. Transparent background, one object only, crisp hard pixels, no text, no frame, no glow cloud, no character.",
+      "prompt_style": "rd_fast__default",
+      "width": 128,
+      "height": 128,
+      "remove_background": true,
+      "model": "RD_FLUX"
+    },
+    "archive-broken-memory-seal-v1": {
+      "prompt": "Single isolated side-view 16-bit pixel art stone wall seal for Echoes of Divinity: a cracked circular Greek marble relief with a broken closed eye motif, thin weathered bronze inlay, two very faint violet memory fissures. Flat frontal wall-mounted prop, solemn archaeological artifact, not a neon symbol or UI icon. Dark marble, oxidized bronze, restrained violet. Transparent background, one object only, crisp hard pixels, no text, no frame, no character.",
+      "prompt_style": "rd_fast__default",
+      "width": 128,
+      "height": 128,
+      "remove_background": true,
+      "model": "RD_FLUX"
+    },
+    "divinity-title-broken-halo-v1": {
+      "prompt": "Single isolated 16-bit pixel art title emblem for Echoes of Divinity: a thin broken Greek divine halo made of weathered bronze and cracked white marble, three missing segments, a tiny inverted tear-shaped cyan Echo at the center, solemn symmetrical silhouette. Emblem only, no words, no letters, no character, no weapon, no scenery. Transparent background, dark bronze, ash marble, muted cyan, crisp hard pixels, no blur, no glow cloud.",
+      "prompt_style": "rd_fast__default",
+      "width": 160,
+      "height": 160,
+      "remove_background": true,
+      "model": "RD_FLUX"
+    },
+    "echo-order-sigil-v1": {
+      "prompt": "Single isolated 16-bit pixel art sigil for the Divine Echo of Order in Echoes of Divinity: a compact broken Greek sun-disc crossed by one precise vertical bronze blade-line, four restrained pale gold rays, sacred geometry carved into dark marble. Physical ancient seal, not a modern UI icon. One centered object, transparent background, crisp hard pixels, weathered bronze, ivory and pale gold, no text, no character, no scenery, no glow cloud.",
+      "prompt_style": "rd_fast__default",
+      "width": 96,
+      "height": 96,
+      "remove_background": true,
+      "model": "RD_FLUX"
+    },
+    "echo-memory-sigil-v1": {
+      "prompt": "Single isolated 16-bit pixel art sigil for the Divine Echo of Memory in Echoes of Divinity: a compact closed stone eye inside a cracked circular laurel, two restrained violet fissures and one tiny silver tear, archaeological Greek votive seal. Physical ancient object, not a modern UI icon. One centered object, transparent background, crisp hard pixels, dark marble, old silver and muted violet, no text, no character, no scenery, no glow cloud.",
+      "prompt_style": "rd_fast__default",
+      "width": 96,
+      "height": 96,
+      "remove_background": true,
+      "model": "RD_FLUX"
+    },
+    "echo-freedom-sigil-v1": {
+      "prompt": "Single isolated 16-bit pixel art sigil for the Divine Echo of Freedom in Echoes of Divinity: a compact broken marble wing curving around an open bronze ring, one restrained cyan wind stroke, Greek votive seal with an asymmetric liberated silhouette. Physical ancient object, not an arrow or modern UI icon. One centered object, transparent background, crisp hard pixels, ash marble, tarnished bronze and muted cyan, no text, no character, no scenery, no glow cloud.",
+      "prompt_style": "rd_fast__default",
+      "width": 96,
+      "height": 96,
+      "remove_background": true,
+      "model": "RD_FLUX"
+    },
+    "chamber-crown-memory-fragment-v1": {
+      "prompt": "Single isolated 16-bit pixel art collectible for Echoes of Divinity: a small broken fragment from an ancient Greek divine crown, dark marble shard edged with weathered gold, one hairline cyan memory glint, asymmetrical chipped silhouette. Physical archaeological relic, not a crystal, arrow or modern UI icon. One centered object, transparent background, crisp hard pixels, no text, no character, no scenery, no glow cloud.",
+      "prompt_style": "rd_fast__default",
+      "width": 96,
+      "height": 96,
+      "remove_background": true,
+      "model": "RD_FLUX"
+    },
+    "archive-secret-memory-tablet-v1": {
+      "prompt": "Single isolated side-view 16-bit pixel art collectible for Echoes of Divinity: a tiny cracked Greek marble memory tablet shaped like a funerary stele, one closed eye relief and two restrained violet fissures, bronze edge worn by centuries. Physical archaeological relic, not a neon glyph or modern UI icon. One centered object, transparent background, crisp hard pixels, no text, no character, no scenery, no glow cloud.",
+      "prompt_style": "rd_fast__default",
+      "width": 96,
+      "height": 96,
+      "remove_background": true,
+      "model": "RD_FLUX"
+    },
+    "last-herald-broken-prison-crest-v1": {
+      "prompt": "Single isolated 16-bit pixel art boss crest for The Last Herald in Echoes of Divinity: a compact cracked marble bull mask bound by a broken bronze chain circle, one horn broken, tiny restrained amber eyes, solemn Greek sacred executioner insignia. Physical ancient seal suitable beside a boss health bar, not a cartoon face. One centered object, transparent background, crisp hard pixels, dark marble, tarnished bronze, muted amber, no text, no character body, no scenery, no glow cloud.",
+      "prompt_style": "rd_fast__default",
+      "width": 112,
+      "height": 112,
+      "remove_background": true,
+      "model": "RD_FLUX"
+    },
+    "publisher-capsule-key-art-v1": {
+      "prompt": "Wide cinematic 16-bit pixel art key art for Echoes of Divinity, dark Greek myth metroidvania. The masked Divine Vessel stands small in the foreground with a torn plum cape and one silver greatsword, facing the colossal Last Herald bound in broken chains inside a ruined marble sanctuary. A faceless fallen god statue and cracked divine halo dominate the background, cold cyan moonlight against restrained amber fissures, dark teal, ash marble, weathered bronze. Strong readable silhouettes, solemn original identity, no UI, no logo, no words, no watermark, crisp hard pixels, no blur.",
+      "prompt_style": "rd_fast__default",
+      "width": 320,
+      "height": 180,
+      "model": "RD_FLUX"
+    },
+    "echo-choice-stone-triptych-v1": {
+      "prompt": "Wide isolated 16-bit pixel art Greek temple triptych relief for Echoes of Divinity. Three adjacent cracked marble votive panels with no text: left Order represented by a broken sun and precise vertical blade, center Memory represented by a closed stone eye and silver tear, right Freedom represented by a broken wing and open bronze ring. Unified dark marble base, weathered bronze inlay, pale gold, muted violet and cyan accents. Physical altar carving, no characters, no UI frame, transparent background, crisp hard pixels, no words, no watermark.",
+      "prompt_style": "rd_fast__default",
+      "width": 384,
+      "height": 192,
+      "remove_background": true,
+      "model": "RD_FLUX"
+    },
+    "ending-broken-pantheon-relief-v1": {
+      "prompt": "Wide 16-bit pixel art ending relief for Echoes of Divinity: an ancient Greek marble frieze showing a faceless fallen god halo split in half, broken chains falling away and one tiny cyan Echo tear surviving below. Solemn archaeological monument, dark negative space around the relief, weathered marble, tarnished bronze and restrained cyan. No characters, no UI, no words, no logo, no watermark, crisp hard pixels, no blur.",
+      "prompt_style": "rd_fast__default",
+      "width": 320,
+      "height": 180,
+      "model": "RD_FLUX"
+    },
+    "divine-vessel-portrait-concept-v1": {
+      "prompt": "Square 16-bit pixel art portrait concept for Echoes of Divinity: close view of the Divine Vessel, a solemn broken white ritual mask with no visible face, dark teal and aged bronze armor, torn plum hood and cape, silver greatsword hilt at one shoulder, faint cyan Echo reflected in one mask crack. Dark Greek sanctuary background, strong readable silhouette, original dark myth identity, no text, no UI, no watermark, crisp hard pixels.",
+      "prompt_style": "rd_fast__default",
+      "width": 256,
+      "height": 256,
+      "model": "RD_FLUX"
+    },
+    "last-herald-portrait-concept-v1": {
+      "prompt": "Square 16-bit pixel art portrait concept for Echoes of Divinity: close view of The Last Herald, colossal sacred Greek executioner with cracked marble bull mask, one broken horn, ancient bronze prison armor, severed chains, restrained crimson cloth and tiny amber eyes; a violet divine fissure breaks through his chest. Solemn tragic guardian, not a generic demon. Dark ruined sanctuary background, no text, no UI, no watermark, crisp hard pixels.",
+      "prompt_style": "rd_fast__default",
+      "width": 256,
+      "height": 256,
+      "model": "RD_FLUX"
+    },
+    "divine-ruin-prop-kit-v1": {
+      "prompt": "Eight isolated side-view 16-bit pixel art environment props arranged in a clean 4 by 2 grid for Echoes of Divinity: broken Greek funerary stele, chained marble brazier, cracked faceless bust, bronze votive bowl, root-wrapped column fragment, shattered divine halo piece, toppled execution standard, small pile of marble and chain debris. Consistent dark teal, ash marble and weathered bronze, restrained cyan accents, no characters, no UI, no text, plain light background, crisp hard pixels.",
+      "prompt_style": "rd_fast__default",
+      "width": 320,
+      "height": 160,
       "model": "RD_FLUX"
     }
   }

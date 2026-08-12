@@ -1,0 +1,289 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://godot/scripts/ui/main_menu.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/chamber-awakening-faceless-pixel-v1.png" id="2_background"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambient-temple.ogg" id="3_ambient"]
+[ext_resource type="AudioStream" path="res://assets/audio/ui-focus.wav" id="4_focus"]
+[ext_resource type="AudioStream" path="res://assets/audio/ui-select.wav" id="5_select"]
+[ext_resource type="Texture2D" path="res://assets/ui/divinity-title-broken-halo-v1.png" id="6_emblem"]
+
+[sub_resource type="StyleBoxFlat" id="PanelStyle"]
+bg_color = Color(0.018, 0.024, 0.043, 0.94)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.25, 0.34, 0.43, 0.9)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="ButtonFocus"]
+bg_color = Color(0.16, 0.18, 0.21, 0.96)
+border_width_left = 2
+border_width_top = 1
+border_width_right = 2
+border_width_bottom = 1
+border_color = Color(0.74, 0.54, 0.25, 0.9)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Audio" type="Node" parent="."]
+
+[node name="Ambient" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("3_ambient")
+volume_db = -24.0
+autoplay = false
+bus = &"Music"
+
+[node name="Focus" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("4_focus")
+volume_db = -18.0
+bus = &"UI"
+
+[node name="Select" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("5_select")
+volume_db = -15.0
+bus = &"UI"
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_background")
+expand_mode = 1
+stretch_mode = 6
+modulate = Color(0.42, 0.45, 0.43, 1)
+mouse_filter = 2
+
+[node name="Veil" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.008, 0.011, 0.022, 0.48)
+mouse_filter = 2
+
+[node name="Emblem" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 42.0
+offset_top = 45.0
+offset_right = 98.0
+offset_bottom = 101.0
+texture = ExtResource("6_emblem")
+expand_mode = 1
+stretch_mode = 5
+modulate = Color(0.78, 0.74, 0.66, 0.94)
+mouse_filter = 2
+
+[node name="Brand" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 106.0
+offset_top = 58.0
+offset_right = 466.0
+offset_bottom = 152.0
+
+[node name="Title" type="Label" parent="Brand"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.84, 0.87, 0.84, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 28
+text = "ECHOES OF DIVINITY"
+
+[node name="Rule" type="ColorRect" parent="Brand"]
+custom_minimum_size = Vector2(210, 2)
+layout_mode = 2
+color = Color(0.65, 0.46, 0.22, 0.82)
+
+[node name="Subtitle" type="Label" parent="Brand"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.64, 0.68, 0.7, 1)
+theme_override_font_sizes/font_size = 11
+text = "O PANTEÃO CAIU. O VASO AINDA ESCUTA."
+
+[node name="MenuPanel" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 390.0
+offset_top = 88.0
+offset_right = 604.0
+offset_bottom = 315.0
+theme_override_styles/panel = SubResource("PanelStyle")
+
+[node name="Content" type="MarginContainer" parent="MenuPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 22.0
+offset_top = 22.0
+offset_right = -22.0
+offset_bottom = -22.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Buttons" type="VBoxContainer" parent="MenuPanel/Content"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Continue" type="Button" parent="MenuPanel/Content/Buttons"]
+custom_minimum_size = Vector2(0, 34)
+layout_mode = 2
+theme_override_styles/focus = SubResource("ButtonFocus")
+text = "CONTINUAR"
+
+[node name="NewGame" type="Button" parent="MenuPanel/Content/Buttons"]
+custom_minimum_size = Vector2(0, 34)
+layout_mode = 2
+theme_override_styles/focus = SubResource("ButtonFocus")
+text = "NOVO JOGO"
+
+[node name="Options" type="Button" parent="MenuPanel/Content/Buttons"]
+custom_minimum_size = Vector2(0, 34)
+layout_mode = 2
+theme_override_styles/focus = SubResource("ButtonFocus")
+text = "OPÇÕES"
+
+[node name="Quit" type="Button" parent="MenuPanel/Content/Buttons"]
+custom_minimum_size = Vector2(0, 34)
+layout_mode = 2
+theme_override_styles/focus = SubResource("ButtonFocus")
+text = "SAIR"
+
+[node name="OptionsPanel" type="Panel" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 180.0
+offset_top = 8.0
+offset_right = 460.0
+offset_bottom = 354.0
+theme_override_styles/panel = SubResource("PanelStyle")
+
+[node name="Content" type="VBoxContainer" parent="OptionsPanel"]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 10.0
+offset_right = 256.0
+offset_bottom = 340.0
+theme_override_constants/separation = 4
+
+[node name="Title" type="Label" parent="OptionsPanel/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.82, 0.84, 0.8, 1)
+theme_override_font_sizes/font_size = 17
+text = "OPÇÕES"
+
+[node name="VolumeLabel" type="Label" parent="OptionsPanel/Content"]
+layout_mode = 2
+text = "VOLUME GERAL"
+
+[node name="Volume" type="HSlider" parent="OptionsPanel/Content"]
+layout_mode = 2
+max_value = 100.0
+step = 1.0
+value = 80.0
+
+[node name="MusicLabel" type="Label" parent="OptionsPanel/Content"]
+layout_mode = 2
+text = "MÚSICA"
+
+[node name="Music" type="HSlider" parent="OptionsPanel/Content"]
+layout_mode = 2
+max_value = 100.0
+step = 1.0
+value = 72.0
+
+[node name="SFXLabel" type="Label" parent="OptionsPanel/Content"]
+layout_mode = 2
+text = "EFEITOS"
+
+[node name="SFX" type="HSlider" parent="OptionsPanel/Content"]
+layout_mode = 2
+max_value = 100.0
+step = 1.0
+value = 86.0
+
+[node name="AmbienceLabel" type="Label" parent="OptionsPanel/Content"]
+layout_mode = 2
+text = "AMBIENTE"
+
+[node name="Ambience" type="HSlider" parent="OptionsPanel/Content"]
+layout_mode = 2
+max_value = 100.0
+step = 1.0
+value = 68.0
+
+[node name="Fullscreen" type="CheckButton" parent="OptionsPanel/Content"]
+layout_mode = 2
+text = "TELA CHEIA"
+
+[node name="Controls" type="Label" parent="OptionsPanel/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.59, 0.64, 0.68, 1)
+theme_override_font_sizes/font_size = 9
+text = "Remapeamento completo disponível no menu de pausa."
+autowrap_mode = 2
+
+[node name="Back" type="Button" parent="OptionsPanel/Content"]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+theme_override_styles/focus = SubResource("ButtonFocus")
+text = "VOLTAR"
+
+[node name="Confirmation" type="Panel" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 168.0
+offset_top = 112.0
+offset_right = 472.0
+offset_bottom = 266.0
+theme_override_styles/panel = SubResource("PanelStyle")
+
+[node name="Content" type="VBoxContainer" parent="Confirmation"]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 22.0
+offset_right = 280.0
+offset_bottom = 132.0
+theme_override_constants/separation = 12
+
+[node name="Message" type="Label" parent="Confirmation/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.82, 0.76, 1)
+text = "INICIAR UM NOVO VASO?\nO PROGRESSO ATUAL SERÁ SUBSTITUÍDO."
+horizontal_alignment = 1
+
+[node name="Actions" type="HBoxContainer" parent="Confirmation/Content"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 12
+
+[node name="Yes" type="Button" parent="Confirmation/Content/Actions"]
+custom_minimum_size = Vector2(92, 32)
+layout_mode = 2
+theme_override_styles/focus = SubResource("ButtonFocus")
+text = "CONFIRMAR"
+
+[node name="No" type="Button" parent="Confirmation/Content/Actions"]
+custom_minimum_size = Vector2(92, 32)
+layout_mode = 2
+theme_override_styles/focus = SubResource("ButtonFocus")
+text = "CANCELAR"

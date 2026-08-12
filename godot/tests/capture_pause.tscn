@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://godot/tests/visual_capture_driver.gd" id="1"]
+
+[node name="CapturePause" type="Node"]
+script = ExtResource("1")
+target_scene = "res://godot/scenes/vertical_slice.tscn"
+output_file = "res://tmp/audit-captures/pause_audio_v2.png"
+show_pause = true
+pause_page = "audio"

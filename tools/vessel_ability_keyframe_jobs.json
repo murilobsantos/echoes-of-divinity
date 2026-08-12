@@ -1,0 +1,34 @@
+{
+  "jobs": {
+    "vessel-order-key-command": {
+      "prompt": "Single side-view 16-bit pixel art action pose of the same supplied white-haired masked Vessel. Full-body lunge with rear knee bent, torso twisted, left palm violently commanding forward, one fragmented pale-blue greatsword swept behind the body. Strong golden angular divine geometry bursts from the palm. Keep mask, hair, dark asymmetrical funerary cloth and bronze armor recognizable. Flat #00ff00 background, centered, same scale, no duplicate, no extra sword, no crop, no text.",
+      "prompt_style": "rd_fast__default", "width": 128, "height": 128,
+      "input_image": "assets/sprites/vessel_rework/stage_1/idle/0.png", "denoising_strength": 0.72, "model": "RD_FLUX"
+    },
+    "vessel-order-key-impact": {
+      "prompt": "Single side-view 16-bit pixel art action pose of the same supplied white-haired masked Vessel. Both feet brace wide as one fragmented pale-blue greatsword is driven into the floor; free arm extended; shoulders recoil from a hard golden geometric shockwave forward. Hair and dark funerary cloth whip backward. Keep identity and bronze armor. Flat #00ff00 background, centered, same scale, no duplicate, extra sword, crop or text.",
+      "prompt_style": "rd_fast__default", "width": 128, "height": 128,
+      "input_image": "assets/sprites/vessel_rework/stage_1/idle/0.png", "denoising_strength": 0.72, "model": "RD_FLUX"
+    },
+    "vessel-order-key-recoil": {
+      "prompt": "Single side-view 16-bit pixel art action pose of the same supplied white-haired masked Vessel. Low recoil after a divine cast, front knee nearly on ground, one hand clawed back, one fragmented pale-blue greatsword supporting the body, a few gold shards fading. Keep pale mask, hair, dark funerary cloth and bronze armor. Flat #00ff00 background, centered, same scale, no duplicate, extra sword, crop or text.",
+      "prompt_style": "rd_fast__default", "width": 128, "height": 128,
+      "input_image": "assets/sprites/vessel_rework/stage_1/idle/0.png", "denoising_strength": 0.7, "model": "RD_FLUX"
+    },
+    "vessel-memory-key-open": {
+      "prompt": "Single side-view 16-bit pixel art action pose of the same supplied white-haired masked Vessel. Torso arches sharply backward, broken mask faces upward, left hand grips the mask, one fragmented pale-blue greatsword points down, violet eye halo opens behind shoulders. Hair and dark cloth float upward. Keep identity and bronze armor. Flat #00ff00 background, centered, same scale, no duplicate, extra sword, crop or text.",
+      "prompt_style": "rd_fast__default", "width": 128, "height": 128,
+      "input_image": "assets/sprites/vessel_rework/stage_1/idle/0.png", "denoising_strength": 0.72, "model": "RD_FLUX"
+    },
+    "vessel-memory-key-release": {
+      "prompt": "Single side-view 16-bit pixel art action pose of the same supplied white-haired masked Vessel. Body folds violently forward, open palm strikes toward the floor, one fragmented pale-blue greatsword trails behind, broken violet eye fragments explode around the mask. Strong readable psychic release. Keep white hair, dark funerary cloth and bronze armor. Flat #00ff00 background, centered, same scale, no duplicate, extra sword, crop or text.",
+      "prompt_style": "rd_fast__default", "width": 128, "height": 128,
+      "input_image": "assets/sprites/vessel_rework/stage_1/idle/0.png", "denoising_strength": 0.74, "model": "RD_FLUX"
+    },
+    "vessel-memory-key-collapse": {
+      "prompt": "Single side-view 16-bit pixel art action pose of the same supplied white-haired masked Vessel. Exhausted kneeling collapse on one leg, one hand still covers the broken mask, one fragmented pale-blue greatsword planted as support, violet motes fall from hair and cloak. Keep identity, dark funerary cloth and bronze armor. Flat #00ff00 background, centered, same scale, no duplicate, extra sword, crop or text.",
+      "prompt_style": "rd_fast__default", "width": 128, "height": 128,
+      "input_image": "assets/sprites/vessel_rework/stage_1/idle/0.png", "denoising_strength": 0.72, "model": "RD_FLUX"
+    }
+  }
+}

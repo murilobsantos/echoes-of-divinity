@@ -1,0 +1,32 @@
+[gd_scene load_steps=6 format=3]
+[ext_resource type="Script" path="res://godot/scripts/world/metroidvania_room.gd" id="1"]
+[ext_resource type="PackedScene" path="res://godot/scenes/player.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://godot/scenes/ui/game_hud.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://godot/scenes/actors/marble_harpy.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://godot/scenes/actors/stele_bearer.tscn" id="5"]
+[node name="ProcessionalBridge" type="Node2D"]
+script = ExtResource("1")
+room_id = "processional_bridge"
+area_title = "PONTE PROCESSIONAL"
+left_room_id = "wind_crypt"
+right_room_id = "sanctuary"
+atmosphere = Color(0.055, 0.055, 0.07, 1)
+stone = Color(0.19, 0.18, 0.17, 1)
+accent = Color(0.7, 0.55, 0.28, 1)
+landmark = "procession"
+layout = "bridge_trial"
+background_path = "res://assets/backgrounds/freedom-threshold-background-pixel-v1.png"
+background_position = Vector2(640, 176)
+background_scale = Vector2(1.0003, 0.6856)
+background_tint = Color(0.58, 0.59, 0.67, 0.9)
+floor_tint = Color(0.24, 0.23, 0.23, 1)
+ground_presentation = "masonry"
+[node name="World" type="Node2D" parent="."]
+[node name="Player" parent="World" instance=ExtResource("2")]
+position = Vector2(112, 304)
+[node name="MarbleHarpy" parent="World" instance=ExtResource("4")]
+position = Vector2(760, 112)
+[node name="SteleBearer" parent="World" instance=ExtResource("5")]
+position = Vector2(925, 304)
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+[node name="GameHUD" parent="CanvasLayer" instance=ExtResource("3")]

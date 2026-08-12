@@ -10706,3 +10706,7255 @@ Biblioteca dos Ecos ─────── Grande Catedral ─────── 
               Prisão do Labirinto ───── Núcleo do Silêncio
 
 Esse diagrama não representa um mapa definitivo, mas uma filosofia: regiões interligadas, múltiplos caminhos e conexões desbloqueadas ao longo da jornada.
+
+ECHOES OF DIVINITY
+QUEST DESIGN BIBLE
+VOLUME XVII
+"O jogador não recebe missões. Ele cruza destinos."
+
+Versão 1.0
+
+CAPÍTULO 1
+Filosofia
+
+Em Echoes of Divinity não existem NPCs esperando eternamente por você.
+
+O mundo continua.
+
+Os personagens tomam decisões.
+
+Viajam.
+
+Morrem.
+
+Mudam de opinião.
+
+Traem.
+
+Desistem.
+
+Enlouquecem.
+
+Encontram paz.
+
+O jogador apenas entra na trajetória deles.
+
+CAPÍTULO 2
+Missões Invisíveis
+
+A maioria das quests nunca deve aparecer como:
+
+Nova missão!
+
+Nem possuir:
+
+✓ Mate 5 inimigos
+
+O jogador apenas percebe que algo aconteceu.
+
+Exemplo.
+
+Encontrou um velho sacerdote.
+
+Horas depois.
+
+Encontra apenas seu cajado.
+
+Depois.
+
+Seu corpo.
+
+Depois.
+
+Outra pessoa usando suas roupas.
+
+Sem explicação.
+
+CAPÍTULO 3
+Estados dos NPCs
+
+Cada NPC possui uma máquina de estados.
+
+Desconhecido
+
+↓
+
+Encontrado
+
+↓
+
+Confiança
+
+↓
+
+Conflito
+
+↓
+
+Mudança
+
+↓
+
+Conclusão
+
+Cada estado altera:
+
+diálogo
+
+↓
+
+posição
+
+↓
+
+animações
+
+↓
+
+itens
+
+↓
+
+expressões
+
+↓
+
+reação ao jogador
+
+CAPÍTULO 4
+A Regra do Primeiro Encontro
+
+Todo NPC precisa causar curiosidade.
+
+Jamais entregar toda sua história.
+
+O jogador deve querer encontrá-lo novamente.
+
+CAPÍTULO 5
+Missões Paralelas
+
+Nem todas terminam bem.
+
+Algumas falham.
+
+Mesmo que o jogador tente ajudar.
+
+Isso torna o mundo mais humano.
+
+CAPÍTULO 6
+O Jogador Não é o Centro
+
+Nem todos precisam dele.
+
+Alguns NPCs resolvem seus próprios problemas.
+
+Outros desaparecem.
+
+Alguns simplesmente seguem viagem.
+
+O mundo parece existir antes da chegada do protagonista.
+
+CAPÍTULO 7
+Cadeias Narrativas
+
+Uma quest sempre gera outra.
+
+Exemplo.
+
+Encontrar um escultor.
+
+↓
+
+Receber uma estátua.
+
+↓
+
+Levar ao templo.
+
+↓
+
+Despertar um Eco.
+
+↓
+
+Liberar novo NPC.
+
+↓
+
+Abrir região secreta.
+
+Tudo conectado.
+
+CAPÍTULO 8
+Escolhas Sem Aviso
+
+Nem toda escolha terá confirmação.
+
+Exemplo.
+
+Ignorar um ferido.
+
+Horas depois.
+
+Encontrá-lo morto.
+
+Ou transformado.
+
+O jogador entende que decidiu.
+
+Mesmo sem janela de confirmação.
+
+CAPÍTULO 9
+Objetivos Implícitos
+
+O jogo nunca precisa dizer:
+
+"Leve isto para Fulano."
+
+O diálogo basta.
+
+"Se algum dia encontrar minha irmã..."
+
+O jogador lembra.
+
+Ou esquece.
+
+As duas opções contam uma história.
+
+CAPÍTULO 10
+Objetos Narrativos
+
+Itens também contam histórias.
+
+Uma flor.
+
+↓
+
+Uma espada quebrada.
+
+↓
+
+Um diário.
+
+↓
+
+Uma máscara.
+
+↓
+
+Um brinquedo.
+
+Cada objeto pertence a alguém.
+
+CAPÍTULO 11
+NPCs Também Mudam Visualmente
+
+O tempo passa.
+
+Ferimentos aparecem.
+
+Armaduras quebram.
+
+Cabelos crescem.
+
+Olhos mudam.
+
+O jogador percebe evolução sem uma palavra.
+
+CAPÍTULO 12
+Missões Cruzadas
+
+NPCs podem interferir uns nos outros.
+
+Salvar um.
+
+Pode condenar outro.
+
+Ajudar um culto.
+
+Fecha acesso a uma ordem rival.
+
+Nenhuma escolha é isolada.
+
+CAPÍTULO 13
+Recompensas
+
+Jamais apenas ouro.
+
+Recompensas incluem:
+
+novos diálogos;
+
+novas áreas;
+
+novos Ecos;
+
+novas músicas;
+
+mudanças no cenário;
+
+companheiros temporários;
+
+memórias.
+
+CAPÍTULO 14
+O Silêncio
+
+Alguns NPCs simplesmente param de responder.
+
+Não por bug.
+
+Porque perderam a esperança.
+
+Ou porque decidiram não falar mais.
+
+O silêncio também comunica.
+
+CAPÍTULO 15
+Ritmo
+
+As quests acompanham o progresso.
+
+Não apenas localização.
+
+Exemplo.
+
+Após derrotar três Arautos.
+
+Um sacerdote perde sua fé.
+
+Mesmo que esteja em outra região.
+
+CAPÍTULO 16
+Cadeias Longas
+
+Uma quest pode durar o jogo inteiro.
+
+O jogador encontra um personagem no início.
+
+Depois de vinte horas.
+
+Finalmente entende quem ele realmente era.
+
+CAPÍTULO 17
+Mentiras
+
+NPCs podem mentir.
+
+Esquecer.
+
+Inventar.
+
+Manipular.
+
+Nem toda informação recebida é verdadeira.
+
+CAPÍTULO 18
+Memórias
+
+Alguns NPCs lembram das escolhas.
+
+Exemplo.
+
+Você matou um chefe.
+
+Horas depois.
+
+Alguém comenta.
+
+Você ignorou um peregrino.
+
+Outro NPC cita isso.
+
+O mundo observa.
+
+CAPÍTULO 19
+Personagens Secundários
+
+Mesmo NPCs menores precisam possuir.
+
+Objetivo.
+
+↓
+
+Medo.
+
+↓
+
+Desejo.
+
+↓
+
+Passado.
+
+↓
+
+Conflito.
+
+Cinco linhas bastam.
+
+Mas precisam existir.
+
+CAPÍTULO 20
+O Diário do Jogador
+
+Não registra objetivos.
+
+Registra encontros.
+
+Exemplo.
+
+Hoje encontrei um homem que falava com estátuas.
+
+Ele pediu silêncio.
+
+Não entendi o motivo.
+
+O diário registra impressões.
+
+Não checklists.
+
+CAPÍTULO 21
+Eventos Perdíveis
+
+Nem tudo pode ser visto.
+
+Algumas histórias desaparecem.
+
+Isso incentiva novas partidas.
+
+CAPÍTULO 22
+Ecos Alteram Destinos
+
+Um NPC dominado pelo Eco da Ordem.
+
+Torna-se rígido.
+
+Outro.
+
+Dominado pela Liberdade.
+
+Abandona tudo.
+
+Outro.
+
+Tomado pela Memória.
+
+Passa dias revivendo o passado.
+
+Os Ecos influenciam pessoas.
+
+Não apenas gameplay.
+
+CAPÍTULO 23
+O Jogador Descobre
+
+Nunca explicar tudo.
+
+Permitir interpretação.
+
+Exemplo.
+
+Um quarto.
+
+Uma espada.
+
+Um retrato.
+
+Uma carta.
+
+Nenhum diálogo.
+
+Mesmo assim.
+
+A história fica evidente.
+
+CAPÍTULO 24
+Missões Secretas
+
+As melhores não começam.
+
+Nem terminam.
+
+São descobertas.
+
+O jogador conecta pistas sozinho.
+
+CAPÍTULO 25
+Personagens Recorrentes
+
+Alguns NPCs aparecem em quase todas as regiões.
+
+Sempre mudando.
+
+Sempre evoluindo.
+
+Como velhos conhecidos.
+
+CAPÍTULO 26
+O Primeiro Grande NPC
+
+Um personagem marcante deve acompanhar boa parte da jornada.
+
+Não como guia.
+
+Mas como espelho.
+
+Ele muda conforme o protagonista muda.
+
+No fim, o jogador percebe que ambos trilharam caminhos paralelos.
+
+CAPÍTULO 27
+A Última Conversa
+
+Antes do final.
+
+Alguns NPCs dizem apenas uma frase.
+
+Uma única linha.
+
+Mas que recontextualiza toda a jornada.
+
+CAPÍTULO 28
+O Fim das Histórias
+
+Nem todos sobrevivem.
+
+Nem todos vencem.
+
+Alguns encontram paz.
+
+Outros desaparecem.
+
+Outros simplesmente continuam caminhando.
+
+Não existe obrigação de fechar todos os arcos.
+
+CAPÍTULO 29
+O Teste
+
+Uma boa quest responde:
+
+Se eu remover a recompensa.
+
+O jogador ainda faria?
+
+Se sim.
+
+Ela funciona.
+
+CAPÍTULO 30
+A Regra Final
+
+O jogador nunca deve sentir que completou uma missão.
+
+Deve sentir que conheceu alguém.
+
+Essa é a diferença entre conteúdo.
+
+E narrativa.
+
+APÊNDICE A
+Arquétipos de NPCs
+
+Cada NPC principal deve se encaixar inicialmente em um arquétipo, podendo evoluir ao longo da história:
+
+Arquétipo	Papel
+O Peregrino	Busca algo que talvez nem exista
+A Guardiã	Protege um segredo maior que ela
+O Cronista	Registra a história, mas pode alterá-la
+O Ferreiro	Reconstrói armas e pessoas
+A Herege	Questiona os Ecos
+O Último Fiel	Continua servindo um deus morto
+A Criança	Representa o futuro do mundo
+O Arauto Caído	Antigo inimigo que sobreviveu
+APÊNDICE B
+Sistema de Relações
+
+Cada NPC possui valores internos que o jogador nunca vê diretamente.
+
+Confiança
+Respeito
+Medo
+Admiração
+Ressentimento
+Esperança
+Corrupção pelo Eco
+
+Esses valores influenciam falas, decisões e finais individuais.
+
+APÊNDICE C
+O Princípio da Persistência
+
+Quando um NPC sai de uma região, ele não "desaparece".
+
+Ele está, de fato, em outro lugar do mundo.
+
+Se o jogador decidir procurá-lo, poderá encontrá-lo seguindo sua jornada, como se ambos fossem viajantes cruzando um mesmo continente em momentos diferentes.
+
+Essa sensação de continuidade transforma NPCs em habitantes reais, não em distribuidores de diálogos.
+
+ECHOES OF DIVINITY
+NARRATIVE BIBLE
+VOLUME XVIII
+"Toda resposta deve gerar uma pergunta melhor."
+
+Versão 1.0
+
+CAPÍTULO 1
+Filosofia
+
+A história nunca será entregue.
+
+Ela será descoberta.
+
+O jogador monta o quebra-cabeça.
+
+Nunca mostramos todas as peças.
+
+CAPÍTULO 2
+O Papel do Jogador
+
+O protagonista não é o herói escolhido.
+
+Ele também não é um salvador.
+
+Ele é uma consequência.
+
+Uma entidade que nasceu porque os deuses morreram.
+
+Isso muda completamente a narrativa.
+
+O mundo não espera ser salvo.
+
+O mundo tenta sobreviver.
+
+CAPÍTULO 3
+A Regra dos 30%
+
+Toda informação importante deve ser apresentada apenas parcialmente.
+
+Exemplo.
+
+Um mural mostra Zeus derrotando uma criatura.
+
+Outro mural mostra a criatura vencendo Zeus.
+
+Quem está certo?
+
+Nunca respondemos diretamente.
+
+CAPÍTULO 4
+O Mundo Mente
+
+Nem toda inscrição é verdadeira.
+
+Nem toda lenda aconteceu.
+
+Nem toda memória é confiável.
+
+A própria História foi corrompida pelos Ecos.
+
+CAPÍTULO 5
+Linguagem
+
+Cada facção possui sua própria forma de falar.
+
+Guardiões
+
+Frases curtas.
+
+Objetivas.
+
+Pouca emoção.
+
+Peregrinos
+
+Questionamentos.
+
+Dúvidas.
+
+Esperança.
+
+Cultistas
+
+Metáforas.
+
+Paradoxos.
+
+Símbolos.
+
+Ecos
+
+Jamais falam diretamente.
+
+Eles sugerem.
+
+CAPÍTULO 6
+Os Deuses Nunca Falam Muito
+
+Quando um antigo deus aparece.
+
+Ele nunca faz discursos.
+
+Cada frase precisa parecer um verso perdido.
+
+Exemplo.
+
+"Os homens chamam de ruína aquilo que ainda está aprendendo a nascer."
+
+CAPÍTULO 7
+O Poder do Não Dito
+
+O silêncio possui significado.
+
+Uma pausa.
+
+Um olhar.
+
+Uma estátua.
+
+Uma porta fechada.
+
+Tudo comunica.
+
+CAPÍTULO 8
+Narrativa Ambiental
+
+Mais de metade da história deve ser contada pelo cenário.
+
+Exemplos.
+
+Espadas cravadas.
+
+↓
+
+Tronos vazios.
+
+↓
+
+Velas apagadas.
+
+↓
+
+Correntes rompidas.
+
+↓
+
+Máscaras abandonadas.
+
+Cada detalhe responde uma pergunta.
+
+CAPÍTULO 9
+O Tempo
+
+O mundo parece antigo.
+
+Muito antigo.
+
+Não existem datas.
+
+Existem eras.
+
+A Queda.
+
+↓
+
+O Silêncio.
+
+↓
+
+A Fragmentação.
+
+↓
+
+O Primeiro Eco.
+
+↓
+
+A Nova Peregrinação.
+
+CAPÍTULO 10
+Os Ecos
+
+Os Ecos nunca representam elementos.
+
+Nunca:
+
+Fogo.
+
+Gelo.
+
+Raio.
+
+Representam ideias.
+
+Ordem.
+
+↓
+
+Memória.
+
+↓
+
+Liberdade.
+
+↓
+
+Sacrifício.
+
+↓
+
+Ambição.
+
+↓
+
+Esperança.
+
+↓
+
+Esquecimento.
+
+↓
+
+Vazio.
+
+↓
+
+Verdade.
+
+↓
+
+Mentira.
+
+O jogador luta por conceitos.
+
+Não por magia.
+
+CAPÍTULO 11
+O Protagonista
+
+Nunca diz:
+
+"Vou salvar o mundo."
+
+Ele sequer sabe quem é.
+
+Sua personalidade nasce das escolhas.
+
+Cada Eco absorvido muda sua percepção.
+
+Até sua forma de caminhar pode mudar.
+
+CAPÍTULO 12
+Tragédia
+
+A mitologia grega nunca termina bem.
+
+Nossa história também não precisa.
+
+As maiores vitórias devem ter custo.
+
+CAPÍTULO 13
+Simbolismo
+
+Repetir símbolos fortalece identidade.
+
+Exemplo.
+
+Corvos.
+
+Fios dourados.
+
+Máscaras.
+
+Olhos fechados.
+
+Árvores secas.
+
+Rachaduras.
+
+Sempre retornando.
+
+Sempre com novos significados.
+
+CAPÍTULO 14
+As Máscaras
+
+Ninguém usa máscara por estética.
+
+Cada máscara representa.
+
+Quem a pessoa deseja ser.
+
+Não quem ela é.
+
+CAPÍTULO 15
+Arquivos Encontrados
+
+Nunca escrever documentos como livros modernos.
+
+Preferir.
+
+Orações.
+
+↓
+
+Cartas.
+
+↓
+
+Relatórios.
+
+↓
+
+Profecias.
+
+↓
+
+Confissões.
+
+↓
+
+Diários.
+
+Cada texto possui um autor.
+
+E esse autor possui opinião.
+
+CAPÍTULO 16
+O Narrador Invisível
+
+Não existe narrador.
+
+Tudo vem de alguém.
+
+Mesmo inscrições.
+
+Mesmo esculturas.
+
+Alguém as criou.
+
+CAPÍTULO 17
+Ambiguidade
+
+O jogador precisa terminar o jogo debatendo.
+
+Quem realmente destruiu os deuses?
+
+Foram os homens?
+
+Os próprios deuses?
+
+Os Ecos?
+
+Nunca confirmar completamente.
+
+CAPÍTULO 18
+A Mitologia Continua Viva
+
+Os deuses podem estar mortos.
+
+Mas suas ideias continuam influenciando o mundo.
+
+Ares morreu.
+
+A guerra continua.
+
+Atena morreu.
+
+O conhecimento continua.
+
+Poseidon morreu.
+
+O mar continua.
+
+As divindades eram manifestações.
+
+Não proprietárias.
+
+CAPÍTULO 19
+A Ordem Não é Boa
+
+A Liberdade Não é Boa
+
+A Memória Não é Boa
+
+Nenhum Eco representa moralidade.
+
+Todos possuem consequências.
+
+Isso evita uma narrativa maniqueísta.
+
+CAPÍTULO 20
+Diálogos
+
+Os NPCs falam pouco.
+
+Uma conversa longa.
+
+No máximo vinte linhas.
+
+O silêncio entre frases também comunica.
+
+CAPÍTULO 21
+Repetição Significativa
+
+Algumas frases retornam.
+
+Mas em contextos diferentes.
+
+Exemplo.
+
+"Toda ruína já foi esperança."
+
+No início parece poético.
+
+No final revela um fato histórico.
+
+CAPÍTULO 22
+O Humor
+
+Existe.
+
+Mas raro.
+
+Normalmente vindo de personagens comuns.
+
+Nunca quebrando a atmosfera.
+
+O humor funciona justamente porque o mundo é pesado.
+
+CAPÍTULO 23
+O Medo
+
+O terror não nasce de monstros.
+
+Nasce da dúvida.
+
+Exemplo.
+
+Uma cidade inteira vazia.
+
+Nenhum corpo.
+
+Nenhuma luta.
+
+Apenas portas abertas.
+
+O jogador imagina o resto.
+
+CAPÍTULO 24
+O Final
+
+Não explicar tudo.
+
+Responder apenas as perguntas necessárias.
+
+Deixar espaço para interpretação.
+
+CAPÍTULO 25
+O Verdadeiro Tema
+
+Echoes of Divinity não fala sobre deuses.
+
+Fala sobre herança.
+
+O que acontece quando recebemos um mundo quebrado?
+
+Repetimos os erros?
+
+Ou criamos algo novo?
+
+CAPÍTULO 26
+O Nome dos Chefes
+
+Os nomes precisam soar como títulos esquecidos.
+
+Não:
+
+Minotauro Gigante.
+
+Mas:
+
+O Último Arauto
+
+Não:
+
+Hidra.
+
+Mas:
+
+A Fome do Rio Negro
+
+Não:
+
+Ciclope.
+
+Mas:
+
+A Testemunha Cega
+
+O nome já conta uma história.
+
+CAPÍTULO 27
+O Nome das Regiões
+
+Evitar nomes puramente geográficos.
+
+Preferir.
+
+Jardim das Cinzas.
+
+↓
+
+Arquivo das Vozes.
+
+↓
+
+Salão do Primeiro Juramento.
+
+↓
+
+Abismo dos Coros.
+
+↓
+
+Biblioteca da Última Aurora.
+
+O nome desperta imaginação.
+
+CAPÍTULO 28
+O Vocabulário do Mundo
+
+Palavras recorrentes criam identidade.
+
+Exemplos:
+
+Eco.
+
+↓
+
+Vestígio.
+
+↓
+
+Juramento.
+
+↓
+
+Ruína.
+
+↓
+
+Arauto.
+
+↓
+
+Fragmento.
+
+↓
+
+Véu.
+
+↓
+
+Silêncio.
+
+↓
+
+Memória.
+
+↓
+
+Ascensão.
+
+Evite termos modernos ou excessivamente técnicos.
+
+CAPÍTULO 29
+A Última Frase
+
+A última frase do jogo deve permanecer na cabeça do jogador.
+
+Uma possibilidade:
+
+"Os deuses não desapareceram. Apenas mudaram de nome."
+
+Ela resume toda a proposta sem fechar completamente o mistério.
+
+CAPÍTULO 30
+A Regra Final
+
+O jogador deve terminar a campanha sabendo muito mais do que no início.
+
+Mas ainda longe de saber tudo.
+
+Essa sensação alimenta teorias, releituras e novas partidas.
+
+APÊNDICE A
+Estrutura de um Documento Encontrável
+
+Todo texto coletável deve seguir um propósito claro:
+
+Gancho: uma frase que desperta curiosidade.
+Revelação parcial: um fato novo.
+Contradição: algo que coloca em dúvida o que já era conhecido.
+Fecho memorável: uma linha que ecoa na mente do jogador.
+
+Exemplo:
+
+"Escrevo estas palavras para quem vier depois de mim. Dizem que Zeus morreu naquele dia. Eu estava lá. Posso jurar que ouvi sua voz três noites depois."
+
+APÊNDICE B
+Princípios para Escrita
+
+Antes de aprovar qualquer diálogo ou documento, pergunte:
+
+Revela algo novo?
+Levanta uma nova dúvida?
+Reforça o tema dos Ecos?
+Tem uma voz própria?
+Pode ser resumido sem perder impacto?
+
+Se a resposta à última pergunta for "sim", o texto ainda pode ser refinado.
+
+APÊNDICE C
+A Bíblia Como Documento Vivo
+
+Este volume não é apenas um guia de escrita. É a referência para qualquer conteúdo narrativo futuro: diálogos, descrições de itens, cutscenes, nomes de conquistas da Steam e até mensagens de carregamento. Tudo deve compartilhar a mesma voz, para que o jogador reconheça Echoes of Divinity em uma única frase.
+
+ECHOES OF DIVINITY
+UI / UX BIBLE
+VOLUME XIX
+"A melhor interface é aquela que desaparece."
+
+Versão 1.0
+
+CAPÍTULO 1
+Filosofia
+
+Toda interface deve responder uma pergunta.
+
+Ela melhora a experiência?
+
+Se a resposta for não.
+
+Ela não existe.
+
+CAPÍTULO 2
+Os Quatro Princípios
+
+Toda interface deve ser.
+
+Invisível
+
+Aparece apenas quando necessária.
+
+Elegante
+
+Poucos elementos.
+
+Coerente
+
+Parece pertencer ao mundo.
+
+Legível
+
+Jamais sacrificar clareza pela estética.
+
+CAPÍTULO 3
+HUD
+
+A HUD deve ocupar o mínimo possível.
+
+Elementos permanentes:
+
+Vida
+
+↓
+
+Energia
+
+↓
+
+Eco equipado
+
+↓
+
+Quantidade de Fragmentos
+
+Todo o restante aparece somente quando necessário.
+
+CAPÍTULO 4
+Vida
+
+Não utilizar barras genéricas.
+
+A vida pode ser representada por um Círculo de Eco.
+
+Conforme o personagem sofre dano.
+
+O círculo racha.
+
+Quando quase morre.
+
+As rachaduras brilham.
+
+Muito mais memorável que apenas diminuir uma barra.
+
+CAPÍTULO 5
+Energia
+
+A energia não deve parecer mana.
+
+Representa estabilidade espiritual.
+
+Quanto menor.
+
+Mais instável o protagonista parece.
+
+Pequenos efeitos visuais reforçam isso.
+
+CAPÍTULO 6
+Fragmentos
+
+A moeda do jogo.
+
+Jamais usar:
+
+99999
+
+Preferir.
+
+Fragmentos
+
+↓
+
+Vestígios
+
+↓
+
+Cinzas
+
+↓
+
+Resquícios
+
+O nome reforça o universo.
+
+CAPÍTULO 7
+Notificações
+
+Nunca utilizar caixas enormes.
+
+Exemplo.
+
+Novo Eco Obtido
+
+Em vez disso.
+
+O Eco gira lentamente.
+
+Seu símbolo aparece.
+
+Uma única frase.
+
+A música muda.
+
+Pronto.
+
+CAPÍTULO 8
+O Cursor
+
+Nunca um ponteiro branco.
+
+O cursor representa um fragmento luminoso.
+
+Quando passa sobre opções.
+
+Elas parecem despertar.
+
+CAPÍTULO 9
+Menus
+
+Os menus parecem páginas de um códice antigo.
+
+Não listas modernas.
+
+Cada categoria possui ilustrações.
+
+Runas.
+
+Marcas.
+
+Texturas.
+
+CAPÍTULO 10
+Inventário
+
+O inventário parece uma mesa de estudo.
+
+Os objetos não ficam apenas alinhados.
+
+Cada um possui.
+
+Ilustração.
+
+↓
+
+Descrição.
+
+↓
+
+Origem.
+
+↓
+
+Quem utilizava.
+
+↓
+
+Relação com um Eco.
+
+CAPÍTULO 11
+Descrições
+
+Jamais apenas.
+
+Espada.
+
++12 Ataque.
+
+Preferir.
+
+"Empunhada pelo último soldado que recusou abandonar seu juramento."
+
+Depois.
+
+Os números.
+
+CAPÍTULO 12
+Feedback
+
+Toda ação possui resposta.
+
+Som.
+
+↓
+
+Partículas.
+
+↓
+
+Vibração.
+
+↓
+
+Animação.
+
+↓
+
+Cor.
+
+↓
+
+Movimento.
+
+Nada acontece silenciosamente.
+
+CAPÍTULO 13
+Feedback de Dano
+
+Quando o jogador acerta.
+
+Não basta aparecer sangue.
+
+Existe:
+
+hit stop
+
+↓
+
+shake
+
+↓
+
+som metálico
+
+↓
+
+partículas
+
+↓
+
+reação corporal
+
+Cada golpe precisa ter peso.
+
+CAPÍTULO 14
+Feedback de Cura
+
+Curar não é apenas recuperar HP.
+
+A luz percorre lentamente as rachaduras do personagem.
+
+Elas voltam a se fechar.
+
+A sensação é de reconstrução.
+
+CAPÍTULO 15
+Feedback de Evolução
+
+Absorver um Eco altera.
+
+HUD.
+
+↓
+
+Menus.
+
+↓
+
+Ícones.
+
+↓
+
+Paleta.
+
+↓
+
+Pequenas animações.
+
+O próprio jogo evolui junto.
+
+CAPÍTULO 16
+Tipografia
+
+Duas famílias.
+
+Títulos.
+
+Elegantes.
+
+Inspiradas em inscrições gregas.
+
+Corpo.
+
+Extremamente legível.
+
+Nunca sacrificar leitura.
+
+CAPÍTULO 17
+Cores
+
+Cada Eco possui identidade.
+
+Ordem.
+
+Branco.
+
+↓
+
+Dourado.
+
+↓
+
+Geometria.
+
+Liberdade.
+
+Azul.
+
+↓
+
+Turquesa.
+
+↓
+
+Movimento.
+
+Memória.
+
+Roxo.
+
+↓
+
+Âmbar.
+
+↓
+
+Poeira.
+
+Sacrifício.
+
+Vermelho.
+
+↓
+
+Cinza.
+
+↓
+
+Cinzas.
+
+Toda interface muda discretamente conforme o Eco dominante.
+
+CAPÍTULO 18
+Mapa
+
+O mapa não aparece automaticamente.
+
+Ele é desenhado.
+
+Conforme o jogador explora.
+
+Como um antigo cartógrafo.
+
+CAPÍTULO 19
+Marcadores
+
+Nunca.
+
+!
+
+?
+
+Setas gigantes.
+
+Utilizar.
+
+Arquitetura.
+
+↓
+
+Luz.
+
+↓
+
+Som.
+
+↓
+
+NPCs.
+
+↓
+
+Narrativa.
+
+CAPÍTULO 20
+Checkpoints
+
+Ao descansar.
+
+Não abrir apenas um menu.
+
+O protagonista ajoelha.
+
+O Eco estabiliza.
+
+A câmera aproxima.
+
+A música muda.
+
+Só então aparecem as opções.
+
+CAPÍTULO 21
+Loja
+
+Lojas parecem negociações reais.
+
+O comerciante abre.
+
+Baús.
+
+↓
+
+Caixas.
+
+↓
+
+Relíquias.
+
+↓
+
+Pergaminhos.
+
+Não uma tabela.
+
+CAPÍTULO 22
+Craft
+
+Criar equipamentos deve parecer um ritual.
+
+Martelos.
+
+↓
+
+Faíscas.
+
+↓
+
+Runas.
+
+↓
+
+Símbolos.
+
+↓
+
+Animações.
+
+O jogador participa.
+
+CAPÍTULO 23
+Escolhas
+
+Jamais utilizar.
+
+SIM
+
+NÃO
+
+Preferir frases completas.
+
+Aceitar o juramento.
+
+Permanecer em silêncio.
+
+CAPÍTULO 24
+Pause
+
+Pausar o jogo não quebra a imersão.
+
+O mundo desacelera.
+
+As partículas continuam flutuando.
+
+A música ecoa distante.
+
+Depois surge o menu.
+
+CAPÍTULO 25
+Game Over
+
+Nunca apenas.
+
+VOCÊ MORREU.
+
+O Eco abandona temporariamente o corpo.
+
+O cenário continua.
+
+Os inimigos continuam.
+
+O mundo não para.
+
+CAPÍTULO 26
+Carregamento
+
+Não usar telas vazias.
+
+Mostrar.
+
+Arte conceitual.
+
+↓
+
+Trechos de manuscritos.
+
+↓
+
+Desenhos antigos.
+
+↓
+
+Frases enigmáticas.
+
+CAPÍTULO 27
+Conquistas
+
+Cada conquista possui.
+
+Nome.
+
+↓
+
+Símbolo.
+
+↓
+
+Texto.
+
+↓
+
+Pequena lore.
+
+Exemplo.
+
+A Última Centelha
+
+"Mesmo os deuses precisaram de um primeiro passo."
+
+CAPÍTULO 28
+Acessibilidade
+
+Obrigatório possuir.
+
+Remapeamento completo.
+
+↓
+
+Escala da interface.
+
+↓
+
+Legendas.
+
+↓
+
+Modo daltônico.
+
+↓
+
+Controle de tremor.
+
+↓
+
+Redução de flashes.
+
+↓
+
+Opções de contraste.
+
+A acessibilidade não é um extra. É parte do design.
+
+CAPÍTULO 29
+Teste da Interface
+
+Esconda toda a HUD.
+
+O jogo continua compreensível?
+
+Se sim.
+
+A interface está auxiliando.
+
+Não substituindo o level design.
+
+CAPÍTULO 30
+A Regra Final
+
+O jogador deve lembrar do mundo.
+
+Nunca da interface.
+
+Esse é o maior elogio possível para uma UI.
+
+APÊNDICE A
+Wireframe do HUD
+┌───────────────────────────────────────────────────────┐
+│                                                       │
+│   ◯ Círculo do Eco (Vida)                             │
+│                                                       │
+│                                           ✦ Fragmentos│
+│                                              12.487   │
+│                                                       │
+│                                                       │
+│                                                       │
+│                                                       │
+│                                                       │
+│                                                       │
+│                                                       │
+│                                                       │
+│      [Ícone discreto do Eco equipado]                 │
+└───────────────────────────────────────────────────────┘
+
+O foco permanece no cenário. A interface apenas acompanha.
+
+APÊNDICE B
+Animação de Menus
+
+Toda transição deve seguir uma filosofia:
+
+abrir em até 250 ms;
+usar fade e deslocamento suave;
+evitar movimentos exagerados;
+nunca bloquear totalmente o cenário quando não for necessário.
+
+O menu deve parecer uma camada do mundo, não uma tela separada.
+
+APÊNDICE C
+Evolução da Interface
+
+Um detalhe que pode se tornar uma marca registrada de Echoes of Divinity: a interface evolui com o protagonista.
+
+No início, os ícones são simples e incompletos, como inscrições quebradas.
+
+À medida que Ecos são absorvidos:
+
+novas molduras aparecem;
+símbolos ganham detalhes;
+o mapa se torna mais elaborado;
+o inventário revela novas categorias;
+até a tipografia pode receber pequenos adornos.
+
+É uma forma sutil de mostrar que não apenas o personagem está mudando, mas também sua compreensão do mundo.
+
+ECHOES OF DIVINITY
+AUDIO BIBLE
+VOLUME XX
+"Antes de ver uma região, o jogador deve senti-la."
+
+Versão 1.0
+
+CAPÍTULO 1
+Filosofia
+
+O áudio nunca existe apenas para preencher silêncio.
+
+Cada som comunica.
+
+Toda música conta uma história.
+
+Todo silêncio também.
+
+CAPÍTULO 2
+Os Cinco Pilares
+
+Toda experiência sonora nasce de cinco elementos.
+
+Música.
+
+↓
+
+Ambiência.
+
+↓
+
+Efeitos.
+
+↓
+
+Vozes.
+
+↓
+
+Silêncio.
+
+Nenhum deles domina os outros.
+
+CAPÍTULO 3
+Leitmotifs
+
+Cada conceito possui um tema musical.
+
+Não apenas personagens.
+
+Também:
+
+Ordem.
+
+↓
+
+Memória.
+
+↓
+
+Liberdade.
+
+↓
+
+Sacrifício.
+
+↓
+
+Vazio.
+
+↓
+
+Esperança.
+
+↓
+
+Mentira.
+
+Quando um Eco aparece.
+
+Seu motivo musical também.
+
+Mesmo discretamente.
+
+CAPÍTULO 4
+Instrumentação
+
+A escolha dos instrumentos comunica.
+
+Ordem.
+
+Cordas.
+
+Coro masculino.
+
+Metais.
+
+Percussão rígida.
+
+Liberdade.
+
+Flautas.
+
+Cordas dedilhadas.
+
+Vento.
+
+Ritmos assimétricos.
+
+Memória.
+
+Piano.
+
+Violoncelo.
+
+Reverberação longa.
+
+Coro distante.
+
+Sacrifício.
+
+Tambores.
+
+Cantos graves.
+
+Bronzes.
+
+Respirações.
+
+Vazio.
+
+Pouquíssimos instrumentos.
+
+Muito espaço.
+
+Poucas notas.
+
+CAPÍTULO 5
+Música Dinâmica
+
+A trilha nunca reinicia abruptamente.
+
+Ela evolui.
+
+Exploração.
+
+↓
+
+Combate.
+
+↓
+
+Elite.
+
+↓
+
+Boss.
+
+↓
+
+Vitória.
+
+Tudo utilizando a mesma composição.
+
+O jogador percebe continuidade.
+
+CAPÍTULO 6
+Ambiência
+
+Toda região possui um som-base.
+
+Exemplos.
+
+Biblioteca.
+
+Páginas.
+
+Madeira.
+
+Eco distante.
+
+Cripta.
+
+Goteiras.
+
+Pedras.
+
+Insetos.
+
+Respiração.
+
+Templo.
+
+Vento.
+
+Sinos.
+
+Colunas vibrando.
+
+CAPÍTULO 7
+Sons de Passos
+
+O protagonista não possui um único som de caminhada.
+
+Pedra.
+
+↓
+
+Areia.
+
+↓
+
+Madeira.
+
+↓
+
+Mármore.
+
+↓
+
+Lama.
+
+↓
+
+Cinzas.
+
+↓
+
+Folhas.
+
+Cada superfície possui identidade.
+
+CAPÍTULO 8
+Peso
+
+Espadas leves.
+
+Cortam.
+
+Espadas grandes.
+
+Quebram o ar.
+
+Martelos.
+
+Movem o ambiente.
+
+O jogador sente peso apenas ouvindo.
+
+CAPÍTULO 9
+O Som do Eco
+
+Cada Eco possui assinatura.
+
+Ordem.
+
+Som cristalino.
+
+Precisão.
+
+Pouca reverberação.
+
+Liberdade.
+
+Sons orgânicos.
+
+Vento.
+
+Movimento.
+
+Memória.
+
+Sons invertidos.
+
+Ecos.
+
+Sussurros.
+
+CAPÍTULO 10
+O Som do Personagem
+
+À medida que o protagonista absorve Ecos.
+
+Sua movimentação muda.
+
+Pequenos detalhes aparecem.
+
+Passos.
+
+Respiração.
+
+Impactos.
+
+Tudo evolui.
+
+CAPÍTULO 11
+O Silêncio
+
+O silêncio é uma ferramenta.
+
+Antes de um chefe.
+
+Após uma revelação.
+
+Durante um corredor vazio.
+
+Remover completamente a música pode gerar mais tensão do que qualquer orquestra.
+
+CAPÍTULO 12
+Chefes
+
+Cada chefe possui.
+
+Tema próprio.
+
+↓
+
+Instrumento principal.
+
+↓
+
+Motivo.
+
+↓
+
+Variação para segunda fase.
+
+↓
+
+Versão reduzida para pós-vitória.
+
+A música acompanha sua narrativa.
+
+CAPÍTULO 13
+O Último Arauto
+
+Primeira fase.
+
+Percussão pesada.
+
+Cordas lentas.
+
+Respirações.
+
+Nada heroico.
+
+Segunda fase.
+
+Entra um coral.
+
+Metais.
+
+O ritmo acelera.
+
+A música parece "despertar" junto com ele.
+
+CAPÍTULO 14
+Sons de Interface
+
+Menus.
+
+Inventário.
+
+Mapa.
+
+Todos utilizam materiais sonoros do mundo.
+
+Pedra.
+
+Metal.
+
+Pergaminho.
+
+Cristal.
+
+Nunca cliques digitais.
+
+CAPÍTULO 15
+Feedback
+
+Todo golpe possui.
+
+Contato.
+
+↓
+
+Impacto.
+
+↓
+
+Reação.
+
+↓
+
+Ambiente.
+
+Quatro camadas.
+
+Nunca apenas um efeito.
+
+CAPÍTULO 16
+Inimigos
+
+Cada família possui identidade.
+
+Construtos.
+
+Pedra.
+
+Metal.
+
+Gravidade.
+
+Bestas.
+
+Respiração.
+
+Patas.
+
+Rosnados.
+
+Fragmentos.
+
+Vidro.
+
+Luz.
+
+Cristal.
+
+Cultistas.
+
+Correntes.
+
+Tecidos.
+
+Sussurros.
+
+CAPÍTULO 17
+Distância
+
+O áudio comunica profundidade.
+
+Um sino distante.
+
+↓
+
+Um rugido abafado.
+
+↓
+
+Um rio subterrâneo.
+
+↓
+
+Um coro.
+
+O jogador imagina o espaço antes de vê-lo.
+
+CAPÍTULO 18
+Verticalidade
+
+Subir uma torre altera a paisagem sonora.
+
+Mais vento.
+
+Menos reverberação.
+
+Mais pássaros.
+
+Mais céu.
+
+Descer.
+
+Mais ecos.
+
+Mais pedra.
+
+Mais água.
+
+CAPÍTULO 19
+O Mundo Respira
+
+Mesmo sem inimigos.
+
+O mundo produz sons.
+
+Madeira estala.
+
+↓
+
+Estátuas rangem.
+
+↓
+
+Correntes balançam.
+
+↓
+
+Velas queimam.
+
+↓
+
+Água escorre.
+
+O cenário nunca parece morto.
+
+CAPÍTULO 20
+Vozes
+
+Poucas.
+
+Muito poucas.
+
+Quando alguém fala.
+
+O jogador presta atenção.
+
+Evitar diálogos constantes.
+
+CAPÍTULO 21
+Linguagem dos Ecos
+
+Os Ecos nunca usam linguagem comum.
+
+Suas vozes parecem compostas por.
+
+Coros.
+
+↓
+
+Sussurros.
+
+↓
+
+Notas.
+
+↓
+
+Respirações.
+
+↓
+
+Fragmentos de palavras.
+
+Como se ideias estivessem tentando aprender a falar.
+
+CAPÍTULO 22
+Música Regional
+
+Cada região possui identidade própria.
+
+Mas compartilha pequenas células melódicas.
+
+O jogador sente unidade.
+
+Mesmo viajando por lugares completamente diferentes.
+
+CAPÍTULO 23
+Transições
+
+Jamais cortar a música.
+
+Utilizar.
+
+Fade.
+
+↓
+
+Crossfade.
+
+↓
+
+Camadas.
+
+↓
+
+Instrumentos entrando lentamente.
+
+Tudo parece orgânico.
+
+CAPÍTULO 24
+Descobertas
+
+Ao encontrar um segredo.
+
+A música não aumenta.
+
+Ela diminui.
+
+Um pequeno motivo aparece.
+
+Quase um sussurro.
+
+O jogador percebe.
+
+Sem ser interrompido.
+
+CAPÍTULO 25
+Vitória
+
+Após derrotar um chefe.
+
+Silêncio.
+
+Depois.
+
+Poucas notas.
+
+Lentas.
+
+Quase um lamento.
+
+Vitória também possui melancolia.
+
+CAPÍTULO 26
+O Som da Morte
+
+Quando o protagonista morre.
+
+Todos os efeitos desaparecem.
+
+Resta apenas.
+
+Respiração.
+
+↓
+
+Batimentos.
+
+↓
+
+Silêncio.
+
+↓
+
+Uma única nota.
+
+O mundo continua.
+
+CAPÍTULO 27
+Colecionáveis
+
+Cada item raro possui uma pequena assinatura sonora.
+
+O jogador aprende a reconhecê-la.
+
+Mesmo sem olhar.
+
+CAPÍTULO 28
+Mixagem
+
+Prioridade.
+
+Gameplay.
+
+↓
+
+Feedback.
+
+↓
+
+Vozes.
+
+↓
+
+Ambiência.
+
+↓
+
+Música.
+
+A música nunca deve esconder informações importantes do combate.
+
+CAPÍTULO 29
+Teste
+
+Desligue a imagem.
+
+O jogo continua compreensível?
+
+Consegue distinguir:
+
+exploração;
+combate;
+elite;
+chefe;
+região;
+checkpoint?
+
+Se sim.
+
+O áudio está funcionando.
+
+CAPÍTULO 30
+A Regra Final
+
+Um jogador deve reconhecer Echoes of Divinity ouvindo apenas dez segundos de áudio.
+
+Essa é a meta.
+
+APÊNDICE A
+Biblioteca de Motivos Musicais
+Conceito	Identidade Sonora
+Ordem	Coro masculino, metais e cordas rígidas
+Liberdade	Flautas, vento e cordas leves
+Memória	Piano, violoncelo e ecos longos
+Sacrifício	Percussão grave e vozes profundas
+Esperança	Cordas ascendentes e coro infantil distante
+Vazio	Drones, poucas notas e silêncio
+Mentira	Intervalos dissonantes, instrumentos desafinando sutilmente
+APÊNDICE B
+Camadas de Áudio
+
+Cada região é composta por quatro camadas independentes:
+
+Ambiência Base (vento, água, arquitetura).
+Elementos Dinâmicos (inimigos, mecanismos, fauna).
+Música Adaptativa (exploração, tensão, combate).
+Eventos Narrativos (Ecos, chefes, descobertas).
+
+Isso permite que uma mesma área pareça completamente diferente após um evento importante, sem precisar trocar todos os arquivos de áudio.
+
+APÊNDICE C
+Assinatura Sonora da Marca
+
+Uma ideia interessante para criar identidade é que toda vez que um Eco é absorvido, o jogador ouça um intervalo musical específico de três notas. Esse pequeno motivo reaparece em trailers, menus, tela inicial e créditos. Com o tempo, torna-se uma assinatura auditiva do jogo, como acontece com franquias memoráveis.
+
+ECHOES OF DIVINITY
+ECONOMY & PROGRESSION BIBLE
+VOLUME XXI
+"Poder não é algo encontrado. É algo conquistado."
+
+Versão 1.0
+
+CAPÍTULO 1
+Filosofia
+
+Todo sistema de progressão deve responder:
+
+O jogador mudou ou apenas ficou mais forte?
+
+Se apenas números aumentaram.
+
+O sistema falhou.
+
+CAPÍTULO 2
+Os Cinco Tipos de Progressão
+
+Echoes possui cinco camadas simultâneas.
+
+Progressão Física
+
+Vida.
+
+↓
+
+Resistência.
+
+↓
+
+Ataque.
+
+↓
+
+Mobilidade.
+
+Progressão Espiritual
+
+Ecos.
+
+↓
+
+Afinidade.
+
+↓
+
+Transformações.
+
+↓
+
+Novas habilidades.
+
+Progressão de Conhecimento
+
+Novas regiões.
+
+↓
+
+Lore.
+
+↓
+
+Segredos.
+
+↓
+
+Atalhos.
+
+Progressão Social
+
+NPCs.
+
+↓
+
+Comerciantes.
+
+↓
+
+Facções.
+
+↓
+
+Histórias.
+
+Progressão do Mundo
+
+Chefes mortos.
+
+↓
+
+Eventos.
+
+↓
+
+Mudanças ambientais.
+
+↓
+
+Novos inimigos.
+
+CAPÍTULO 3
+Fragmentos
+
+A moeda principal.
+
+Representam pedaços da realidade.
+
+Não ouro.
+
+Não almas.
+
+São ecos cristalizados do mundo.
+
+Usados para:
+
+evoluir armas;
+
+desbloquear rituais;
+
+melhorar equipamentos;
+
+comprar mapas antigos;
+
+fortalecer santuários.
+
+CAPÍTULO 4
+Perda ao Morrer
+
+Ao morrer.
+
+O protagonista perde seus Fragmentos.
+
+Eles permanecem no local da morte.
+
+Mas existe uma diferença importante.
+
+Os Fragmentos começam lentamente a se dissipar.
+
+Quanto mais tempo demorar para recuperá-los.
+
+Menos restará.
+
+Isso cria tensão sem ser punitivo demais.
+
+CAPÍTULO 5
+Ecos
+
+Os Ecos não são habilidades.
+
+São filosofias.
+
+Cada Eco modifica.
+
+Combate.
+
+↓
+
+Movimento.
+
+↓
+
+Visual.
+
+↓
+
+Diálogos.
+
+↓
+
+Reações dos NPCs.
+
+↓
+
+Final do jogo.
+
+O jogador nunca consegue dominar todos em uma única campanha.
+
+CAPÍTULO 6
+Afinidade
+
+Quanto mais um Eco é utilizado.
+
+Mais ele cresce.
+
+Não por XP.
+
+Por comportamento.
+
+Exemplo.
+
+Usar constantemente habilidades ligadas à Ordem.
+
+↓
+
+Afinidade aumenta.
+
+↓
+
+Novos efeitos aparecem.
+
+↓
+
+Mudanças visuais surgem.
+
+↓
+
+NPCs percebem.
+
+CAPÍTULO 7
+Transformações
+
+Cada Eco modifica lentamente o protagonista.
+
+Não imediatamente.
+
+Primeiro.
+
+Olhos.
+
+↓
+
+Depois.
+
+Tecidos.
+
+↓
+
+Armadura.
+
+↓
+
+Aura.
+
+↓
+
+Animações.
+
+↓
+
+Postura.
+
+O jogador percebe sua evolução.
+
+CAPÍTULO 8
+Armas
+
+Poucas.
+
+Muito poucas.
+
+Cada arma possui identidade.
+
+Não existirão:
+
+Espada +1
+
+Espada +2
+
+Espada +3
+
+Existirá:
+
+Espada do Primeiro Juramento.
+
+Lâmina das Cinzas.
+
+Lança da Aurora.
+
+Martelo do Colosso.
+
+Cada uma muda o gameplay.
+
+CAPÍTULO 9
+Melhorias
+
+Uma arma nunca melhora apenas dano.
+
+Pode ganhar.
+
+Novo combo.
+
+↓
+
+Novo alcance.
+
+↓
+
+Novo golpe carregado.
+
+↓
+
+Novo efeito.
+
+↓
+
+Nova interação com Ecos.
+
+CAPÍTULO 10
+Armaduras
+
+Não servem apenas para defesa.
+
+Cada conjunto influencia.
+
+Velocidade.
+
+↓
+
+Peso.
+
+↓
+
+Animações.
+
+↓
+
+Afinidade.
+
+↓
+
+Resistências.
+
+CAPÍTULO 11
+Peso
+
+Inspirado em Souls.
+
+Mas simplificado.
+
+Leve.
+
+↓
+
+Médio.
+
+↓
+
+Pesado.
+
+O jogador entende facilmente.
+
+CAPÍTULO 12
+Relíquias
+
+Equipamentos passivos.
+
+Exemplos.
+
+Máscara rachada.
+
+↓
+
+Pena dourada.
+
+↓
+
+Fragmento de estátua.
+
+↓
+
+Olho petrificado.
+
+Cada relíquia altera profundamente algum sistema.
+
+CAPÍTULO 13
+Slots
+
+Poucos.
+
+No máximo seis.
+
+Cada escolha importa.
+
+CAPÍTULO 14
+Ritmo
+
+A cada aproximadamente 15 minutos.
+
+O jogador deve conquistar algo.
+
+Pode ser.
+
+Nova arma.
+
+↓
+
+Nova habilidade.
+
+↓
+
+Novo NPC.
+
+↓
+
+Nova região.
+
+↓
+
+Novo atalho.
+
+↓
+
+Novo Eco.
+
+↓
+
+Nova relíquia.
+
+Nunca apenas Fragmentos.
+
+CAPÍTULO 15
+Chefes
+
+Todo grande chefe entrega algo único.
+
+Nunca apenas dinheiro.
+
+Exemplos.
+
+Novo movimento.
+
+↓
+
+Nova transformação.
+
+↓
+
+Nova região.
+
+↓
+
+Nova mecânica.
+
+CAPÍTULO 16
+O Último Arauto
+
+Após derrotá-lo.
+
+O protagonista obtém.
+
+Eco do Sacrifício.
+
+Não um machado.
+
+Não uma espada.
+
+O verdadeiro prêmio é uma nova forma de jogar.
+
+CAPÍTULO 17
+Árvore de Ecos
+
+Cada Eco possui uma constelação própria.
+
+Não uma árvore tradicional.
+
+Constelações possuem nós.
+
+↓
+
+Conexões.
+
+↓
+
+Ramificações.
+
+↓
+
+Interseções.
+
+Visualmente.
+
+Parece um céu antigo.
+
+CAPÍTULO 18
+Recursos
+
+Poucos tipos.
+
+Fragmentos.
+
+↓
+
+Essências.
+
+↓
+
+Relíquias.
+
+↓
+
+Artefatos.
+
+Nada de cinquenta minérios diferentes.
+
+CAPÍTULO 19
+Craft
+
+Melhorar equipamentos exige.
+
+Materiais.
+
+↓
+
+História.
+
+↓
+
+NPC correto.
+
+↓
+
+Local correto.
+
+Não apenas recursos.
+
+CAPÍTULO 20
+Comerciantes
+
+Cada comerciante especializa-se em algo.
+
+Ferreiro.
+
+↓
+
+Cartógrafo.
+
+↓
+
+Erudita.
+
+↓
+
+Colecionador.
+
+↓
+
+Mercador errante.
+
+Eles nunca vendem tudo.
+
+CAPÍTULO 21
+Economia
+
+Fragmentos devem sempre ter utilidade.
+
+Mesmo no final.
+
+Jamais permitir que o jogador acumule milhões sem propósito.
+
+CAPÍTULO 22
+Escassez
+
+Itens extremamente poderosos.
+
+Nunca vendidos.
+
+São encontrados.
+
+Conquistados.
+
+Ou herdados.
+
+CAPÍTULO 23
+Colecionáveis
+
+Não apenas para completar.
+
+Cada coleção revela.
+
+Lore.
+
+↓
+
+Arte.
+
+↓
+
+Nova música.
+
+↓
+
+Nova conversa.
+
+↓
+
+Novo final.
+
+CAPÍTULO 24
+Escalada de Poder
+
+O protagonista termina aproximadamente três vezes mais forte que no início.
+
+Não vinte vezes.
+
+Inimigos continuam perigosos.
+
+CAPÍTULO 25
+New Game+
+
+Cada nova campanha.
+
+Novos diálogos.
+
+↓
+
+Novos chefes.
+
+↓
+
+Novas rotas.
+
+↓
+
+Novos Ecos.
+
+↓
+
+Novos finais.
+
+Não apenas inimigos com mais vida.
+
+CAPÍTULO 26
+O Mercado Negro
+
+Existe um comerciante misterioso.
+
+Ele vende poder.
+
+Mas cobra memórias.
+
+Cada compra remove permanentemente uma lembrança do protagonista.
+
+Afetando diálogos e finais.
+
+Um sistema de risco que combina perfeitamente com o tema do jogo.
+
+CAPÍTULO 27
+Corrupção
+
+Buscar poder demais em um único Eco gera efeitos colaterais.
+
+Por exemplo.
+
+Afinidade extrema com Ordem:
+
+golpes mais fortes;
+porém esquivas ligeiramente mais lentas;
+NPCs ligados à Liberdade passam a desconfiar do protagonista.
+
+Não é punição.
+
+É consequência.
+
+CAPÍTULO 28
+Economia Regional
+
+Cada região oferece algo exclusivo.
+
+O Jardim das Cinzas pode ter ervas rituais.
+
+A Biblioteca vende manuscritos.
+
+O Arsenal fornece ligas metálicas.
+
+Isso incentiva revisitas e faz cada lugar ter uma identidade econômica.
+
+CAPÍTULO 29
+O Teste
+
+Remova todos os números da tela.
+
+O jogador ainda percebe que ficou mais forte?
+
+Se a resposta for sim.
+
+O sistema funciona.
+
+Porque a evolução é sentida nas animações, nas habilidades e na forma de enfrentar desafios.
+
+CAPÍTULO 30
+A Regra Final
+
+A melhor recompensa não é uma espada com +15 de dano.
+
+É uma nova possibilidade.
+
+Quando o jogador derrota um Arauto e imediatamente pensa:
+
+"Agora consigo voltar àquela torre que parecia impossível."
+
+A progressão encontrou o level design.
+
+É aí que nasce um grande metroidvania.
+
+APÊNDICE A
+Linha de Progressão
+Prólogo
+│
+├── Espada Quebrada
+├── Dash
+├── Primeiro Eco
+│
+├───────────────┐
+│               │
+Arauto I     Região Opcional
+│               │
+Novo Eco     Relíquia
+│               │
+───────┬────────┘
+        │
+Arauto II
+        │
+Nova Transformação
+        │
+Nova Região
+        │
+Arauto III
+        │
+Especialização dos Ecos
+        │
+Fim do Jogo
+        │
+NG+
+
+O jogador cresce em possibilidades, não apenas em atributos.
+
+APÊNDICE B
+Curva de Recompensa
+
+Em vez de distribuir recompensas aleatoriamente, siga uma cadência:
+
+curto prazo (5 a 10 minutos): Fragmentos, consumíveis, pequenas descobertas;
+médio prazo (15 a 30 minutos): relíquias, atalhos, NPCs, habilidades;
+longo prazo (45 a 90 minutos): novos Ecos, chefes, transformações, regiões.
+
+Essa alternância mantém a sensação constante de progresso.
+
+APÊNDICE C
+A Economia Como Narrativa
+
+Os recursos do jogo contam histórias.
+
+Uma Essência de Juramento não é apenas um material raro. Ela pode ser descrita como:
+
+"Fragmento cristalizado de uma promessa que atravessou séculos."
+
+Assim, até os itens usados em upgrades reforçam a identidade do universo.
+
+ECHOES OF DIVINITY
+ENEMY & BOSS DESIGN BIBLE
+VOLUME XXII
+"Todo inimigo deve ensinar. Todo chefe deve transformar."
+
+Versão 1.0
+
+CAPÍTULO 1
+Filosofia
+
+Um inimigo não existe para reduzir HP.
+
+Ele existe para criar decisões.
+
+Se lutar contra um inimigo é igual lutar contra qualquer outro.
+
+Ele não pertence ao jogo.
+
+CAPÍTULO 2
+A Hierarquia dos Inimigos
+
+Todo inimigo pertence a uma categoria.
+
+Fauna
+
+Animais corrompidos.
+
+↓
+
+Lobos.
+
+Corvos.
+
+Serpentes.
+
+Insetos.
+
+Peregrinos
+
+Humanos.
+
+Soldados.
+
+Cultistas.
+
+Sobreviventes.
+
+Fragmentos
+
+Criaturas nascidas dos Ecos.
+
+Não possuem anatomia convencional.
+
+Guardiões
+
+Construtos antigos.
+
+Estátuas.
+
+Armaduras.
+
+Autômatos.
+
+Arautos
+
+Chefes.
+
+Cada um representa um conceito.
+
+Nunca apenas força.
+
+CAPÍTULO 3
+A Regra das Três Leituras
+
+Nos primeiros segundos.
+
+O jogador precisa entender.
+
+Silhueta
+
+↓
+
+Comportamento
+
+↓
+
+Perigo
+
+Mesmo completamente na sombra.
+
+Ele reconhece o inimigo.
+
+CAPÍTULO 4
+Silhueta
+
+Nunca criar inimigos parecidos.
+
+Mesmo sem cores.
+
+Mesmo sem detalhes.
+
+A forma basta.
+
+Exemplo.
+
+Minotauro.
+
+Silhueta triangular.
+
+Pesado.
+
+Imponente.
+
+Cultista.
+
+Vertical.
+
+Fino.
+
+Longo.
+
+Fragmento.
+
+Assimétrico.
+
+Irregular.
+
+CAPÍTULO 5
+Linguagem Corporal
+
+Antes de atacar.
+
+Todo inimigo conversa.
+
+Respira.
+
+Olha.
+
+Recua.
+
+Inclina.
+
+Prepara.
+
+O jogador aprende observando.
+
+Não lendo tutoriais.
+
+CAPÍTULO 6
+Telegraphing
+
+Todo ataque importante precisa de preparação.
+
+Nunca instantâneo.
+
+Exemplo.
+
+O Último Arauto.
+
+Primeiro.
+
+Respira.
+
+↓
+
+Bate o casco.
+
+↓
+
+Abaixa a cabeça.
+
+↓
+
+Só então investe.
+
+O jogador percebe.
+
+Aprende.
+
+Melhora.
+
+CAPÍTULO 7
+Justiça
+
+O jogador deve morrer pensando.
+
+"Eu errei."
+
+Nunca.
+
+"O jogo roubou."
+
+Essa diferença define grandes chefes.
+
+CAPÍTULO 8
+Ritmo
+
+Cada inimigo possui.
+
+Ataques rápidos.
+
+↓
+
+Ataques lentos.
+
+↓
+
+Pausas.
+
+↓
+
+Reposicionamento.
+
+↓
+
+Recuperação.
+
+Sem pausas.
+
+Não existe combate.
+
+Existe caos.
+
+CAPÍTULO 9
+Distância
+
+Cada inimigo domina uma distância.
+
+Curta.
+
+↓
+
+Média.
+
+↓
+
+Longa.
+
+↓
+
+Aérea.
+
+Misturar isso cria encontros interessantes.
+
+CAPÍTULO 10
+Famílias
+
+Inimigos de uma mesma região compartilham linguagem visual.
+
+Mesmo sem repetir modelos.
+
+O jogador entende.
+
+"Esses pertencem ao Eco da Memória."
+
+CAPÍTULO 11
+Elite
+
+Todo mapa possui um Elite.
+
+Muito mais perigoso.
+
+Sem barra de chefe.
+
+Ele prepara o jogador.
+
+CAPÍTULO 12
+Chefes
+
+Chefes não são versões maiores.
+
+São experiências únicas.
+
+Cada um possui.
+
+Narrativa.
+
+↓
+
+Música.
+
+↓
+
+Arena.
+
+↓
+
+Fases.
+
+↓
+
+Personalidade.
+
+↓
+
+Mecânica exclusiva.
+
+CAPÍTULO 13
+A Regra das Três Emoções
+
+Todo chefe deve provocar.
+
+Curiosidade.
+
+↓
+
+Respeito.
+
+↓
+
+Euforia.
+
+Nunca apenas dificuldade.
+
+CAPÍTULO 14
+Arena
+
+A arena também luta.
+
+Colunas quebram.
+
+↓
+
+Piso desmorona.
+
+↓
+
+Luz muda.
+
+↓
+
+Estátuas caem.
+
+O cenário participa.
+
+CAPÍTULO 15
+Segunda Fase
+
+Nunca apenas.
+
+Mais dano.
+
+Mais velocidade.
+
+A luta muda.
+
+Exemplo.
+
+O Último Arauto quebra o próprio machado.
+
+Agora luta usando apenas os chifres.
+
+Ou abandona completamente a força física e passa a usar o Eco que protegia.
+
+O jogador precisa reaprender.
+
+CAPÍTULO 16
+Personalidade
+
+Cada chefe possui um verbo dominante.
+
+O Último Arauto:
+
+Resistir.
+
+A Testemunha Cega:
+
+Observar.
+
+A Fome do Rio Negro:
+
+Consumir.
+
+Todo movimento deriva desse verbo.
+
+CAPÍTULO 17
+IA
+
+Chefes não seguem apenas uma sequência.
+
+Eles avaliam.
+
+Distância.
+
+↓
+
+Tempo.
+
+↓
+
+Posição.
+
+↓
+
+Estado da arena.
+
+↓
+
+Fase.
+
+↓
+
+Uso repetitivo do jogador.
+
+Isso impede padrões totalmente previsíveis.
+
+CAPÍTULO 18
+Contra-Ataque
+
+Se o jogador repetir sempre a mesma estratégia.
+
+O chefe adapta pequenas respostas.
+
+Não para punir.
+
+Mas para incentivar variedade.
+
+CAPÍTULO 19
+Janela de Vulnerabilidade
+
+Todo chefe precisa de momentos claros para ser punido.
+
+Depois de um ataque pesado.
+
+↓
+
+Após errar uma investida.
+
+↓
+
+Durante uma transformação.
+
+O combate é uma dança de risco e recompensa.
+
+CAPÍTULO 20
+O Medo
+
+O chefe deve assustar antes mesmo da luta começar.
+
+Pegadas gigantes.
+
+↓
+
+Marcas nas paredes.
+
+↓
+
+NPCs comentando.
+
+↓
+
+Música distante.
+
+↓
+
+Silêncio repentino.
+
+Quando ele aparece.
+
+O jogador já conhece sua reputação.
+
+CAPÍTULO 21
+Introdução
+
+Evitar longas cutscenes.
+
+Mostrar o chefe agindo.
+
+Uma ação vale mais que um discurso.
+
+O Último Arauto pode estar tentando sustentar uma coluna colossal para impedir que o templo desabe. Em segundos, entendemos sua força e seu papel no mundo.
+
+CAPÍTULO 22
+Derrota
+
+O chefe não explode.
+
+Ele cai.
+
+Respira.
+
+Olha para o protagonista.
+
+Aceita o fim.
+
+Cada morte deve carregar emoção.
+
+CAPÍTULO 23
+Recompensa
+
+Após vencer.
+
+O jogador recebe.
+
+Novo Eco.
+
+↓
+
+Nova habilidade.
+
+↓
+
+Mudança no mundo.
+
+↓
+
+Nova região.
+
+Nunca apenas Fragmentos.
+
+CAPÍTULO 24
+Inimigos Comuns
+
+Mesmo um soldado simples deve possuir uma pequena história.
+
+Uma cicatriz.
+
+Uma armadura improvisada.
+
+Um símbolo antigo.
+
+Algo que sugira um passado.
+
+CAPÍTULO 25
+O Som
+
+Antes de ver.
+
+O jogador escuta.
+
+Correntes.
+
+↓
+
+Respiração.
+
+↓
+
+Casco.
+
+↓
+
+Asas.
+
+↓
+
+Metal.
+
+O áudio anuncia o perigo.
+
+CAPÍTULO 26
+Transformações
+
+Quando um chefe muda de fase.
+
+Ele nunca ganha apenas brilho.
+
+Ele sacrifica algo.
+
+Quebra a própria arma.
+
+↓
+
+Arranca um braço.
+
+↓
+
+Abandona a armadura.
+
+↓
+
+Aceita um Eco proibido.
+
+Toda transformação possui custo.
+
+CAPÍTULO 27
+O Último Arauto
+
+Ele não luta porque odeia o protagonista.
+
+Ele luta porque acredita que, se falhar, o mundo acabará.
+
+Quando o jogador entende isso.
+
+A batalha deixa de ser contra um vilão.
+
+Passa a ser uma tragédia.
+
+CAPÍTULO 28
+O Teste do Chefe
+
+Pergunta fundamental.
+
+Se eu remover a barra de vida.
+
+O jogador ainda entenderá em que momento a luta está?
+
+Se sim.
+
+A animação.
+
+A música.
+
+A arena.
+
+E o comportamento contam a história.
+
+CAPÍTULO 29
+O Teste do Inimigo
+
+Desenhe apenas a silhueta.
+
+Mostre por um segundo.
+
+O jogador consegue reconhecer quem é?
+
+Se consegue.
+
+O design funciona.
+
+CAPÍTULO 30
+A Regra Final
+
+O melhor chefe não é aquele que mata o jogador dez vezes.
+
+É aquele que, depois de derrotado, faz o jogador ficar alguns segundos parado.
+
+Sem apertar nenhum botão.
+
+Apenas olhando.
+
+APÊNDICE A
+A Anatomia de um Grande Chefe
+
+Todo chefe principal deve responder às seguintes perguntas antes mesmo de sua arte conceitual ser aprovada:
+
+Elemento	Pergunta
+Conceito	Que ideia ele representa?
+Verbo	Qual ação define sua personalidade?
+Silhueta	É reconhecível à distância?
+Música	Qual instrumento é sua identidade?
+Arena	O cenário participa da luta?
+Transformação	O que ele sacrifica para vencer?
+Recompensa	O que muda no jogo após sua derrota?
+
+Se alguma resposta for fraca, o chefe ainda não está pronto.
+
+APÊNDICE B
+Escalada de Encontros
+
+Uma região ideal segue uma curva de aprendizado:
+
+Inimigo comum
+      ↓
+Dois inimigos combinados
+      ↓
+Nova família de inimigos
+      ↓
+Elite
+      ↓
+Mistura de famílias
+      ↓
+Mini-chefe
+      ↓
+Chefe principal
+
+Assim, o jogador aprende naturalmente cada mecânica antes de enfrentar o desafio máximo.
+
+APÊNDICE C
+O Princípio do Respeito
+
+O jogador nunca deve sentir que derrotou um obstáculo descartável.
+
+Mesmo um chefe vencido continua existindo na memória do mundo.
+
+NPCs comentam sua queda.
+
+A música daquela região muda.
+
+A arquitetura pode se transformar.
+
+Novos inimigos ocupam o vazio deixado por ele.
+
+O chefe era parte daquele ecossistema, não apenas um portão para a próxima área.
+
+ECHOES OF DIVINITY
+COMBAT DESIGN BIBLE
+VOLUME XXIII
+"O jogador não aperta botões. Ele toma decisões."
+
+Versão 1.0
+
+CAPÍTULO 1
+Filosofia
+
+Todo golpe responde quatro perguntas.
+
+Posso acertar?
+
+↓
+
+Vale a pena?
+
+↓
+
+Qual o risco?
+
+↓
+
+Qual a recompensa?
+
+Se uma delas não existir.
+
+O combate perde profundidade.
+
+CAPÍTULO 2
+O Triângulo do Combate
+
+Todo encontro gira em torno de.
+
+Ataque.
+
+↓
+
+Esquiva.
+
+↓
+
+Posicionamento.
+
+Não existe habilidade dominante.
+
+CAPÍTULO 3
+Peso
+
+Peso não é dano.
+
+Peso é sensação.
+
+Uma espada enorme pode causar pouco dano.
+
+Mas parecer devastadora.
+
+O jogador acredita no golpe.
+
+CAPÍTULO 4
+Hit Stop
+
+Todo impacto importante congela o tempo.
+
+Muito pouco.
+
+Entre 3 e 8 frames, dependendo da força do golpe.
+
+Esse congelamento é quase imperceptível.
+
+Mas faz toda diferença.
+
+CAPÍTULO 5
+Recuperação
+
+Todo ataque possui três momentos.
+
+Preparação.
+
+↓
+
+Impacto.
+
+↓
+
+Recuperação.
+
+Eliminar recuperação destrói o combate.
+
+CAPÍTULO 6
+Commitment
+
+Ao atacar.
+
+O jogador assume um compromisso.
+
+Ele não pode cancelar tudo.
+
+Cada decisão possui consequência.
+
+CAPÍTULO 7
+Cancelamentos
+
+Permitir cancelamento apenas quando melhora o gameplay.
+
+Exemplos.
+
+Ataque → Dash
+
+Ataque → Parry
+
+Ataque → Pulo
+
+Jamais permitir cancelar tudo.
+
+CAPÍTULO 8
+Hitboxes
+
+As hitboxes seguem a animação.
+
+Nunca o contrário.
+
+Se a espada ainda não alcançou.
+
+Não existe dano.
+
+CAPÍTULO 9
+Hurtboxes
+
+O corpo inteiro não precisa ser vulnerável.
+
+Durante certas animações.
+
+Algumas partes ficam protegidas.
+
+Isso gera profundidade.
+
+CAPÍTULO 10
+Alcance
+
+Nunca aumentar alcance invisível.
+
+A espada deve atingir exatamente onde parece atingir.
+
+CAPÍTULO 11
+Dash
+
+O dash não serve apenas para fugir.
+
+Serve para atravessar.
+
+Reposicionar.
+
+Punir.
+
+Criar ritmo.
+
+CAPÍTULO 12
+Invencibilidade
+
+Poucos frames.
+
+Bem definidos.
+
+Nunca parecer aleatórios.
+
+O jogador aprende.
+
+CAPÍTULO 13
+Parry
+
+Extremamente difícil.
+
+Extremamente recompensador.
+
+Não obrigatório.
+
+Mas poderoso.
+
+CAPÍTULO 14
+Stagger
+
+Ataques pesados acumulam postura.
+
+Quando quebra.
+
+O inimigo fica vulnerável.
+
+Não é stun infinito.
+
+É oportunidade.
+
+CAPÍTULO 15
+Combos
+
+Poucos.
+
+Bem distintos.
+
+Não queremos cinquenta golpes.
+
+Queremos cinco excelentes.
+
+CAPÍTULO 16
+Ataque Leve
+
+Rápido.
+
+Baixo compromisso.
+
+Pouca recuperação.
+
+Menor dano.
+
+CAPÍTULO 17
+Ataque Forte
+
+Lento.
+
+Alto compromisso.
+
+Grande alcance.
+
+Maior stagger.
+
+CAPÍTULO 18
+Ataque Aéreo
+
+Não apenas o mesmo golpe no ar.
+
+Possui identidade própria.
+
+CAPÍTULO 19
+Ataque Descendente
+
+Extremamente importante.
+
+Permite.
+
+Mobilidade.
+
+↓
+
+Puzzle.
+
+↓
+
+Combate.
+
+↓
+
+Exploração.
+
+CAPÍTULO 20
+Dash Attack
+
+O golpe continua o movimento.
+
+Não interrompe a velocidade.
+
+O personagem parece deslizar.
+
+CAPÍTULO 21
+Dash Cancel
+
+Após acertar.
+
+O jogador pode cancelar em dash.
+
+Cria fluidez.
+
+Sem eliminar compromisso.
+
+CAPÍTULO 22
+Controle Aéreo
+
+O jogador possui menos controle no ar.
+
+Isso torna o chão importante.
+
+CAPÍTULO 23
+Gravidade
+
+Saltos não podem parecer lunares.
+
+Inspirar-se em.
+
+Castlevania.
+
+↓
+
+Blasphemous.
+
+↓
+
+Prince of Persia.
+
+Gravidade firme.
+
+CAPÍTULO 24
+Física
+
+Nada exageradamente realista.
+
+Tudo extremamente consistente.
+
+CAPÍTULO 25
+Knockback
+
+Muito pouco.
+
+O suficiente para comunicar impacto.
+
+Sem irritar.
+
+CAPÍTULO 26
+Feedback
+
+Quando o golpe conecta.
+
+Precisamos de.
+
+Hit stop.
+
+↓
+
+Som.
+
+↓
+
+Shake.
+
+↓
+
+Partículas.
+
+↓
+
+Animação.
+
+Cinco camadas.
+
+CAPÍTULO 27
+Shake
+
+A câmera nunca balança demais.
+
+Grandes golpes.
+
+Pouco shake.
+
+Chefes.
+
+Médio.
+
+Nunca esconder informação.
+
+CAPÍTULO 28
+Sangue
+
+Pouco.
+
+Mas impactante.
+
+Cada inimigo possui partículas próprias.
+
+Pedra.
+
+↓
+
+Poeira.
+
+↓
+
+Cinzas.
+
+↓
+
+Luz.
+
+↓
+
+Cristal.
+
+Nem tudo sangra.
+
+CAPÍTULO 29
+Ritmo
+
+O combate alterna.
+
+Ataque.
+
+↓
+
+Reposicionamento.
+
+↓
+
+Leitura.
+
+↓
+
+Nova decisão.
+
+Nunca spam.
+
+CAPÍTULO 30
+A Regra Final
+
+O jogador deve vencer porque aprendeu.
+
+Nunca porque acumulou atributos.
+
+CAPÍTULO 31
+Prioridade de Golpes
+
+Cada ataque pertence a uma categoria.
+
+Leve.
+
+↓
+
+Médio.
+
+↓
+
+Pesado.
+
+↓
+
+Especial.
+
+Quando dois ataques colidem.
+
+A prioridade define o resultado.
+
+Evita situações confusas.
+
+CAPÍTULO 32
+Super Armor
+
+Alguns inimigos.
+
+E alguns golpes do jogador.
+
+Possuem Super Armor.
+
+Recebem dano.
+
+Mas não interrompem a animação.
+
+Isso cria momentos dramáticos.
+
+Não deve ser frequente.
+
+CAPÍTULO 33
+Hyper Armor
+
+Diferente da Super Armor.
+
+Aqui.
+
+O personagem sofre dano reduzido.
+
+E continua o movimento.
+
+Reservado para chefes.
+
+Ou habilidades extremamente específicas.
+
+CAPÍTULO 34
+Buffer de Input
+
+O jogo memoriza comandos por aproximadamente 120 ms.
+
+Se o jogador apertar ataque pouco antes da recuperação terminar.
+
+O golpe acontece imediatamente.
+
+O combate parece responsivo.
+
+CAPÍTULO 35
+Coyote Time
+
+O jogador ainda pode pular por cerca de 80 ms depois de sair da plataforma.
+
+Quase ninguém percebe.
+
+Todo mundo sente.
+
+CAPÍTULO 36
+Jump Buffer
+
+Se o botão de pulo for pressionado pouco antes de tocar o chão.
+
+O salto acontece automaticamente.
+
+Evita frustração.
+
+CAPÍTULO 37
+Combate Contra Grupos
+
+Nunca colocar cinco inimigos iguais.
+
+Misturar funções.
+
+Um pressiona.
+
+↓
+
+Outro protege.
+
+↓
+
+Outro ataca à distância.
+
+↓
+
+Outro controla espaço.
+
+Cada encontro parece diferente.
+
+CAPÍTULO 38
+Controle de Espaço
+
+Alguns inimigos não causam dano imediatamente.
+
+Eles obrigam movimento.
+
+Espinhos.
+
+↓
+
+Poças.
+
+↓
+
+Correntes.
+
+↓
+
+Projéteis lentos.
+
+O jogador reposiciona constantemente.
+
+CAPÍTULO 39
+Recuperação do Jogador
+
+Após sofrer dano.
+
+Existe uma pequena janela de recuperação.
+
+O jogador não perde controle por muito tempo.
+
+Evitamos sensação de injustiça.
+
+CAPÍTULO 40
+Execuções
+
+Quando um Elite ou chefe entra em estado crítico.
+
+Pode surgir uma execução opcional.
+
+Ela não é automática.
+
+É uma decisão.
+
+Executar pode:
+
+recuperar um pouco de estabilidade do Eco;
+gerar mais Fragmentos;
+encerrar rapidamente a luta.
+
+Ou o jogador pode continuar lutando normalmente.
+
+CAPÍTULO 41
+O Ritmo de Aprendizado
+
+O jogo introduz mecânicas em camadas:
+
+Ataque.
+Dash.
+Ataque aéreo.
+Dash Attack.
+Ataque descendente.
+Parry.
+Combinações entre Ecos.
+
+Nunca apresentar tudo de uma vez.
+
+CAPÍTULO 42
+Combate e Exploração
+
+As habilidades nunca servem apenas para lutar.
+
+O ataque descendente quebra pisos.
+
+O dash atravessa barreiras frágeis.
+
+O parry ativa mecanismos antigos.
+
+O combate alimenta a exploração.
+
+CAPÍTULO 43
+Chefes Também Jogam
+
+Os chefes obedecem às mesmas regras do jogador.
+
+Se um ataque parece lento.
+
+Ele realmente é lento.
+
+Se parece vulnerável.
+
+Ele realmente está vulnerável.
+
+Nada de exceções invisíveis.
+
+CAPÍTULO 44
+A Linguagem do Combate
+
+Cada Eco muda o "idioma" da luta.
+
+Ordem
+
+Golpes precisos.
+
+Pouco alcance.
+
+Alto controle.
+
+Liberdade
+
+Movimento.
+
+Mobilidade.
+
+Combos.
+
+Memória
+
+Contra-ataques.
+
+Marcação.
+
+Ritmo lento.
+
+Sacrifício
+
+Vida por poder.
+
+Golpes devastadores.
+
+Assim, trocar de Eco significa aprender um novo estilo, não apenas trocar efeitos visuais.
+
+CAPÍTULO 45
+O Teste Supremo
+
+Feche os olhos.
+
+Ouça apenas:
+
+passos;
+impacto;
+respiração;
+música.
+
+Você consegue imaginar a luta?
+
+Agora desligue o som.
+
+Veja apenas a animação.
+
+Ainda entende tudo?
+
+Agora desligue a HUD.
+
+O combate continua legível?
+
+Se a resposta for sim nas três situações.
+
+O sistema está sólido.
+
+APÊNDICE A
+Os 12 Mandamentos do Combate
+Todo golpe possui compromisso.
+Todo impacto possui peso.
+Toda morte parece justa.
+Toda esquiva tem propósito.
+Todo chefe ensina algo.
+Nenhuma animação existe sem função.
+O jogador aprende observando.
+O áudio reforça a leitura.
+O cenário participa do combate.
+A progressão amplia possibilidades, não remove desafios.
+Precisão é mais importante que espetáculo.
+O combate deve ser divertido mesmo contra um único inimigo.
+APÊNDICE B
+Framework de Avaliação
+
+Antes de aprovar qualquer nova arma, habilidade ou inimigo, responda:
+
+Cria uma decisão nova?
+Possui identidade visual?
+Possui identidade sonora?
+É diferente das opções existentes?
+Interage com pelo menos um Eco?
+Enriquece exploração além do combate?
+É compreensível sem texto?
+
+Se houver mais de duas respostas "não", a mecânica precisa ser redesenhada.
+
+ECHOES OF DIVINITY
+TECHNICAL DESIGN BIBLE
+VOLUME XXIV
+"Arquitetura é gameplay para programadores."
+
+Versão 1.0
+
+CAPÍTULO 1
+Filosofia
+
+Todo código possui apenas uma responsabilidade.
+
+Nunca fazer um script controlar:
+
+movimentação;
+combate;
+animação;
+áudio;
+UI;
+inventário.
+
+Cada sistema vive separado.
+
+CAPÍTULO 2
+Organização Geral
+EchoesOfDivinity/
+
+Assets/
+Audio/
+Fonts/
+Localization/
+
+Art/
+Characters/
+Enemies/
+Bosses/
+Props/
+Tilesets/
+VFX/
+UI/
+
+Scenes/
+Core/
+Player/
+Enemies/
+Bosses/
+World/
+NPC/
+UI/
+
+Scripts/
+Core/
+Systems/
+Components/
+AI/
+Combat/
+Items/
+Save/
+
+Data/
+JSON/
+Localization/
+
+Shaders/
+
+Resources/
+
+Tools/
+
+Tests/
+
+Uma pasta nunca possui responsabilidade dupla.
+
+CAPÍTULO 3
+Core
+
+O Core contém apenas sistemas globais.
+
+GameManager
+
+↓
+
+SaveManager
+
+↓
+
+AudioManager
+
+↓
+
+SceneManager
+
+↓
+
+InputManager
+
+↓
+
+EventBus
+
+Nada de gameplay.
+
+CAPÍTULO 4
+SceneManager
+
+Responsável apenas por:
+
+carregar cenas
+
+↓
+
+descarregar
+
+↓
+
+transições
+
+↓
+
+streaming
+
+Nunca controlar lógica.
+
+CAPÍTULO 5
+GameManager
+
+Não controla o jogo.
+
+Controla apenas:
+
+estado
+
+↓
+
+pausa
+
+↓
+
+tempo
+
+↓
+
+seed
+
+↓
+
+configuração
+
+CAPÍTULO 6
+Event Bus
+
+Nenhum sistema conversa diretamente.
+
+Tudo ocorre por eventos.
+
+Exemplo.
+
+Boss morreu
+
+↓
+
+Evento
+
+↓
+
+HUD atualiza
+
+↓
+
+Mapa muda
+
+↓
+
+NPC reage
+
+↓
+
+Música troca
+
+Nenhum conhece o outro.
+
+CAPÍTULO 7
+Componentização
+
+Objetos são compostos.
+
+Nunca gigantes.
+
+Exemplo.
+
+Player
+
+↓
+
+HealthComponent
+
+↓
+
+MovementComponent
+
+↓
+
+CombatComponent
+
+↓
+
+AnimationComponent
+
+↓
+
+AudioComponent
+
+↓
+
+EcoComponent
+
+↓
+
+InventoryComponent
+
+Cada um isolado.
+
+CAPÍTULO 8
+State Machine
+
+Todo personagem utiliza máquina de estados.
+
+Idle
+
+↓
+
+Run
+
+↓
+
+Jump
+
+↓
+
+Fall
+
+↓
+
+Dash
+
+↓
+
+Attack
+
+↓
+
+Hit
+
+↓
+
+Death
+
+Nunca dezenas de IF.
+
+CAPÍTULO 9
+State Machine Hierárquica
+
+Chefes utilizam estados dentro de estados.
+
+Boss
+
+↓
+
+Combat
+
+↓
+
+Phase 1
+
+↓
+
+Attack A
+
+↓
+
+Recover
+
+Muito mais escalável.
+
+CAPÍTULO 10
+IA Modular
+
+A IA não conhece animações.
+
+Ela apenas decide.
+
+A animação executa.
+
+O combate aplica dano.
+
+Tudo separado.
+
+CAPÍTULO 11
+Behavior Trees
+
+Chefes complexos utilizam árvores.
+
+Não dezenas de IF.
+
+Exemplo.
+
+Jogador perto?
+
+↓
+
+SIM
+
+↓
+
+Ataque
+
+↓
+
+NÃO
+
+↓
+
+Reposiciona
+CAPÍTULO 12
+Blackboard
+
+Toda IA possui memória.
+
+Última posição.
+
+↓
+
+Vida.
+
+↓
+
+Cooldown.
+
+↓
+
+Distância.
+
+↓
+
+Estado.
+
+Compartilhada entre comportamentos.
+
+CAPÍTULO 13
+Dados
+
+Nada hardcoded.
+
+Chefes.
+
+Itens.
+
+NPCs.
+
+Diálogos.
+
+Tudo vem de Resources ou JSON.
+
+CAPÍTULO 14
+Resources
+
+Cada arma.
+
+Cada inimigo.
+
+Cada Eco.
+
+Cada chefe.
+
+Possui um Resource próprio.
+
+Alterar dados nunca exige editar código.
+
+CAPÍTULO 15
+Sistema de Combate
+
+Separado em módulos.
+
+Hit Detection
+
+↓
+
+Damage
+
+↓
+
+Effects
+
+↓
+
+Camera
+
+↓
+
+Audio
+
+↓
+
+Particles
+
+Cada módulo independente.
+
+CAPÍTULO 16
+Hit Detection
+
+Nunca calcular dano.
+
+Apenas detectar colisão.
+
+CAPÍTULO 17
+Damage System
+
+Recebe.
+
+Quem bateu.
+
+↓
+
+Quem recebeu.
+
+↓
+
+Tipo.
+
+↓
+
+Valor.
+
+↓
+
+Efeitos.
+
+Só isso.
+
+CAPÍTULO 18
+Buff System
+
+Todo buff segue estrutura única.
+
+Nome.
+
+↓
+
+Duração.
+
+↓
+
+Stack.
+
+↓
+
+Efeito.
+
+↓
+
+Ícone.
+
+↓
+
+Fonte.
+
+Serve para tudo.
+
+CAPÍTULO 19
+Inventário
+
+Nunca conversa diretamente com HUD.
+
+Inventário envia evento.
+
+HUD escuta.
+
+CAPÍTULO 20
+Salvamento
+
+Salvar apenas dados.
+
+Nunca cenas.
+
+Nunca Nodes.
+
+Salvar:
+
+ID
+
+↓
+
+posição
+
+↓
+
+estado
+
+↓
+
+inventário
+
+↓
+
+NPCs
+
+↓
+
+Eventos
+
+↓
+
+Ecos
+
+CAPÍTULO 21
+IDs
+
+Tudo possui ID.
+
+NPC.
+
+↓
+
+Chefe.
+
+↓
+
+Porta.
+
+↓
+
+Baú.
+
+↓
+
+Objeto.
+
+Nunca depender do nome da cena.
+
+CAPÍTULO 22
+Sistema de Tags
+
+Objetos possuem tags.
+
+Enemy
+
+↓
+
+Boss
+
+↓
+
+Breakable
+
+↓
+
+NPC
+
+↓
+
+Checkpoint
+
+↓
+
+Interactive
+
+Evita milhares de verificações.
+
+CAPÍTULO 23
+Sistema de Camadas
+
+Separar.
+
+Gameplay
+
+↓
+
+Visual
+
+↓
+
+Colisão
+
+↓
+
+Áudio
+
+↓
+
+UI
+
+Tudo organizado.
+
+CAPÍTULO 24
+Sistema de Animação
+
+AnimationTree.
+
+State Machine.
+
+Blend Space.
+
+Nunca dezenas de animações isoladas.
+
+CAPÍTULO 25
+VFX
+
+Partículas nunca ficam no Player.
+
+Existe um EffectManager.
+
+Tudo nasce dele.
+
+CAPÍTULO 26
+Audio
+
+Nenhum script toca sons diretamente.
+
+Todos chamam AudioManager.
+
+Assim fica fácil trocar sons, ajustar volumes e criar prioridades.
+
+CAPÍTULO 27
+Pooling
+
+Jamais instanciar constantemente.
+
+Projetéis.
+
+Partículas.
+
+Números de dano.
+
+Pegadas.
+
+Tudo reutilizado.
+
+CAPÍTULO 28
+Streaming
+
+Regiões grandes carregam aos poucos.
+
+Não tudo de uma vez.
+
+Evita travamentos.
+
+CAPÍTULO 29
+Performance
+
+Meta.
+
+60 FPS constantes.
+
+Mesmo com dezenas de inimigos.
+
+Otimização começa na arquitetura.
+
+Não no final.
+
+CAPÍTULO 30
+Debug
+
+Todo sistema possui ferramentas.
+
+Mostrar hitboxes.
+
+↓
+
+Mostrar IA.
+
+↓
+
+Mostrar FPS.
+
+↓
+
+Mostrar colisões.
+
+↓
+
+Mostrar eventos.
+
+Debug é parte do desenvolvimento.
+
+CAPÍTULO 31
+Convenção de Nomes
+
+Scripts:
+
+PlayerController.gd
+
+Scenes:
+
+Player.tscn
+
+Resources:
+
+Echo_Order.tres
+
+Animações:
+
+attack_heavy
+
+Consistência economiza horas.
+
+CAPÍTULO 32
+Convenção de Código
+Métodos pequenos.
+Uma responsabilidade.
+Comentários explicam "por quê", não "o quê".
+Evitar funções acima de 50 linhas.
+Preferir composição à herança.
+CAPÍTULO 33
+Sistema de Plugins
+
+Ferramentas internas ficam isoladas.
+
+Exemplo:
+
+editor de diálogos;
+editor de chefes;
+visualizador de hitboxes.
+
+Nunca misturados ao runtime.
+
+CAPÍTULO 34
+Ferramentas para Designers
+
+Tudo configurável sem tocar em código:
+
+vida de inimigos;
+padrões de ataque;
+drops;
+diálogos;
+músicas;
+regiões;
+probabilidades.
+
+Programadores criam sistemas.
+
+Designers criam conteúdo.
+
+CAPÍTULO 35
+Logs
+
+Todo erro importante gera log claro.
+
+Não:
+
+NullReference
+
+Mas:
+
+[Inventory] Item "Echo_Order_03" não encontrado.
+CAPÍTULO 36
+Versionamento
+
+Git obrigatório.
+
+Branches:
+
+main
+
+develop
+
+feature/player
+
+feature/minotaur
+
+feature/audio
+
+hotfix
+
+Nunca desenvolver tudo na mesma branch.
+
+CAPÍTULO 37
+Build Pipeline
+
+Cada build gera automaticamente:
+
+versão;
+changelog;
+hash;
+data;
+plataforma.
+
+Facilita testes e regressões.
+
+CAPÍTULO 38
+Testes
+
+Sempre testar:
+
+Movimento.
+
+↓
+
+Combate.
+
+↓
+
+Save.
+
+↓
+
+Loading.
+
+↓
+
+IA.
+
+↓
+
+Inventário.
+
+↓
+
+Eventos.
+
+Automatizar o que for possível.
+
+CAPÍTULO 39
+Modding (Preparação)
+
+Mesmo que o jogo nunca tenha suporte oficial a mods, a arquitetura deve permitir:
+
+adicionar inimigos;
+criar armas;
+inserir diálogos;
+substituir efeitos.
+
+Isso naturalmente leva a um código mais limpo.
+
+CAPÍTULO 40
+O Teste Supremo
+
+Imagine que daqui a três anos uma nova pessoa entre na equipe.
+
+Ela consegue encontrar onde alterar:
+
+um chefe?
+uma arma?
+uma habilidade?
+um diálogo?
+
+Em menos de dez minutos?
+
+Se não.
+
+A arquitetura precisa melhorar.
+
+APÊNDICE A
+Fluxo de um Ataque
+Input
+    │
+    ▼
+PlayerController
+    │
+    ▼
+CombatComponent
+    │
+    ▼
+HitDetection
+    │
+    ▼
+DamageSystem
+    │
+    ▼
+EventBus
+ ┌────┼────────┬────────┐
+ ▼    ▼        ▼        ▼
+VFX Audio HUD Camera
+
+Cada sistema possui uma única responsabilidade.
+
+APÊNDICE B
+Ordem de Inicialização
+Core.
+Configurações.
+Save.
+Áudio.
+Cena.
+Jogador.
+NPCs.
+IA.
+UI.
+
+Uma ordem previsível evita erros difíceis de reproduzir.
+
+APÊNDICE C
+Os Dez Mandamentos da Arquitetura
+Nunca duplicar lógica.
+Dados separados do código.
+Componentes pequenos.
+Comunicação por eventos.
+Estados explícitos.
+Tudo possui ID.
+Debug faz parte do sistema.
+Performance é responsabilidade de todos.
+Ferramentas importam tanto quanto gameplay.
+Código deve ser escrito para ser lido daqui a dois anos.
+
+ECHOES OF DIVINITY
+PRODUCTION BIBLE
+VOLUME XXV
+"Grandes jogos não são apenas criados. São concluídos."
+
+Versão 1.0
+
+CAPÍTULO 1
+Filosofia
+
+O maior inimigo de um indie não é a falta de dinheiro.
+
+É o aumento constante do escopo.
+
+Todo novo sistema deve responder:
+
+"Este recurso torna o jogo significativamente melhor?"
+
+Se a resposta não for um "sim" claro, ele entra em uma lista para uma futura atualização, não para a versão 1.0.
+
+CAPÍTULO 2
+A Regra do MVP
+
+A primeira versão precisa provar apenas quatro coisas:
+
+O combate é divertido.
+A exploração é recompensadora.
+Os Ecos funcionam.
+Um chefe é memorável.
+
+Todo o resto pode esperar.
+
+CAPÍTULO 3
+O Vertical Slice
+
+O primeiro grande objetivo do projeto não é terminar o jogo.
+
+É construir uma única região com qualidade final.
+
+Ela deve conter:
+
+uma introdução;
+um mapa completo;
+um mini-chefe;
+um Arauto;
+um NPC;
+um Eco;
+uma transformação visual;
+trilha sonora definitiva;
+interface praticamente final.
+
+Se essa região convencer alguém a comprar o jogo, o projeto está no caminho certo.
+
+CAPÍTULO 4
+Roadmap Geral
+Pré-produção
+      ↓
+Protótipo Jogável
+      ↓
+Vertical Slice
+      ↓
+Alpha
+      ↓
+Content Complete
+      ↓
+Beta
+      ↓
+Polimento
+      ↓
+Release Candidate
+      ↓
+Steam Release
+      ↓
+Patches
+      ↓
+DLC / Expansões
+CAPÍTULO 5
+Definição de "Pronto"
+
+Uma tarefa só pode ser marcada como concluída quando:
+
+funciona;
+está otimizada;
+possui áudio;
+possui VFX;
+foi testada;
+não possui bugs críticos.
+
+"Funciona no meu computador" não é concluído.
+
+CAPÍTULO 6
+Gestão de Escopo
+
+Todo recurso pertence a uma categoria.
+
+Obrigatório
+
+Sem isso o jogo não existe.
+
+Exemplo:
+
+combate;
+chefes;
+save;
+mapa.
+Importante
+
+Melhora muito.
+
+Mas pode entrar depois.
+
+Exemplo:
+
+modo foto;
+NG+ expandido.
+Futuro
+
+Ideias excelentes.
+
+Mas não entram na versão inicial.
+
+CAPÍTULO 7
+A Lista Proibida
+
+Durante o desenvolvimento principal, evitar adicionar:
+
+multiplayer;
+PvP;
+sistema procedural;
+criação de personagens;
+árvores gigantescas de habilidades;
+dezenas de armas redundantes.
+
+Esses recursos consomem meses.
+
+CAPÍTULO 8
+Milestones
+
+Cada marco precisa ser mensurável.
+
+Exemplo:
+
+Vertical Slice:
+
+✔ Combate finalizado.
+
+✔ Primeiro chefe.
+
+✔ Música definitiva.
+
+✔ Save funcionando.
+
+✔ Controle completo.
+
+CAPÍTULO 9
+Gestão de Riscos
+
+Perguntar constantemente:
+
+"O que pode atrasar este projeto?"
+
+Exemplos:
+
+animações insuficientes;
+IA muito complexa;
+excesso de regiões;
+falta de playtests.
+
+Cada risco recebe um plano de mitigação.
+
+CAPÍTULO 10
+Tempo de Desenvolvimento
+
+Nunca estimar pelo melhor cenário.
+
+Usar a regra:
+
+Estimativa × 2 + 20%
+
+Se uma tarefa parece levar uma semana, planeje cerca de duas semanas e meia.
+
+CAPÍTULO 11
+Controle de Qualidade
+
+Todo sistema passa por três etapas:
+
+Teste técnico.
+Teste interno.
+Teste com jogadores.
+
+Cada grupo encontra problemas diferentes.
+
+CAPÍTULO 12
+Playtests
+
+Observar.
+
+Não explicar.
+
+Se o jogador se perde, isso é informação valiosa.
+
+Se ele precisa de instruções constantes, o design falhou.
+
+CAPÍTULO 13
+Telemetria
+
+Mesmo offline, registrar:
+
+mortes por área;
+chefes mais difíceis;
+tempo médio em cada região;
+itens mais usados;
+habilidades ignoradas.
+
+Os dados ajudam a equilibrar o jogo.
+
+CAPÍTULO 14
+Controle de Versões
+
+Cada build recebe:
+
+número;
+data;
+changelog;
+responsável.
+
+Exemplo:
+
+0.4.12
+Vertical Slice Candidate
+CAPÍTULO 15
+Congelamento de Conteúdo
+
+Chega um momento em que não entram novas mecânicas.
+
+Apenas:
+
+correção;
+equilíbrio;
+otimização.
+
+Sem isso, o projeto nunca termina.
+
+CAPÍTULO 16
+Marketing Começa Cedo
+
+Não esperar o jogo ficar pronto.
+
+Compartilhar:
+
+GIFs;
+animações;
+chefes;
+trilhas;
+bastidores.
+
+Criar comunidade leva tempo.
+
+CAPÍTULO 17
+Steam
+
+Antes do lançamento, preparar:
+
+página oficial;
+trailer;
+screenshots;
+descrição;
+requisitos;
+cápsulas gráficas;
+tags;
+idiomas suportados.
+
+A página da Steam é parte do jogo.
+
+CAPÍTULO 18
+Wishlist
+
+O objetivo do marketing inicial não é vender.
+
+É gerar listas de desejos.
+
+Cada wishlist aumenta a visibilidade no lançamento.
+
+CAPÍTULO 19
+Trailer
+
+O primeiro trailer responde em menos de 30 segundos:
+
+Como é o combate?
+Qual é a atmosfera?
+Quem é o protagonista?
+O que torna este jogo único?
+CAPÍTULO 20
+Demo
+
+A demo termina no momento em que o jogador quer continuar.
+
+Nunca mostrar tudo.
+
+CAPÍTULO 21
+Localização
+
+Planejar desde cedo.
+
+Separar textos do código.
+
+Facilita:
+
+português;
+inglês;
+espanhol;
+japonês futuramente.
+CAPÍTULO 22
+Acessibilidade
+
+Opções mínimas:
+
+remapeamento de controles;
+ajuste de volume independente;
+tamanho da interface;
+intensidade de efeitos visuais;
+opções para reduzir tremores de câmera.
+CAPÍTULO 23
+Performance
+
+Metas:
+
+60 FPS estáveis.
+Carregamentos curtos.
+Uso eficiente de memória.
+Compatibilidade com Steam Deck como objetivo futuro.
+CAPÍTULO 24
+Bugs
+
+Classificação:
+
+Crítico
+
+Impede progresso.
+
+Alto
+
+Afeta combate ou save.
+
+Médio
+
+Erro visual.
+
+Baixo
+
+Detalhes estéticos.
+
+Priorizar sempre pelo impacto no jogador.
+
+CAPÍTULO 25
+Feedback da Comunidade
+
+Nem todo feedback deve ser implementado.
+
+Perguntas importantes:
+
+Muitas pessoas reclamaram?
+O problema afeta a visão do jogo?
+Resolver isso melhora a experiência sem descaracterizar o projeto?
+CAPÍTULO 26
+Pós-Lançamento
+
+Planejar antes do lançamento:
+
+Patch Day 1.
+Correções rápidas.
+Balanceamento.
+Atualizações gratuitas.
+Conteúdo futuro.
+CAPÍTULO 27
+Expansões
+
+Uma expansão deve responder:
+
+"O que o jogador nunca viu antes?"
+
+Não basta adicionar mais mapas.
+
+É preciso expandir o universo.
+
+CAPÍTULO 28
+Métricas de Sucesso
+
+Antes de olhar vendas, medir:
+
+taxa de conclusão da demo;
+tempo médio de sessão;
+número de wishlists;
+avaliações;
+retenção.
+
+Esses indicadores mostram a saúde do projeto.
+
+CAPÍTULO 29
+O Ritual de Revisão
+
+Ao final de cada mês:
+
+O escopo continua controlado?
+O combate continua divertido?
+O estilo artístico permanece consistente?
+O código continua organizado?
+Ainda estamos construindo o mesmo jogo?
+
+Se alguma resposta for "não", é hora de corrigir a rota.
+
+CAPÍTULO 30
+A Regra Final
+
+É melhor lançar um jogo excelente de 8 horas do que um jogo inacabado de 30 horas.
+
+Qualidade cria reputação.
+
+Reputação cria estúdio.
+
+APÊNDICE A
+Linha do Tempo Recomendada
+Mês 1-3
+Protótipo jogável
+
+↓
+
+Mês 4-8
+Vertical Slice
+
+↓
+
+Mês 9-16
+Produção principal
+
+↓
+
+Mês 17-20
+Content Complete
+
+↓
+
+Mês 21-23
+Beta e polimento
+
+↓
+
+Mês 24
+Lançamento
+
+Os prazos variam conforme a equipe, mas a sequência de objetivos permanece válida.
+
+APÊNDICE B
+Critérios para Aceitar uma Nova Ideia
+
+Antes de adicionar qualquer funcionalidade, responder:
+
+Resolve um problema real?
+Fortalece a identidade do jogo?
+Pode ser concluída no tempo disponível?
+Interage com sistemas existentes?
+Vale o custo de manutenção?
+
+Se três respostas forem "não", a ideia entra no backlog.
+
+APÊNDICE C
+Os Dez Mandamentos da Produção
+Escopo é sagrado.
+Progresso visível vale mais que perfeccionismo invisível.
+Testar cedo.
+Testar frequentemente.
+Documentar decisões.
+Não acumular dívida técnica.
+Mostrar o jogo para pessoas reais.
+Aprender com métricas, não apenas opiniões.
+Preparar o lançamento com antecedência.
+Terminar é uma funcionalidade.
+
+ECHOES STUDIOS
+STUDIO BIBLE
+VOLUME XXVI
+"Jogos passam. A identidade permanece."
+
+Versão 1.0
+
+CAPÍTULO 1
+Missão
+
+Criar mundos que provoquem descoberta.
+
+Jamais explicar tudo.
+
+O jogador deve montar a história.
+
+Nunca recebê-la pronta.
+
+CAPÍTULO 2
+Visão
+
+Ser reconhecido não pelo tamanho.
+
+Mas pela qualidade.
+
+Quando alguém enxergar cinco segundos de gameplay.
+
+Deve pensar:
+
+"Isso parece um jogo da Echoes Studios."
+
+CAPÍTULO 3
+Valores
+Respeito pelo jogador
+
+Nunca desperdiçar seu tempo.
+
+Sem missões artificiais.
+
+Sem grind obrigatório.
+
+Sem inflar duração.
+
+Clareza
+
+Complexidade.
+
+Nunca confusão.
+
+Precisão
+
+Toda mecânica deve existir por um motivo.
+
+Atmosfera
+
+Antes de gráficos.
+
+Antes de tecnologia.
+
+Antes de quantidade.
+
+Atmosfera.
+
+Curiosidade
+
+O jogo recompensa quem explora.
+
+Nunca quem apenas corre até o objetivo.
+
+CAPÍTULO 4
+O DNA Echoes
+
+Todo projeto responde cinco perguntas.
+
+Existe exploração?
+
+↓
+
+Existe mistério?
+
+↓
+
+Existe consequência?
+
+↓
+
+Existe identidade visual?
+
+↓
+
+Existe profundidade mecânica?
+
+Se faltar uma delas.
+
+O projeto não pertence ao estúdio.
+
+CAPÍTULO 5
+Filosofia de Gameplay
+
+Nenhuma mecânica existe apenas porque outro jogo possui.
+
+Cada sistema responde.
+
+"O que este sistema faz o jogador sentir?"
+
+CAPÍTULO 6
+Filosofia Narrativa
+
+Mostrar.
+
+Não explicar.
+
+Ruínas contam histórias.
+
+Objetos contam histórias.
+
+Bosses contam histórias.
+
+Silêncio conta histórias.
+
+CAPÍTULO 7
+Filosofia Visual
+
+Silhueta antes de textura.
+
+Forma antes de detalhe.
+
+Luz antes de cor.
+
+Legibilidade antes de espetáculo.
+
+CAPÍTULO 8
+Filosofia Sonora
+
+Um jogador deve reconhecer um jogo do estúdio apenas ouvindo.
+
+Cada projeto possui assinatura sonora.
+
+CAPÍTULO 9
+Filosofia Técnica
+
+Ferramentas são multiplicadores.
+
+Nunca substitutos.
+
+O objetivo da tecnologia é aumentar criatividade.
+
+Não escondê-la.
+
+CAPÍTULO 10
+IA no Pipeline
+
+A IA não substitui artistas.
+
+Ela acelera iteração.
+
+Fluxo ideal:
+
+Conceito
+
+↓
+
+Retro Diffusion
+
+↓
+
+Curadoria humana
+
+↓
+
+Refinamento
+
+↓
+
+Pixel Art
+
+↓
+
+Animação
+
+↓
+
+Integração
+
+↓
+
+Polimento
+
+A decisão final sempre pertence ao diretor de arte.
+
+CAPÍTULO 11
+Uso do Retro Diffusion
+
+Responsável por:
+
+concepts;
+poses;
+variações;
+expressões;
+cenários;
+iluminação;
+ideias de chefes.
+
+Nunca exportar diretamente para produção sem revisão.
+
+CAPÍTULO 12
+Uso do PixelLab
+
+Responsável por:
+
+sprites;
+animações;
+tiles;
+partículas;
+VFX;
+UI.
+
+Todo asset recebe uma etapa de validação antes de entrar no projeto.
+
+CAPÍTULO 13
+Itch.io
+
+O Itch.io é biblioteca.
+
+Nunca identidade.
+
+Assets externos devem:
+
+combinar com a direção artística;
+ser retrabalhados quando necessário;
+nunca definir a estética do jogo.
+CAPÍTULO 14
+Pipeline de Assets
+Ideia
+↓
+
+Conceito IA
+
+↓
+
+Seleção
+
+↓
+
+Revisão
+
+↓
+
+Pixelização
+
+↓
+
+Animação
+
+↓
+
+Integração
+
+↓
+
+Playtest
+
+↓
+
+Ajustes
+
+↓
+
+Produção
+
+Nenhum asset entra diretamente no jogo.
+
+CAPÍTULO 15
+Biblioteca Interna
+
+Todo asset criado passa a fazer parte da biblioteca do estúdio.
+
+Categorias.
+
+Personagens.
+
+↓
+
+Bosses.
+
+↓
+
+Vegetação.
+
+↓
+
+Ruínas.
+
+↓
+
+Partículas.
+
+↓
+
+Áudio.
+
+↓
+
+Shaders.
+
+Projetos futuros reutilizam essa base.
+
+CAPÍTULO 16
+Ferramentas Internas
+
+O estúdio desenvolve pequenas ferramentas próprias.
+
+Editor de diálogos.
+
+↓
+
+Editor de chefes.
+
+↓
+
+Editor de Ecos.
+
+↓
+
+Validador de animações.
+
+↓
+
+Visualizador de colisões.
+
+Cada ferramenta economiza centenas de horas ao longo dos anos.
+
+CAPÍTULO 17
+Organização
+
+Todo arquivo deve responder imediatamente.
+
+Quem criou.
+
+↓
+
+Quando.
+
+↓
+
+Para qual projeto.
+
+↓
+
+Em qual versão.
+
+Nunca existir "sprite_final_v6_definitivo_REAL.png".
+
+CAPÍTULO 18
+Cultura
+
+Perguntas são incentivadas.
+
+Egos não.
+
+Problemas são discutidos cedo.
+
+Nunca escondidos.
+
+CAPÍTULO 19
+Revisões
+
+Toda semana existe uma revisão artística.
+
+Toda quinzena.
+
+Uma revisão técnica.
+
+Todo mês.
+
+Uma revisão de visão criativa.
+
+CAPÍTULO 20
+Critério de Aprovação
+
+Um asset só entra no jogo quando:
+
+funciona;
+combina visualmente;
+comunica sua função;
+reforça a atmosfera;
+possui qualidade consistente.
+CAPÍTULO 21
+Documentação
+
+Tudo importante é documentado.
+
+Não apenas código.
+
+Também:
+
+decisões de design;
+mudanças narrativas;
+motivos para remover sistemas;
+referências utilizadas.
+CAPÍTULO 22
+Referências
+
+Referências servem para aprender.
+
+Nunca para copiar.
+
+Pergunta correta.
+
+Não:
+
+"Como fazer igual?"
+
+Mas:
+
+"Por que isso funciona?"
+
+CAPÍTULO 23
+Pós-Mortem
+
+Ao terminar um projeto.
+
+Responder.
+
+O que deu certo?
+
+↓
+
+O que deu errado?
+
+↓
+
+O que repetir?
+
+↓
+
+O que abandonar?
+
+Esse documento vale ouro no próximo jogo.
+
+CAPÍTULO 24
+Marca
+
+Toda comunicação segue o mesmo princípio.
+
+Elegância.
+
+Mistério.
+
+Poucas palavras.
+
+Muito impacto.
+
+CAPÍTULO 25
+Comunidade
+
+O jogador faz parte do desenvolvimento.
+
+Mas não dirige o projeto.
+
+O estúdio escuta.
+
+Depois decide.
+
+CAPÍTULO 26
+Crescimento
+
+Nunca aumentar equipe apenas porque há dinheiro.
+
+Primeiro.
+
+Melhorar processos.
+
+Depois.
+
+Contratar.
+
+CAPÍTULO 27
+Fracasso
+
+Projetos podem falhar.
+
+O conhecimento nunca.
+
+Todo erro vira documentação.
+
+CAPÍTULO 28
+Franquias
+
+Se Echoes crescer.
+
+Cada novo jogo compartilha.
+
+Filosofia.
+
+↓
+
+Qualidade.
+
+↓
+
+Atmosfera.
+
+↓
+
+Direção.
+
+Não necessariamente personagens.
+
+CAPÍTULO 29
+A Regra dos Dez Anos
+
+Antes de adicionar qualquer sistema.
+
+Perguntar.
+
+"Ainda teremos orgulho disso daqui a dez anos?"
+
+Se não.
+
+Repensar.
+
+CAPÍTULO 30
+A Regra Final
+
+O objetivo do estúdio não é lançar muitos jogos.
+
+É lançar poucos jogos que permaneçam na memória.
+
+APÊNDICE A
+Pipeline Completo de Produção
+Pesquisa
+    ↓
+Documento de Design
+    ↓
+Conceitos (IA + Curadoria)
+    ↓
+Protótipo
+    ↓
+Vertical Slice
+    ↓
+Playtests
+    ↓
+Produção
+    ↓
+Polimento
+    ↓
+QA
+    ↓
+Steam
+    ↓
+Suporte Pós-Lançamento
+APÊNDICE B
+Checklist de Qualidade Echoes Studios
+
+Todo elemento do jogo deve passar por esta avaliação:
+
+Critério	Pergunta
+Identidade	É reconhecível como parte do universo?
+Função	O jogador entende seu propósito?
+Atmosfera	Fortalece o clima da região?
+Mecânica	Adiciona uma decisão interessante?
+Produção	Está no padrão visual e técnico do estúdio?
+
+Nenhum item entra na versão final sem atender aos cinco critérios.
+
+APÊNDICE C
+Manifesto Echoes Studios
+
+Criamos mundos onde a curiosidade vale mais do que a pressa.
+
+Projetamos combates para serem aprendidos, não decorados.
+
+Preferimos uma mecânica inesquecível a dez superficiais.
+
+Cada ruína guarda uma história.
+
+Cada chefe representa uma ideia.
+
+Cada escolha deixa uma marca.
+
+Não perseguimos tendências.
+
+Construímos experiências que convidam o jogador a voltar anos depois e ainda encontrar algo novo.
+
+ECHOES OF DIVINITY
+CREATIVE DIRECTOR'S HANDBOOK
+VOLUME XXVII
+"Toda decisão criativa é uma renúncia."
+
+Versão 1.0
+
+CAPÍTULO 1
+O Papel do Diretor Criativo
+
+O diretor criativo não cria tudo.
+
+Ele protege a visão.
+
+Seu trabalho não é adicionar ideias.
+
+É impedir que boas ideias destruam um excelente jogo.
+
+CAPÍTULO 2
+A Pergunta Fundamental
+
+Toda reunião começa com uma pergunta.
+
+Isso fortalece Echoes?
+
+Não:
+
+"Isso seria legal?"
+
+Nem:
+
+"Outro jogo fez."
+
+Mas apenas:
+
+Isso fortalece Echoes?
+
+CAPÍTULO 3
+A Regra do Corte
+
+É melhor remover uma boa mecânica.
+
+Do que manter uma mecânica que enfraquece a identidade.
+
+Cortar faz parte da criação.
+
+CAPÍTULO 4
+O Triângulo Criativo
+
+Toda ideia precisa fortalecer pelo menos dois destes pilares.
+
+Narrativa.
+
+↓
+
+Gameplay.
+
+↓
+
+Atmosfera.
+
+Se fortalece apenas um.
+
+Ainda não está pronta.
+
+CAPÍTULO 5
+A Regra do Primeiro Minuto
+
+Mostre sessenta segundos de gameplay.
+
+Sem HUD.
+
+Sem contexto.
+
+Pergunte.
+
+"O que você acha que esse jogo quer fazer?"
+
+Se a resposta estiver distante da visão.
+
+Existe um problema.
+
+CAPÍTULO 6
+A Regra do Silêncio
+
+Quando um ambiente funciona.
+
+Ele continua interessante.
+
+Mesmo sem música.
+
+Mesmo sem inimigos.
+
+Mesmo sem diálogo.
+
+CAPÍTULO 7
+A Regra do Boss
+
+Antes de desenhar um chefe.
+
+Responder.
+
+Quem era?
+
+↓
+
+O que protege?
+
+↓
+
+Do que tem medo?
+
+↓
+
+Por que luta?
+
+↓
+
+O que representa?
+
+Depois.
+
+Desenhar.
+
+Nunca o contrário.
+
+CAPÍTULO 8
+A Regra da Mecânica
+
+Antes de criar uma habilidade.
+
+Responder.
+
+Que decisão nova ela cria?
+
+Se nenhuma.
+
+Ela não entra.
+
+CAPÍTULO 9
+O Peso da Escolha
+
+O jogador nunca deve escolher entre:
+
+Bom.
+
+↓
+
+Ruim.
+
+Mas entre:
+
+Dois caminhos interessantes.
+
+CAPÍTULO 10
+A Regra da Exploração
+
+O jogador nunca deve sentir que perdeu tempo explorando.
+
+Mesmo quando encontra apenas uma sala.
+
+Essa sala deve contar algo.
+
+CAPÍTULO 11
+O Teste da Memória
+
+Perguntar.
+
+Se o jogador desligar o jogo hoje.
+
+O que lembrará amanhã?
+
+Construir o jogo ao redor dessa resposta.
+
+CAPÍTULO 12
+A Regra da Surpresa
+
+Toda região deve possuir algo.
+
+Nunca visto antes.
+
+Não precisa ser enorme.
+
+Mas precisa existir.
+
+CAPÍTULO 13
+O Princípio da Curiosidade
+
+Mistério vale mais que explicação.
+
+Sempre que possível.
+
+Mostrar metade.
+
+Esconder metade.
+
+CAPÍTULO 14
+O Inimigo Invisível
+
+O maior risco não é um bug.
+
+É a repetição.
+
+Sempre que algo parecer previsível.
+
+Reavaliar.
+
+CAPÍTULO 15
+A Escada da Qualidade
+
+Toda mecânica passa por cinco níveis.
+
+Funciona.
+
+↓
+
+É divertida.
+
+↓
+
+É interessante.
+
+↓
+
+É memorável.
+
+↓
+
+É característica de Echoes.
+
+Só o último nível entra na versão final.
+
+CAPÍTULO 16
+A Regra do "E Se..."
+
+Uma vez por mês.
+
+Questionar.
+
+"E se removêssemos esse sistema inteiro?"
+
+Se o jogo melhora.
+
+O sistema nunca deveria existir.
+
+CAPÍTULO 17
+O Cemitério de Ideias
+
+Toda ideia cortada é documentada.
+
+Não descartada.
+
+Ela pode servir para.
+
+DLC.
+
+↓
+
+Continuação.
+
+↓
+
+Outro projeto.
+
+CAPÍTULO 18
+O Ritmo Emocional
+
+Uma campanha nunca mantém a mesma intensidade.
+
+Alternar.
+
+Exploração.
+
+↓
+
+Combate.
+
+↓
+
+Descoberta.
+
+↓
+
+Silêncio.
+
+↓
+
+Boss.
+
+↓
+
+Alívio.
+
+O jogador precisa respirar.
+
+CAPÍTULO 19
+A Regra da Segunda Impressão
+
+A primeira impressão vende.
+
+A segunda faz permanecer.
+
+Toda região precisa continuar interessante quando revisitada.
+
+CAPÍTULO 20
+O Teste do Artista
+
+Mostrar apenas a arte.
+
+Sem explicar.
+
+Perguntar.
+
+"O que você sente?"
+
+Se a resposta combina com a intenção.
+
+A arte funciona.
+
+CAPÍTULO 21
+O Teste do Programador
+
+Mostrar apenas o gameplay.
+
+Sem narrativa.
+
+Sem trilha.
+
+Se ainda for divertido.
+
+O sistema funciona.
+
+CAPÍTULO 22
+O Teste do Escritor
+
+Ler apenas os diálogos.
+
+Sem imagens.
+
+Sem música.
+
+Eles continuam interessantes?
+
+CAPÍTULO 23
+O Teste do Jogador
+
+Observar.
+
+Nunca explicar.
+
+Toda vez que surgir vontade de dizer.
+
+"Você deveria fazer..."
+
+Anotar.
+
+Não interromper.
+
+CAPÍTULO 24
+A Regra da Identidade
+
+Sempre que surgir uma referência.
+
+Perguntar.
+
+Estamos aprendendo.
+
+Ou copiando?
+
+CAPÍTULO 25
+A Regra do Orgulho
+
+Nunca manter algo apenas porque levou muito tempo para ser feito.
+
+Tempo investido não torna uma ideia melhor.
+
+CAPÍTULO 26
+O Teste dos Cinco Anos
+
+Imagine alguém jogando Echoes daqui a cinco anos.
+
+O que ainda parecerá moderno?
+
+Construir ao redor disso.
+
+CAPÍTULO 27
+A Regra da Elegância
+
+Sempre preferir.
+
+Menos sistemas.
+
+Mais profundidade.
+
+Uma espada excelente.
+
+Vale mais.
+
+Que vinte medianas.
+
+CAPÍTULO 28
+A Regra do Encantamento
+
+Uma vez por semana.
+
+Jogar o projeto.
+
+Como jogador.
+
+Não como desenvolvedor.
+
+Se você esquecer que está testando.
+
+Por alguns minutos.
+
+Está no caminho certo.
+
+CAPÍTULO 29
+O Último Checklist
+
+Antes de aprovar qualquer grande atualização.
+
+Responder.
+
+✔ Fortalece atmosfera?
+
+✔ Melhora gameplay?
+
+✔ Respeita a identidade?
+
+✔ Vale o tempo de produção?
+
+✔ O jogador lembrará disso?
+
+Só então aprovar.
+
+CAPÍTULO 30
+A Regra Final
+
+Quando houver dúvida entre.
+
+Maior.
+
+Ou.
+
+Melhor.
+
+Sempre escolher.
+
+Melhor.
+
+APÊNDICE A
+O Fluxo de Decisão Criativa
+Nova Ideia
+     │
+     ▼
+Resolve um problema?
+     │
+ ┌───┴────┐
+ │        │
+Não      Sim
+ │        │
+ ▼        ▼
+Arquivo  Reforça identidade?
+             │
+        ┌────┴────┐
+        │         │
+       Não       Sim
+        │         │
+        ▼         ▼
+ Backlog      Protótipo
+                  │
+                  ▼
+            Playtest interno
+                  │
+                  ▼
+         Decisão baseada em dados
+                  │
+                  ▼
+             Produção
+APÊNDICE B
+A Pirâmide de Prioridades
+           Emoção
+             ▲
+        Gameplay
+             ▲
+      Legibilidade
+             ▲
+       Estabilidade
+
+Uma animação bonita não compensa um combate confuso.
+
+Um sistema complexo não compensa um jogo instável.
+
+A base sempre vem primeiro.
+
+APÊNDICE C
+Manifesto do Diretor Criativo
+
+Não perseguimos quantidade.
+
+Não perseguimos tendências.
+
+Não perseguimos complexidade vazia.
+
+Criamos lugares que parecem existir antes da chegada do jogador.
+
+Criamos chefes que defendem ideias, não apenas portas.
+
+Criamos sistemas que se conectam entre si.
+
+Criamos combates que recompensam observação.
+
+Criamos silêncio com a mesma intenção que criamos música.
+
+Se uma decisão não fortalece a identidade do mundo, ela não pertence ao projeto.

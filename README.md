@@ -1,182 +1,145 @@
 # Echoes of Divinity
 
-Protótipo de ação e exploração em plataforma lateral 2D sobre ecos, afinidades e escolhas permanentes.
+Metroidvania 2D em pixel art ambientado nas ruínas de um panteão grego morto.
+O jogador controla **O Vaso**, um guerreiro sem passado que absorve Ecos divinos
+e transforma escolhas narrativas em combate, exploração e rotas alternativas.
 
-## Runtime principal — Godot 4
+> Estado atual: vertical slice jogável para Windows, em desenvolvimento ativo.
+> O repositório contém o projeto Godot e as ferramentas de produção; builds e
+> bibliotecas brutas de referência não fazem parte do histórico Git.
 
-O projeto entrou em migração para **Godot 4.7** visando builds desktop e Steam.
-Abra [project.godot](./project.godot) pelo editor Godot e execute a cena principal.
-O primeiro marco nativo já possui movimento, pulo, colisão, câmera, HUD, ataque,
-Ruptura de Atena e Eco Dash usando os mesmos assets revisados do projeto.
+## Identidade do projeto
 
-O código web abaixo continua disponível somente como referência durante a paridade
-de migração; ele não será a base do lançamento Steam.
+- Mitologia grega reinterpretada como ruína funerária, sem copiar iconografia de
+  outros metroidvanias.
+- Combate lateral baseado em preparação, janela ativa, recuperação, stagger,
+  hit stop e leitura clara de telegraphs.
+- Três Ecos com verbos próprios: **Ordem rompe**, **Memória marca** e
+  **Liberdade atravessa**.
+- Progressão persistente, altar de melhorias, relíquias, mapa diegético, atalhos
+  e bloqueios que modificam o ambiente.
+- Direção visual com mármore fraturado, bronze envelhecido, luz fria dos Ecos e
+  fundos pixelados em múltiplos planos.
 
-## Executar a build atual
+## Conteúdo do vertical slice
 
-O produto em desenvolvimento é exclusivamente a build **Godot**. Feche qualquer
-janela `DEBUG` que já esteja aberta antes de executar de novo: cenas e scripts
-não recebem hot reload em uma sessão em execução.
+O percurso público atravessa cinco atos principais:
 
-No Windows, dê duplo clique em `Executar-Godot.cmd`, abra `project.godot` pelo
-editor Godot 4.7 ou execute:
+1. Câmara do Despertar
+2. Jardins Mortos
+3. Arquivo da Memória
+4. Limiar da Liberdade
+5. Santuário Final
 
-```powershell
-& "$env:LOCALAPPDATA\Microsoft\WinGet\Packages\GodotEngine.GodotEngine_Microsoft.Winget.Source_8wekyb3d8bbwe\Godot_v4.7.1-stable_win64_console.exe" --editor --path .
-```
+O grafo completo da fatia possui 12 salas, dois loops, atalhos, revisitas,
+encontros modulares e o confronto contra **O Último Arauto**. Oráculo Cego,
+Harpia de Mármore e Portador de Estela complementam Hoplita e Sentinela com
+funções de combate distintas.
 
-No editor, use **F6** para a cena atual ou **F5** para a cena principal. A cena
-principal configurada é `godot/scenes/vertical_slice.tscn`.
+## Tecnologia
 
-## Protótipo web legado
+- Godot 4.7 / GDScript
+- Resolução lógica de 640×360, ampliada com filtro nearest
+- Exportação Windows Desktop
+- Arquitetura reutilizável de atores, hitboxes, timelines, câmera, HUD,
+  transições e persistência
+- Testes de contrato headless, smokes de cena e ferramentas Python/PowerShell
+- Pipeline local para curadoria de pixel art e animações
 
-O código web foi isolado em [`legacy/web-prototype/`](legacy/web-prototype/).
-Ele não é a build de QA, apresentação ou futura Steam; mudanças de gameplay
-devem ser feitas em `godot/`.
+O diretório [`legacy/web-prototype/`](legacy/web-prototype/) preserva apenas um
+estudo anterior. Toda regra de gameplay e apresentação do produto vive em
+`godot/` e `project.godot`.
 
-Requer Node.js. A partir da pasta legada, execute:
+## Executar no editor
 
-```powershell
-cd legacy/web-prototype
-node serve.js
-```
+Requisitos:
 
-Abra `http://127.0.0.1:5173`.
+- Godot 4.7.x
+- Windows, Linux ou macOS para o editor; a exportação canônica atual é Windows
 
-## Controles
-
-- `A/D` ou setas laterais: mover
-- `W`, seta para cima ou espaço: pular (segurar prolonga o arco)
-- `E`: abrir o altar de um eco ou usar portal
-- `F`: toque para o ataque básico; segure para preparar e soltar um golpe pesado
-- `Q`: habilidade do Eco desbloqueado
-- `Shift`: Eco Dash quando desbloqueado
-- `1/2/3`: escolher Ordem, Memória ou Liberdade no altar
-- `Enter`: iniciar ou recomeçar após derrota/final
-
-## Vertical slice
-
-O objetivo é atravessar as cinco salas, absorver ecos para desbloquear
-habilidades, chegar ao Santuário e derrotar **O Último Arauto**. A Fase 3 prioriza
-confiabilidade do loop, feedback visual e balanceamento antes de ampliar o
-conteúdo.
-
-A lógica usa plataformas sólidas, gravidade, pulo variável e uma câmera
-horizontal. A primeira Sentinela de Pedra possui patrulha, perseguição,
-telegrafia, investida, hitbox e reação a golpes. Os ecos são ativados em altares:
-cada escolha aumenta uma afinidade persistente em vez de conceder XP.
-
-## Animações do jogador
-
-O jogo ativo usa frames laterais individuais em `assets/sprites/ritual_v4/`
-para idle, caminhada e ataque; dash e dano usam a família ritualística lateral
-curada. A seleção, os pivôs e as timelines vivem em
-[`godot/scripts/player.gd`](godot/scripts/player.gd); a folha top-down e o
-renderer DOM permanecem apenas como referência no legado.
-
-## Automação de arte (Retro Diffusion)
-
-O pipeline local fica em `tools/retro_diffusion.py`. Ele nunca lê chave de
-argumento, não substitui assets de produção e grava resultados em
-`artifacts/retro-diffusion/`, pasta ignorada pelo Git.
+Abra [`project.godot`](project.godot) no editor e pressione **F5**. No Windows,
+também é possível usar:
 
 ```powershell
-# Após criar uma chave nova no Retro Diffusion:
-$env:RD_API_KEY = 'sua-chave-local'
-python tools/retro_diffusion.py status
-python tools/retro_diffusion.py check --all
-python tools/retro_diffusion.py generate --job guardian-walk-sheet --yes
+.\Executar-Godot.cmd
 ```
 
-Edite `tools/retro_jobs.json` para adicionar prompts. Primeiro use `check`; a
-geração só acontece com `--yes`, pois consome saldo. Avalie o resultado em
-`artifacts/` antes de promovê-lo manualmente para `assets/`.
+A cena principal é `godot/scenes/ui/main_menu.tscn`.
 
-Os tiles ativos são `assets/tile_chao.png` e `assets/tile_parede.png`.
-`server.js` concentra a função server-side
-`requestRetroAsset()` para checagem de custo/geração sem expor `RD_API_KEY` ao
-browser; `serve.js` continua sendo o servidor estático de desenvolvimento.
+## Controles padrão
 
-### Gateway local e catálogo visual
+| Ação | Teclado | Controle |
+|---|---|---|
+| Mover | `A/D` ou setas | Analógico esquerdo |
+| Pular | `Espaço`, `W` ou `↑` | `A` |
+| Atacar / carregar | `F` | `X` |
+| Usar Eco | `Q` | `Y` |
+| Dash | `Shift` | `RB` |
+| Interagir | `E` | `B` |
+| Mapa | `M` ou `Tab` | `Select` |
+| Relíquia ativa | `C` | `LB` |
+| Pausa | `Esc` | `Menu` |
 
-Em outro terminal, inicie o gateway local:
+Teclado e gamepad podem ser remapeados. Os dois esquemas persistem entre
+execuções e os prompts acompanham o último dispositivo utilizado.
+
+## Validação
+
+Execute toda a suíte objetiva:
 
 ```powershell
-node server.js
+.\tools\validar_godot.ps1
 ```
 
-Ele aceita apenas jobs pré-definidos no manifesto e fica em
-`http://127.0.0.1:8787`. As rotas `POST` são `/gerar-ui`,
-`/gerar-dialogo`, `/gerar-inimigo`, `/gerar-vfx` e `/gerar-prop`; cada uma
-recebe somente um `kind` permitido. Assim, prompts arbitrários e a chave nunca
-entram no cliente. A página não dispara geração automaticamente.
-
-Para inimigos e novas poses do herói, use jobs Img2Img com uma referência local,
-`denoising_strength: 0.65` e a paleta dark fantasy/neon cyan do manifesto. Props
-e decoração usam `remove_background` e o pipeline traduz isso para o parâmetro
-compatível da API. Resultados são inicialmente gravados em `artifacts/`; apenas
-assets aprovados visualmente são promovidos para `assets/`.
-
-No runtime ativo, o HUD é a cena reutilizável
-[`godot/scenes/ui/game_hud.tscn`](godot/scenes/ui/game_hud.tscn); VFX e efeitos
-visuais são instanciados pelos atores nativos. O protótipo CSS preserva seus
-adapters apenas dentro de `legacy/web-prototype/`.
-
-O projeto também pode usar o MCP do PixelLab para assets pontuais. O primeiro
-asset aprovado por esse fluxo é `assets/props/echo-altar.png`: um altar de Eco
-64×96 com transparência, revisado antes de entrar no jogo. Gerações do PixelLab
-devem sempre ir primeiro para `artifacts/pixellab/`; só arquivos aprovados são
-promovidos para `assets/`.
-
-O protagonista ritualístico segue a mesma regra: as sequências laterais são
-promovidas uma a uma e sua seleção fica no `player.gd`, não em offsets de uma
-folha top-down. Os Ecos não trocam a folha-base do Vaso durante uma ação. A
-marca permanente e as variações visuais só entram quando houver uma sobreposição
-própria aprovada; até lá, os Ecos se expressam por VFX, habilidades e escolhas
-de rota, sem duplicar armas ou personagens.
-
-## Áudio e proveniência
-
-O primeiro passe de áudio toca ambiente após a primeira interação do jogador,
-troca para confronto no Santuário e usa impacto nos acertos. Os arquivos e seus
-direitos estão documentados em [ATTRIBUTIONS.md](./ATTRIBUTIONS.md). Consulte
-também [docs/ASSET_AUDIT.md](./docs/ASSET_AUDIT.md) antes de promover qualquer
-arquivo de `exemplos assets/`: material sem origem/licença verificável não entra
-no build distribuível.
-
-Para a automação local, defina `RD_API_KEY` no ambiente ou crie um `.env`
-ignorado pelo Git com `RD_API_KEY=sua_chave`. A ferramenta nunca imprime,
-serializa ou adiciona a chave aos artefatos gerados.
-
-## Teste manual mínimo
-
-1. Inicie com `Enter` e confirme que a Câmara do Despertar aparece.
-2. Absorva o eco com `E` e use o portal.
-3. Nos Jardins Mortos, salve no santuário, alcance a rota alta opcional e então
-   enfrente a Sentinela; observe o telegraph e teste ataque, habilidade e dash.
-4. Deixe a Essência chegar a zero para confirmar a tela de derrota; use `Enter` para reiniciar do Despertar.
-5. Chegue ao Santuário, derrote O Último Arauto e confirme a tela de encerramento.
-
-### Fluxo da primeira fatia
-
-Na Câmara do Despertar, o HUD guia movimento, pulo, ataque e a interação com o
-Altar. A escolha não é cosmética: Ordem libera Ruptura em `Q`, Memória revela
-selos ocultos e Liberdade libera Eco Dash em `Shift/C`. O primeiro portal só
-abre após a escolha; o seguinte só abre após a queda da Sentinela. Um toque em
-`F` permite um combo de até três cortes quando pressionado novamente na janela
-correta; segurar e soltar `F` prepara um golpe pesado; no ar, `F` vira um golpe
-descendente.
-
-## Teste automatizado
+Para regenerar a build Windows e executar também o smoke do executável:
 
 ```powershell
-$godot = "$env:LOCALAPPDATA\Microsoft\WinGet\Packages\GodotEngine.GodotEngine_Microsoft.Winget.Source_8wekyb3d8bbwe\Godot_v4.7.1-stable_win64_console.exe"
-& $godot --headless --path . --scene res://godot/scenes/vertical_slice.tscn --quit-after 1
-& $godot --headless --path . --scene res://godot/scenes/gardens_dead.tscn --quit-after 1
-& $godot --headless --path . --scene res://godot/scenes/sanctuary_final.tscn --quit-after 1
+.\tools\validar_godot.ps1 -ExportarBuild
 ```
 
-Os smoke tests verificam carregamento de cenas; o checklist manual de combate e
-presença está em [`docs/QA_COMBAT_CHECKLIST.md`](docs/QA_COMBAT_CHECKLIST.md).
-Os antigos testes Node continuam junto do protótipo legado e não certificam o
-produto Godot.
+O gate atual cobre 23 suítes Godot, sete cenas críticas, ferramentas Python,
+exportação e preparação reproduzível do playtest. O validador usa um `APPDATA`
+temporário para não alterar saves ou telemetria pessoais.
+
+Testes automáticos não certificam peso, leitura, câmera, mix ou qualidade
+comercial. O roteiro humano está em
+[`docs/HUMAN_PLAYTEST_PROTOCOL.md`](docs/HUMAN_PLAYTEST_PROTOCOL.md).
+
+## Estrutura
+
+```text
+assets/                 Assets promovidos e usados pelo runtime
+docs/                   Direção, arquitetura, métricas e QA
+godot/scenes/           Salas, atores, UI e laboratórios
+godot/scripts/          Gameplay, combate, mundo e apresentação
+godot/tests/            Contratos automatizados
+tools/                  Exportação, auditoria e pipeline de arte
+legacy/web-prototype/   Protótipo histórico, fora da fonte de verdade
+```
+
+## Arte, áudio e licenças
+
+O repositório combina arte autoral, material gerado especificamente para o
+projeto e assets livres previamente revisados. Créditos, origem e condições de
+uso estão em [`ATTRIBUTIONS.md`](ATTRIBUTIONS.md) e
+[`docs/ASSET_AUDIT.md`](docs/ASSET_AUDIT.md).
+
+Arquivos de referência, gerações rejeitadas, credenciais, caches e builds são
+ignorados. Um asset só entra em `assets/` depois de revisão visual, validação de
+licença e integração real ao jogo.
+
+## Documentação essencial
+
+- [`Todo.md`](Todo.md) — histórico de decisões e backlog atual
+- [`docs/VERTICAL_SLICE_BIBLE.md`](docs/VERTICAL_SLICE_BIBLE.md) — visão da fatia
+- [`docs/COMMERCIAL_METROIDVANIA_DIRECTION.md`](docs/COMMERCIAL_METROIDVANIA_DIRECTION.md) — direção comercial
+- [`docs/LEVEL_DESIGN_METRICS.md`](docs/LEVEL_DESIGN_METRICS.md) — métricas de movimento e salas
+- [`docs/PLAYER_COMPONENT_ARCHITECTURE.md`](docs/PLAYER_COMPONENT_ARCHITECTURE.md) — arquitetura do Vaso
+- [`docs/QA_COMBAT_CHECKLIST.md`](docs/QA_COMBAT_CHECKLIST.md) — critérios manuais e automáticos
+
+## Situação de publicação
+
+Echoes of Divinity ainda não possui lançamento público nem licença aberta de
+redistribuição. O código e os assets permanecem sob os direitos de seus autores
+e titulares indicados. Steamworks, página da loja e distribuição pública são
+gates futuros.

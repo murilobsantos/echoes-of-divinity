@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://godot/tests/visual_capture_driver.gd" id="1"]
+
+[node name="CaptureEchoAltar" type="Node"]
+script = ExtResource("1")
+target_scene = "res://godot/scenes/vertical_slice.tscn"
+output_file = "res://tmp/audit-captures/echo_altar_v1.png"
+player_override = Vector2(510, 240)
+capture_delay = 2.2
+method_to_call = "_open_altar"

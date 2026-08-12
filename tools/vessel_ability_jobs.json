@@ -1,0 +1,44 @@
+{
+  "jobs": {
+    "vessel-order-cast-v1": {
+      "prompt": "Six-frame 3 by 2 side-view pixel art spritesheet, 128 by 128 cells. Preserve the supplied protagonist: pale broken mask, long white hair, dark funerary cloth, bronze armor and one fragmented pale-blue greatsword. Echo of Order cast: grounded anticipation, plant sword forward, free hand commands, angular gold force erupts, recoil, guard. Body acts through the spell. Same proportions, head, weapon, scale and feet baseline in every cell. Flat #00ff00 background. Crisp pixels. No duplicate, extra sword, cropped limbs, text, UI, blur or anti-aliasing.",
+      "prompt_style": "rd_fast__default",
+      "width": 384,
+      "height": 256,
+      "return_spritesheet": true,
+      "input_image": "assets/sprites/vessel_rework/stage_1/idle/0.png",
+      "denoising_strength": 0.45,
+      "model": "RD_FLUX"
+    },
+    "vessel-memory-cast-v1": {
+      "prompt": "Six-frame 3 by 2 side-view pixel art spritesheet, 128 by 128 cells. Preserve the supplied protagonist: pale broken mask, long white hair, dark funerary cloth, bronze armor and one fragmented pale-blue greatsword. Echo of Memory cast: crouched listening, sword lowered, hand touches mask, broken violet eye halo opens, vision collapses, recover. Body acts through the revelation. Same proportions, head, weapon, scale and feet baseline. Flat #00ff00 background. Crisp pixels. No duplicate, extra sword, cropped limbs, text, UI, blur or anti-aliasing.",
+      "prompt_style": "rd_fast__default",
+      "width": 384,
+      "height": 256,
+      "return_spritesheet": true,
+      "input_image": "assets/sprites/vessel_rework/stage_1/idle/0.png",
+      "denoising_strength": 0.45,
+      "model": "RD_FLUX"
+    },
+    "vessel-freedom-cast-v1": {
+      "prompt": "Six-frame 3 by 2 side-view pixel art spritesheet, 128 by 128 cells. Preserve the supplied protagonist: pale broken mask, long white hair, dark funerary cloth, bronze armor and one fragmented pale-blue greatsword. Echo of Freedom: forward lean, push-off, explosive low dash, body fractures into cyan wind ribbons, reforms, braking guard. Same proportions, head, weapon and scale; travel stays inside each cell. Flat #00ff00 background. Crisp pixels. No duplicate, extra sword, cropped limbs, text, UI, blur or anti-aliasing.",
+      "prompt_style": "rd_fast__default",
+      "width": 384,
+      "height": 256,
+      "return_spritesheet": true,
+      "input_image": "assets/sprites/vessel_rework/stage_1/idle/0.png",
+      "denoising_strength": 0.45,
+      "model": "RD_FLUX"
+    },
+    "vessel-air-execution-v1": {
+      "prompt": "Six-frame 3 by 2 side-view pixel art spritesheet, 128 by 128 cells. Preserve the supplied protagonist: pale broken mask, long white hair, dark funerary cloth, bronze armor and one fragmented pale-blue greatsword. Dedicated aerial execution: curl around sword in midair, rotate blade below body, committed downward thrust, impact compression, kneeling recovery. One continuous attack, never reused jump poses. Same proportions, head, weapon, scale and central pivot. Flat #00ff00 background. Crisp pixels. No duplicate, extra sword, cropped limbs, text, UI, blur or anti-aliasing.",
+      "prompt_style": "rd_fast__default",
+      "width": 384,
+      "height": 256,
+      "return_spritesheet": true,
+      "input_image": "assets/sprites/vessel_rework/stage_1/idle/0.png",
+      "denoising_strength": 0.45,
+      "model": "RD_FLUX"
+    }
+  }
+}

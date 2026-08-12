@@ -96,7 +96,14 @@ def encode_input_image(value: str) -> str:
     except ImportError as exc:
         raise RuntimeError("Img2Img requer Pillow para converter a referência em RGB.") from exc
     with Image.open(image_path) as source:
-        rgb = source.convert("RGB")
+        rgba = source.convert("RGBA")
+        # Converter RGBA diretamente para RGB preenchia transparência com preto.
+        # Em Img2Img isso ensinava o modelo a gerar uma placa preta e impedia a
+        # remoção de fundo. O croma explícito preserva a silhueta e torna o
+        # pós-processamento determinístico.
+        chroma = Image.new("RGBA", rgba.size, (0, 255, 0, 255))
+        chroma.alpha_composite(rgba)
+        rgb = chroma.convert("RGB")
         buffer = BytesIO()
         rgb.save(buffer, format="PNG")
     # A API não aceita prefixo data: e rejeita transparência no input_image.

@@ -1,0 +1,33 @@
+[gd_scene load_steps=6 format=3]
+[ext_resource type="Script" path="res://godot/scripts/world/metroidvania_room.gd" id="1"]
+[ext_resource type="PackedScene" path="res://godot/scenes/player.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://godot/scenes/ui/game_hud.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://godot/scenes/actors/stele_bearer.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://godot/scenes/actors/blind_oracle.tscn" id="5"]
+[node name="BrokenAgora" type="Node2D"]
+script = ExtResource("1")
+room_id = "broken_agora"
+area_title = "ÁGORA FRATURADA"
+left_room_id = "gardens"
+right_room_id = "archive"
+atmosphere = Color(0.055, 0.07, 0.08, 1)
+stone = Color(0.17, 0.18, 0.18, 1)
+accent = Color(0.57, 0.72, 0.7, 1)
+landmark = "columns"
+layout = "agora_cover"
+background_path = "res://assets/backgrounds/gardens-fallen-colossus-pixel-v1.png"
+background_position = Vector2(640, 174)
+background_scale = Vector2(0.991, 0.729)
+background_tint = Color(0.58, 0.64, 0.65, 0.92)
+background_flip_h = true
+floor_tint = Color(0.24, 0.27, 0.27, 1)
+ground_presentation = "masonry"
+[node name="World" type="Node2D" parent="."]
+[node name="Player" parent="World" instance=ExtResource("2")]
+position = Vector2(112, 304)
+[node name="SteleBearer" parent="World" instance=ExtResource("4")]
+position = Vector2(730, 304)
+[node name="BlindOracle" parent="World" instance=ExtResource("5")]
+position = Vector2(1015, 216)
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+[node name="GameHUD" parent="CanvasLayer" instance=ExtResource("3")]

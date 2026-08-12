@@ -1,22 +1,32 @@
 extends Node2D
 
+const ROOM_ID := "sanctuary"
+
 @onready var player: CharacterBody2D = $World/Player
 @onready var boss: LastHerald = $World/LastHerald
 @onready var hud: GameHud = $CanvasLayer/GameHUD
 @onready var boss_hud: Control = $CanvasLayer/BossHUD
 @onready var health: ProgressBar = $CanvasLayer/BossHUD/Health
+@onready var health_presenter: Node = $CanvasLayer/BossHealthPresenter
 @onready var reveal: Control = $CanvasLayer/BossReveal
 @onready var camera: CameraDirector = $World/Player/Camera2D
 @onready var ambient: AudioStreamPlayer = $Audio/Ambient
 @onready var theme: AudioStreamPlayer = $Audio/BossTheme
 @onready var impact: AudioStreamPlayer = $Audio/Impact
+@onready var swing: AudioStreamPlayer = $Audio/Swing
+@onready var herald_hurt: AudioStreamPlayer = $Audio/HeraldHurt
+@onready var herald_defeat: AudioStreamPlayer = $Audio/HeraldDefeat
 @onready var game_state: Node = get_node("/root/GameState")
 @onready var backdrop: Sprite2D = $Backdrop
+@onready var end_card: Control = $CanvasLayer/EndCard
+@onready var end_return: Button = $CanvasLayer/EndCard/Panel/Content/Return
 
 var started := false
 var respawning := false
+var attack_hints_seen := {}
 
 func _ready() -> void:
+	game_state.visit_room(ROOM_ID)
 	camera.limit_left = 0
 	camera.limit_top = 0
 	camera.limit_right = 1280
@@ -25,30 +35,54 @@ func _ready() -> void:
 	hud.bind_player(player)
 	hud.set_area("Santuário Final")
 	hud.set_prompt("O silêncio pesa. Avance quando estiver pronto.")
-	player.global_position = game_state.get_checkpoint(scene_file_path, Vector2(150.0, 240.0))
-	player.attack_connected.connect(func(_damage): impact.play(); camera.add_impact(4.0))
-	player.echo_connected.connect(func(_echo, _damage): impact.play(); camera.add_impact(5.0))
+	player.global_position = game_state.get_checkpoint(scene_file_path, Vector2(150.0, 298.0))
+	player.attack_connected.connect(func(_damage): camera.add_impact(4.0))
+	player.echo_connected.connect(func(_echo, _damage): camera.add_impact(5.0))
+	player.divine_manifestation_released.connect(func(_origin, _damage): camera.add_impact(9.0, 0.16))
+	player.damage_received.connect(func(_amount): camera.add_impact(4.8, 0.1))
 	player.landed.connect(func(_position, intensity): camera.add_impact(intensity))
 	player.died.connect(_on_player_died)
 	boss.health_changed.connect(_on_boss_health_changed)
+	boss.damage_received.connect(_on_boss_damage_received)
 	boss.phase_changed.connect(_on_phase_changed)
 	boss.attack_telegraphed.connect(_on_boss_attack_telegraphed)
-	boss.attack_landed.connect(_on_boss_attack_landed)
+	boss.attack_phase_entered.connect(_on_boss_attack_phase_entered)
+	boss.attack_executed.connect(_on_boss_attack_executed)
+	boss.attack_connected.connect(_on_boss_attack_connected)
+	boss.echo_counter_prepared.connect(_on_boss_echo_counter_prepared)
 	boss.defeated.connect(_on_defeated)
+	end_return.pressed.connect(func(): get_node("/root/GameState").request_scene("res://godot/scenes/ui/main_menu.tscn"))
 	_spawn_arena_ambience()
 	if game_state.is_boss_defeated("last_herald"):
 		boss.disable_from_save()
 		hud.set_prompt("A prisão do Arauto se calou. A demo termina aqui.")
+		_show_end_card(false)
 	else:
-		ambient.play()
+		if DisplayServer.get_name() != "headless":
+			ambient.play()
+
+func _exit_tree() -> void:
+	for audio_player in [ambient, theme, impact, swing, herald_hurt, herald_defeat]:
+		audio_player.stop()
+		audio_player.stream = null
+
+func _play_impact() -> void:
+	if DisplayServer.get_name() != "headless":
+		impact.play()
+
+func _play_swing(pitch: float = 1.0) -> void:
+	if DisplayServer.get_name() == "headless":
+		return
+	swing.pitch_scale = pitch
+	swing.play()
 
 func _process(_delta: float) -> void:
-	camera.set_look_direction(player.facing)
 	if not started and player.global_position.x >= 520.0:
 		start_encounter()
 
 func start_encounter() -> void:
 	started = true
+	camera.set_combat_focus(boss)
 	player.controls_locked = true
 	reveal.visible = true
 	reveal.modulate.a = 1.0
@@ -56,9 +90,9 @@ func start_encounter() -> void:
 	await get_tree().create_timer(1.15).timeout
 	boss.awaken()
 	boss_hud.visible = true
-	health.max_value = boss.maximum_health
-	health.value = boss.health
-	theme.play()
+	health_presenter.snap_to(boss.health, boss.maximum_health)
+	if DisplayServer.get_name() != "headless":
+		theme.play()
 	var fade := create_tween()
 	fade.tween_property(reveal, "modulate:a", 0.0, 0.7)
 	await fade.finished
@@ -67,52 +101,166 @@ func start_encounter() -> void:
 	hud.set_prompt("O Último Arauto · leia o golpe, recue, responda.")
 
 func _on_boss_health_changed(current: int, maximum: int) -> void:
-	health.max_value = maximum
-	health.value = current
+	health_presenter.set_vital(current, maximum)
+
+func _on_boss_damage_received(amount: int, _direction: float) -> void:
+	# O golpe do Vaso precisa deslocar a percepção da massa do chefe mesmo
+	# quando não produz stagger completo.
+	camera.add_impact(3.2 if amount <= 1 else 4.6, 0.08)
+	if DisplayServer.get_name() != "headless":
+		herald_hurt.pitch_scale = 0.92 + minf(float(amount), 5.0) * 0.025
+		herald_hurt.play()
 
 func _on_phase_changed(_phase: int) -> void:
 	player.controls_locked = true
 	_spawn_rupture_debris()
-	var arena_flash := create_tween()
-	arena_flash.tween_property(backdrop, "modulate", Color(0.63, 0.53, 0.44, 0.98), 0.08)
-	arena_flash.tween_property(backdrop, "modulate", Color(0.42, 0.43, 0.47, 0.93), 0.48)
+	_raise_phase_two_ruins()
+	if not get_node("/root/Accessibility").reduce_flashes:
+		var arena_flash := create_tween()
+		arena_flash.tween_property(backdrop, "modulate", Color(0.63, 0.53, 0.44, 0.98), 0.08)
+		arena_flash.tween_property(backdrop, "modulate", Color(0.42, 0.43, 0.47, 0.93), 0.48)
 	reveal.get_node("Title").text = "A PRISÃO SE ROMPE"
 	reveal.get_node("Subtitle").text = "O ECO DEVORA O ARAUTO"
 	reveal.visible = true
 	reveal.modulate.a = 1.0
 	camera.add_impact(7.0)
 	await get_tree().create_timer(0.7).timeout
+	player.set_vessel_stage(2)
+	player.divine_manifestation_enabled = true
 	boss.complete_phase_transition()
 	var fade := create_tween()
 	fade.tween_property(reveal, "modulate:a", 0.0, 0.5)
 	await fade.finished
 	reveal.visible = false
 	player.controls_locked = false
+	hud.set_prompt("STAGE 2 · {manifestation} manifesta a Divindade; o Arauto agora responde ao seu Eco.")
+
+func _on_boss_echo_counter_prepared(echo_name: String) -> void:
+	match echo_name:
+		"Ordem": hud.set_prompt("O Arauto quebra o chão para negar sua Ordem.")
+		"Memória": hud.set_prompt("O Arauto grava seu gesto e o devolve em sequência.")
+		"Liberdade": hud.set_prompt("O Arauto abaixa o ombro e caça sua fuga.")
+
+func _raise_phase_two_ruins() -> void:
+	var fracture := Node2D.new()
+	fracture.name = "PhaseTwoArenaFracture"
+	$World.add_child(fracture)
+	for data in [[315.0, 34.0], [1165.0, 42.0]]:
+		var body := StaticBody2D.new()
+		body.position = Vector2(float(data[0]), 310.0)
+		var collision := CollisionShape2D.new()
+		var shape := RectangleShape2D.new()
+		shape.size = Vector2(86.0, float(data[1]))
+		collision.position.y = -float(data[1]) * 0.5
+		collision.shape = shape
+		body.add_child(collision)
+		var rubble := Polygon2D.new()
+		rubble.polygon = PackedVector2Array([
+			Vector2(-43, 0), Vector2(-39, -float(data[1]) * 0.62),
+			Vector2(-13, -float(data[1])), Vector2(8, -float(data[1]) * 0.72),
+			Vector2(34, -float(data[1]) * 0.88), Vector2(43, 0),
+		])
+		rubble.color = Color(0.24, 0.22, 0.22, 1.0)
+		body.add_child(rubble)
+		fracture.add_child(body)
+		body.scale = Vector2(1.0, 0.05)
+		var rise := body.create_tween()
+		rise.tween_property(body, "scale:y", 1.0, 0.38).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 func _on_boss_attack_telegraphed(mode: String) -> void:
 	# A preparação é uma promessa legível: o jogador tem um instante para ler a
 	# intenção antes de o peso do golpe tomar a arena.
-	hud.set_prompt("O Arauto baixa o ombro." if mode == "charge" else "O Arauto puxa a lâmina para trás.")
+	_play_swing(0.76 if mode == "rupture" else (0.84 if mode == "charge" else 0.94))
+	if not attack_hints_seen.has(mode):
+		attack_hints_seen[mode] = true
+		match mode:
+			"charge":
+				hud.set_prompt("O Arauto baixa o ombro · atravesse ou salte a investida.")
+			"rupture":
+				hud.set_prompt("O mármore responde sob seus pés · salte.")
+			_:
+				hud.set_prompt("O Arauto puxa a lâmina para trás · recue e responda.")
 	camera.add_impact(1.4, 0.06)
 
-func _on_boss_attack_landed(mode: String) -> void:
-	impact.play()
-	camera.add_impact(8.0 if mode == "charge" else 6.0, 0.14)
-	_spawn_attack_dust(10 if mode == "charge" else 6)
+func _on_boss_attack_phase_entered(mode: String, phase: StringName) -> void:
+	# O som de execução pertence ao primeiro frame ativo. O som grave do
+	# telegraph continua antecipando intenção; esta segunda camada confirma que
+	# a janela física realmente começou, sem inferência por timer da sala.
+	if phase != &"active":
+		return
+	_play_swing(0.9 if mode == "rupture" else (0.98 if mode == "charge" else 1.08))
+
+func _on_boss_attack_executed(mode: String) -> void:
+	# O primeiro frame ativo move a arena, mas não finge contato com o Vaso. A
+	# ruptura realmente golpeia o piso; corte e investida conservam apenas o peso
+	# corporal, deixando o impacto forte para `attack_connected`.
+	var strength := 2.8
+	var debris := 4
+	if mode == "charge":
+		strength = 3.4
+		debris = 7
+	elif mode == "rupture":
+		strength = 7.2
+		debris = 14
+		_play_impact()
+	camera.add_impact(strength, 0.1 if mode != "rupture" else 0.14)
+	_spawn_attack_dust(debris)
+
+func _on_boss_attack_connected(_mode: String, _target: Node2D, _damage: int) -> void:
+	_play_impact()
 
 func _on_defeated(_actor: CharacterBody2D) -> void:
 	game_state.mark_boss_defeated("last_herald")
 	boss_hud.visible = false
 	theme.stop()
+	if DisplayServer.get_name() != "headless":
+		herald_defeat.play()
 	hud.set_prompt("O Arauto caiu. O Vaso carrega o que restou.")
 	camera.add_impact(7.0)
+	player.controls_locked = true
+	await get_tree().create_timer(1.45).timeout
+	_show_end_card(true)
+
+func _show_end_card(with_focus: bool) -> void:
+	_configure_epilogue()
+	end_card.visible = true
+	end_card.modulate.a = 0.0
+	var fade := create_tween()
+	fade.tween_property(end_card, "modulate:a", 1.0, 0.65)
+	if with_focus:
+		end_return.grab_focus()
+
+func _configure_epilogue() -> void:
+	var title := end_card.get_node("Panel/Content/Title") as Label
+	var body := end_card.get_node("Panel/Content/Body") as Label
+	var decision := str(game_state.profile.get("archive_decision", ""))
+	var child_heard: bool = game_state.has_collectible("echo_child_reencounter")
+	match decision:
+		"absorver":
+			title.text = "DUAS VOZES HERDAM O POSTO"
+			body.text = "O Arauto caiu, mas o Eco absorvido responde de dentro.\n%s" % ("A Criança já havia reconhecido a segunda voz." if child_heard else "Ninguém avisou ao Vaso qual delas venceria.")
+		"destruir":
+			title.text = "O SILÊNCIO TEM ESTILHAÇOS"
+			body.text = "O voto termina, mas o Arquivo permanece quebrado.\n%s" % ("A Criança nomeou o som antes da batalha." if child_heard else "O Vaso só agora escuta o que destruiu.")
+		"ignorar":
+			title.text = "A PORTA QUE NÃO FOI FORÇADA"
+			body.text = "O Eco deixado no Arquivo abre caminhos sem dono.\n%s" % ("A Criança esperou para ver esta escolha chegar." if child_heard else "A liberdade sobrevive sem testemunha.")
+		_:
+			title.text = "O POSTO ESTÁ VAZIO"
+			body.text = "Ele não guardava um deus.\nGuardava o dever de continuar."
 
 func _on_player_died() -> void:
-	if respawning: return
+	if respawning:
+		return
 	respawning = true
+	# Uma tentativa de chefe é uma unidade reproduzível: vida, fase, sequência de
+	# ataques e as ruínas erguidas precisam recomeçar juntas. Ressuscitar somente
+	# o Player permitia vencer por atrito e deixava o Arauto atacando durante o
+	# retorno. Recarregar a sala preserva o checkpoint no GameState e elimina todo
+	# estado efêmero da tentativa.
+	player.controls_locked = true
 	await get_tree().create_timer(1.1).timeout
-	player.respawn(game_state.get_checkpoint(scene_file_path, Vector2(150.0, 240.0)))
-	respawning = false
+	game_state.return_to_checkpoint()
 
 func _spawn_arena_ambience() -> void:
 	# Poeira fria e cinza de pedra ocupam o vazio da arena sem roubar leitura do

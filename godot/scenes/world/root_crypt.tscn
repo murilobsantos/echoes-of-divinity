@@ -1,0 +1,29 @@
+[gd_scene load_steps=5 format=3]
+[ext_resource type="Script" path="res://godot/scripts/world/metroidvania_room.gd" id="1"]
+[ext_resource type="PackedScene" path="res://godot/scenes/player.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://godot/scenes/ui/game_hud.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://godot/scenes/actors/stele_bearer.tscn" id="4"]
+[node name="RootCrypt" type="Node2D"]
+script = ExtResource("1")
+room_id = "root_crypt"
+area_title = "CRIPTA DAS RAÍZES"
+left_room_id = "gardens"
+right_room_id = "ossuary"
+right_required_echo = "Ordem"
+atmosphere = Color(0.035, 0.07, 0.065, 1)
+stone = Color(0.12, 0.15, 0.13, 1)
+accent = Color(0.67, 0.49, 0.2, 1)
+landmark = "roots"
+layout = "crypt_steps"
+background_path = "res://assets/backgrounds/chamber-awakening-faceless-pixel-v1.png"
+background_position = Vector2(640, 184)
+background_scale = Vector2(1.0362, 0.8583)
+background_tint = Color(0.42, 0.54, 0.48, 0.9)
+floor_tint = Color(0.2, 0.25, 0.22, 1)
+[node name="World" type="Node2D" parent="."]
+[node name="Player" parent="World" instance=ExtResource("2")]
+position = Vector2(112, 304)
+[node name="SteleBearer" parent="World" instance=ExtResource("4")]
+position = Vector2(790, 304)
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+[node name="GameHUD" parent="CanvasLayer" instance=ExtResource("3")]

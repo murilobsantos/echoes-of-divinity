@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://godot/scripts/world/ritual_prop_motion.gd" id="1"]
+
+[node name="RitualPropMotion" type="Node2D"]
+z_index = 2
+script = ExtResource("1")

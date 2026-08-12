@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://godot/tests/visual_capture_driver.gd" id="1"]
+
+[node name="CaptureChamberExitRebuild" type="Node"]
+script = ExtResource("1")
+target_scene = "res://godot/scenes/vertical_slice.tscn"
+output_file = "res://tmp/audit-captures/chamber_rebuild_exit.png"
+player_override = Vector2(900, 240)
+capture_delay = 2.2
+ignore_saved_collectibles = true

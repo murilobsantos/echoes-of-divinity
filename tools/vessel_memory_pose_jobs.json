@@ -1,0 +1,34 @@
+{
+  "jobs": {
+    "vessel-memory-00-listen": {
+      "prompt": "Single centered side-view pixel art sprite. Same supplied white-haired masked protagonist and dark funerary clothes. Echo of Memory anticipation: deep crouch, one hand pressed to the broken mask, the other hand holds one pale-blue greatsword low behind. Strong silhouette change from idle. Same scale and feet baseline. Flat #00ff00 background. No duplicate, extra weapon, text, UI, blur or crop.",
+      "prompt_style": "rd_fast__default", "width": 128, "height": 128,
+      "input_image": "assets/sprites/vessel_rework/stage_1/idle/0.png", "denoising_strength": 0.56, "model": "RD_FLUX"
+    },
+    "vessel-memory-01-open": {
+      "prompt": "Single centered side-view pixel art sprite. Same supplied white-haired masked protagonist and dark funerary clothes. Echo of Memory cast: torso arches backward, mask faces upward, free hand opens above the face, one pale-blue greatsword points down. Dramatic readable pose. Same scale and feet baseline. Flat #00ff00 background. No duplicate, extra weapon, text, UI, blur or crop.",
+      "prompt_style": "rd_fast__default", "width": 128, "height": 128,
+      "input_image": "assets/sprites/vessel_rework/stage_1/idle/0.png", "denoising_strength": 0.58, "model": "RD_FLUX"
+    },
+    "vessel-memory-02-vision": {
+      "prompt": "Single centered side-view pixel art sprite. Same supplied white-haired masked protagonist and dark funerary clothes. Echo of Memory vision: both knees braced, free arm extended upward, cloak and hair lifted by a violet force, one pale-blue greatsword held downward. Broken violet eye halo behind shoulders. Same scale and feet baseline. Flat #00ff00 background. No duplicate, extra weapon, text, UI, blur or crop.",
+      "prompt_style": "rd_fast__default", "width": 128, "height": 128,
+      "input_image": "assets/sprites/vessel_rework/stage_1/idle/0.png", "denoising_strength": 0.6, "model": "RD_FLUX"
+    },
+    "vessel-memory-03-release": {
+      "prompt": "Single centered side-view pixel art sprite. Same supplied white-haired masked protagonist and dark funerary clothes. Echo of Memory release: body folds forward under psychic force, free palm drives toward ground, hair lashes ahead, one pale-blue greatsword trails behind, violet eye fragments burst outward. Same scale and feet baseline. Flat #00ff00 background. No duplicate, extra weapon, text, UI, blur or crop.",
+      "prompt_style": "rd_fast__default", "width": 128, "height": 128,
+      "input_image": "assets/sprites/vessel_rework/stage_1/idle/0.png", "denoising_strength": 0.6, "model": "RD_FLUX"
+    },
+    "vessel-memory-04-collapse": {
+      "prompt": "Single centered side-view pixel art sprite. Same supplied white-haired masked protagonist and dark funerary clothes. Echo of Memory recoil: kneeling on one leg, one hand grips the mask, one pale-blue greatsword supports the body, violet motes collapsing. Strong readable exhaustion. Same scale and ground baseline. Flat #00ff00 background. No duplicate, extra weapon, text, UI, blur or crop.",
+      "prompt_style": "rd_fast__default", "width": 128, "height": 128,
+      "input_image": "assets/sprites/vessel_rework/stage_1/idle/0.png", "denoising_strength": 0.58, "model": "RD_FLUX"
+    },
+    "vessel-memory-05-recover": {
+      "prompt": "Single centered side-view pixel art sprite. Same supplied white-haired masked protagonist and dark funerary clothes. Echo of Memory recovery: low guarded rise, free hand leaves mask, one pale-blue greatsword returns beside body, hair and cloak settle. Same scale and feet baseline. Flat #00ff00 background. No duplicate, extra weapon, text, UI, blur or crop.",
+      "prompt_style": "rd_fast__default", "width": 128, "height": 128,
+      "input_image": "assets/sprites/vessel_rework/stage_1/idle/0.png", "denoising_strength": 0.5, "model": "RD_FLUX"
+    }
+  }
+}

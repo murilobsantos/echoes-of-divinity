@@ -1,28 +1,26 @@
-[gd_scene load_steps=16 format=3]
+[gd_scene load_steps=20 format=3]
 
 [ext_resource type="Script" path="res://godot/scripts/gardens_dead.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://godot/scenes/player.tscn" id="2_player"]
-[ext_resource type="Texture2D" path="res://assets/backgrounds/gardens-fallen-colossus-v1.png" id="3_backdrop"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/gardens-fallen-colossus-pixel-v1.png" id="3_backdrop"]
 [ext_resource type="Texture2D" path="res://assets/npcs/echo-child-v1.png" id="12_echo_child"]
 [ext_resource type="Texture2D" path="res://assets/props/rootbound-reliquary-altar-v1.png" id="4_shrine"]
 [ext_resource type="Texture2D" path="res://assets/props/gardens-foreground-ruin-v1.png" id="5_foreground_ruin"]
-[ext_resource type="Script" path="res://godot/scripts/marble_sentinel.gd" id="6_sentinel"]
-[ext_resource type="Texture2D" path="res://assets/sprites/marble_sentinel/character_sheet.png" id="7_sentinel_sheet"]
-[ext_resource type="Script" path="res://godot/scripts/combat/combat_hitbox.gd" id="8_hitbox"]
+[ext_resource type="PackedScene" path="res://godot/scenes/actors/marble_sentinel.tscn" id="6_sentinel"]
 [ext_resource type="PackedScene" path="res://godot/scenes/ui/game_hud.tscn" id="9_hud"]
-[ext_resource type="Script" path="res://godot/scripts/world/ruin_terrain.gd" id="11_terrain"]
-
+[ext_resource type="Script" path="res://godot/scripts/world/prop_grounding.gd" id="13_grounding"]
+[ext_resource type="Texture2D" path="res://assets/tiles/archive-platform-kit-v1.png" id="14_platform"]
+[ext_resource type="Texture2D" path="res://assets/props/greek-ruin-archive-kit-v1.png" id="15_ruin_kit"]
+[ext_resource type="PackedScene" path="res://godot/scenes/actors/stele_bearer.tscn" id="16_stele"]
+[ext_resource type="PackedScene" path="res://godot/scenes/world/echo_portal.tscn" id="17_portal"]
+[ext_resource type="Texture2D" path="res://assets/props/memory-root-reliquary-v1.png" id="18_memory_reliquary"]
+[ext_resource type="PackedScene" path="res://godot/scenes/world/ritual_prop_motion.tscn" id="19_motion"]
+[ext_resource type="Script" path="res://godot/scripts/animation/prop_frame_animator.gd" id="20_animator"]
 [sub_resource type="RectangleShape2D" id="GroundShape"]
-size = Vector2(1600, 48)
+size = Vector2(1750, 48)
 
 [sub_resource type="RectangleShape2D" id="GateShape"]
 size = Vector2(122, 112)
-
-[sub_resource type="RectangleShape2D" id="SentinelShape"]
-size = Vector2(58, 70)
-
-[sub_resource type="RectangleShape2D" id="SentinelAttackShape"]
-size = Vector2(78, 58)
 
 [sub_resource type="CircleShape2D" id="MemoryShape"]
 radius = 30.0
@@ -30,26 +28,26 @@ radius = 30.0
 [sub_resource type="CircleShape2D" id="EchoChildShape"]
 radius = 42.0
 
+[sub_resource type="RectangleShape2D" id="ProcessionalPlatformShape"]
+size = Vector2(178, 18)
+
 [node name="GardensDead" type="Node2D"]
 script = ExtResource("1_main")
 
-[node name="Backdrop" type="Sprite2D" parent="."]
+[node name="World" type="Node2D" parent="."]
+
+[node name="GardenVista" type="Sprite2D" parent="World"]
+position = Vector2(875, 90)
 texture = ExtResource("3_backdrop")
-# A ruína é uma presença única: o rosto de uma divindade morta domina o
-# horizonte e dá escala ao Vaso. Não há repetição de diorama na rota pública.
-position = Vector2(800, 90)
-scale = Vector2(0.9, 0.9)
-modulate = Color(0.56, 0.62, 0.66, 0.88)
+offset = Vector2(0, -5)
+scale = Vector2(1.3665, 1.367)
+modulate = Color(0.6, 0.64, 0.66, 0.94)
 texture_filter = 1
 z_index = -7
 
-[node name="World" type="Node2D" parent="."]
-
 [node name="ForegroundRuinWest" type="Sprite2D" parent="World"]
-# Ruínas baixas enquadram a rota sem se tornarem uma plataforma nem ocultarem o
-# Vaso. O mesmo kit fica atrás dos atores e se ancora pela própria borda do piso.
 texture = ExtResource("5_foreground_ruin")
-position = Vector2(235, 236)
+position = Vector2(235, 250)
 scale = Vector2(0.14, 0.14)
 modulate = Color(0.46, 0.5, 0.47, 0.72)
 texture_filter = 1
@@ -57,7 +55,7 @@ z_index = -1
 
 [node name="ForegroundRuinEast" type="Sprite2D" parent="World"]
 texture = ExtResource("5_foreground_ruin")
-position = Vector2(1370, 236)
+position = Vector2(1370, 250)
 scale = Vector2(0.14, 0.14)
 flip_h = true
 modulate = Color(0.4, 0.45, 0.43, 0.62)
@@ -65,31 +63,24 @@ texture_filter = 1
 z_index = -1
 
 [node name="Ground" type="StaticBody2D" parent="World"]
-position = Vector2(800, 322)
+position = Vector2(875, 322)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World/Ground"]
 shape = SubResource("GroundShape")
 
 [node name="Stone" type="Polygon2D" parent="World/Ground"]
-polygon = PackedVector2Array(-800, -24, 800, -24, 800, 24, -800, 24)
-color = Color(0.035, 0.075, 0.068, 1)
+polygon = PackedVector2Array(-875, -24, 875, -24, 875, 24, -875, 24)
+color = Color(0.027, 0.04, 0.045, 0.72)
 
 [node name="RootEdge" type="Polygon2D" parent="World/Ground"]
-polygon = PackedVector2Array(-800, -24, 800, -24, 800, -17, -800, -17)
-color = Color(0.32, 0.34, 0.33, 1)
-
-[node name="RuinTerrain" type="Node2D" parent="World/Ground"]
-script = ExtResource("11_terrain")
-width_tiles = 50
-height_tiles = 2
-surface_y = -24.0
-tint = Color(0.57, 0.57, 0.52, 1)
+polygon = PackedVector2Array(-875, -24, 875, -24, 875, -18, -875, -18)
+color = Color(0.35, 0.34, 0.3, 0.66)
 
 [node name="Player" parent="World" instance=ExtResource("2_player")]
-position = Vector2(108, 240)
+position = Vector2(108, 298)
 
 [node name="EchoChild" type="Area2D" parent="World"]
-position = Vector2(428, 274)
+position = Vector2(428, 267)
 
 [node name="Sprite2D" type="Sprite2D" parent="World/EchoChild"]
 texture = ExtResource("12_echo_child")
@@ -100,60 +91,142 @@ texture_filter = 1
 shape = SubResource("EchoChildShape")
 
 [node name="GardenShrine" type="Area2D" parent="World"]
-position = Vector2(690, 241)
+position = Vector2(690, 262)
 
 [node name="Sprite2D" type="Sprite2D" parent="World/GardenShrine"]
 texture = ExtResource("4_shrine")
-scale = Vector2(0.12, 0.12)
-# Mármore envelhecido e raízes secas: o relicário é um ponto de repouso, não
-# uma peça verde/ciano de fantasia genérica.
-modulate = Color(0.66, 0.62, 0.53, 1)
+scale = Vector2(0.72, 0.72)
+modulate = Color(0.7, 0.65, 0.55, 0.96)
 texture_filter = 1
+
+[node name="FrameAnimator" type="Node" parent="World/GardenShrine"]
+script = ExtResource("20_animator")
+target_path = NodePath("../Sprite2D")
+frame_directory = "res://assets/props/animated/rootbound-reliquary-altar/idle"
+frame_duration = 0.22
+phase_offset = 0.2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World/GardenShrine"]
 shape = SubResource("GateShape")
 
+[node name="Grounding" type="Node2D" parent="World/GardenShrine"]
+position = Vector2(0, 36)
+script = ExtResource("13_grounding")
+footprint = Vector2(58, 12)
+seed = 201
+active_glow = true
+
+[node name="RitualMotion" parent="World/GardenShrine" instance=ExtResource("19_motion")]
+position = Vector2(0, -5)
+accent_color = Color(0.92, 0.61, 0.2, 0.78)
+secondary_color = Color(0.35, 0.74, 0.66, 0.48)
+emission_size = Vector2(52, 46)
+mote_count = 7
+pulse_speed = 0.56
+seed = 201
+
 [node name="MemoryShard" type="Area2D" parent="World"]
-position = Vector2(842, 286)
+position = Vector2(1080, 156)
 
-[node name="Aura" type="Polygon2D" parent="World/MemoryShard"]
-polygon = PackedVector2Array(-10, 4, -3, -4, 3, -4, 10, 4, 4, 7, -4, 7)
-color = Color(0.56, 0.39, 0.18, 0.74)
+[node name="Relic" type="Sprite2D" parent="World/MemoryShard"]
+position = Vector2(0, -8)
+texture = ExtResource("18_memory_reliquary")
+scale = Vector2(0.42, 0.42)
+modulate = Color(0.84, 0.82, 0.76, 0.98)
+texture_filter = 1
 
-[node name="Core" type="Polygon2D" parent="World/MemoryShard"]
-polygon = PackedVector2Array(-4, 2, 0, -5, 4, 2, 0, 5)
-color = Color(0.92, 0.67, 0.27, 0.96)
+[node name="FrameAnimator" type="Node" parent="World/MemoryShard"]
+script = ExtResource("20_animator")
+target_path = NodePath("../Relic")
+frame_directory = "res://assets/props/animated/memory-root-reliquary/idle"
+frame_duration = 0.2
+phase_offset = 0.4
+
+[node name="MemoryMotion" parent="World/MemoryShard" instance=ExtResource("19_motion")]
+position = Vector2(0, -7)
+accent_color = Color(0.98, 0.55, 0.16, 0.86)
+secondary_color = Color(0.28, 0.78, 0.83, 0.48)
+emission_offset = Vector2(0, -8)
+emission_size = Vector2(34, 28)
+mote_count = 5
+rise_speed = 0.5
+pulse_speed = 0.76
+seed = 202
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World/MemoryShard"]
 shape = SubResource("MemoryShape")
 
-[node name="MarbleSentinel" type="CharacterBody2D" parent="World" groups=["enemies"]]
-position = Vector2(1120, 298)
-script = ExtResource("6_sentinel")
+[node name="Grounding" type="Node2D" parent="World/MemoryShard"]
+position = Vector2(0, 12)
+script = ExtResource("13_grounding")
+footprint = Vector2(50, 10)
+ground_style = 3
+seed = 202
+active_glow = true
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="World/MarbleSentinel"]
-position = Vector2(0, -35)
-shape = SubResource("SentinelShape")
+[node name="BrokenProcessionalRoute" type="Node2D" parent="World"]
 
-[node name="Sprite2D" type="Sprite2D" parent="World/MarbleSentinel"]
-# A primeira célula 100x100 termina visualmente em y=69; ancorar pela base
-# evita que a Sentinela pareça pairar sobre o piso.
-position = Vector2(0, -19)
-texture = ExtResource("7_sentinel_sheet")
+[node name="LowerGallery" type="StaticBody2D" parent="World/BrokenProcessionalRoute"]
+position = Vector2(890, 239)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/BrokenProcessionalRoute/LowerGallery"]
+shape = SubResource("ProcessionalPlatformShape")
+
+[node name="WalkableCornice" type="Sprite2D" parent="World/BrokenProcessionalRoute/LowerGallery"]
+position = Vector2(0, 7)
+texture = ExtResource("14_platform")
 region_enabled = true
-region_rect = Rect2(0, 0, 100, 100)
-scale = Vector2(0.9, 0.9)
+region_rect = Rect2(80, 120, 1050, 300)
+scale = Vector2(0.17, 0.12)
+modulate = Color(0.46, 0.45, 0.42, 0.98)
 texture_filter = 1
 
-[node name="AttackHitbox" type="Area2D" parent="World/MarbleSentinel"]
-collision_layer = 0
-collision_mask = 1
-script = ExtResource("8_hitbox")
-target_group = "player"
+[node name="ColumnStump" type="Sprite2D" parent="World/BrokenProcessionalRoute/LowerGallery"]
+z_index = -1
+position = Vector2(0, 24)
+texture = ExtResource("15_ruin_kit")
+region_enabled = true
+region_rect = Rect2(425, 470, 365, 475)
+scale = Vector2(0.15, 0.15)
+modulate = Color(0.53, 0.55, 0.52, 0.94)
+texture_filter = 1
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="World/MarbleSentinel/AttackHitbox"]
-position = Vector2(0, -34)
-shape = SubResource("SentinelAttackShape")
+[node name="UpperGallery" type="StaticBody2D" parent="World/BrokenProcessionalRoute"]
+position = Vector2(1080, 177)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/BrokenProcessionalRoute/UpperGallery"]
+shape = SubResource("ProcessionalPlatformShape")
+
+[node name="WalkableCornice" type="Sprite2D" parent="World/BrokenProcessionalRoute/UpperGallery"]
+position = Vector2(0, 7)
+texture = ExtResource("14_platform")
+region_enabled = true
+region_rect = Rect2(70, 535, 1070, 290)
+scale = Vector2(0.167, 0.125)
+modulate = Color(0.47, 0.46, 0.43, 0.98)
+texture_filter = 1
+
+[node name="IonicSupport" type="Sprite2D" parent="World/BrokenProcessionalRoute/UpperGallery"]
+z_index = -1
+position = Vector2(0, 53)
+texture = ExtResource("15_ruin_kit")
+region_enabled = true
+region_rect = Rect2(24, 65, 385, 880)
+scale = Vector2(0.155, 0.155)
+modulate = Color(0.5, 0.52, 0.5, 0.92)
+texture_filter = 1
+
+[node name="MarbleSentinel" parent="World" instance=ExtResource("6_sentinel")]
+position = Vector2(1120, 298)
+
+[node name="SteleBearer" parent="World" instance=ExtResource("16_stele")]
+position = Vector2(1392, 298)
+
+[node name="RootCryptPortal" parent="World" instance=ExtResource("17_portal")]
+position = Vector2(890, 239)
+target_room_id = "root_crypt"
+discovery_text = "Raízes descem para uma cripta esquecida."
+surface_offset_y = -9.0
 
 [node name="ReturnGate" type="Area2D" parent="World"]
 position = Vector2(28, 220)
@@ -208,27 +281,3 @@ offset_bottom = 304.0
 theme_override_colors/font_color = Color(0.83, 0.93, 0.9, 1)
 theme_override_font_sizes/font_size = 12
 autowrap_mode = 2
-
-[node name="HUD" type="Control" parent="CanvasLayer"]
-visible = false
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-
-[node name="Title" type="Label" parent="CanvasLayer/HUD"]
-offset_left = 18.0
-offset_top = 14.0
-theme_override_colors/font_color = Color(0.76, 0.98, 0.85, 1)
-theme_override_font_sizes/font_size = 18
-text = "JARDINS MORTOS"
-
-[node name="Hint" type="Label" parent="CanvasLayer/HUD"]
-offset_left = 18.0
-offset_top = 328.0
-theme_override_colors/font_color = Color(0.72, 0.88, 0.8, 1)
-theme_override_font_sizes/font_size = 13
-text = "Jardins Mortos · retorne à esquerda quando desejar"

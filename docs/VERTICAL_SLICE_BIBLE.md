@@ -61,8 +61,9 @@ espadachim acrobático genérico.
 
 Um minotauro funerário não é "um monstro aleatório": é o carcereiro do último
 altar, com ouro rachado preso aos chifres e correntes que arrastam fragmentos de
-templo. O asset atual é uma base temporária licenciada; a versão de produção
-precisa ganhar essa leitura por composição, arena e VFX.
+templo. A família autoral promovida traduz essa ideia como um executor de
+mármore/bronze, laurel quebrado, pano ritual e arma sagrada única; cada verbo
+do encontro possui sequência própria.
 
 - **Arena:** nave destruída, estátua colossal sem rosto, chão rachado e chamas
   azuis nas extremidades. Sem plataformas decorativas inúteis.
@@ -78,9 +79,9 @@ precisa ganhar essa leitura por composição, arena e VFX.
 | Necessidade | Estratégia preferida | Critério de promoção |
 | --- | --- | --- |
 | Protagonista e variantes de Eco | PixelLab `create_character_state`, depois animações herdadas/geradas | mesma silhueta, armas e face; revisão manual de idle/walk/attack |
-| VFX, props únicos, luz e fundos | Retro Diffusion | transparência limpa, sem texto, paleta limitada e leitura a 1× |
+| VFX, props únicos, luz e fundos | geração autoral (Retro Diffusion, PixelLab ou OpenAI Image Generation) | transparência limpa quando necessária, sem texto, paleta limitada e leitura em cena |
 | Tile modular, partículas genéricas, sons e música | itch.io licenciado | licença registrada em `ATTRIBUTIONS.md`, compatibilidade lateral e baixa repetição |
-| Timing, hitboxes, câmera, HUD e composição | criação manual em JS/CSS | teste no navegador, não delegar física a geração visual |
+| Timing, hitboxes, câmera, HUD e composição | criação manual em Godot/GDScript | contratos físicos, smoke tests, captura e playtest; não delegar física a geração visual |
 
 ## Regra de qualidade
 

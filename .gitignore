@@ -9,8 +9,11 @@ __pycache__/
 .env.*
 !.env.example
 artifacts/retro-diffusion/
+artifacts/
+exemplos assets/
 tmp/
 dist/
+build/
 coverage/
 *_backup_*.js
 assets/sprites/*-source.png

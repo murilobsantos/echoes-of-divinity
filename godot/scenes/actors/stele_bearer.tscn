@@ -1,0 +1,76 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://godot/scripts/enemies/stele_bearer.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemy_archetypes/stele-bearer.png" id="2"]
+[ext_resource type="Script" path="res://godot/scripts/combat/combat_hitbox.gd" id="3"]
+[ext_resource type="Script" path="res://godot/scripts/animation/actor_frame_animator.gd" id="4"]
+
+[sub_resource type="RectangleShape2D" id="Body"]
+size = Vector2(64, 96)
+
+[sub_resource type="RectangleShape2D" id="Attack"]
+size = Vector2(88, 62)
+
+[node name="SteleBearer" type="CharacterBody2D" groups=["enemies"]]
+script = ExtResource("1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -48)
+shape = SubResource("Body")
+
+[node name="ContactShadow" type="Polygon2D" parent="."]
+position = Vector2(0, -1)
+polygon = PackedVector2Array(-35, 0, -24, -5, 0, -8, 24, -5, 35, 0, 24, 5, 0, 8, -24, 5)
+color = Color(0.005, 0.008, 0.012, 0.54)
+z_index = -3
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2")
+position = Vector2(0, -55)
+texture_filter = 1
+
+[node name="AttackHitbox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 1
+script = ExtResource("3")
+target_group = "player"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackHitbox"]
+position = Vector2(0, -30)
+shape = SubResource("Attack")
+
+[node name="SlamTell" type="Node2D" parent="."]
+position = Vector2(55, -3)
+z_index = 2
+
+[node name="BuriedGlow" type="Polygon2D" parent="SlamTell"]
+polygon = PackedVector2Array(-57, -2, -38, -4, -13, -2, 4, -5, 25, -2, 50, -4, 62, 1, 45, 4, 17, 2, -8, 5, -31, 2, -62, 4)
+color = Color(0.88, 0.45, 0.12, 0.18)
+
+[node name="FractureSpine" type="Line2D" parent="SlamTell"]
+points = PackedVector2Array(-61, 1, -43, -1, -28, 2, -9, -2, 7, 1, 24, -3, 41, 0, 61, -2)
+width = 1.5
+default_color = Color(1, 0.7, 0.24, 0.92)
+
+[node name="FractureNorth" type="Line2D" parent="SlamTell"]
+points = PackedVector2Array(-27, 2, -19, -6, -8, -2)
+width = 1.0
+default_color = Color(0.96, 0.58, 0.18, 0.76)
+
+[node name="FractureSouth" type="Line2D" parent="SlamTell"]
+points = PackedVector2Array(15, 0, 24, 7, 34, 1)
+width = 1.0
+default_color = Color(0.96, 0.58, 0.18, 0.7)
+
+[node name="ImpactRune" type="Line2D" parent="SlamTell"]
+points = PackedVector2Array(45, -4, 51, 0, 45, 4, 39, 0, 45, -4)
+width = 1.0
+default_color = Color(1, 0.78, 0.34, 0.88)
+
+[node name="FrameAnimator" type="Node" parent="."]
+script = ExtResource("4")
+target_path = NodePath("../Sprite2D")
+animation_root = "res://assets/sprites/enemy_archetypes/animations/stele_bearer"
+default_state = &"guard"
+looping_states = PackedStringArray("guard", "walk")
+state_cycle_durations = {"guard": 1.0, "walk": 0.9, "slam": 1.72, "broken": 0.68, "hurt": 0.25, "defeated": 0.7}

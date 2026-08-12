@@ -1,0 +1,78 @@
+[gd_scene load_steps=8 format=3]
+[ext_resource type="Script" path="res://godot/scripts/world/progression_altar.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/props/rootbound-reliquary-altar-v1.png" id="2_altar"]
+[ext_resource type="Script" path="res://godot/scripts/world/prop_grounding.gd" id="3_grounding"]
+[ext_resource type="PackedScene" path="res://godot/scenes/world/ritual_prop_motion.tscn" id="4_motion"]
+[ext_resource type="Script" path="res://godot/scripts/animation/prop_frame_animator.gd" id="5_animator"]
+[sub_resource type="CircleShape2D" id="Area"]
+radius = 62.0
+[sub_resource type="StyleBoxFlat" id="PanelStyle"]
+bg_color = Color(0.018, 0.022, 0.04, 0.97)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.55, 0.42, 0.2, 0.9)
+[node name="ProgressionAltar" type="Area2D"]
+script = ExtResource("1")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -34)
+shape = SubResource("Area")
+[node name="AltarVisual" type="Sprite2D" parent="."]
+texture = ExtResource("2_altar")
+scale = Vector2(0.72, 0.72)
+modulate = Color(0.68, 0.62, 0.58, 0.96)
+texture_filter = 1
+[node name="FrameAnimator" type="Node" parent="."]
+script = ExtResource("5_animator")
+target_path = NodePath("../AltarVisual")
+frame_directory = "res://assets/props/animated/rootbound-reliquary-altar/idle"
+frame_duration = 0.22
+phase_offset = 0.4
+[node name="Grounding" type="Node2D" parent="."]
+position = Vector2(0, 36)
+script = ExtResource("3_grounding")
+footprint = Vector2(58, 12)
+ground_style = 1
+seed = 611
+active_glow = true
+[node name="RitualMotion" parent="." instance=ExtResource("4_motion")]
+position = Vector2(0, -7)
+accent_color = Color(0.96, 0.63, 0.2, 0.82)
+secondary_color = Color(0.34, 0.79, 0.84, 0.48)
+emission_size = Vector2(56, 50)
+mote_count = 8
+rise_speed = 0.48
+pulse_speed = 0.6
+seed = 611
+[node name="ShopLayer" type="CanvasLayer" parent="."]
+layer = 65
+[node name="Panel" type="Panel" parent="ShopLayer"]
+offset_left = 112.0
+offset_top = 40.0
+offset_right = 528.0
+offset_bottom = 320.0
+theme_override_styles/panel = SubResource("PanelStyle")
+[node name="Title" type="Label" parent="ShopLayer/Panel"]
+offset_left = 24.0
+offset_top = 18.0
+offset_right = 392.0
+offset_bottom = 45.0
+theme_override_colors/font_color = Color(0.72, 0.9, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = "ASCENSÃO DO VASO"
+[node name="Options" type="Label" parent="ShopLayer/Panel"]
+offset_left = 24.0
+offset_top = 58.0
+offset_right = 392.0
+offset_bottom = 216.0
+theme_override_colors/font_color = Color(0.84, 0.86, 0.91, 1)
+theme_override_font_sizes/font_size = 11
+[node name="Status" type="Label" parent="ShopLayer/Panel"]
+offset_left = 24.0
+offset_top = 228.0
+offset_right = 392.0
+offset_bottom = 258.0
+theme_override_colors/font_color = Color(0.95, 0.69, 0.25, 1)
+theme_override_font_sizes/font_size = 10
+autowrap_mode = 2

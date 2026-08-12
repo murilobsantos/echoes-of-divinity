@@ -4,36 +4,111 @@ extends Control
 ## HUD de runtime. Não decide regras: observa o Vaso e apresenta estado,
 ## local e prompt contextual. Salas só definem contexto, nunca desenham HUD.
 
-@onready var area_label: Label = $Top/Area
+@onready var area_reveal: Control = $AreaReveal
+@onready var area_label: Label = $AreaReveal/Title
 @onready var echo_label: Label = $Top/Echo
+@onready var echo_icon: TextureRect = $Top/EchoIcon
 @onready var health_fill: ProgressBar = $Top/Health
+@onready var health_trail: ProgressBar = $Top/HealthTrail
+@onready var health_presenter: Node = $HealthPresenter
 @onready var energy_fill: ProgressBar = $Top/Energy
 @onready var health_value: Label = $Top/HealthValue
 @onready var energy_value: Label = $Top/EnergyValue
 @onready var prompt: Label = $Prompt/Label
 
 var player: Node
+var _area_tween: Tween
+var _prompt_tween: Tween
+var _prompt_template := ""
+
+func _ready() -> void:
+	_apply_accessibility()
+	var accessibility := get_node_or_null("/root/Accessibility")
+	if accessibility != null:
+		accessibility.settings_changed.connect(_apply_accessibility)
+		accessibility.input_device_changed.connect(_on_input_device_changed)
+
+func _apply_accessibility() -> void:
+	var accessibility := get_node_or_null("/root/Accessibility")
+	if accessibility == null:
+		return
+	var requested_scale := float(accessibility.hud_scale)
+	$Top.scale = Vector2.ONE * requested_scale
+	$Prompt.scale = Vector2.ONE * requested_scale
+	var contrast_color := Color(1.0, 1.0, 1.0) if accessibility.high_contrast else Color(0.76, 0.8, 0.9, 0.96)
+	prompt.add_theme_color_override("font_color", contrast_color)
+	_refresh_prompt_binding()
+
+const ECHO_ICONS := {
+	"Ordem": preload("res://assets/ui/echo-order-sigil-v1.png"),
+	"Memória": preload("res://assets/ui/echo-memory-sigil-v1.png"),
+	"Liberdade": preload("res://assets/ui/echo-freedom-sigil-v1.png"),
+}
 
 func bind_player(actor: Node) -> void:
+	if player != null and player.has_signal("vitals_changed") and player.vitals_changed.is_connected(_on_vitals_changed):
+		player.vitals_changed.disconnect(_on_vitals_changed)
 	player = actor
+	if player == null:
+		return
+	if not player.has_signal("vitals_changed"):
+		push_error("GameHUD exige um ator com o sinal vitals_changed.")
+		return
+	player.vitals_changed.connect(_on_vitals_changed)
+	_on_vitals_changed(
+		int(player.get("health")),
+		int(player.get("max_health")),
+		int(round(float(player.get("energy")))),
+		int(player.get("max_energy")),
+		str(player.get("active_echo"))
+	)
 
 func set_area(title: String) -> void:
 	area_label.text = title.to_upper()
+	area_reveal.visible = true
+	if DisplayServer.get_name() != "headless":
+		$AreaSting.play()
+	area_reveal.modulate.a = 0.0
+	if _area_tween != null and _area_tween.is_valid():
+		_area_tween.kill()
+	_area_tween = create_tween()
+	_area_tween.tween_property(area_reveal, "modulate:a", 1.0, 0.28)
+	_area_tween.tween_interval(1.65)
+	_area_tween.tween_property(area_reveal, "modulate:a", 0.0, 0.55)
+	_area_tween.tween_callback(func(): area_reveal.visible = false)
 
 func set_prompt(text: String) -> void:
-	prompt.text = text
-
-func _process(_delta: float) -> void:
-	if player == null:
+	_prompt_template = text
+	if _prompt_tween != null and _prompt_tween.is_valid():
+		_prompt_tween.kill()
+	# Um prompt novo pode interromper o fade do anterior. Sempre restaura o
+	# container antes de reapresentá-lo para não herdar transparência parcial.
+	$Prompt.modulate.a = 1.0
+	_refresh_prompt_binding()
+	$Prompt.visible = not text.is_empty()
+	var accessibility := get_node_or_null("/root/Accessibility")
+	if text.is_empty() or (accessibility != null and accessibility.contains_binding_token(text)):
 		return
-	var health := int(player.get("health"))
-	var max_health := int(player.get("max_health"))
-	var energy := int(round(float(player.get("energy"))))
-	var max_energy := int(player.get("max_energy"))
-	health_fill.max_value = max_health
-	health_fill.value = health
+	_prompt_tween = create_tween()
+	_prompt_tween.tween_interval(3.6)
+	_prompt_tween.tween_property($Prompt, "modulate:a", 0.0, 0.38)
+	_prompt_tween.tween_callback(func(): $Prompt.visible = false; $Prompt.modulate.a = 1.0)
+
+func _on_input_device_changed(_is_gamepad: bool) -> void:
+	_refresh_prompt_binding()
+
+func _refresh_prompt_binding() -> void:
+	if not is_instance_valid(prompt):
+		return
+	var accessibility := get_node_or_null("/root/Accessibility")
+	prompt.text = accessibility.format_binding_tokens(_prompt_template) if accessibility != null else _prompt_template
+
+func _on_vitals_changed(health: int, max_health: int, energy: int, max_energy: int, echo_name: String) -> void:
+	health_presenter.set_vital(health, max_health)
 	energy_fill.max_value = max_energy
 	energy_fill.value = energy
 	health_value.text = "%d / %d" % [health, max_health]
 	energy_value.text = "%d / %d" % [energy, max_energy]
-	echo_label.text = "ECO · %s" % str(player.get("active_echo"))
+	echo_label.text = "ECO · %s" % echo_name
+	echo_icon.texture = ECHO_ICONS.get(echo_name)
+	echo_icon.visible = echo_icon.texture != null

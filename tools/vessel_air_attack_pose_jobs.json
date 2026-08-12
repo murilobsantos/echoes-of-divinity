@@ -1,0 +1,34 @@
+{
+  "jobs": {
+    "vessel-air-00-tuck": {
+      "prompt": "Single side-view 16-bit pixel art pose of the exact same supplied white-haired masked Vessel beginning an aerial execution. Knees tuck, shoulders fold forward, fragmented pale-blue greatsword drawn close above the shoulder. Preserve exact mask, hair, dark funerary cloth, bronze armor, proportions and pixel density. Flat #00ff00 background, centered full body, one character, one sword, no crop, no text.",
+      "prompt_style": "rd_fast__default", "width": 128, "height": 128,
+      "input_image": "assets/sprites/vessel_rework/stage_1/rise/1.png", "denoising_strength": 0.42, "model": "RD_FLUX"
+    },
+    "vessel-air-01-turn": {
+      "prompt": "Single side-view 16-bit pixel art pose of the exact same supplied white-haired masked Vessel rotating downward in the air. Torso turns, knees separate for balance, fragmented pale-blue greatsword rises behind the back before a vertical strike. Preserve exact identity, costume, proportions and pixel density. Flat #00ff00 background, centered full body, one character, one sword, no crop, no text.",
+      "prompt_style": "rd_fast__default", "width": 128, "height": 128,
+      "input_image": "assets/sprites/vessel_rework/stage_1/apex/0.png", "denoising_strength": 0.44, "model": "RD_FLUX"
+    },
+    "vessel-air-02-drop": {
+      "prompt": "Single side-view 16-bit pixel art pose of the exact same supplied white-haired masked Vessel committing to a vertical plunge. Body long and angled downward, both hands driving one fragmented pale-blue greatsword below the body, cloak and white hair pulled upward by speed. Preserve exact mask, armor, proportions and pixel density. Flat #00ff00 background, centered, one character, one sword, no crop, no text.",
+      "prompt_style": "rd_fast__default", "width": 128, "height": 128,
+      "input_image": "assets/sprites/vessel_rework/stage_1/fall/0.png", "denoising_strength": 0.47, "model": "RD_FLUX"
+    },
+    "vessel-air-03-impact": {
+      "prompt": "Single side-view 16-bit pixel art contact pose of the exact same supplied white-haired masked Vessel landing a downward execution. Deep crouch, one fragmented pale-blue greatsword planted into the floor, shoulders compressed, hair and cloak still airborne. Preserve exact mask, armor, proportions and pixel density. Flat #00ff00 background, centered full body, one character, one sword, no crop, no text.",
+      "prompt_style": "rd_fast__default", "width": 128, "height": 128,
+      "input_image": "assets/sprites/vessel_rework/stage_1/land/0.png", "denoising_strength": 0.46, "model": "RD_FLUX"
+    },
+    "vessel-air-04-rebound": {
+      "prompt": "Single side-view 16-bit pixel art pose of the exact same supplied white-haired masked Vessel rebounding after a hard downward sword impact. Low kneel, one hand on the floor, one fragmented pale-blue greatsword angled beside the body, cloak settling. Preserve exact identity, costume, proportions and pixel density. Flat #00ff00 background, centered full body, one character, one sword, no crop, no text.",
+      "prompt_style": "rd_fast__default", "width": 128, "height": 128,
+      "input_image": "assets/sprites/vessel_rework/stage_1/land/0.png", "denoising_strength": 0.42, "model": "RD_FLUX"
+    },
+    "vessel-air-05-recover": {
+      "prompt": "Single side-view 16-bit pixel art pose of the exact same supplied white-haired masked Vessel rising from an aerial execution. Front knee straightens, one fragmented pale-blue greatsword is pulled free, white hair and dark funerary cloth settle. Preserve exact mask, bronze armor, proportions and pixel density. Flat #00ff00 background, centered full body, one character, one sword, no crop, no text.",
+      "prompt_style": "rd_fast__default", "width": 128, "height": 128,
+      "input_image": "assets/sprites/vessel_rework/stage_1/land/1.png", "denoising_strength": 0.4, "model": "RD_FLUX"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+[gd_scene load_steps=5 format=3]
+[ext_resource type="Script" path="res://godot/scripts/world/metroidvania_room.gd" id="1"]
+[ext_resource type="PackedScene" path="res://godot/scenes/player.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://godot/scenes/ui/game_hud.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://godot/scenes/actors/blind_oracle.tscn" id="4"]
+[node name="MemoryAnnex" type="Node2D"]
+script = ExtResource("1")
+room_id = "memory_annex"
+area_title = "ANEXO DOS NOMES"
+left_room_id = "archive"
+right_room_id = "chamber"
+atmosphere = Color(0.035, 0.035, 0.08, 1)
+stone = Color(0.14, 0.13, 0.2, 1)
+accent = Color(0.63, 0.47, 0.92, 1)
+landmark = "archive"
+layout = "annex_gallery"
+background_path = "res://assets/backgrounds/archive-memory-background-pixel-v1.png"
+background_position = Vector2(640, 185)
+background_scale = Vector2(1.9858, 0.7928)
+background_tint = Color(0.52, 0.46, 0.65, 0.92)
+background_flip_h = true
+floor_tint = Color(0.22, 0.19, 0.29, 1)
+ground_presentation = "masonry"
+[node name="World" type="Node2D" parent="."]
+[node name="Player" parent="World" instance=ExtResource("2")]
+position = Vector2(112, 304)
+[node name="BlindOracle" parent="World" instance=ExtResource("4")]
+position = Vector2(825, 192)
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+[node name="GameHUD" parent="CanvasLayer" instance=ExtResource("3")]

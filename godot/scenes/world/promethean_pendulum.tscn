@@ -1,0 +1,83 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://godot/scripts/world/promethean_pendulum.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/props/promethean-censer-weight-v1.png" id="2_weight"]
+[ext_resource type="PackedScene" path="res://godot/scenes/world/ritual_prop_motion.tscn" id="3_motion"]
+[ext_resource type="Texture2D" path="res://assets/props/promethean-chain-link-v1.png" id="4_chain"]
+[ext_resource type="Script" path="res://godot/scripts/animation/prop_frame_animator.gd" id="5_animator"]
+
+[sub_resource type="CircleShape2D" id="WeightShape"]
+radius = 13.0
+
+[node name="PrometheanPendulum" type="Node2D"]
+script = ExtResource("1")
+
+[node name="UpperTether" type="Line2D" parent="."]
+z_index = -1
+points = PackedVector2Array(0, -190, 0, 0)
+width = 5.0
+default_color = Color(0.19, 0.18, 0.18, 0.94)
+texture = ExtResource("4_chain")
+texture_mode = 1
+texture_filter = 1
+
+[node name="TetherHighlight" type="Line2D" parent="UpperTether"]
+points = PackedVector2Array(1, -190, 1, 0)
+width = 1.0
+default_color = Color(0.52, 0.4, 0.22, 0.68)
+
+[node name="CeilingSocket" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-14, -7, 14, -7, 10, 6, 5, 11, -5, 11, -10, 6)
+color = Color(0.31, 0.25, 0.17, 1)
+
+[node name="SocketRim" type="Line2D" parent="."]
+points = PackedVector2Array(-14, -7, 14, -7, 10, 6, 5, 11, -5, 11, -10, 6, -14, -7)
+width = 2.0
+default_color = Color(0.62, 0.48, 0.24, 0.9)
+
+[node name="Chain" type="Line2D" parent="."]
+width = 6.0
+default_color = Color(0.72, 0.68, 0.62, 1)
+texture = ExtResource("4_chain")
+texture_mode = 1
+texture_filter = 1
+
+[node name="ChainHighlight" type="Line2D" parent="Chain"]
+points = PackedVector2Array(0, 0, 0, 0)
+width = 1.0
+default_color = Color(0.67, 0.49, 0.25, 0.74)
+
+[node name="Weight" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Weight"]
+shape = SubResource("WeightShape")
+
+[node name="Censer" type="Sprite2D" parent="Weight"]
+texture = ExtResource("2_weight")
+scale = Vector2(0.32, 0.32)
+texture_filter = 1
+
+[node name="FrameAnimator" type="Node" parent="Weight"]
+script = ExtResource("5_animator")
+target_path = NodePath("../Censer")
+frame_directory = "res://assets/props/animated/promethean-censer/idle"
+frame_duration = 0.14
+phase_offset = 0.4
+
+[node name="EmberMotion" parent="Weight" instance=ExtResource("3_motion")]
+accent_color = Color(0.26, 0.86, 1, 0.88)
+secondary_color = Color(0.91, 0.46, 0.14, 0.52)
+emission_offset = Vector2(0, 1)
+emission_size = Vector2(22, 26)
+mote_count = 4
+rise_speed = 0.85
+pulse_speed = 1.15
+seed = 731
+show_ritual_ticks = false
+
+[node name="Ember" type="PointLight2D" parent="Weight"]
+energy = 0.45
+texture_scale = 0.35
+color = Color(0.92, 0.46, 0.16, 1)

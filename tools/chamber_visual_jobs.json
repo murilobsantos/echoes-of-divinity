@@ -1,0 +1,55 @@
+{
+  "jobs": {
+    "chamber-awakening-environment-v2": {
+      "prompt": "Production pixel art background for a 2D side-scrolling dark mythological action game. A single continuous underground Greek funerary chamber built around a colossal buried faceless marble mask on the far left and a shattered divine crown embedded in collapsed architecture toward the right. Broken Ionic columns, massive entablatures, dry roots gripping stone, restrained tarnished bronze, hanging chains that belong to the architecture, ash and blue-gray depth fog. A warm ancient amber shaft enters through the far-right exit arch and guides the eye naturally. The entire bottom fifth is a continuous flat readable stone combat floor with no floating platforms and no foreground objects blocking the player. Layered depth, monumental scale, solemn sacred decay, hand-authored high-detail pixel art, coherent hard pixel clusters. Palette: near-black marble, midnight blue, blue-gray slate, muted bone stone, old bronze, very sparse amber. No characters, enemies, UI, text, symbols, torches, neon, purple magic, bright cyan, modern objects, floating debris, isolated props, boxes, ladders, top-down perspective, 3D rendering, blur or watermark.",
+      "prompt_style": "rd_fast__default",
+      "width": 320,
+      "height": 180,
+      "seed": 7411
+    },
+    "chamber-awakening-environment-v2b": {
+      "prompt": "Wide production pixel art environment for a side-view dark sacred metroidvania opening room. One memorable continuous composition: an enormous broken faceless funerary mask is half swallowed by rubble at the western wall; a severed stone hand still presents a fractured divine crown in the middle distance; on the east a ruined Ionic arch admits one soft amber beam that reveals the route. Ancient Greek marble architecture has collapsed inward under dry roots and structural bronze chains. The playable lower band is continuous, nearly level stone paving, visually quiet and unobstructed. Strong silhouettes, deep blue-black recesses, weathered bone marble, tarnished bronze, ash motes, layered atmospheric depth, hard deliberate pixels and consistent 16-bit-inspired texture density. Environmental storytelling, no literal exposition. No characters, enemies, HUD, text, glowing pickups, random freestanding objects, floating platforms, stairs, modern fantasy crystals, neon colors, saturated purple, top-down view, perspective floor, smooth painting, 3D render, blur or watermark.",
+      "prompt_style": "rd_fast__default",
+      "width": 320,
+      "height": 180,
+      "seed": 9413
+    },
+    "chamber-foreground-floor-v2": {
+      "prompt": "Seamless horizontal foreground strip for a side-scrolling dark Greek ruin, production pixel art. Continuous ancient temple floor seen strictly from the side: chipped black-marble paving stones, broken front fascia, compact rubble physically embedded along the base, thin dry roots entering cracks and extremely sparse tarnished bronze fragments. Flat walkable top edge across the full width, heavy solid lower mass, restrained contrast where the player stands, no floating platform shape. Transparent or perfectly flat chroma green background above and below the strip, crisp hard pixel edges. Palette near-black indigo stone, charcoal, muted bone highlights, worn bronze. No characters, props, columns, grass tufts, moss carpet, text, UI, glow, bright color, shadows outside the strip, perspective, top-down view, diorama, blur, anti-aliasing or watermark.",
+      "prompt_style": "rd_fast__default",
+      "width": 320,
+      "height": 96,
+      "seed": 3559,
+      "tile_x": true
+    },
+    "chamber-severed-crown-landmark-v2": {
+      "prompt": "Single isolated side-view environmental landmark for a dark Greek mythological pixel art game: a colossal severed marble hand emerging from architectural rubble, still cradling a fractured divine laurel crown. The hand and crown are ancient, faceless, sacred and mournful, bound into the ruin by dry roots and one heavy tarnished bronze chain. Broken base stones make the object feel structurally embedded in the floor, never floating. Restrained near-black marble, weathered bone edges, muted bronze crown, one hairline amber fissure. Crisp hard pixel clusters, readable silhouette at game scale, generous padding, perfectly flat solid chroma green background for removal. No character, face, pedestal, chest, altar, portal, text, UI icon, neon, cyan aura, purple magic, flame, cast shadow, floor plane, scenery, gradient, blur, anti-aliasing or watermark.",
+      "prompt_style": "rd_fast__default",
+      "width": 192,
+      "height": 192,
+      "seed": 6217
+    },
+    "chamber-foreground-floor-v3": {
+      "prompt": "One seamless horizontal side-view ground strip, production pixel art for a dark ancient Greek funerary chamber. The upper edge is a nearly level walkable row of broad chipped black-marble paving slabs. Beneath it is a continuous heavy foundation of fitted indigo-black masonry and compact embedded rubble. Only shallow cracks, gray ash and a few dry brown root fibers interrupt the stone. Entire strip must connect cleanly at left and right edges. Perfectly flat solid chroma green empty area above the ground. Strict orthographic side view. No upright object, no column, no pedestal, no statue, no grass, no green vegetation, no moss, no flowers, no floating stones, no platform island, no gap, no stairs, no perspective, no scenery, no character, no text, no UI, no glow, no purple, no cyan, no blur, no antialiasing, no watermark.",
+      "prompt_style": "rd_fast__default",
+      "width": 320,
+      "height": 96,
+      "seed": 4889,
+      "tile_x": true
+    },
+    "chamber-east-threshold-v1": {
+      "prompt": "Single isolated side-view eastern threshold for a dark Greek funerary chamber in a production pixel art metroidvania. A tall shattered Ionic doorway arch built into a broad base of collapsed black marble and compact rubble, with one cracked lintel, a few dry roots and restrained tarnished bronze clamps. The doorway center is fully open and transparent so the player can walk through. The right-facing inner edges catch a soft ancient amber light from beyond, while the outer stone remains near-black blue-gray. Strong readable silhouette, physically grounded wide base, architecture from the same buried temple. Perfectly flat solid chroma green background, generous padding. No door panel, no character, no face, no portal, no magic circle, no flame, no lantern, no floating object, no stairs, no green plants, no neon, no cyan, no purple, no text, no UI, no cast shadow, no floor plane, no extra scenery, no perspective, no blur, no antialiasing, no watermark.",
+      "prompt_style": "rd_fast__default",
+      "width": 192,
+      "height": 256,
+      "seed": 1703
+    },
+    "chamber-broken-oath-seal-v2": {
+      "prompt": "Single isolated side-view destructible seal for a dark Greek mythological pixel art metroidvania. A low waist-high funerary marble slab fused into a pile of matching floor rubble, carved with an eroded circular oath motif and split by one clear diagonal fracture. Dry roots and a snapped tarnished bronze fastening make it belong to the chamber. It must read as a fragile physical obstruction that a sword can break, not as treasure or UI. Near-black marble, bone-gray chipped edges, tiny restrained amber dust in the crack. Crisp hard pixel clusters, compact silhouette, perfectly flat solid chroma green background. No character, face, door, chest, floating object, magic portal, bright glow, cyan, purple, text, symbol lettering, cast shadow, floor plane, extra scenery, blur, anti-aliasing or watermark.",
+      "prompt_style": "rd_fast__default",
+      "width": 128,
+      "height": 128,
+      "seed": 8171
+    }
+  }
+}

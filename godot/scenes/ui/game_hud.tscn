@@ -1,14 +1,12 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=12 format=3]
 
 [ext_resource type="Script" path="res://godot/scripts/ui/game_hud.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/ui/funerary-hud-frame-v1.png" id="2_frame"]
+[ext_resource type="AudioStream" path="res://assets/audio/dungeon_discovery.wav" id="3_area_sting"]
+[ext_resource type="Script" path="res://godot/scripts/ui/vital_bar_presenter.gd" id="4_vitals"]
 
 [sub_resource type="StyleBoxFlat" id="HudPanel"]
-bg_color = Color(0.018, 0.027, 0.07, 0.78)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.24, 0.39, 0.55, 0.54)
+bg_color = Color(0.018, 0.027, 0.07, 0.72)
 
 [sub_resource type="StyleBoxFlat" id="PromptPanel"]
 bg_color = Color(0.012, 0.018, 0.045, 0.76)
@@ -26,10 +24,16 @@ border_color = Color(0.3, 0.2, 0.33, 0.85)
 [sub_resource type="StyleBoxFlat" id="HealthFill"]
 bg_color = Color(0.77, 0.2, 0.34, 1)
 
+[sub_resource type="StyleBoxFlat" id="HealthLossFill"]
+bg_color = Color(0.92, 0.66, 0.37, 0.94)
+
+[sub_resource type="StyleBoxFlat" id="TransparentBarBackground"]
+bg_color = Color(0, 0, 0, 0)
+
 [sub_resource type="StyleBoxFlat" id="EnergyFill"]
 bg_color = Color(0.12, 0.71, 0.8, 1)
 
-[node name="GameHUD" type="Control"]
+[node name="GameHUD" type="Control" groups=["game_hud"]]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -39,60 +43,101 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_script")
 
+[node name="AreaSting" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_area_sting")
+volume_db = -18.0
+bus = &"UI"
+
+[node name="HealthPresenter" type="Node" parent="."]
+script = ExtResource("4_vitals")
+immediate_path = NodePath("../Top/Health")
+trail_path = NodePath("../Top/HealthTrail")
+
 [node name="Top" type="Panel" parent="."]
 layout_mode = 0
 offset_left = 16.0
 offset_top = 14.0
-offset_right = 228.0
-offset_bottom = 80.0
+offset_right = 196.0
+offset_bottom = 71.0
 theme_override_styles/panel = SubResource("HudPanel")
 
-[node name="Area" type="Label" parent="Top"]
-layout_mode = 0
-offset_left = 9.0
-offset_top = 6.0
-offset_right = 202.0
-offset_bottom = 19.0
-theme_override_colors/font_color = Color(0.74, 0.88, 0.98, 1)
-theme_override_font_sizes/font_size = 10
-text = "CÂMARA DO DESPERTAR"
+[node name="Frame" type="TextureRect" parent="Top"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -2.0
+offset_top = -2.0
+offset_right = 2.0
+offset_bottom = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_frame")
+expand_mode = 1
+stretch_mode = 6
+modulate = Color(0.62, 0.58, 0.52, 0.68)
+mouse_filter = 2
 
 [node name="Echo" type="Label" parent="Top"]
 layout_mode = 0
 offset_left = 9.0
-offset_top = 21.0
-offset_right = 202.0
-offset_bottom = 32.0
+offset_top = 6.0
+offset_right = 150.0
+offset_bottom = 17.0
 theme_override_colors/font_color = Color(0.42, 0.85, 0.95, 1)
 theme_override_font_sizes/font_size = 9
 text = "ECO · NENHUM"
 
+[node name="EchoIcon" type="TextureRect" parent="Top"]
+visible = false
+layout_mode = 0
+offset_left = 154.0
+offset_top = 3.0
+offset_right = 176.0
+offset_bottom = 25.0
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
 [node name="HealthCaption" type="Label" parent="Top"]
 layout_mode = 0
 offset_left = 9.0
-offset_top = 37.0
+offset_top = 23.0
 offset_right = 48.0
-offset_bottom = 47.0
+offset_bottom = 33.0
 theme_override_colors/font_color = Color(0.72, 0.48, 0.56, 1)
 theme_override_font_sizes/font_size = 8
 text = "ESSÊNCIA"
 
-[node name="Health" type="ProgressBar" parent="Top"]
+[node name="HealthTrail" type="ProgressBar" parent="Top"]
 layout_mode = 0
 offset_left = 56.0
-offset_top = 39.0
-offset_right = 164.0
-offset_bottom = 45.0
+offset_top = 25.0
+offset_right = 138.0
+offset_bottom = 31.0
 theme_override_styles/background = SubResource("HealthBackground")
+theme_override_styles/fill = SubResource("HealthLossFill")
+value = 100.0
+show_percentage = false
+
+[node name="Health" type="ProgressBar" parent="Top"]
+layout_mode = 0
+offset_left = 57.0
+offset_top = 26.0
+offset_right = 137.0
+offset_bottom = 30.0
+mouse_filter = 2
+theme_override_styles/background = SubResource("TransparentBarBackground")
 theme_override_styles/fill = SubResource("HealthFill")
+value = 100.0
 show_percentage = false
 
 [node name="HealthValue" type="Label" parent="Top"]
 layout_mode = 0
-offset_left = 169.0
-offset_top = 35.0
-offset_right = 202.0
-offset_bottom = 48.0
+offset_left = 143.0
+offset_top = 21.0
+offset_right = 174.0
+offset_bottom = 34.0
 theme_override_colors/font_color = Color(1, 0.73, 0.78, 1)
 theme_override_font_sizes/font_size = 8
 horizontal_alignment = 2
@@ -101,19 +146,19 @@ text = "30 / 30"
 [node name="Energy" type="ProgressBar" parent="Top"]
 layout_mode = 0
 offset_left = 56.0
-offset_top = 52.0
-offset_right = 164.0
-offset_bottom = 58.0
+offset_top = 40.0
+offset_right = 138.0
+offset_bottom = 46.0
 theme_override_styles/background = SubResource("HealthBackground")
 theme_override_styles/fill = SubResource("EnergyFill")
 show_percentage = false
 
 [node name="EnergyValue" type="Label" parent="Top"]
 layout_mode = 0
-offset_left = 169.0
-offset_top = 48.0
-offset_right = 202.0
-offset_bottom = 61.0
+offset_left = 143.0
+offset_top = 36.0
+offset_right = 174.0
+offset_bottom = 49.0
 theme_override_colors/font_color = Color(0.5, 0.94, 1, 1)
 theme_override_font_sizes/font_size = 8
 horizontal_alignment = 2
@@ -122,18 +167,46 @@ text = "20 / 20"
 [node name="EnergyCaption" type="Label" parent="Top"]
 layout_mode = 0
 offset_left = 9.0
-offset_top = 50.0
+offset_top = 38.0
 offset_right = 48.0
-offset_bottom = 61.0
+offset_bottom = 49.0
 theme_override_colors/font_color = Color(0.38, 0.72, 0.77, 1)
 theme_override_font_sizes/font_size = 8
 text = "VIGOR"
 
+[node name="AreaReveal" type="Control" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 180.0
+offset_top = 28.0
+offset_right = 460.0
+offset_bottom = 62.0
+mouse_filter = 2
+
+[node name="Rule" type="HSeparator" parent="AreaReveal"]
+layout_mode = 0
+offset_left = 28.0
+offset_top = 29.0
+offset_right = 252.0
+offset_bottom = 33.0
+
+[node name="Title" type="Label" parent="AreaReveal"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 2.0
+offset_right = 280.0
+offset_bottom = 27.0
+theme_override_colors/font_color = Color(0.76, 0.9, 0.98, 1)
+theme_override_font_sizes/font_size = 15
+text = "CÂMARA DO DESPERTAR"
+horizontal_alignment = 1
+
 [node name="Prompt" type="Panel" parent="."]
+visible = false
 layout_mode = 0
 offset_left = 16.0
 offset_top = 326.0
-offset_right = 468.0
+offset_right = 356.0
 offset_bottom = 348.0
 theme_override_styles/panel = SubResource("PromptPanel")
 
@@ -141,8 +214,9 @@ theme_override_styles/panel = SubResource("PromptPanel")
 layout_mode = 0
 offset_left = 8.0
 offset_top = 4.0
-offset_right = 438.0
+offset_right = 326.0
 offset_bottom = 18.0
 theme_override_colors/font_color = Color(0.76, 0.8, 0.9, 0.96)
 theme_override_font_sizes/font_size = 9
-text = "A/D mover · Espaço pular · F atacar · Q usar Eco · Shift dash"
+text = ""
+text_overrun_behavior = 3

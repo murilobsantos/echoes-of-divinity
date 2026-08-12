@@ -39,10 +39,13 @@ escolha de Eco sem explicar a queda dos deuses em texto. A pergunta visual é:
 
 | Asset | Função | Origem preferida | Estado |
 | --- | --- | --- | --- |
-| Tiles lateral de pedra, bordas quebradas e musgo seco | solo/plataforma repetível | PixelLab `create_sidescroller_tileset` | gerar para `artifacts/`; não promover imagem com fundo opaco ou perspectiva de diorama |
+| Piso funerário contínuo de mármore negro | solo horizontal sem ilhas | Retro Diffusion + correção de paleta no Godot | aprovado como `chamber-funerary-floor-v1.png`; tileset PixelLab roxo-verde rejeitado |
 | Altar acorrentado / raiz de checkpoint | landmark e escolha | asset atual + PixelLab/Retro somente se falhar leitura | revisar |
 | Câmara da máscara sem rosto | narrativa de escala e luz-guia | OpenAI Image Generation | aprovada em `assets/backgrounds/chamber-awakening-faceless-v1.png` |
-| Painel HUD discreto | apresentação, sem competir com a cena | PixelLab UI | gerar depois do contraste da sala |
+| Mão colossal com coroa rompida | memória ambiental e recompensa | Retro Diffusion + shader de curadoria | aprovada como landmark interativo, sem halo de UI |
+| Selo do juramento | primeiro corte, obstáculo e feedback físico | Retro Diffusion + `BreakableOathSeal` | aprovado; quebra por hitbox, persiste e deixa a passagem limpa |
+| Limiar oriental quebrado | materializar a transição e receber a luz-guia | Retro Diffusion + shader de curadoria | aprovado como arco atravessável em `GardensExit`; o trigger não é mais invisível |
+| Painel HUD discreto | apresentação, sem competir com a cena | PixelLab Pixflux | moldura aprovada; conteúdo permanece dinâmico |
 
 Nada entra em `assets/` sem inspeção em 1×, transparência correta, licença/origem
 registrada e teste no contexto da cena. A IA produz material; composição,

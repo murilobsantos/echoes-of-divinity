@@ -12,10 +12,17 @@ Essa mudança remove limitações que já estavam aparecendo no protótipo web: 
 - Cena jogável: `godot/scenes/vertical_slice.tscn`
 - Jogador: `godot/scripts/player.gd`
 - Cena reutilizável do jogador: `godot/scenes/player.tscn`
-- HUD da cena: `godot/scripts/vertical_slice.gd`
+- Fluxo da Câmara do Despertar: `godot/scripts/chamber_awaken.gd`
 - Assets: a pasta existente `assets/`, sem duplicação.
 
 O runtime usa sprites individuais já aprovados, física `CharacterBody2D`, colisor separado do visual, câmera nativa, filtro nearest-neighbor e um altar `Area2D` com escolha de Ordem, Memória ou Liberdade. O singleton `GameState` salva em `user://` o checkpoint, o Eco e chefes derrotados.
+
+Persistência não sobrescreve mais o único arquivo em uso. Cada gravação cria e
+valida `echoes_of_divinity_save.pending.json`, move o perfil anterior para
+`.backup.json` e só então promove o pendente. Se o principal estiver truncado
+na próxima abertura, o backup é migrado, carregado e promovido novamente. O
+contrato automatizado corrompe intencionalmente uma cópia isolada em `user://`
+para provar recuperação sem tocar no save real do jogador.
 
 ## Marcos de migração
 

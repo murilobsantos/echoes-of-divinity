@@ -1,0 +1,29 @@
+[gd_scene load_steps=5 format=3]
+[ext_resource type="Script" path="res://godot/scripts/world/metroidvania_room.gd" id="1"]
+[ext_resource type="PackedScene" path="res://godot/scenes/player.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://godot/scenes/ui/game_hud.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://godot/scenes/world/progression_altar.tscn" id="4"]
+[node name="VotiveOssuary" type="Node2D"]
+script = ExtResource("1")
+room_id = "ossuary"
+area_title = "OSSUÁRIO VOTIVO"
+left_room_id = "root_crypt"
+right_room_id = "chamber"
+atmosphere = Color(0.06, 0.045, 0.065, 1)
+stone = Color(0.19, 0.16, 0.18, 1)
+accent = Color(0.72, 0.58, 0.32, 1)
+landmark = "procession"
+layout = "quiet"
+background_path = "res://assets/backgrounds/chamber-awakening-faceless-pixel-v1.png"
+background_position = Vector2(640, 188)
+background_scale = Vector2(1.0362, 0.8583)
+background_tint = Color(0.5, 0.43, 0.5, 0.88)
+background_flip_h = true
+floor_tint = Color(0.24, 0.2, 0.23, 1)
+[node name="World" type="Node2D" parent="."]
+[node name="Player" parent="World" instance=ExtResource("2")]
+position = Vector2(112, 304)
+[node name="ProgressionAltar" parent="World" instance=ExtResource("4")]
+position = Vector2(640, 268)
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+[node name="GameHUD" parent="CanvasLayer" instance=ExtResource("3")]

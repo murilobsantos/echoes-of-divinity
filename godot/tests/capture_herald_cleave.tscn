@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://godot/tests/capture_herald.gd" id="1"]
+
+[node name="CaptureHeraldCleave" type="Node"]
+script = ExtResource("1")
+attack_mode = "cleave"
+capture_elapsed = 0.66
+output_file = "res://tmp/audit-captures/herald_cleave_contact.png"

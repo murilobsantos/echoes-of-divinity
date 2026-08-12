@@ -1,29 +1,49 @@
-[gd_scene load_steps=14 format=3]
+[gd_scene load_steps=20 format=3]
 
 [ext_resource type="Script" path="res://godot/scripts/sanctuary_final.gd" id="1"]
 [ext_resource type="PackedScene" path="res://godot/scenes/player.tscn" id="2"]
-[ext_resource type="Texture2D" path="res://assets/backgrounds/sanctuary-last-herald-arena-v1.png" id="3"]
-[ext_resource type="Script" path="res://godot/scripts/last_herald.gd" id="4"]
-[ext_resource type="Script" path="res://godot/scripts/combat/combat_hitbox.gd" id="5"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/sanctuary-last-herald-arena-pixel-v1.png" id="3"]
+[ext_resource type="PackedScene" path="res://godot/scenes/actors/last_herald.tscn" id="4"]
 [ext_resource type="PackedScene" path="res://godot/scenes/ui/game_hud.tscn" id="6"]
 [ext_resource type="AudioStream" path="res://assets/audio/ambient-temple.ogg" id="7"]
 [ext_resource type="AudioStream" path="res://assets/audio/boss-confrontation.ogg" id="8"]
 [ext_resource type="AudioStream" path="res://assets/audio/echo-impact.ogg" id="9"]
+[ext_resource type="AudioStream" path="res://assets/audio/SwordSwoosh.wav" id="10"]
+[ext_resource type="AudioStream" path="res://assets/audio/herald-hurt.wav" id="11"]
+[ext_resource type="AudioStream" path="res://assets/audio/herald-defeat.wav" id="12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/last_herald_rework/portrait/0.png" id="13_crest"]
+[ext_resource type="Script" path="res://godot/scripts/ui/vital_bar_presenter.gd" id="14_vitals"]
 
 [sub_resource type="RectangleShape2D" id="Ground"]
 size = Vector2(1280, 48)
-[sub_resource type="RectangleShape2D" id="Boss"]
-size = Vector2(98, 88)
-[sub_resource type="RectangleShape2D" id="Hit"]
-size = Vector2(116, 78)
+
+[sub_resource type="RectangleShape2D" id="ArenaWall"]
+size = Vector2(48, 720)
+
+[sub_resource type="StyleBoxFlat" id="BossHealthBackground"]
+bg_color = Color(0.018, 0.015, 0.028, 0.96)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.38, 0.25, 0.2, 0.86)
+
+[sub_resource type="StyleBoxFlat" id="BossHealthTrailFill"]
+bg_color = Color(0.91, 0.61, 0.3, 0.95)
+
+[sub_resource type="StyleBoxFlat" id="BossHealthFill"]
+bg_color = Color(0.58, 0.11, 0.16, 1)
+
+[sub_resource type="StyleBoxFlat" id="BossHealthTransparent"]
+bg_color = Color(0, 0, 0, 0)
 
 [node name="SanctuaryFinal" type="Node2D"]
 script = ExtResource("1")
 [node name="Backdrop" type="Sprite2D" parent="."]
 texture = ExtResource("3")
-position = Vector2(640, 180)
-scale = Vector2(4.0, 4.0)
-modulate = Color(0.48, 0.5, 0.53, 0.92)
+position = Vector2(640, 57)
+scale = Vector2(1.0001, 0.9998)
+modulate = Color(0.68, 0.7, 0.7, 0.96)
 texture_filter = 1
 z_index = -6
 [node name="World" type="Node2D" parent="."]
@@ -33,42 +53,56 @@ position = Vector2(640, 322)
 shape = SubResource("Ground")
 [node name="Stone" type="Polygon2D" parent="World/Ground"]
 polygon = PackedVector2Array(-640,-24,640,-24,640,24,-640,24)
-color = Color(0.05,0.035,0.09,1)
+color = Color(0.032,0.028,0.04,0.72)
 [node name="GoldRift" type="Polygon2D" parent="World/Ground"]
 polygon = PackedVector2Array(-640,-24,640,-24,640,-18,-640,-18)
-color = Color(0.31,0.23,0.14,1)
+color = Color(0.34,0.27,0.17,0.7)
+[node name="ArenaBounds" type="Node2D" parent="World"]
+[node name="Left" type="StaticBody2D" parent="World/ArenaBounds"]
+position = Vector2(-24, 0)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/ArenaBounds/Left"]
+shape = SubResource("ArenaWall")
+[node name="Right" type="StaticBody2D" parent="World/ArenaBounds"]
+position = Vector2(1304, 0)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/ArenaBounds/Right"]
+shape = SubResource("ArenaWall")
 [node name="Player" parent="World" instance=ExtResource("2")]
-position = Vector2(150,240)
-[node name="LastHerald" type="CharacterBody2D" parent="World" groups=["enemies"]]
+position = Vector2(150,298)
+[node name="LastHerald" parent="World" instance=ExtResource("4")]
 position = Vector2(960,298)
-script = ExtResource("4")
-[node name="CollisionShape2D" type="CollisionShape2D" parent="World/LastHerald"]
-position = Vector2(0,-44)
-shape = SubResource("Boss")
-[node name="Sprite2D" type="Sprite2D" parent="World/LastHerald"]
-position = Vector2(0,-80)
-scale = Vector2(0.76,0.76)
-texture_filter = 1
-[node name="AttackHitbox" type="Area2D" parent="World/LastHerald"]
-collision_layer = 0
-collision_mask = 1
-script = ExtResource("5")
-target_group = "player"
-[node name="CollisionShape2D" type="CollisionShape2D" parent="World/LastHerald/AttackHitbox"]
-position = Vector2(0,-42)
-shape = SubResource("Hit")
 [node name="Audio" type="Node" parent="."]
 [node name="Ambient" type="AudioStreamPlayer" parent="Audio"]
 stream = ExtResource("7")
 volume_db = -17.0
+bus = &"Ambience"
 [node name="BossTheme" type="AudioStreamPlayer" parent="Audio"]
 stream = ExtResource("8")
 volume_db = -11.0
+bus = &"Music"
 [node name="Impact" type="AudioStreamPlayer" parent="Audio"]
 stream = ExtResource("9")
 volume_db = -8.0
+bus = &"SFX"
+[node name="Swing" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("10")
+volume_db = -12.0
+bus = &"SFX"
+[node name="HeraldHurt" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("11")
+volume_db = -10.0
+bus = &"SFX"
+[node name="HeraldDefeat" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("12")
+volume_db = -8.0
+bus = &"SFX"
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 [node name="GameHUD" parent="CanvasLayer" instance=ExtResource("6")]
+[node name="BossHealthPresenter" type="Node" parent="CanvasLayer"]
+script = ExtResource("14_vitals")
+immediate_path = NodePath("../BossHUD/Health")
+trail_path = NodePath("../BossHUD/HealthTrail")
+loss_hold_seconds = 0.2
+loss_fall_seconds = 0.42
 [node name="BossHUD" type="Control" parent="CanvasLayer"]
 visible = false
 layout_mode = 3
@@ -76,19 +110,42 @@ anchors_preset = 10
 anchor_right = 1.0
 offset_top = 12.0
 offset_bottom = 52.0
+[node name="Crest" type="TextureRect" parent="CanvasLayer/BossHUD"]
+offset_left = 470.0
+offset_top = 2.0
+offset_right = 498.0
+offset_bottom = 30.0
+texture = ExtResource("13_crest")
+expand_mode = 1
+stretch_mode = 5
+modulate = Color(0.82, 0.76, 0.68, 0.96)
+mouse_filter = 2
 [node name="Name" type="Label" parent="CanvasLayer/BossHUD"]
-offset_left = 190.0
-offset_right = 450.0
+offset_left = 200.0
+offset_right = 460.0
 offset_bottom = 17.0
 theme_override_colors/font_color = Color(1,0.79,0.62,1)
 theme_override_font_sizes/font_size = 12
 horizontal_alignment = 1
 text = "O ÚLTIMO ARAUTO"
-[node name="Health" type="ProgressBar" parent="CanvasLayer/BossHUD"]
-offset_left = 174.0
+[node name="HealthTrail" type="ProgressBar" parent="CanvasLayer/BossHUD"]
+offset_left = 209.0
 offset_top = 21.0
-offset_right = 466.0
+offset_right = 471.0
 offset_bottom = 31.0
+theme_override_styles/background = SubResource("BossHealthBackground")
+theme_override_styles/fill = SubResource("BossHealthTrailFill")
+value = 100.0
+show_percentage = false
+[node name="Health" type="ProgressBar" parent="CanvasLayer/BossHUD"]
+offset_left = 210.0
+offset_top = 22.0
+offset_right = 470.0
+offset_bottom = 30.0
+mouse_filter = 2
+theme_override_styles/background = SubResource("BossHealthTransparent")
+theme_override_styles/fill = SubResource("BossHealthFill")
+value = 100.0
 show_percentage = false
 [node name="BossReveal" type="Control" parent="CanvasLayer"]
 visible = false
@@ -119,3 +176,66 @@ theme_override_colors/font_color = Color(1,0.86,0.68,1)
 theme_override_font_sizes/font_size = 25
 horizontal_alignment = 1
 text = "O ÚLTIMO ARAUTO"
+
+[node name="EndCard" type="Control" parent="CanvasLayer"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="Veil" type="ColorRect" parent="CanvasLayer/EndCard"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.008, 0.01, 0.018, 0.91)
+
+[node name="Panel" type="Panel" parent="CanvasLayer/EndCard"]
+layout_mode = 0
+offset_left = 128.0
+offset_top = 70.0
+offset_right = 512.0
+offset_bottom = 294.0
+
+[node name="Content" type="VBoxContainer" parent="CanvasLayer/EndCard/Panel"]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 24.0
+offset_right = 354.0
+offset_bottom = 200.0
+theme_override_constants/separation = 12
+
+[node name="Kicker" type="Label" parent="CanvasLayer/EndCard/Panel/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.68, 0.48, 0.24, 1)
+theme_override_font_sizes/font_size = 11
+text = "FRAGMENTO DO ARAUTO"
+horizontal_alignment = 1
+
+[node name="Title" type="Label" parent="CanvasLayer/EndCard/Panel/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.88, 0.8, 1)
+theme_override_font_sizes/font_size = 24
+text = "O POSTO ESTÁ VAZIO"
+horizontal_alignment = 1
+
+[node name="Body" type="Label" parent="CanvasLayer/EndCard/Panel/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.67, 0.7, 0.75, 1)
+theme_override_font_sizes/font_size = 11
+text = "Ele não guardava um deus.\nGuardava o dever de continuar."
+horizontal_alignment = 1
+
+[node name="Divider" type="HSeparator" parent="CanvasLayer/EndCard/Panel/Content"]
+layout_mode = 2
+
+[node name="Return" type="Button" parent="CanvasLayer/EndCard/Panel/Content"]
+custom_minimum_size = Vector2(0, 34)
+layout_mode = 2
+text = "RETORNAR AO TÍTULO"

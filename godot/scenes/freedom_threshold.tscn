@@ -1,0 +1,264 @@
+[gd_scene load_steps=24 format=3]
+
+[ext_resource type="Script" path="res://godot/scripts/freedom_threshold.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/freedom-threshold-background-pixel-v1.png" id="2"]
+[ext_resource type="PackedScene" path="res://godot/scenes/player.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://godot/scenes/ui/game_hud.tscn" id="4"]
+[ext_resource type="Texture2D" path="res://assets/props/rootbound-reliquary-altar-v1.png" id="5"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambient-temple.ogg" id="6"]
+[ext_resource type="AudioStream" path="res://assets/audio/echo-impact.ogg" id="7"]
+[ext_resource type="Texture2D" path="res://assets/tiles/archive-platform-kit-v1.png" id="9_platform"]
+[ext_resource type="Texture2D" path="res://assets/props/freedom-broken-wing-relic-v1.png" id="10_relic"]
+[ext_resource type="Script" path="res://godot/scripts/world/prop_grounding.gd" id="11_grounding"]
+[ext_resource type="Texture2D" path="res://assets/props/greek-ruin-archive-kit-v1.png" id="12_ruin_kit"]
+[ext_resource type="PackedScene" path="res://godot/scenes/world/promethean_pendulum.tscn" id="13_pendulum"]
+[ext_resource type="PackedScene" path="res://godot/scenes/world/order_seal_bridge.tscn" id="14_order_bridge"]
+[ext_resource type="PackedScene" path="res://godot/scenes/actors/marble_harpy.tscn" id="15_harpy"]
+[ext_resource type="PackedScene" path="res://godot/scenes/world/echo_portal.tscn" id="16_portal"]
+[ext_resource type="Texture2D" path="res://assets/props/chamber-east-threshold-v1.png" id="17_relic_niche"]
+[ext_resource type="PackedScene" path="res://godot/scenes/world/ritual_prop_motion.tscn" id="18_motion"]
+[ext_resource type="Script" path="res://godot/scripts/animation/prop_frame_animator.gd" id="19_animator"]
+[sub_resource type="RectangleShape2D" id="GroundLeft"]
+size = Vector2(528, 48)
+
+[sub_resource type="RectangleShape2D" id="GroundRight"]
+size = Vector2(454, 48)
+
+[sub_resource type="RectangleShape2D" id="OptionalLedgeShape"]
+size = Vector2(260, 48)
+
+[sub_resource type="RectangleShape2D" id="AreaShape"]
+size = Vector2(82, 112)
+
+[sub_resource type="RectangleShape2D" id="WideAreaShape"]
+size = Vector2(560, 220)
+
+[node name="FreedomThreshold" type="Node2D"]
+script = ExtResource("1")
+
+[node name="World" type="Node2D" parent="."]
+
+[node name="ThresholdVista" type="Sprite2D" parent="World"]
+position = Vector2(640, 196)
+texture = ExtResource("2")
+scale = Vector2(1.0003, 0.9998)
+modulate = Color(0.64, 0.7, 0.78, 0.94)
+texture_filter = 1
+z_index = -8
+
+[node name="GroundLeft" type="StaticBody2D" parent="World"]
+position = Vector2(264, 322)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/GroundLeft"]
+shape = SubResource("GroundLeft")
+
+[node name="Stone" type="Polygon2D" parent="World/GroundLeft"]
+polygon = PackedVector2Array(-264, -24, 264, -24, 264, 24, -264, 24)
+color = Color(0.025, 0.035, 0.05, 0.16)
+
+[node name="GroundRight" type="StaticBody2D" parent="World"]
+position = Vector2(1053, 322)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/GroundRight"]
+shape = SubResource("GroundRight")
+
+[node name="Stone" type="Polygon2D" parent="World/GroundRight"]
+polygon = PackedVector2Array(-227, -24, 227, -24, 227, 24, -227, 24)
+color = Color(0.025, 0.035, 0.05, 0.16)
+
+[node name="LowerOrderPassage" parent="World" instance=ExtResource("14_order_bridge")]
+position = Vector2(677, 308)
+
+[node name="OptionalLedge" type="StaticBody2D" parent="World"]
+position = Vector2(786, 274)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/OptionalLedge"]
+shape = SubResource("OptionalLedgeShape")
+
+[node name="Architecture" type="Sprite2D" parent="World/OptionalLedge"]
+position = Vector2(0, 9)
+texture = ExtResource("9_platform")
+region_enabled = true
+region_rect = Rect2(80, 120, 1050, 300)
+scale = Vector2(0.248, 0.18)
+modulate = Color(0.72, 0.78, 0.84, 0.92)
+texture_filter = 1
+
+[node name="BuriedStairMass" type="Sprite2D" parent="World/OptionalLedge"]
+z_index = -1
+position = Vector2(0, 74)
+texture = ExtResource("12_ruin_kit")
+region_enabled = true
+region_rect = Rect2(1175, 330, 320, 620)
+scale = Vector2(0.22, 0.22)
+modulate = Color(0.48, 0.52, 0.58, 0.86)
+texture_filter = 1
+
+[node name="WestSuspension" type="Line2D" parent="World/OptionalLedge"]
+z_index = -2
+points = PackedVector2Array(-112, -18, -158, -146, -212, -214)
+width = 4.0
+default_color = Color(0.24, 0.24, 0.26, 0.92)
+
+[node name="EastSuspension" type="Line2D" parent="World/OptionalLedge"]
+z_index = -2
+points = PackedVector2Array(112, -18, 154, -142, 210, -206)
+width = 4.0
+default_color = Color(0.24, 0.24, 0.26, 0.92)
+
+[node name="PrometheanTrials" type="Node2D" parent="World"]
+
+[node name="Introduction" parent="World/PrometheanTrials" instance=ExtResource("13_pendulum")]
+position = Vector2(392, 158)
+chain_length = 116.0
+swing_angle = 0.48
+cadence = 0.78
+phase = 1.5
+
+[node name="Conjunction" parent="World/PrometheanTrials" instance=ExtResource("13_pendulum")]
+position = Vector2(590, 116)
+chain_length = 112.0
+swing_angle = 0.62
+cadence = 0.92
+phase = 3.1
+
+[node name="Tension" parent="World/PrometheanTrials" instance=ExtResource("13_pendulum")]
+position = Vector2(786, 78)
+chain_length = 122.0
+swing_angle = 0.72
+cadence = 1.08
+phase = 4.7
+
+[node name="Player" parent="World" instance=ExtResource("3")]
+position = Vector2(80, 298)
+
+[node name="MarbleHarpy" parent="World" instance=ExtResource("15_harpy")]
+position = Vector2(930, 116)
+
+[node name="WindCryptPortal" parent="World" instance=ExtResource("16_portal")]
+position = Vector2(1080, 296)
+target_room_id = "wind_crypt"
+required_echo = "Liberdade"
+discovery_text = "O vento abre uma cripta lateral."
+
+[node name="ReturnGate" type="Area2D" parent="World"]
+position = Vector2(20, 244)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/ReturnGate"]
+shape = SubResource("AreaShape")
+
+[node name="SanctuaryGate" type="Area2D" parent="World"]
+position = Vector2(1252, 244)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/SanctuaryGate"]
+shape = SubResource("AreaShape")
+
+[node name="ThresholdShrine" type="Area2D" parent="World"]
+position = Vector2(154, 274)
+
+[node name="Sprite2D" type="Sprite2D" parent="World/ThresholdShrine"]
+texture = ExtResource("5")
+scale = Vector2(0.48, 0.48)
+modulate = Color(0.52, 0.58, 0.65, 0.9)
+texture_filter = 1
+
+[node name="FrameAnimator" type="Node" parent="World/ThresholdShrine"]
+script = ExtResource("19_animator")
+target_path = NodePath("../Sprite2D")
+frame_directory = "res://assets/props/animated/rootbound-reliquary-altar/idle"
+frame_duration = 0.2
+phase_offset = 0.8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/ThresholdShrine"]
+shape = SubResource("AreaShape")
+
+[node name="Grounding" type="Node2D" parent="World/ThresholdShrine"]
+position = Vector2(0, 24)
+script = ExtResource("11_grounding")
+footprint = Vector2(46, 10)
+ground_style = 2
+seed = 401
+
+[node name="RitualMotion" parent="World/ThresholdShrine" instance=ExtResource("18_motion")]
+position = Vector2(0, -4)
+accent_color = Color(0.42, 0.84, 0.98, 0.78)
+secondary_color = Color(0.76, 0.78, 0.9, 0.42)
+emission_size = Vector2(46, 42)
+mote_count = 6
+pulse_speed = 0.7
+seed = 401
+
+[node name="WindArea" type="Area2D" parent="World"]
+position = Vector2(650, 205)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/WindArea"]
+shape = SubResource("WideAreaShape")
+
+[node name="OptionalReward" type="Area2D" parent="World"]
+position = Vector2(786, 232)
+
+[node name="RelicNiche" type="Sprite2D" parent="World/OptionalReward"]
+z_index = -1
+position = Vector2(0, -23)
+texture = ExtResource("17_relic_niche")
+scale = Vector2(0.31, 0.31)
+modulate = Color(0.5, 0.54, 0.6, 0.88)
+texture_filter = 1
+
+[node name="Wing" type="Sprite2D" parent="World/OptionalReward"]
+texture = ExtResource("10_relic")
+scale = Vector2(0.32, 0.32)
+modulate = Color(0.82, 0.86, 0.84, 0.96)
+texture_filter = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/OptionalReward"]
+shape = SubResource("AreaShape")
+
+[node name="Grounding" type="Node2D" parent="World/OptionalReward"]
+position = Vector2(0, 18)
+script = ExtResource("11_grounding")
+footprint = Vector2(42, 9)
+ground_style = 2
+seed = 402
+active_glow = true
+
+[node name="RelicMotion" parent="World/OptionalReward" instance=ExtResource("18_motion")]
+position = Vector2(0, -8)
+accent_color = Color(0.36, 0.9, 0.98, 0.82)
+secondary_color = Color(0.88, 0.72, 0.36, 0.42)
+emission_offset = Vector2(0, -4)
+emission_size = Vector2(32, 38)
+mote_count = 5
+rise_speed = 0.72
+pulse_speed = 0.84
+seed = 402
+show_ritual_ticks = false
+
+[node name="FallZone" type="Area2D" parent="World"]
+position = Vector2(640, 440)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/FallZone"]
+shape = SubResource("WideAreaShape")
+scale = Vector2(2.4, 0.5)
+
+[node name="Audio" type="Node" parent="."]
+
+[node name="WindAmbient" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("6")
+volume_db = -24.0
+bus = &"Ambience"
+
+[node name="WorldImpact" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("7")
+volume_db = -10.0
+bus = &"SFX"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="GameHUD" parent="CanvasLayer" instance=ExtResource("4")]
+
+[node name="Dialogue" type="Control" parent="CanvasLayer"]
+visible = false
+
+[node name="Text" type="Label" parent="CanvasLayer/Dialogue"]
+text = ""

@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://godot/tests/capture_herald.gd" id="1"]
+
+[node name="CaptureHeraldPhaseTwo" type="Node"]
+script = ExtResource("1")
+phase_two = true
+output_file = "res://tmp/audit-captures/herald_phase_two_v1.png"

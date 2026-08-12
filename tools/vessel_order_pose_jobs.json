@@ -1,0 +1,40 @@
+{
+  "jobs": {
+    "vessel-order-00-anticipation": {
+      "prompt": "Single centered side-view pixel art sprite. Preserve the supplied protagonist exactly: pale broken mask, long white hair, dark funerary cloth, bronze armor, one fragmented pale-blue greatsword. Echo of Order anticipation, grounded wide stance, sword drawn close, shoulders tense. Same scale and feet baseline. Flat #00ff00 background. No duplicate, extra sword, cropped limbs, text, UI, blur or anti-aliasing.",
+      "prompt_style": "rd_fast__default", "width": 128, "height": 128,
+      "input_image": "assets/sprites/vessel_rework/stage_1/idle/0.png",
+      "denoising_strength": 0.42, "model": "RD_FLUX"
+    },
+    "vessel-order-01-command": {
+      "prompt": "Single centered side-view pixel art sprite. Preserve the supplied protagonist exactly: pale broken mask, long white hair, dark funerary cloth, bronze armor, one fragmented pale-blue greatsword. Echo of Order cast, body leans forward, sword planted diagonally ahead, free hand begins a commanding gesture. Same scale and feet baseline. Flat #00ff00 background. No duplicate, extra sword, cropped limbs, text, UI, blur or anti-aliasing.",
+      "prompt_style": "rd_fast__default", "width": 128, "height": 128,
+      "input_image": "assets/sprites/vessel_rework/stage_1/idle/0.png",
+      "denoising_strength": 0.46, "model": "RD_FLUX"
+    },
+    "vessel-order-02-release": {
+      "prompt": "Single centered side-view pixel art sprite. Preserve the supplied protagonist exactly: pale broken mask, long white hair, dark funerary cloth, bronze armor, one fragmented pale-blue greatsword. Echo of Order release, sword thrust forward, free arm fully extended, torso committed, small angular restrained gold force at the hand. Same scale and feet baseline. Flat #00ff00 background. No duplicate, extra sword, cropped limbs, text, UI, blur or anti-aliasing.",
+      "prompt_style": "rd_fast__default", "width": 128, "height": 128,
+      "input_image": "assets/sprites/vessel_rework/stage_1/idle/0.png",
+      "denoising_strength": 0.5, "model": "RD_FLUX"
+    },
+    "vessel-order-03-impact": {
+      "prompt": "Single centered side-view pixel art sprite. Preserve the supplied protagonist exactly: pale broken mask, long white hair, dark funerary cloth, bronze armor, one fragmented pale-blue greatsword. Echo of Order impact, knees braced, sword and open hand drive a sharp gold geometric rupture forward, hair and cloth recoil backward. Same scale and feet baseline. Flat #00ff00 background. No duplicate, extra sword, cropped limbs, text, UI, blur or anti-aliasing.",
+      "prompt_style": "rd_fast__default", "width": 128, "height": 128,
+      "input_image": "assets/sprites/vessel_rework/stage_1/idle/0.png",
+      "denoising_strength": 0.52, "model": "RD_FLUX"
+    },
+    "vessel-order-04-recoil": {
+      "prompt": "Single centered side-view pixel art sprite. Preserve the supplied protagonist exactly: pale broken mask, long white hair, dark funerary cloth, bronze armor, one fragmented pale-blue greatsword. Echo of Order recoil, torso pulled back by force, sword lowered forward, free hand closing, gold motes fading. Same scale and feet baseline. Flat #00ff00 background. No duplicate, extra sword, cropped limbs, text, UI, blur or anti-aliasing.",
+      "prompt_style": "rd_fast__default", "width": 128, "height": 128,
+      "input_image": "assets/sprites/vessel_rework/stage_1/idle/0.png",
+      "denoising_strength": 0.47, "model": "RD_FLUX"
+    },
+    "vessel-order-05-recover": {
+      "prompt": "Single centered side-view pixel art sprite. Preserve the supplied protagonist exactly: pale broken mask, long white hair, dark funerary cloth, bronze armor, one fragmented pale-blue greatsword. Echo of Order recovery, low guarded stance after casting, sword returning beside body, cloth settling. Same scale and feet baseline. Flat #00ff00 background. No duplicate, extra sword, cropped limbs, text, UI, blur or anti-aliasing.",
+      "prompt_style": "rd_fast__default", "width": 128, "height": 128,
+      "input_image": "assets/sprites/vessel_rework/stage_1/idle/0.png",
+      "denoising_strength": 0.43, "model": "RD_FLUX"
+    }
+  }
+}

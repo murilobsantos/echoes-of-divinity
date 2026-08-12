@@ -1,18 +1,23 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene load_steps=22 format=3]
 
 [ext_resource type="Script" path="res://godot/scripts/chamber_awaken.gd" id="1_main"]
-[ext_resource type="Texture2D" path="res://assets/backgrounds/chamber-awakening-faceless-v1.png" id="3_backdrop"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/chamber-awakening-faceless-pixel-v1.png" id="3_backdrop"]
 [ext_resource type="Texture2D" path="res://assets/props/rootbound-reliquary-altar-v1.png" id="4_altar"]
 [ext_resource type="AudioStream" path="res://assets/audio/ambient-temple.ogg" id="6_ambient"]
-[ext_resource type="AudioStream" path="res://assets/audio/SwordSwoosh.wav" id="7_swing"]
 [ext_resource type="AudioStream" path="res://assets/audio/echo-impact.ogg" id="8_impact"]
-[ext_resource type="AudioStream" path="res://assets/audio/hit_player.wav" id="9_hurt"]
 [ext_resource type="PackedScene" path="res://godot/scenes/player.tscn" id="12_player"]
 [ext_resource type="PackedScene" path="res://godot/scenes/ui/game_hud.tscn" id="14_hud"]
-[ext_resource type="Script" path="res://godot/scripts/world/ruin_terrain.gd" id="16_terrain"]
-
+[ext_resource type="Texture2D" path="res://assets/ui/echo-choice-stone-triptych-v1.png" id="16_triptych"]
+[ext_resource type="Script" path="res://godot/scripts/world/prop_grounding.gd" id="17_grounding"]
+[ext_resource type="Texture2D" path="res://assets/tiles/chamber-funerary-floor-v1.png" id="18_floor"]
+[ext_resource type="Texture2D" path="res://assets/props/chamber-broken-oath-seal-v1.png" id="19_seal"]
+[ext_resource type="Script" path="res://godot/scripts/world/breakable_oath_seal.gd" id="20_seal_script"]
+[ext_resource type="Texture2D" path="res://assets/props/chamber-severed-crown-landmark-v1.png" id="21_crown_hand"]
+[ext_resource type="Texture2D" path="res://assets/props/chamber-east-threshold-v1.png" id="22_threshold"]
+[ext_resource type="PackedScene" path="res://godot/scenes/world/ritual_prop_motion.tscn" id="23_motion"]
+[ext_resource type="Script" path="res://godot/scripts/animation/prop_frame_animator.gd" id="24_animator"]
 [sub_resource type="RectangleShape2D" id="GroundShape"]
-size = Vector2(1120, 48)
+size = Vector2(1326, 48)
 
 [sub_resource type="RectangleShape2D" id="AltarAreaShape"]
 size = Vector2(122, 110)
@@ -23,76 +28,230 @@ radius = 19.0
 [sub_resource type="RectangleShape2D" id="GardensExitShape"]
 size = Vector2(70, 180)
 
+[sub_resource type="RectangleShape2D" id="OathSealShape"]
+size = Vector2(54, 58)
+
+[sub_resource type="Shader" id="FloorPaletteShader"]
+code = "shader_type canvas_item;
+
+void fragment() {
+	vec4 source = texture(TEXTURE, UV);
+	vec3 color = source.rgb;
+	bool vegetation_residue = color.g > color.r * 1.32 && color.g > color.b * 1.12;
+	float value = dot(color, vec3(0.299, 0.587, 0.114));
+	if (vegetation_residue) {
+		color = vec3(value * 0.55 + 0.025, value * 0.48 + 0.02, value * 0.40 + 0.018);
+	} else {
+		color = vec3(value * 1.70 + 0.105, value * 1.74 + 0.108, value * 1.88 + 0.12);
+	}
+	COLOR = vec4(color, source.a) * COLOR;
+}"
+
+[sub_resource type="ShaderMaterial" id="FloorPaletteMaterial"]
+shader = SubResource("FloorPaletteShader")
+
+[sub_resource type="Shader" id="CrownHandPaletteShader"]
+code = "shader_type canvas_item;
+
+void fragment() {
+	vec4 source = texture(TEXTURE, UV);
+	vec3 color = source.rgb;
+	bool magenta_residue = color.b > color.r * 1.15 && color.b > color.g * 1.45;
+	bool green_residue = color.g > color.r * 1.28 && color.g > color.b * 1.12;
+	bool red_residue = color.r > color.g * 1.32 && color.r > color.b * 1.24;
+	float value = dot(color, vec3(0.299, 0.587, 0.114));
+	if (magenta_residue) {
+		source.a = 0.0;
+	} else if (green_residue) {
+		color = vec3(value * 0.72, value * 0.74, value * 0.78);
+	} else if (red_residue) {
+		color = vec3(value * 1.42, value * 1.02, value * 0.42);
+	} else {
+		color = color * 1.72 + vec3(0.095, 0.087, 0.07);
+	}
+	COLOR = vec4(color, source.a) * COLOR;
+}"
+
+[sub_resource type="ShaderMaterial" id="CrownHandPaletteMaterial"]
+shader = SubResource("CrownHandPaletteShader")
+
+[sub_resource type="Shader" id="ThresholdPaletteShader"]
+code = "shader_type canvas_item;
+
+void fragment() {
+	vec4 source = texture(TEXTURE, UV);
+	vec3 color = source.rgb;
+	float value = dot(color, vec3(0.299, 0.587, 0.114));
+	bool green_residue = color.g > color.r * 1.22 && color.g > color.b * 1.08;
+	bool hot_residue = color.r > color.g * 1.34 && color.r > color.b * 1.25;
+	if (green_residue) {
+		color = vec3(value * 0.72, value * 0.69, value * 0.64);
+	} else if (hot_residue) {
+		color = vec3(value * 1.38, value * 0.92, value * 0.34);
+	} else {
+		color = color * 1.38 + vec3(0.05, 0.046, 0.04);
+	}
+	COLOR = vec4(color, source.a) * COLOR;
+}"
+
+[sub_resource type="ShaderMaterial" id="ThresholdPaletteMaterial"]
+shader = SubResource("ThresholdPaletteShader")
+
 [node name="VerticalSlice" type="Node2D"]
 script = ExtResource("1_main")
 
 [node name="Backdrop" type="Sprite2D" parent="."]
 texture = ExtResource("3_backdrop")
-# Uma câmara é uma arquitetura contínua, não duas ilustrações repetidas. A
-# máscara enterrada e a luz de saída formam a leitura oeste→leste da abertura.
-position = Vector2(560, 157)
-scale = Vector2(0.6, 0.6)
-modulate = Color(0.7, 0.74, 0.72, 0.94)
+position = Vector2(663, 257)
+offset = Vector2(0, 240)
+scale = Vector2(1.0362, 1.0368)
+modulate = Color(0.76, 0.78, 0.74, 1)
 texture_filter = 1
 z_index = -6
 
 [node name="World" type="Node2D" parent="."]
 
 [node name="Ground" type="StaticBody2D" parent="World"]
-position = Vector2(560, 322)
+position = Vector2(663, 322)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World/Ground"]
 shape = SubResource("GroundShape")
 
 [node name="Stone" type="Polygon2D" parent="World/Ground"]
-polygon = PackedVector2Array(-560, -24, 560, -24, 560, 24, -560, 24)
-color = Color(0.055, 0.043, 0.11, 1)
-
-[node name="RuinTerrain" type="Node2D" parent="World/Ground"]
-script = ExtResource("16_terrain")
-width_tiles = 35
-height_tiles = 2
-surface_y = -24.0
-tint = Color(0.68, 0.75, 0.9, 1)
+z_index = -3
+polygon = PackedVector2Array(-663, -24, 663, -24, 663, 24, -663, 24)
+color = Color(0.035, 0.029, 0.055, 0.68)
 
 [node name="Edge" type="Polygon2D" parent="World/Ground"]
-polygon = PackedVector2Array(-560, -24, 560, -24, 560, -18, -560, -18)
-color = Color(0.34, 0.38, 0.47, 1)
+polygon = PackedVector2Array(-663, -24, 663, -24, 663, -18, -663, -18)
+color = Color(0.43, 0.38, 0.31, 0.72)
+
+[node name="FuneraryFloor" type="Node2D" parent="World"]
+z_index = -1
+
+[node name="SegmentA" type="Sprite2D" parent="World/FuneraryFloor"]
+material = SubResource("FloorPaletteMaterial")
+position = Vector2(160, 328)
+texture = ExtResource("18_floor")
+region_enabled = true
+region_rect = Rect2(0, 32, 320, 64)
+texture_filter = 1
+
+[node name="SegmentB" type="Sprite2D" parent="World/FuneraryFloor"]
+material = SubResource("FloorPaletteMaterial")
+position = Vector2(480, 328)
+texture = ExtResource("18_floor")
+region_enabled = true
+region_rect = Rect2(0, 32, 320, 64)
+flip_h = true
+texture_filter = 1
+
+[node name="SegmentC" type="Sprite2D" parent="World/FuneraryFloor"]
+material = SubResource("FloorPaletteMaterial")
+position = Vector2(800, 328)
+texture = ExtResource("18_floor")
+region_enabled = true
+region_rect = Rect2(0, 32, 320, 64)
+texture_filter = 1
+
+[node name="SegmentD" type="Sprite2D" parent="World/FuneraryFloor"]
+material = SubResource("FloorPaletteMaterial")
+position = Vector2(1120, 328)
+texture = ExtResource("18_floor")
+region_enabled = true
+region_rect = Rect2(0, 32, 320, 64)
+flip_h = true
+texture_filter = 1
 
 [node name="Player" parent="World" instance=ExtResource("12_player")]
-position = Vector2(130, 240)
+position = Vector2(130, 298)
+
+[node name="OathSeal" type="StaticBody2D" parent="World"]
+position = Vector2(322, 263)
+script = ExtResource("20_seal_script")
+
+[node name="Sprite2D" type="Sprite2D" parent="World/OathSeal"]
+texture = ExtResource("19_seal")
+scale = Vector2(0.72, 0.72)
+modulate = Color(0.74, 0.76, 0.78, 1)
+texture_filter = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/OathSeal"]
+position = Vector2(0, 20)
+shape = SubResource("OathSealShape")
 
 [node name="MemoryShard" type="Area2D" parent="World"]
-position = Vector2(728, 280)
+position = Vector2(728, 286)
 
-[node name="MemoryEtching" type="Polygon2D" parent="World/MemoryShard"]
-polygon = PackedVector2Array(0, -13, 9, -5, 7, 11, 0, 16, -7, 11, -9, -5)
-color = Color(0.53, 0.43, 0.26, 0.95)
-
-[node name="Inner" type="Polygon2D" parent="World/MemoryShard"]
-polygon = PackedVector2Array(0, -8, 4, -2, 2, 8, -2, 8, -4, -2)
-color = Color(0.92, 0.7, 0.31, 0.96)
+[node name="Relic" type="Sprite2D" parent="World/MemoryShard"]
+material = SubResource("CrownHandPaletteMaterial")
+position = Vector2(0, -45)
+texture = ExtResource("21_crown_hand")
+scale = Vector2(0.52, 0.52)
+modulate = Color(0.82, 0.82, 0.78, 0.98)
+texture_filter = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World/MemoryShard"]
 shape = SubResource("MemoryShardShape")
 
+[node name="Grounding" type="Node2D" parent="World/MemoryShard"]
+visible = false
+position = Vector2(0, 12)
+script = ExtResource("17_grounding")
+footprint = Vector2(106, 13)
+ground_style = 3
+seed = 101
+active_glow = false
+
 [node name="EchoAltar" type="Area2D" parent="World"]
-position = Vector2(488, 241)
+position = Vector2(510, 262)
 
 [node name="Sprite2D" type="Sprite2D" parent="World/EchoAltar"]
 texture = ExtResource("4_altar")
-scale = Vector2(0.12, 0.12)
-# O checkpoint permanece material — mármore e raízes — e não disputa a luz que
-# guia o olhar para a saída.
-modulate = Color(0.66, 0.62, 0.53, 1)
+scale = Vector2(0.72, 0.72)
+modulate = Color(0.72, 0.67, 0.57, 0.96)
 texture_filter = 1
 
+[node name="FrameAnimator" type="Node" parent="World/EchoAltar"]
+script = ExtResource("24_animator")
+target_path = NodePath("../Sprite2D")
+frame_directory = "res://assets/props/animated/rootbound-reliquary-altar/idle"
+frame_duration = 0.22
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World/EchoAltar"]
-position = Vector2(0, -6)
+position = Vector2(0, 8)
 shape = SubResource("AltarAreaShape")
+
+[node name="Grounding" type="Node2D" parent="World/EchoAltar"]
+position = Vector2(0, 36)
+script = ExtResource("17_grounding")
+footprint = Vector2(54, 11)
+seed = 102
+active_glow = true
+
+[node name="RitualMotion" parent="World/EchoAltar" instance=ExtResource("23_motion")]
+position = Vector2(0, -8)
+accent_color = Color(0.34, 0.84, 0.95, 0.78)
+secondary_color = Color(0.94, 0.63, 0.2, 0.46)
+emission_size = Vector2(54, 48)
+mote_count = 8
+rise_speed = 0.5
+pulse_speed = 0.64
+seed = 101
 
 [node name="GardensExit" type="Area2D" parent="World"]
 position = Vector2(1040, 220)
+
+[node name="Threshold" type="Sprite2D" parent="World/GardensExit"]
+material = SubResource("ThresholdPaletteMaterial")
+position = Vector2(0, 5)
+texture = ExtResource("22_threshold")
+scale = Vector2(0.6, 0.6)
+modulate = Color(0.9, 0.87, 0.79, 0.98)
+z_index = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 192, 228)
+texture_filter = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World/GardensExit"]
 shape = SubResource("GardensExitShape")
@@ -103,56 +262,16 @@ shape = SubResource("GardensExitShape")
 stream = ExtResource("6_ambient")
 volume_db = -17.0
 autoplay = false
+bus = &"Ambience"
 
-[node name="Swing" type="AudioStreamPlayer" parent="Audio"]
-stream = ExtResource("7_swing")
-volume_db = -10.0
-
-[node name="Impact" type="AudioStreamPlayer" parent="Audio"]
+[node name="WorldImpact" type="AudioStreamPlayer" parent="Audio"]
 stream = ExtResource("8_impact")
-volume_db = -8.0
-
-[node name="Hurt" type="AudioStreamPlayer" parent="Audio"]
-stream = ExtResource("9_hurt")
 volume_db = -9.0
+bus = &"SFX"
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
 [node name="GameHUD" parent="CanvasLayer" instance=ExtResource("14_hud")]
-
-[node name="HUD" type="Control" parent="CanvasLayer"]
-visible = false
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-
-[node name="Title" type="Label" parent="CanvasLayer/HUD"]
-offset_left = 18.0
-offset_top = 14.0
-theme_override_colors/font_color = Color(0.82, 0.9, 1, 1)
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
-theme_override_constants/shadow_offset_x = 2
-theme_override_constants/shadow_offset_y = 2
-theme_override_font_sizes/font_size = 18
-text = "CÂMARA DO DESPERTAR"
-
-[node name="Stats" type="Label" parent="CanvasLayer/HUD"]
-offset_left = 18.0
-offset_top = 42.0
-theme_override_colors/font_color = Color(0.5, 0.9, 0.98, 1)
-theme_override_font_sizes/font_size = 14
-text = "ESSÊNCIA 30/30   VIGOR 20/20"
-
-[node name="Hint" type="Label" parent="CanvasLayer/HUD"]
-offset_left = 18.0
-offset_top = 328.0
-theme_override_colors/font_color = Color(0.78, 0.76, 0.9, 1)
-theme_override_font_sizes/font_size = 13
-text = "A/D mover · Espaço pular · F atacar · Q Ruptura · Shift dash"
 
 [node name="Dialogue" type="Control" parent="CanvasLayer"]
 visible = false
@@ -182,14 +301,26 @@ grow_vertical = 2
 border_color = Color(0.35, 0.72, 0.92, 0.9)
 border_width = 2.0
 
+[node name="EchoTriptych" type="TextureRect" parent="CanvasLayer/Dialogue"]
+layout_mode = 0
+offset_left = 72.0
+offset_top = 222.0
+offset_right = 232.0
+offset_bottom = 302.0
+texture = ExtResource("16_triptych")
+expand_mode = 1
+stretch_mode = 5
+modulate = Color(0.72, 0.7, 0.74, 0.96)
+mouse_filter = 2
+
 [node name="Text" type="Label" parent="CanvasLayer/Dialogue"]
 layout_mode = 0
-offset_left = 78.0
-offset_top = 205.0
+offset_left = 246.0
+offset_top = 199.0
 offset_right = 562.0
 offset_bottom = 310.0
 theme_override_colors/font_color = Color(0.9, 0.91, 1, 1)
-theme_override_font_sizes/font_size = 13
+theme_override_font_sizes/font_size = 11
 autowrap_mode = 2
 
 [node name="Intro" type="Control" parent="CanvasLayer"]

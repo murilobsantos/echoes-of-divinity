@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://godot/tests/visual_capture_driver.gd" id="1"]
+
+[node name="CaptureWorldMap" type="Node"]
+script = ExtResource("1")
+target_scene = "res://godot/scenes/freedom_threshold.tscn"
+output_file = "res://tmp/audit-captures/world_map_v2.png"
+show_map = true

@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://godot/tests/visual_capture_driver.gd" id="1"]
+
+[node name="CaptureGardens" type="Node"]
+script = ExtResource("1")
+target_scene = "res://godot/scenes/gardens_dead.tscn"
+output_file = "res://tmp/audit-captures/gardens_v1.png"
+player_override = Vector2(790, 240)

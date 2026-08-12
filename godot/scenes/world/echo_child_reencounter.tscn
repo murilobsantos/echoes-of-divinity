@@ -1,0 +1,36 @@
+[gd_scene load_steps=4 format=3]
+[ext_resource type="Script" path="res://godot/scripts/world/echo_child_reencounter.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/npcs/echo-child-v1.png" id="2"]
+[sub_resource type="CircleShape2D" id="Area"]
+radius = 54.0
+[node name="EchoChildReencounter" type="Area2D"]
+script = ExtResource("1")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -38)
+shape = SubResource("Area")
+[node name="WorldScar" type="Polygon2D" parent="."]
+position = Vector2(0, 0)
+polygon = PackedVector2Array(-44, 0, -30, -7, -8, -4, 7, -10, 33, -5, 47, 0)
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, -38)
+texture = ExtResource("2")
+scale = Vector2(0.55, 0.55)
+texture_filter = 1
+[node name="DialogueLayer" type="CanvasLayer" parent="."]
+layer = 64
+[node name="Panel" type="Panel" parent="DialogueLayer"]
+offset_left = 242.0
+offset_top = 208.0
+offset_right = 1038.0
+offset_bottom = 488.0
+[node name="Text" type="Label" parent="DialogueLayer/Panel"]
+offset_left = 34.0
+offset_top = 30.0
+offset_right = 762.0
+offset_bottom = 250.0
+theme_override_colors/font_color = Color(0.82, 0.86, 0.94, 1)
+theme_override_font_sizes/font_size = 18
+text = "CRIANÇA DOS ECOS"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
