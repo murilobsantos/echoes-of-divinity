@@ -279,3 +279,22 @@ até serem migrados — não é regressão acidental:
 - Rodar o suite de testes e migrar os listados no §5.
 - Playtest: luta vencível sem Eco, fase 2 legível, epílogo → Limiar,
   reentrada no santuário pós-chefe sem travar.
+
+## 8. Playtest 2026-12-09 — queda para fora da Entrada (corrigido)
+
+- Achado do Murilo ao rodar a Fase 1: o personagem sumia da tela porque
+  caía do mapa por uma brecha no chão no canto da sala, onde a câmera
+  trava (limite esquerdo x 0). Causa: o chão da Entrada começa em x 0 e
+  não havia nenhuma parede lateral — a câmera parava em 0, mas o
+  personagem continuava andando para a esquerda, fora do chão, e caía
+  para sempre fora da tela. Não havia detecção de queda na sala.
+- Correção (commit `3a6bf5b`, branch `rewrite/biblia-steam`):
+  `LeftWall` (face em x 0) e `RightWall` (face em x 1120) em
+  `vertical_slice.tscn`, sub-recurso `WallShape` (16×400); a saída para
+  a Nave (x 1005..1075) fica antes da parede direita. Rede de segurança
+  em `chamber_awaken.gd`: se o jogador passar de y 420, o fluxo de
+  morte/retorno ao checkpoint é acionado.
+- Padrão latente nas outras salas: Nave, Santuário e Arquivo também não
+  têm paredes laterais (câmera trava em 0 à esquerda em todas). O Limiar
+  tem a brecha de propósito, com FallZone. Fase 2: considerar um helper
+  compartilhado de limites de sala ou repetir as paredes por sala.
