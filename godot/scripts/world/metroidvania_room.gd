@@ -78,7 +78,7 @@ func _on_player_died() -> void:
 	retrying_checkpoint = true
 	transition_locked = true
 	player.controls_locked = true
-	hud.set_prompt("O Eco reconduz o Vaso ao último marco...")
+	hud.set_prompt("O Eco se dispersa... O Eco reconduz ao último marco...")
 	await get_tree().create_timer(1.0).timeout
 	get_node("/root/GameState").return_to_checkpoint()
 

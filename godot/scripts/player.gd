@@ -659,11 +659,11 @@ func _update_attack_state(delta: float) -> void:
 		var attack_tags := PackedStringArray(["melee", "weapon", "combo"])
 		attack_hitbox.scale = Vector2.ONE
 		if attack_variant == "heavy":
-			damage = 5
+			damage = ability_rules.order_heavy_damage()
 			active_time = 0.16
 			hit_offset = Vector2(78.0, -36.0)
 			attack_hitbox.scale = Vector2(1.28, 1.12)
-			velocity.x = facing * 168.0
+			velocity.x = facing * ability_rules.order_heavy_knockback()
 			attack_id = &"vessel_charged"
 			attack_tags = PackedStringArray(["melee", "weapon", "charged", "heavy"])
 		elif attack_variant == "air":
@@ -684,6 +684,11 @@ func _update_attack_state(delta: float) -> void:
 		audio_router.play_attack_swing(attack_swing_audio, attack_variant, combo_index)
 		attack_active.emit(global_position, facing, damage)
 		attack_hitbox.begin_strike(self, damage, facing, active_time, hit_offset, attack_id, attack_tags)
+		# Com o Eco da Ordem, o pesado carregado vira o verbo da Ordem: o
+		# decreto dourado acompanha o golpe (a disponibilidade do pesado NÃO
+		# é travada pelo Eco — o prólogo ensina o ataque carregado, §9.2).
+		if attack_variant == "heavy" and EchoOrder.can_use_heavy(active_echo):
+			EchoOrder.spawn_heavy_burst(self, effect_offset, facing)
 		# Nenhum ataque do Vaso pode reintroduzir a textura ritual legada.
 		# O mergulho recebe um impacto geométrico independente no contato.
 		if attack_variant == "air":

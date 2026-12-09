@@ -335,6 +335,6 @@ func _on_player_died() -> void:
 		return
 	is_respawning = true
 	player.controls_locked = true
-	hud.set_prompt("Você se desfaz. As prateleiras de pedra chamam de volta...")
+	hud.set_prompt("O Eco se dispersa... As prateleiras de pedra chamam de volta...")
 	await get_tree().create_timer(1.0).timeout
 	game_state.return_to_checkpoint()

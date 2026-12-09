@@ -33,3 +33,20 @@ func can_use_echo(echo_name: String) -> bool:
 
 func rupture_damage(upgrade_rank: int) -> int:
 	return EchoOrder.rupture_damage(upgrade_rank)
+
+## Gancho do Eco da Ordem (o golpe pesado carregado). A regra vive em
+## EchoOrder; aqui fica só o acesso a partir do protagonista. DECISÃO
+## (integração, Fase 1): o pesado NÃO é travado pelo Eco — o prólogo ensina
+## o ataque carregado (§9.2) — mas com a Ordem ele ganha o decreto dourado
+## (player.gd, _update_attack_state) e seus números vêm de EchoOrder.
+func order_heavy_available(echo_name: String) -> bool:
+	return EchoOrder.can_use_heavy(echo_name)
+
+func order_heavy_damage() -> int:
+	return EchoOrder.HEAVY_DAMAGE
+
+func order_heavy_knockback() -> float:
+	return EchoOrder.HEAVY_KNOCKBACK
+
+func order_heavy_charge_time() -> float:
+	return EchoOrder.HEAVY_CHARGE_TIME

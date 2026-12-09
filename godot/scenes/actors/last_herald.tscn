@@ -11,6 +11,10 @@ size = Vector2(116, 78)
 
 [node name="LastHerald" type="CharacterBody2D" groups=["enemies"]]
 script = ExtResource("1_actor")
+boss_id = "ultimo_arauto"
+echo_id = "Ordem"
+display_name = "O Último Arauto"
+max_health = 30
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0, -44)

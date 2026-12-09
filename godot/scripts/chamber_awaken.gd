@@ -181,7 +181,7 @@ func _on_memory_shard_exited(body: Node2D) -> void:
 	if body == player:
 		near_memory_shard = false
 		if not dialogue_open:
-			hud.set_prompt("{attack} atacar · {interact} altar · {echo} Eco")
+			hud.set_prompt("{attack} atacar · {interact} altar")
 
 func _on_oath_seal_broken() -> void:
 	game_state.collect(OATH_SEAL_ID)
@@ -209,6 +209,6 @@ func _on_player_died() -> void:
 		return
 	is_respawning = true
 	player.controls_locked = true
-	hud.set_prompt("Você se desfaz. O altar chama de volta...")
+	hud.set_prompt("O Eco se dispersa... O altar chama de volta...")
 	await get_tree().create_timer(1.15).timeout
 	game_state.return_to_checkpoint()

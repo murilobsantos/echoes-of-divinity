@@ -1,13 +1,22 @@
 extends "res://godot/scripts/combat/combat_actor.gd"
 class_name LastHerald
 
-## O Último Arauto: chefe de leitura, compromisso e resposta.
+## O Último Arauto: primeiro chefe da Catedral da Ordem (Bíblia §§4.1–4.2),
+## chefe de leitura, compromisso e resposta. Verbo dominante: Resistir.
+## Concede o Eco da Ordem ao ser derrotado — a concessão (ponto único) é
+## feita pela sala em _on_defeated, que ouve o sinal `defeated`; este script
+## encena o ritual de absorção e emite `defeated` só quando o Eco escolhe o
+## portador, sem marcar a derrota nem conceder o Eco (duplicaria o evento).
 ##
 ## A família visual do Arauto usa mármore funerário, bronze escuro, fissuras
-## douradas (Eco da Ordem) e um único machado ritual. O timing físico nasce das
-## mesmas fases que dirigem as poses; toda ofensiva termina numa janela punível.
+## douradas (Eco da Ordem) e um único machado ritual — quebrado na transição:
+## na Fase 2 ele luta com o Eco, não com a arma (Bíblia Vol. XXII, Cap. 15 —
+## decisão: Eco, não chifres). O timing físico nasce das mesmas fases que
+## dirigem as poses; toda ofensiva termina numa janela punível.
 ## Fase 1 (Reescrita Bíblia/Steam): primeiro chefe da Catedral da Ordem.
 ## Fase 2 (Avatar da Ordem) usa o dourado da Ordem — nunca o ciano antigo.
+## Vulnerabilidades (Bíblia Vol. V, Cap. 9): pernas, cabeça, costas — ainda
+## sem multiplicador mecânico (precisa de posição de impacto; Fase 2).
 
 signal defeated(boss: CharacterBody2D)
 signal phase_changed(phase: int)
@@ -27,6 +36,7 @@ enum State {
 	STAGGER,
 	PHASE_TRANSITION,
 	DEFEATED,
+	ROAR,
 }
 
 const GRAVITY := 1800.0
@@ -48,6 +58,17 @@ const DECISION_PAUSE := 0.32
 const STAGGER_TIME := 0.24
 const STAGGER_THRESHOLD := 6
 const DEATH_DURATION := 1.35
+const ROAR_STARTUP := 0.62
+const ROAR_ACTIVE := 0.20
+const ROAR_RECOVERY := 0.66
+const ROAR_RANGE := 78.0
+const ROAR_COOLDOWN := 6.0
+const PHASE_TWO_STARTUP_FACTOR := 0.82
+const PHASE_TWO_RECOVERY_FACTOR := 0.85
+const ECHO_RISE_TIME := 0.7
+const ECHO_OBSERVE_TIME := 1.3
+const ECHO_CHOOSE_TIME := 0.55
+const DEFEAT_DISSOLVE_TIME := 2.0
 const ANIMATION_ROOT := "res://assets/sprites/last_herald_rework"
 const ATTACK_VFX := {
 	"cleave": preload("res://assets/vfx/ritual-cleave.png"),
@@ -55,6 +76,8 @@ const ATTACK_VFX := {
 	"rupture": preload("res://assets/vfx/athena-rupture.png"),
 }
 const AttackTimelineScript := preload("res://godot/scripts/combat/attack_timeline.gd")
+const EchoOrderScript := preload("res://godot/scripts/echoes/echo_order.gd")
+const ORDER_SIGIL_TEXTURE := preload("res://assets/ui/echo-order-sigil-v1.png")
 
 # Bandas inclusivas por fase. O contato físico e a pose de contato compartilham
 # agora a mesma fonte temporal; isso impede, por exemplo, que o corte encerre a
@@ -75,6 +98,13 @@ const ATTACK_FRAME_BANDS := {
 		&"active": Vector2i(4, 5),
 		&"recovery": Vector2i(6, 7),
 	},
+	# O rugido usa os quadros de idle (sem arte dedicada): as bandas só
+	# alinham a inclinação do corpo à janela física da onda de choque.
+	"roar": {
+		&"startup": Vector2i(0, 2),
+		&"active": Vector2i(3, 4),
+		&"recovery": Vector2i(5, 6),
+	},
 }
 
 @onready var sprite: Sprite2D = $Sprite2D
@@ -82,7 +112,12 @@ const ATTACK_FRAME_BANDS := {
 @onready var contact_shadow: Polygon2D = $ContactShadow
 
 var player: Node2D
-var max_health := 30
+## Dados do chefe (Bíblia Vol. IV, Cap. 7 — sem Resource .tres nesta fase;
+## outro agente cria BossData/EchoData; estes @exports são a fonte atual).
+@export var boss_id := "ultimo_arauto"
+@export var echo_id := "Ordem"
+@export var display_name := "O Último Arauto"
+@export var max_health := 30
 var active := false
 var state := State.DORMANT
 var state_elapsed := 0.0
@@ -104,6 +139,16 @@ var _echo_reaction := ""
 var _queued_followup := ""
 var _stagger_pending := false
 var _pending_guard_break := false
+var roar_cooldown := 0.0
+var axe_broken := false
+var _charge_stomp_done := false
+var _defeat_wisp_spawned := false
+var _defeat_ritual_done := false
+var _absorption_elapsed := 0.0
+var _echo_wisp: Node2D
+var _wisp_phase := 0
+var _wisp_elapsed := 0.0
+var _avatar_marks: Node2D
 
 func _ready() -> void:
 	player = get_tree().get_first_node_in_group("player") as Node2D
@@ -128,7 +173,7 @@ func awaken() -> void:
 	_enter_state(State.NEUTRAL)
 	var game_state := get_node_or_null("/root/GameState")
 	if game_state != null:
-		game_state.progression_event.emit(GameState.EVENT_BOSS_STARTED, {"boss": "ultimo_arauto"})
+		game_state.progression_event.emit(GameState.EVENT_BOSS_STARTED, {"boss": boss_id})
 
 func disable_from_save() -> void:
 	is_defeated = true
@@ -153,6 +198,7 @@ func _physics_process(delta: float) -> void:
 		state_elapsed += delta
 		velocity = Vector2.ZERO
 		_update_sprite()
+		_update_defeat_ritual(delta)
 		return
 	if not is_on_floor():
 		velocity.y += GRAVITY * delta
@@ -163,7 +209,8 @@ func _physics_process(delta: float) -> void:
 		return
 	state_elapsed += delta
 	decision_cooldown = maxf(0.0, decision_cooldown - delta)
-	if is_instance_valid(player) and state not in [State.CLEAVE, State.CHARGE, State.RUPTURE, State.STAGGER, State.PHASE_TRANSITION]:
+	roar_cooldown = maxf(0.0, roar_cooldown - delta)
+	if is_instance_valid(player) and state not in [State.CLEAVE, State.CHARGE, State.RUPTURE, State.ROAR, State.STAGGER, State.PHASE_TRANSITION]:
 		var delta_x := player.global_position.x - global_position.x
 		if absf(delta_x) > 2.0:
 			facing = signf(delta_x)
@@ -172,7 +219,7 @@ func _physics_process(delta: float) -> void:
 			_process_neutral(delta)
 		State.APPROACH:
 			_process_approach(delta)
-		State.CLEAVE, State.CHARGE, State.RUPTURE:
+		State.CLEAVE, State.CHARGE, State.RUPTURE, State.ROAR:
 			_process_attack(delta)
 		State.STAGGER:
 			velocity.x = move_toward(velocity.x, 0.0, 420.0 * delta)
@@ -206,6 +253,11 @@ func _process_neutral(delta: float) -> void:
 				_queued_followup = "cleave"
 				_begin_attack("charge")
 		return
+	# Rugido (Bíblia Vol. V, Cap. 13): o guardião empurra quem se aproxima
+	# demais — ensina espaçamento sem punir com dano alto.
+	if distance < ROAR_RANGE and roar_cooldown <= 0.0:
+		_begin_attack("roar")
+		return
 	if distance > CLEAVE_RANGE:
 		if phase_two and attack_sequence % 3 == 2 and distance < 330.0:
 			_begin_attack("rupture")
@@ -234,6 +286,12 @@ func _process_approach(delta: float) -> void:
 func _process_attack(delta: float) -> void:
 	var events: Dictionary = attack_timeline.advance(delta)
 	state_elapsed = attack_timeline.elapsed
+	# Telegraph da investida (Bíblia Vol. XXII, Cap. 6): respirar → bater o
+	# casco → abaixar a cabeça → investir. O casco marca o chão no meio da
+	# preparação; respirar e abaixar a cabeça vivem em _update_sprite.
+	if state == State.CHARGE and attack_timeline.current_phase() == &"startup" and attack_timeline.phase_progress() >= 0.45 and not _charge_stomp_done:
+		_charge_stomp_done = true
+		_spawn_hoof_dust()
 	if state == State.CHARGE and attack_timeline.active_started and not attack_timeline.active_finished:
 		velocity.x = facing * CHARGE_SPEED
 	else:
@@ -267,7 +325,13 @@ func _activate_attack() -> void:
 			# pela faixa no chão. Pular ou atravessar com dash são respostas válidas.
 			attack_hitbox.scale = Vector2(2.58, 0.72)
 			attack_hitbox.begin_strike(self, 5, facing, RUPTURE_ACTIVE, Vector2(0.0, -24.0), &"herald_rupture", PackedStringArray(["boss", "ground_wave", "area"]))
-			_animate_rupture_ring()
+			_animate_wave_ring(Color(0.92, 0.58, 0.22, 0.9), 6.2)
+		"roar":
+			# O rugido não corta: empurra. Dano 1 + o empurrão do take_damage
+			# do Vaso; a resposta correta é recuar, não trocar golpes.
+			attack_hitbox.scale = Vector2(2.2, 0.9)
+			attack_hitbox.begin_strike(self, 1, facing, ROAR_ACTIVE, Vector2(0.0, -30.0), &"herald_roar", PackedStringArray(["boss", "roar", "area"]))
+			_animate_wave_ring(Color(0.85, 0.32, 0.2, 0.9), 5.0)
 		_:
 			attack_hitbox.begin_strike(self, 5, facing, CLEAVE_ACTIVE, Vector2(86.0, -42.0), &"herald_cleave", PackedStringArray(["boss", "melee", "weapon", "cleave"]))
 	_spawn_attack_vfx(attack_mode)
@@ -324,6 +388,7 @@ func take_hit(source_direction: float, damage: int) -> bool:
 		attack_hitbox.cancel_strike()
 		_hide_telegraph()
 		velocity = Vector2.ZERO
+		_begin_avatar_transformation()
 		_enter_state(State.PHASE_TRANSITION)
 		phase_changed.emit(2)
 		return true
@@ -348,22 +413,31 @@ func react_to_echo(echo_name: String) -> void:
 func _begin_attack(mode: String) -> void:
 	attack_mode = mode
 	attack_sequence += 1
+	_charge_stomp_done = false
+	# Fase 2: o Avatar da Ordem é mais rápido — nunca apenas dano maior
+	# (Bíblia Vol. XIV, Cap. 11). Os tempos base permanecem nos consts.
+	var startup_factor := PHASE_TWO_STARTUP_FACTOR if phase_two else 1.0
+	var recovery_factor := PHASE_TWO_RECOVERY_FACTOR if phase_two else 1.0
 	match mode:
 		"charge":
 			_enter_state(State.CHARGE)
-			attack_timeline = AttackTimelineScript.new(CHARGE_STARTUP, CHARGE_ACTIVE, CHARGE_RECOVERY)
+			attack_timeline = AttackTimelineScript.new(CHARGE_STARTUP * startup_factor, CHARGE_ACTIVE, CHARGE_RECOVERY * recovery_factor)
 		"rupture":
 			_enter_state(State.RUPTURE)
-			attack_timeline = AttackTimelineScript.new(RUPTURE_STARTUP, RUPTURE_ACTIVE, RUPTURE_RECOVERY)
+			attack_timeline = AttackTimelineScript.new(RUPTURE_STARTUP * startup_factor, RUPTURE_ACTIVE, RUPTURE_RECOVERY * recovery_factor)
+		"roar":
+			_enter_state(State.ROAR)
+			attack_timeline = AttackTimelineScript.new(ROAR_STARTUP * startup_factor, ROAR_ACTIVE, ROAR_RECOVERY * recovery_factor)
+			roar_cooldown = ROAR_COOLDOWN
 		_:
 			_enter_state(State.CLEAVE)
-			attack_timeline = AttackTimelineScript.new(CLEAVE_STARTUP, CLEAVE_ACTIVE, CLEAVE_RECOVERY)
+			attack_timeline = AttackTimelineScript.new(CLEAVE_STARTUP * startup_factor, CLEAVE_ACTIVE, CLEAVE_RECOVERY * recovery_factor)
 	_show_telegraph(mode)
 	attack_phase_entered.emit(mode, &"startup")
 	attack_telegraphed.emit(mode)
 
 func _request_stagger(from_guard_break: bool) -> bool:
-	if state in [State.CLEAVE, State.CHARGE, State.RUPTURE]:
+	if state in [State.CLEAVE, State.CHARGE, State.RUPTURE, State.ROAR]:
 		_stagger_pending = true
 		_pending_guard_break = _pending_guard_break or from_guard_break
 		return false
@@ -385,7 +459,7 @@ func _resolve_stagger() -> void:
 func _enter_state(next_state: State) -> void:
 	state = next_state
 	state_elapsed = 0.0
-	if state not in [State.CLEAVE, State.CHARGE, State.RUPTURE]:
+	if state not in [State.CLEAVE, State.CHARGE, State.RUPTURE, State.ROAR]:
 		attack_timeline = null
 		attack_hitbox.scale = Vector2.ONE
 		_hide_telegraph()
@@ -406,6 +480,11 @@ func _update_sprite() -> void:
 			frames = _animations["charge"]
 		State.RUPTURE:
 			frames = _animations["rupture"]
+		State.ROAR:
+			# Sem quadros de rugido: o idle inclinado + a onda de choque
+			# carregam a leitura até existir arte dedicada (Fase 2).
+			frames = _animations["idle"]
+			cadence = 0.5
 		State.STAGGER:
 			frames = _animations["hurt"]
 			cadence = STAGGER_TIME
@@ -415,8 +494,31 @@ func _update_sprite() -> void:
 		State.DEFEATED:
 			frames = _animations["death"]
 			cadence = DEATH_DURATION
+	# Batidas do telegraph da investida e do rugido: poses, não quadros.
+	if state == State.CHARGE and attack_timeline != null and attack_timeline.current_phase() == &"startup":
+		var beat := attack_timeline.phase_progress()
+		if beat < 0.35:
+			# Respira: o peito infla antes do golpe.
+			sprite.scale = _base_sprite_scale * Vector2(1.0 + 0.02 * sin(state_elapsed * 10.0), 1.0 + 0.03 * sin(state_elapsed * 10.0))
+		elif beat < 0.7:
+			# Bate o casco: o corpo afunda um instante (a poeira nasce no ataque).
+			sprite.position = _base_sprite_position + Vector2(0.0, 2.0)
+		else:
+			# Abaixa a cabeça: inclina para a investida.
+			sprite.rotation = 0.07 * facing
+	if state == State.ROAR and attack_timeline != null:
+		match attack_timeline.current_phase():
+			&"startup":
+				sprite.rotation = -0.06 * facing
+			&"active":
+				sprite.rotation = 0.09 * facing
+	if state == State.DEFEATED and _defeat_ritual_done:
+		# Depois da absorção, o corpo se desfaz em luz dourada — não some de
+		# repente, e não explode (Bíblia Vol. V, Cap. 20).
+		var dissolve := clampf((state_elapsed - _absorption_elapsed) / DEFEAT_DISSOLVE_TIME, 0.0, 1.0)
+		sprite.modulate = Color(1.0, 0.85, 0.5, 1.0 - 0.45 * dissolve)
 	var frame_index := 0
-	if state in [State.CLEAVE, State.CHARGE, State.RUPTURE] and attack_timeline != null:
+	if state in [State.CLEAVE, State.CHARGE, State.RUPTURE, State.ROAR] and attack_timeline != null:
 		frame_index = _attack_frame_index(attack_mode, frames.size())
 	else:
 		var normalized_time := minf(state_elapsed / cadence, 0.999) if state == State.DEFEATED else fmod(state_elapsed, cadence) / cadence
@@ -520,6 +622,14 @@ func _show_telegraph(mode: String) -> void:
 			])
 			_telegraph.color = Color(0.76, 0.47, 0.18, 0.74)
 			_telegraph_outline.default_color = Color(1.0, 0.72, 0.31, 0.94)
+		"roar":
+			var circle := PackedVector2Array()
+			for index in range(13):
+				var angle := TAU * float(index) / 12.0
+				circle.append(Vector2(cos(angle) * 122.0, -34.0 + sin(angle) * 26.0))
+			_telegraph.polygon = circle
+			_telegraph.color = Color(0.82, 0.3, 0.2, 0.66)
+			_telegraph_outline.default_color = Color(1.0, 0.55, 0.4, 0.92)
 		_:
 			_telegraph.polygon = _face_points(PackedVector2Array([
 				Vector2(12.0, -54.0), Vector2(38.0, -65.0),
@@ -530,6 +640,14 @@ func _show_telegraph(mode: String) -> void:
 			]))
 			_telegraph.color = Color(0.7, 0.23, 0.25, 0.7)
 			_telegraph_outline.default_color = Color(0.98, 0.48, 0.48, 0.94)
+	if phase_two:
+		# Fase 2: a preparação é luz geométrica do Eco, não mais ferro.
+		var gold := EchoOrderScript.COLOR
+		gold.a = _telegraph.color.a
+		_telegraph.color = gold
+		var gold_light := EchoOrderScript.COLOR_LIGHT
+		gold_light.a = 0.95
+		_telegraph_outline.default_color = gold_light
 	_telegraph_outline.points = _telegraph.polygon
 	var tween := create_tween().set_parallel(true)
 	tween.tween_property(_telegraph, "modulate:a", 0.42, 0.2)
@@ -547,17 +665,18 @@ func _hide_telegraph() -> void:
 	if is_instance_valid(_telegraph_outline):
 		_telegraph_outline.visible = false
 
-func _animate_rupture_ring() -> void:
+func _animate_wave_ring(color: Color, end_scale: float) -> void:
 	var points := PackedVector2Array()
 	for index in range(25):
 		var angle := TAU * float(index) / 24.0
 		points.append(Vector2(cos(angle), sin(angle) * 0.18) * 24.0 + Vector2(0.0, -4.0))
 	_rupture_ring.points = points
+	_rupture_ring.default_color = color
 	_rupture_ring.scale = Vector2.ONE
 	_rupture_ring.modulate.a = 1.0
 	_rupture_ring.visible = true
 	var tween := create_tween()
-	tween.parallel().tween_property(_rupture_ring, "scale", Vector2(6.2, 6.2), 0.34)
+	tween.parallel().tween_property(_rupture_ring, "scale", Vector2(end_scale, end_scale), 0.34)
 	tween.parallel().tween_property(_rupture_ring, "modulate:a", 0.0, 0.34)
 	tween.tween_callback(func(): _rupture_ring.visible = false)
 
@@ -586,9 +705,258 @@ func _begin_defeat() -> void:
 	$CollisionShape2D.set_deferred("disabled", true)
 	collision_layer = 0
 	velocity = Vector2.ZERO
+	# A arma vai ao chão antes do corpo: o Arauto encerra a luta, não é
+	# derrubado por ela (Bíblia Vol. XIV, Cap. 17).
+	_spawn_dropped_weapon()
+	_defeat_wisp_spawned = false
+	_defeat_ritual_done = false
+	_absorption_elapsed = 0.0
+	_echo_wisp = null
+	_wisp_phase = 0
+	_wisp_elapsed = 0.0
 	# A sombra acompanha o colapso em vez de conservar a largura da postura de
 	# combate enquanto o corpo já está comprimido no quadro final.
 	var shadow_settle := create_tween().set_parallel(true)
 	shadow_settle.tween_property(contact_shadow, "scale:x", 0.68, DEATH_DURATION).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	shadow_settle.tween_property(contact_shadow, "modulate:a", 0.68, DEATH_DURATION).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	# `defeated` NÃO é emitido aqui: primeiro o corpo se aquieta nos quadros
+	# de colapso, depois o Eco abandona o corpo e escolhe o portador. Só então
+	# _complete_echo_absorption() emite `defeated` e a sala concede o Eco.
+
+## -- Transformação e ritual de absorção (Reescrita Bíblia/Steam) ----------
+
+func _begin_avatar_transformation() -> void:
+	# Transição (Bíblia Vol. XIV, Cap. 17): o Eco rompe o corpo — rachaduras
+	# douradas, chifres crescem, olhos deixam de ser orgânicos. O Arauto vira
+	# o Avatar da Ordem. DECISÃO (Vol. XXII, Cap. 15): ele quebra o próprio
+	# machado e passa a lutar com o Eco — não com os chifres. Os chifres
+	# crescem como marca visual; a arma é a luta que ele abandona.
+	axe_broken = true
+	_spawn_axe_break()
+	_apply_avatar_of_order_marks()
+
+func _apply_avatar_of_order_marks() -> void:
+	# Marcas procedurais do Avatar da Ordem até existir arte dedicada de
+	# Fase 2 (as lascas não acompanham o flip_h do sprite; são simétricas
+	# o bastante para não denunciar o lado).
+	if is_instance_valid(_avatar_marks):
+		_avatar_marks.visible = true
+		return
+	_avatar_marks = Node2D.new()
+	_avatar_marks.name = "AvatarOfOrderMarks"
+	_avatar_marks.z_index = 5
+	add_child(_avatar_marks)
+	# Chifres crescem: duas lascas douradas acima da cabeça.
+	for side in [-1.0, 1.0]:
+		var horn := Polygon2D.new()
+		horn.polygon = PackedVector2Array([
+			Vector2(0.0, -20.0), Vector2(side * 7.0, -6.0), Vector2(side * 2.0, -3.0),
+		])
+		var gold := EchoOrderScript.COLOR
+		gold.a = 0.95
+		horn.color = gold
+		horn.position = Vector2(side * 11.0, -104.0)
+		_avatar_marks.add_child(horn)
+	# Olhos deixam de ser orgânicos: dois brilhos dourados fixos.
+	for side in [-1.0, 1.0]:
+		var eye := Polygon2D.new()
+		eye.polygon = PackedVector2Array([
+			Vector2(-2.2, 0.0), Vector2(0.0, -1.4), Vector2(2.2, 0.0), Vector2(0.0, 1.4),
+		])
+		var gold_light := EchoOrderScript.COLOR_LIGHT
+		gold_light.a = 0.98
+		eye.color = gold_light
+		eye.position = Vector2(side * 6.0, -100.0)
+		_avatar_marks.add_child(eye)
+	# Rachaduras douradas cruzando o torso.
+	for index in range(3):
+		var crack := Line2D.new()
+		crack.width = 1.5
+		var crack_gold := EchoOrderScript.COLOR
+		crack_gold.a = 0.85
+		crack.default_color = crack_gold
+		crack.points = PackedVector2Array([
+			Vector2(-14.0 + index * 9.0, -72.0 + index * 4.0),
+			Vector2(-4.0 + index * 8.0, -58.0 + index * 3.0),
+			Vector2(6.0 + index * 6.0, -66.0 - index * 2.0),
+		])
+		_avatar_marks.add_child(crack)
+
+func _spawn_axe_break() -> void:
+	# O machado se parte: lascas de bronze caem e se desfazem no chão.
+	var host := get_parent()
+	if host == null:
+		return
+	for index in range(3):
+		var shard := Polygon2D.new()
+		var size := randf_range(3.0, 6.0)
+		shard.polygon = PackedVector2Array([
+			Vector2(-size, -size * 0.4), Vector2(size, -size * 0.2),
+			Vector2(size * 0.4, size), Vector2(-size * 0.6, size * 0.4),
+		])
+		shard.color = Color(0.42, 0.34, 0.2, 0.95) if index % 2 == 0 else Color(0.68, 0.57, 0.36, 0.95)
+		shard.global_position = global_position + Vector2(randf_range(-24.0, 24.0), -70.0)
+		shard.z_index = 4
+		host.add_child(shard)
+		var fall := shard.create_tween().set_parallel(true)
+		fall.tween_property(shard, "position", shard.position + Vector2(randf_range(-30.0, 30.0), 68.0), randf_range(0.3, 0.5))
+		fall.tween_property(shard, "rotation", randf_range(-2.0, 2.0), 0.45)
+		fall.tween_property(shard, "modulate:a", 0.0, 0.3).set_delay(0.25)
+		fall.chain().tween_callback(shard.queue_free)
+
+func _spawn_dropped_weapon() -> void:
+	# A arma no chão: cabeça de machado de bronze + cabo, deitada aos pés.
+	# Fica na cena (filha do pai do chefe) — some quando a sala recarrega.
+	var host := get_parent()
+	if host == null:
+		return
+	var weapon := Node2D.new()
+	weapon.name = "DroppedAxe"
+	weapon.global_position = global_position + Vector2(facing * 34.0, -4.0)
+	weapon.z_index = 2
+	host.add_child(weapon)
+	var head := Polygon2D.new()
+	head.polygon = PackedVector2Array([
+		Vector2(-4.0, -12.0), Vector2(10.0, -9.0), Vector2(12.0, 2.0),
+		Vector2(2.0, 6.0), Vector2(-6.0, 2.0),
+	])
+	head.color = Color(0.5, 0.42, 0.26, 1.0)
+	weapon.add_child(head)
+	var haft := Line2D.new()
+	haft.width = 2.0
+	haft.default_color = Color(0.32, 0.24, 0.16, 1.0)
+	haft.points = PackedVector2Array([Vector2(-26.0, 4.0), Vector2(-4.0, -4.0)])
+	weapon.add_child(haft)
+	weapon.rotation = 0.12 * facing
+
+func _spawn_hoof_dust() -> void:
+	# Bate o casco: poeira baixa aos pés antes da investida.
+	for index in range(5):
+		var mote := Polygon2D.new()
+		var size := randf_range(0.8, 2.0)
+		mote.polygon = PackedVector2Array([
+			Vector2(-size, 0.0), Vector2(0.0, -size * 0.6),
+			Vector2(size, 0.0), Vector2(0.0, size * 0.5),
+		])
+		mote.color = Color(0.6, 0.55, 0.45, 0.7)
+		mote.position = Vector2(facing * randf_range(6.0, 26.0), -3.0)
+		mote.z_index = 2
+		add_child(mote)
+		var drift := mote.create_tween().set_parallel(true)
+		drift.tween_property(mote, "position", mote.position + Vector2(facing * randf_range(10.0, 30.0), -6.0), 0.22)
+		drift.tween_property(mote, "modulate:a", 0.0, 0.24)
+		drift.chain().tween_callback(mote.queue_free)
+
+func _update_defeat_ritual(delta: float) -> void:
+	# A derrota não emite `defeated` de imediato: primeiro o corpo se aquieta
+	# nos quadros de colapso (contrato existente), depois o Eco abandona o
+	# corpo e escolhe o portador (Bíblia §3.4). Só então a sala recebe
+	# `defeated` e concede o Eco — uma única vez, no fluxo da sala.
+	if _defeat_ritual_done:
+		return
+	if state_elapsed >= DEATH_DURATION and not _defeat_wisp_spawned:
+		_spawn_echo_wisp()
+	if is_instance_valid(_echo_wisp):
+		_update_echo_wisp(delta)
+	var ritual_limit := DEATH_DURATION + ECHO_RISE_TIME + ECHO_OBSERVE_TIME + ECHO_CHOOSE_TIME + 2.0
+	if not _defeat_ritual_done and state_elapsed > ritual_limit:
+		_complete_echo_absorption()
+
+func _spawn_echo_wisp() -> void:
+	_defeat_wisp_spawned = true
+	_wisp_phase = 0
+	_wisp_elapsed = 0.0
+	var host := get_parent()
+	if host == null:
+		_complete_echo_absorption()
+		return
+	var wisp := Node2D.new()
+	wisp.name = "OrderEchoWisp"
+	wisp.global_position = global_position + Vector2(0.0, -70.0)
+	wisp.z_index = 9
+	host.add_child(wisp)
+	var crest := Sprite2D.new()
+	crest.texture = ORDER_SIGIL_TEXTURE
+	crest.scale = Vector2.ONE * 0.16
+	crest.modulate = Color(1.0, 0.85, 0.45, 0.95)
+	crest.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	wisp.add_child(crest)
+	var diamond := Polygon2D.new()
+	diamond.polygon = PackedVector2Array([
+		Vector2(0.0, -10.0), Vector2(7.0, 0.0), Vector2(0.0, 10.0), Vector2(-7.0, 0.0),
+	])
+	var gold := EchoOrderScript.COLOR
+	gold.a = 0.85
+	diamond.color = gold
+	wisp.add_child(diamond)
+	var ring := Line2D.new()
+	ring.width = 1.5
+	var gold_light := EchoOrderScript.COLOR_LIGHT
+	gold_light.a = 0.8
+	ring.default_color = gold_light
+	var points := PackedVector2Array()
+	for index in range(17):
+		var angle := TAU * float(index) / 16.0
+		points.append(Vector2(cos(angle), sin(angle)) * 14.0)
+	ring.points = points
+	wisp.add_child(ring)
+	wisp.scale = Vector2.ONE * 0.4
+	_echo_wisp = wisp
+
+func _update_echo_wisp(delta: float) -> void:
+	if not is_instance_valid(_echo_wisp):
+		return
+	_wisp_elapsed += delta
+	var wisp := _echo_wisp
+	var player_valid := is_instance_valid(player)
+	var player_center := global_position + Vector2(0.0, -40.0)
+	if player_valid:
+		player_center = player.global_position + Vector2(0.0, -40.0)
+	match _wisp_phase:
+		0:
+			# Sobe do corpo e paira — o Eco deixa o Arauto.
+			var rise_target := global_position + Vector2(0.0, -150.0)
+			wisp.global_position = wisp.global_position.lerp(rise_target, clampf(delta * 3.0, 0.0, 1.0))
+			wisp.scale = Vector2.ONE * lerpf(0.4, 0.9, clampf(_wisp_elapsed / ECHO_RISE_TIME, 0.0, 1.0))
+			if _wisp_elapsed >= ECHO_RISE_TIME:
+				_wisp_phase = 1
+				_wisp_elapsed = 0.0
+		1:
+			# Resiste, observa: hesita, treme, e só então se aproxima.
+			var pulse := 0.9 + 0.1 * sin(_wisp_elapsed * 9.0)
+			wisp.scale = Vector2.ONE * pulse
+			if _wisp_elapsed < 0.4:
+				wisp.global_position += Vector2(sin(_wisp_elapsed * 31.0) * 12.0 * delta, 0.0)
+			elif player_valid:
+				var to_player := player_center - wisp.global_position
+				if to_player.length() > 90.0:
+					wisp.global_position += to_player.normalized() * 260.0 * delta
+			if _wisp_elapsed >= ECHO_OBSERVE_TIME:
+				_wisp_phase = 2
+				_wisp_elapsed = 0.0
+		_:
+			# Escolhe o portador: mergulha no protagonista.
+			wisp.global_position = wisp.global_position.move_toward(player_center, 520.0 * delta)
+			wisp.scale = Vector2.ONE * maxf(0.55, 0.9 - _wisp_elapsed * 0.5)
+			if wisp.global_position.distance_to(player_center) < 12.0 or _wisp_elapsed >= ECHO_CHOOSE_TIME:
+				_complete_echo_absorption()
+
+func _complete_echo_absorption() -> void:
+	if _defeat_ritual_done:
+		return
+	_defeat_ritual_done = true
+	_absorption_elapsed = state_elapsed
+	var world := get_parent() as Node2D
+	if world != null:
+		var burst_at := global_position + Vector2(0.0, -40.0)
+		if is_instance_valid(player):
+			burst_at = player.global_position + Vector2(0.0, -40.0)
+		EchoOrderScript.spawn_absorption_burst(world, world.to_local(burst_at))
+	if is_instance_valid(_echo_wisp):
+		_echo_wisp.queue_free()
+		_echo_wisp = null
+	# A concessão do Eco é ponto único da sala (_on_defeated → EchoManager):
+	# este script NÃO chama mark_boss_defeated nem absorb_echo. Emitir
+	# `defeated` aqui dispara a concessão exatamente no instante em que o
+	# Eco escolhe o portador.
 	defeated.emit(self)

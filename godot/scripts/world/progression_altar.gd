@@ -124,7 +124,7 @@ func _purchase(index: int) -> void:
 		success = game_state.purchase_upgrade(upgrade_ids[index])
 		label = names[index]
 	if success:
-		status.text = "%s incorporado ao Vaso." % label
+		status.text = "%s incorporado a ti." % label
 		player.call("_apply_progression_profile")
 	else:
 		status.text = "O altar recusa a oferta: saldo, limite ou posse inválidos."

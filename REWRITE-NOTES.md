@@ -73,6 +73,35 @@ pós-chefe). Marcador `PilgrimSpawn` na entrada — o NPC Peregrino é Fase 2.
   erguer-se ajoelhado completo precisa de quadros novos — Fase 2).
 - Identidade visual alinhada à Ordem: fissuras/aura/efeitos **dourados**
   (o ciano antigo era Memória — corrigido em `last_herald.gd`).
+- **Rugido (novo)**: quando o jogador chega a < 78 px, o Arauto ruge —
+  dano 1 + empurrão, cooldown 6 s; ensina espaçamento sem punir com dano
+  alto. Usa quadros de idle inclinados + anel de choque (sem arte dedicada).
+- **Telegraph da investida em 3 batidas** (Bíblia Vol. XXII, Cap. 6):
+  respirar (peito infla) → bater o casco (poeira aos pés) → abaixar a
+  cabeça (inclinação) → investir. Poses, não quadros novos.
+- **Transição (50% HP)**: o Arauto **quebra o próprio machado** (3 lascas
+  de bronze caem e somem) e vira Avatar da Ordem — marcas procedurais:
+  2 lascas douradas de chifre, 2 brilhos nos olhos, 3 rachaduras douradas
+  no torso. DECISÃO (Vol. XXII, Cap. 15, duas opções): na Fase 2 ele luta
+  com o Eco, não com os chifres — os chifres são só marca visual.
+  Fase 2: startups ×0,82, recoveries ×0,85, telegraphs dourados.
+- **Derrota e ritual de absorção**: `_begin_defeat()` põe a arma no chão
+  (`DroppedAxe`, fica na cena), desarma colisão/hitbox e toca os quadros
+  de colapso — mas `defeated` NÃO é emitido ali. Depois dos quadros, o
+  wisp dourado do Eco sai do peito (brasão + losango + anel), **sobe**
+  (0,7 s) → **resiste/observa** (1,3 s: hesita, treme, aproxima-se até
+  90 px) → **escolhe o portador** (mergulha no jogador) → explosão
+  dourada → só então `defeated.emit` → a sala concede o Eco. Fallback de
+  tempo garante o fim do ritual. Depois da absorção, o corpo se dissolve
+  em luz dourada (alfa → 0,55 em 2 s). **Tensão honesta com a Bíblia**:
+  os quadros de morte existentes terminam com o corpo prostrado
+  (`death[3]`, exigido pelo teste de contrato) — o "não cai" literal
+  (só ajoelhar) precisa de arte nova de morte + atualização do teste
+  (Fase 2); as batidas (para, olha, arma no chão, quadros 1–2 como o
+  ajoelhar) e a dissolução em luz carregam a ideia por enquanto.
+  O cartão de epílogo aparece ~4,7 s após o golpe final (1,35 s de
+  colapso + ~3,25 s de ritual + 1,45 s da sala) — validar o ritmo no
+  playtest.
 - Ponto único de concessão do Eco: `sanctuary_final.gd::_on_defeated`
   (sinal `defeated` → `mark_boss_defeated("ultimo_arauto")` →
   `EchoManager.absorb_echo("Ordem")`, com guarda anti-dupla-concessão).
@@ -87,6 +116,13 @@ pós-chefe). Marcador `PilgrimSpawn` na entrada — o NPC Peregrino é Fase 2.
 - Habilidade = Ruptura da Ordem (golpe frontal em área, já existia em
   `player.gd` como `_start_echo_cast("Ordem")`); transformação visual =
   `_build_order_marks()` (brasão + marcas douradas via `set_echo("Ordem")`).
+- **Golpe pesado carregado**: DECISÃO (integração, Fase 1) — o pesado NÃO
+  é travado pelo Eco. O prólogo ensina o ataque carregado (§9.2: "combo de
+  3 golpes, ataque carregado" é indispensável desde o início), então
+  travá-lo tiraria uma ferramenta básica do jogador até o chefe. Com a
+  Ordem, o pesado vira o verbo da Ordem: ganha o decreto dourado
+  (`EchoOrder.spawn_heavy_burst`) e seus números vêm de `EchoOrder` via
+  `PlayerAbilityRules` (`order_heavy_damage/knockback/charge_time`).
 - **Bug corrigido**: `use_echo_ability()` caía no ramo `"Ordem"` com
   `active_echo == "Nenhum"` e lançava a Ruptura antes de o jogador possuir
   o Eco. Agora há guarda (`ability_rules.can_use_echo()`). O fallback de
@@ -162,8 +198,15 @@ dourada + Ruptura) → epílogo → Limiar (contemplação; saída futura selada
   leitmotiv da Ordem, assinatura de 3 notas na absorção.
 - `.tres` de `EchoData`/`BossData` (Eco da Ordem, Último Arauto) e
   `AttackData`.
-- Animação de entrada do Arauto (ajoelhado → ergue-se), derrota canônica
-  (ajoelha, arma no chão), fase 2 quebrando o machado.
+- Animação de entrada do Arauto (ajoelhado → ergue-se, estado ENTERING),
+  derrota canônica (só ajoelhar, sem colapso — exige arte nova de morte +
+  atualização do teste de contrato), quadros de rugido e de Fase 2 sem o
+  machado.
+- Multiplicadores de vulnerabilidade do Arauto (pernas/cabeça/costas —
+  precisa de posição de impacto no combat_hitbox/dispatcher).
+- Unificar os 3 dourados levemente diferentes no código (chefe usa
+  `(0,93; 0,68; 0,28)` / `(1,0; 0,8; 0,45)`; `EchoOrder.COLOR` é
+  `(0,9; 0,66; 0,27)`).
 - Ritual de descanso completo (§6.4): ajoelhar, câmera, música, inimigos
   reaparecendo ao descansar, opções do menu de descanso.
 - Afinidade ligada aos casts reais + persistência; efeitos de
@@ -200,8 +243,18 @@ até serem migrados — não é regressão acidental:
   `normalized_echo` preservado), `prop_frame_animation_test.gd`
   (`FrameAnimator`/`AltarVisual` preservados), `last_herald_contract_test.gd`
   (API do chefe intacta — `awaken()` ganhou 1 s de cooldown antes do
-  primeiro ataque; verificar timing se o teste for sensível a isso),
+  primeiro ataque; a emissão de `defeated` agora é diferida pelo ritual
+  de absorção (~3,25 s), mas as asserções não dependem do sinal:
+  `is_defeated` é setado por `combat_actor` ao zerar o HP, o estado
+  DEFEATED é setado em `_begin_defeat`, e o quadro final de morte é
+  checado a 0,78 × DEATH_DURATION, antes do wisp nascer),
   `gardens_echo_collection_test.gd` (`player.set_echo` intacto).
+- Correções de integração aplicadas após os relatórios dos agentes
+  (não são decisões de design): `EchoOrder.rupture_damage` voltou a ser
+  `static` (o agente do chefe a tornara instância por engano — quebraria
+  a chamada `EchoOrder.rupture_damage()`); `_absorb_echo()` do scriptorium
+  renomeado para `_absorb_fragment()` (função local do códice, sem relação
+  com a absorção de Eco); últimos "Vaso" em comentários limpos.
 
 ## 6. Validações feitas (sem Godot na VM)
 
