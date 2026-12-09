@@ -12,32 +12,36 @@ const LEASH_DISTANCE := 160.0
 const DEATH_MOTION_TIME := 0.64
 const DEATH_DISSOLVE_TIME := 0.36
 
-const IDLE := [preload("res://assets/sprites/hoplite/idle/00.png")]
+# Arte: `hoplite_rework/` (Fase 2/assets) — mesmo set, recolorido do neon
+# roxo/ciano saturado para bronze + dourado antigo (paleta da Bíblia).
+# Os arquivos originais em `assets/sprites/hoplite/` ficam no disco como
+# referência; a substituição está documentada em REWRITE-NOTES-FASE2-ASSETS.md.
+const IDLE := [preload("res://assets/sprites/hoplite_rework/idle/00.png")]
 const WALK := [
-	preload("res://assets/sprites/hoplite/walk/00.png"), preload("res://assets/sprites/hoplite/walk/01.png"),
-	preload("res://assets/sprites/hoplite/walk/02.png"), preload("res://assets/sprites/hoplite/walk/03.png"),
-	preload("res://assets/sprites/hoplite/walk/04.png"), preload("res://assets/sprites/hoplite/walk/05.png"),
-	preload("res://assets/sprites/hoplite/walk/06.png"), preload("res://assets/sprites/hoplite/walk/07.png"),
-	preload("res://assets/sprites/hoplite/walk/08.png"),
+	preload("res://assets/sprites/hoplite_rework/walk/00.png"), preload("res://assets/sprites/hoplite_rework/walk/01.png"),
+	preload("res://assets/sprites/hoplite_rework/walk/02.png"), preload("res://assets/sprites/hoplite_rework/walk/03.png"),
+	preload("res://assets/sprites/hoplite_rework/walk/04.png"), preload("res://assets/sprites/hoplite_rework/walk/05.png"),
+	preload("res://assets/sprites/hoplite_rework/walk/06.png"), preload("res://assets/sprites/hoplite_rework/walk/07.png"),
+	preload("res://assets/sprites/hoplite_rework/walk/08.png"),
 ]
 const ATTACK := [
-	preload("res://assets/sprites/hoplite/attack/00.png"), preload("res://assets/sprites/hoplite/attack/01.png"),
-	preload("res://assets/sprites/hoplite/attack/02.png"), preload("res://assets/sprites/hoplite/attack/03.png"),
-	preload("res://assets/sprites/hoplite/attack/04.png"), preload("res://assets/sprites/hoplite/attack/05.png"),
-	preload("res://assets/sprites/hoplite/attack/06.png"), preload("res://assets/sprites/hoplite/attack/07.png"),
-	preload("res://assets/sprites/hoplite/attack/08.png"),
+	preload("res://assets/sprites/hoplite_rework/attack/00.png"), preload("res://assets/sprites/hoplite_rework/attack/01.png"),
+	preload("res://assets/sprites/hoplite_rework/attack/02.png"), preload("res://assets/sprites/hoplite_rework/attack/03.png"),
+	preload("res://assets/sprites/hoplite_rework/attack/04.png"), preload("res://assets/sprites/hoplite_rework/attack/05.png"),
+	preload("res://assets/sprites/hoplite_rework/attack/06.png"), preload("res://assets/sprites/hoplite_rework/attack/07.png"),
+	preload("res://assets/sprites/hoplite_rework/attack/08.png"),
 ]
 const HURT := [
-	preload("res://assets/sprites/hoplite/hurt/00.png"), preload("res://assets/sprites/hoplite/hurt/01.png"),
-	preload("res://assets/sprites/hoplite/hurt/02.png"), preload("res://assets/sprites/hoplite/hurt/03.png"),
-	preload("res://assets/sprites/hoplite/hurt/04.png"),
+	preload("res://assets/sprites/hoplite_rework/hurt/00.png"), preload("res://assets/sprites/hoplite_rework/hurt/01.png"),
+	preload("res://assets/sprites/hoplite_rework/hurt/02.png"), preload("res://assets/sprites/hoplite_rework/hurt/03.png"),
+	preload("res://assets/sprites/hoplite_rework/hurt/04.png"),
 ]
 const DEATH := [
-	preload("res://assets/sprites/hoplite/death/00.png"), preload("res://assets/sprites/hoplite/death/01.png"),
-	preload("res://assets/sprites/hoplite/death/02.png"), preload("res://assets/sprites/hoplite/death/03.png"),
-	preload("res://assets/sprites/hoplite/death/04.png"), preload("res://assets/sprites/hoplite/death/05.png"),
-	preload("res://assets/sprites/hoplite/death/06.png"), preload("res://assets/sprites/hoplite/death/07.png"),
-	preload("res://assets/sprites/hoplite/death/08.png"),
+	preload("res://assets/sprites/hoplite_rework/death/00.png"), preload("res://assets/sprites/hoplite_rework/death/01.png"),
+	preload("res://assets/sprites/hoplite_rework/death/02.png"), preload("res://assets/sprites/hoplite_rework/death/03.png"),
+	preload("res://assets/sprites/hoplite_rework/death/04.png"), preload("res://assets/sprites/hoplite_rework/death/05.png"),
+	preload("res://assets/sprites/hoplite_rework/death/06.png"), preload("res://assets/sprites/hoplite_rework/death/07.png"),
+	preload("res://assets/sprites/hoplite_rework/death/08.png"),
 ]
 
 @onready var sprite: Sprite2D = $Sprite2D
@@ -53,6 +57,7 @@ var attack_struck := false
 var death_cleanup_started := false
 var facing := -1.0
 var _was_staggered := false
+var _telegraph_chevron: Polygon2D
 
 func _ready() -> void:
 	player = get_tree().get_first_node_in_group("player") as CharacterBody2D
@@ -61,6 +66,22 @@ func _ready() -> void:
 	initialize_combat()
 	health_bar.max_value = maximum_health
 	health_bar.value = health
+	_create_telegraph_chevron()
+
+## Chevron dourado de antecipação (Fase 2/assets): o recuo da lança já
+## existia nos quadros, mas sem nenhuma cor de aviso — o jogador lia o golpe
+## só quando a lança já estava estendida. O chevron acende durante a janela
+## de windup (0–0,38 s, antes do impacto) e apaga no golpe.
+func _create_telegraph_chevron() -> void:
+	_telegraph_chevron = Polygon2D.new()
+	_telegraph_chevron.name = "AttackTelegraphChevron"
+	_telegraph_chevron.polygon = PackedVector2Array([
+		Vector2(14.0, 0.0), Vector2(-8.0, -9.0), Vector2(-8.0, 9.0),
+	])
+	_telegraph_chevron.color = Color(0.96, 0.72, 0.3, 0.85)
+	_telegraph_chevron.z_index = 6
+	_telegraph_chevron.visible = false
+	add_child(_telegraph_chevron)
 
 func _physics_process(delta: float) -> void:
 	advance_combat(delta)
@@ -120,6 +141,7 @@ func _physics_process(delta: float) -> void:
 	if state == "attack":
 		state_elapsed += delta
 		velocity.x = move_toward(velocity.x, 0.0, WALK_SPEED * 10.0 * delta)
+		_update_telegraph_chevron()
 		if state_elapsed >= 0.38 and not attack_struck:
 			attack_struck = true
 			# O alcance visual da lança é a autoridade. Distância ao alvo decide
@@ -179,9 +201,22 @@ func take_hit(source_direction: float, damage: int) -> bool:
 	tween.tween_property(sprite, "modulate", Color.WHITE, 0.13)
 	return true
 
+func _update_telegraph_chevron() -> void:
+	if state != "attack" or attack_struck:
+		_telegraph_chevron.visible = false
+		return
+	# O chevron vive só no windup; no impacto ele some junto com a leitura.
+	_telegraph_chevron.visible = state_elapsed < 0.38
+	_telegraph_chevron.position = Vector2(46.0 * facing, -62.0)
+	_telegraph_chevron.scale = Vector2(facing, 1.0)
+	var pulse := 0.55 + 0.35 * sin(state_elapsed * 25.0)
+	_telegraph_chevron.color = Color(0.96, 0.72, 0.3, pulse)
+
 func _update_sprite(_delta: float) -> void:
 	var frames: Array = IDLE
 	var cadence := 1.0
+	if state != "attack":
+		_telegraph_chevron.visible = false
 	match state:
 		"walk":
 			frames = WALK
