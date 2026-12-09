@@ -757,7 +757,34 @@ marrom ferrugem (`workspace/echoes-cenario-novo/sentinela/sentinela-marmore-v1.p
   a537a0f em `World/GardenVista` — a montagem da Nave removeu esse nó;
   falha pré-existente, fora do escopo desta tarefa.
 
-### Pendente
-- Merge para `rewrite/biblia-steam` + sync para o PC do Murilo.
+### Merge + sync (agente principal, 2026-12-09)
+- Merge fast-forward para `rewrite/biblia-steam` (`a33d77d`) + commit
+  `96625cc` (teste de grounding corrigido, ver §15). PC do Murilo em
+  `96625cc` (fast-forward de `a537a0f`).
 - Playtest do Murilo: o golpe de pedra lê como pesado em movimento
   (lean, avanço, arco, poeira, tremor) e a morte em entulho.
+
+## 15. grounding_contract_test quebrado desde a Fase 1 (corrigido 2026-12-09, commit 96625cc)
+
+O teste abortava antes de terminar desde a Fase 1 e ninguém tinha percebido
+(o agente do Sentinela atribuiu o aborto ao GardenVista, mas o primeiro
+aborto era anterior). Referências obsoletas removidas:
+- `World/RootCryptPortal` (Nave) — nó removido no rewrite da Fase 1
+  (`17ae7da`); o papel dele (ancorar algo na galeria inferior) já é coberto
+  pela checagem da LowerGallery.
+- `World/GardenVista` (Nave) — nó removido na montagem da Nave (`a537a0f`);
+  substituído por checagem equivalente no piso novo: o topo opaco do
+  `Tile00` de `World/NaveFloor` cai em y=298 = FLOOR_Y (medido na textura
+  `nave-floor-band-v2.png`, bbox opaco y 6..58, centro do tile y=324).
+- `World/MemoryAnnexPortal` e `World/ArchiveVista` (Scriptorium) — portal
+  removido na Fase 1; a vista virou backdrop full-bleed (posição arbitrária,
+  não âncora de piso); o piso do Scriptorium segue coberto pelo
+  ArchiveShrine/Grounding.
+- `World/WindCryptPortal` (Limiar) — portal removido na Fase 1.
+Valor corrigido: `Backdrop` do Santuário 57.0 → 29.0 (a faixa do piso pintado
+na imagem começa em y≈600; com o centro em 29, cai em mundo y≈297 ≈ 298).
+Cena corrigida: `ForegroundRuinWest` y 244→240 e `ForegroundRuinEast`
+y 252→250 (pés opacos estavam 3,9 px e 1,7 px abaixo do piso; agora
+assentam em 298).
+Depois da correção: `PASS grounding_contract_test` + 30/30 cenas carregam.
+Nota: `Rect2i` não tem `.begin` em GDScript — usar `.position.y`.
