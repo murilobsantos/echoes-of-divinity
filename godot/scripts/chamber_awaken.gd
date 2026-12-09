@@ -41,7 +41,10 @@ func _ready() -> void:
 	# jogável e nunca revela o clear color quando a câmera acompanha o
 	# receptáculo rumo à Nave. A porta âmbar do fundo fica dentro do alcance da
 	# câmera (mundo x 987..1101, limite direito 1120).
-	backdrop.position = Vector2(559.5, 0.0)
+	# O fundo é deslocado +36 px para baixo (Fase 2): o topo do piso pintado
+	# (linha 344 da imagem, ~262 em mundo) encontra o piso real (298); sem
+	# isso o piso pintado flutuava 36 px acima dos pés do jogador.
+	backdrop.position = Vector2(559.5, 36.0)
 	# A Entrada é deliberadamente curta: câmera e saída terminam antes do antigo
 	# corredor de chefe, que não participa desta experiência pública.
 	camera.limit_left = 0
@@ -105,6 +108,23 @@ func _spawn_chamber_ambience() -> void:
 		var motion := create_tween().set_loops()
 		motion.tween_property(mote, "position", mote.position + drift, randf_range(4.0, 7.0))
 		motion.tween_property(mote, "position", mote.position, randf_range(4.0, 7.0))
+	# Poeira dourada no feixe da porta e da coroa (Fase 2): o despertar tem
+	# uma direção — a luz quente entra pela saída da Nave e pousa no altar.
+	# São os mesmos losangos do ambiente geral, só que concentrados e quentes.
+	for index in range(10):
+		var gold_mote := Polygon2D.new()
+		var gold_size := randf_range(0.4, 0.9)
+		gold_mote.polygon = PackedVector2Array([
+			Vector2(-gold_size, 0.0), Vector2(0.0, -gold_size),
+			Vector2(gold_size, 0.0), Vector2(0.0, gold_size),
+		])
+		gold_mote.color = Color(0.95, 0.72, 0.3, randf_range(0.18, 0.34))
+		gold_mote.position = Vector2(randf_range(450.0, 1080.0), randf_range(120.0, 280.0))
+		ambience.add_child(gold_mote)
+		var gold_drift := Vector2(randf_range(-14.0, 14.0), randf_range(-26.0, -10.0))
+		var gold_motion := create_tween().set_loops()
+		gold_motion.tween_property(gold_mote, "position", gold_mote.position + gold_drift, randf_range(5.0, 8.0))
+		gold_motion.tween_property(gold_mote, "position", gold_mote.position, randf_range(5.0, 8.0))
 
 func _play_opening() -> void:
 	await get_tree().create_timer(0.8).timeout
