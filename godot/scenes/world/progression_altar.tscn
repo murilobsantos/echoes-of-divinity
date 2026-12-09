@@ -20,9 +20,10 @@ position = Vector2(0, -34)
 shape = SubResource("Area")
 [node name="AltarVisual" type="Sprite2D" parent="."]
 texture = ExtResource("2_altar")
-scale = Vector2(0.72, 0.72)
-modulate = Color(0.68, 0.62, 0.58, 0.96)
-texture_filter = 1
+offset = Vector2(0, -39)
+scale = Vector2(2.75, 2.75)
+modulate = Color(1, 1, 1, 1)
+texture_filter = 0
 [node name="FrameAnimator" type="Node" parent="."]
 script = ExtResource("5_animator")
 target_path = NodePath("../AltarVisual")
@@ -32,19 +33,24 @@ phase_offset = 0.4
 [node name="Grounding" type="Node2D" parent="."]
 position = Vector2(0, 36)
 script = ExtResource("3_grounding")
-footprint = Vector2(58, 12)
+footprint = Vector2(200, 12)
 ground_style = 1
 seed = 611
 active_glow = true
 [node name="RitualMotion" parent="." instance=ExtResource("4_motion")]
-position = Vector2(0, -7)
+position = Vector2(0, -102)
 accent_color = Color(0.96, 0.63, 0.2, 0.82)
 secondary_color = Color(0.34, 0.79, 0.84, 0.48)
-emission_size = Vector2(56, 50)
+emission_size = Vector2(80, 200)
 mote_count = 8
 rise_speed = 0.48
 pulse_speed = 0.6
 seed = 611
+[node name="AltarLight" type="PointLight2D" parent="."]
+position = Vector2(0, -102)
+color = Color(1, 0.72, 0.35, 1)
+energy = 0.65
+texture_scale = 0.55
 [node name="ShopLayer" type="CanvasLayer" parent="."]
 layer = 65
 [node name="Panel" type="Panel" parent="ShopLayer"]

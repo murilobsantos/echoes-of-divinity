@@ -35,9 +35,10 @@ texture_filter = 1
 [node name="DormantKeystone" type="Sprite2D" parent="BrokenState"]
 position = Vector2(0, -8)
 texture = ExtResource("3_keystone")
-scale = Vector2(0.28, 0.28)
-modulate = Color(0.42, 0.4, 0.42, 0.76)
-texture_filter = 1
+offset = Vector2(0, -37)
+scale = Vector2(1, 1)
+modulate = Color(0.8, 0.78, 0.82, 1)
+texture_filter = 0
 
 [node name="DormantFrameAnimator" type="Node" parent="BrokenState"]
 script = ExtResource("5_animator")
@@ -65,9 +66,10 @@ texture_filter = 1
 [node name="AwakenedKeystone" type="Sprite2D" parent="MaterializedBody/OrderLines"]
 position = Vector2(0, -9)
 texture = ExtResource("3_keystone")
-scale = Vector2(0.3, 0.3)
+offset = Vector2(0, -36)
+scale = Vector2(1, 1)
 modulate = Color(0.9, 0.72, 0.42, 0.98)
-texture_filter = 1
+texture_filter = 0
 
 [node name="AwakenedFrameAnimator" type="Node" parent="MaterializedBody/OrderLines"]
 script = ExtResource("5_animator")
@@ -77,10 +79,10 @@ frame_duration = 0.18
 phase_offset = 0.2
 
 [node name="OrderMotion" parent="MaterializedBody/OrderLines" instance=ExtResource("4_motion")]
-position = Vector2(0, -7)
+position = Vector2(0, -45)
 accent_color = Color(0.98, 0.67, 0.2, 0.86)
 secondary_color = Color(0.72, 0.82, 0.88, 0.42)
-emission_size = Vector2(68, 24)
+emission_size = Vector2(80, 100)
 mote_count = 7
 rise_speed = 0.42
 pulse_speed = 0.62

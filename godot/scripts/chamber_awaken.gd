@@ -32,9 +32,11 @@ const OATH_SEAL_ID := "chamber_broken_oath_seal"
 func _ready() -> void:
 	game_state.visit_room(ROOM_ID)
 	RenderingServer.set_default_clear_color(Color("080b18"))
-	# Centralização explícita: o asset cobre toda a faixa jogável e nunca revela
-	# o clear color quando a câmera acompanha o Vaso rumo aos Jardins.
-	backdrop.position = Vector2(663.0, 0.0)
+	# Centralização explícita: o fundo recomposto (*-framed-640) cobre a faixa
+	# jogável e nunca revela o clear color quando a câmera acompanha o Vaso
+	# rumo aos Jardins. A porta âmbar do fundo fica dentro do alcance da
+	# câmera (mundo x 987..1101, limite direito 1120).
+	backdrop.position = Vector2(559.5, 0.0)
 	# A Câmara é deliberadamente curta: câmera e saída terminam antes do antigo
 	# corredor de chefe, que não participa desta experiência pública.
 	camera.limit_left = 0

@@ -1,8 +1,8 @@
-[gd_scene load_steps=20 format=3]
+[gd_scene load_steps=21 format=3]
 
 [ext_resource type="Script" path="res://godot/scripts/gardens_dead.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://godot/scenes/player.tscn" id="2_player"]
-[ext_resource type="Texture2D" path="res://assets/backgrounds/gardens-fallen-colossus-pixel-v1.png" id="3_backdrop"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/gardens-fallen-colossus-framed-640.png" id="3_backdrop"]
 [ext_resource type="Texture2D" path="res://assets/npcs/echo-child-v1.png" id="12_echo_child"]
 [ext_resource type="Texture2D" path="res://assets/props/rootbound-reliquary-altar-v1.png" id="4_shrine"]
 [ext_resource type="Texture2D" path="res://assets/props/gardens-foreground-ruin-v1.png" id="5_foreground_ruin"]
@@ -16,6 +16,7 @@
 [ext_resource type="Texture2D" path="res://assets/props/memory-root-reliquary-v1.png" id="18_memory_reliquary"]
 [ext_resource type="PackedScene" path="res://godot/scenes/world/ritual_prop_motion.tscn" id="19_motion"]
 [ext_resource type="Script" path="res://godot/scripts/animation/prop_frame_animator.gd" id="20_animator"]
+[ext_resource type="Texture2D" path="res://assets/tiles/chamber-funerary-floor-v1.png" id="21_floor"]
 [sub_resource type="RectangleShape2D" id="GroundShape"]
 size = Vector2(1750, 48)
 
@@ -31,6 +32,25 @@ radius = 42.0
 [sub_resource type="RectangleShape2D" id="ProcessionalPlatformShape"]
 size = Vector2(178, 18)
 
+[sub_resource type="Shader" id="FloorPaletteShader"]
+code = "shader_type canvas_item;
+
+void fragment() {
+	vec4 source = texture(TEXTURE, UV);
+	vec3 color = source.rgb;
+	bool vegetation_residue = color.g > color.r * 1.32 && color.g > color.b * 1.12;
+	float value = dot(color, vec3(0.299, 0.587, 0.114));
+	if (vegetation_residue) {
+		color = vec3(value * 0.55 + 0.025, value * 0.48 + 0.02, value * 0.40 + 0.018);
+	} else {
+		color = vec3(value * 1.70 + 0.105, value * 1.74 + 0.108, value * 1.88 + 0.12);
+	}
+	COLOR = vec4(color, source.a) * COLOR;
+}"
+
+[sub_resource type="ShaderMaterial" id="FloorPaletteMaterial"]
+shader = SubResource("FloorPaletteShader")
+
 [node name="GardensDead" type="Node2D"]
 script = ExtResource("1_main")
 
@@ -41,7 +61,7 @@ position = Vector2(875, 90)
 texture = ExtResource("3_backdrop")
 offset = Vector2(0, -5)
 scale = Vector2(1.3665, 1.367)
-modulate = Color(0.6, 0.64, 0.66, 0.94)
+modulate = Color(0.78, 0.8, 0.82, 0.96)
 texture_filter = 1
 z_index = -7
 
@@ -76,6 +96,66 @@ color = Color(0.027, 0.04, 0.045, 0.72)
 polygon = PackedVector2Array(-875, -24, 875, -24, 875, -18, -875, -18)
 color = Color(0.35, 0.34, 0.3, 0.66)
 
+[node name="FuneraryFloor" type="Node2D" parent="World"]
+z_index = 1
+
+[node name="SegmentA" type="Sprite2D" parent="World/FuneraryFloor"]
+material = SubResource("FloorPaletteMaterial")
+position = Vector2(75, 328)
+texture = ExtResource("21_floor")
+region_enabled = true
+region_rect = Rect2(0, 32, 320, 64)
+modulate = Color(0.82, 0.9, 0.82, 1)
+texture_filter = 1
+
+[node name="SegmentB" type="Sprite2D" parent="World/FuneraryFloor"]
+material = SubResource("FloorPaletteMaterial")
+position = Vector2(395, 328)
+texture = ExtResource("21_floor")
+region_enabled = true
+region_rect = Rect2(0, 32, 320, 64)
+flip_h = true
+modulate = Color(0.82, 0.9, 0.82, 1)
+texture_filter = 1
+
+[node name="SegmentC" type="Sprite2D" parent="World/FuneraryFloor"]
+material = SubResource("FloorPaletteMaterial")
+position = Vector2(715, 328)
+texture = ExtResource("21_floor")
+region_enabled = true
+region_rect = Rect2(0, 32, 320, 64)
+modulate = Color(0.82, 0.9, 0.82, 1)
+texture_filter = 1
+
+[node name="SegmentD" type="Sprite2D" parent="World/FuneraryFloor"]
+material = SubResource("FloorPaletteMaterial")
+position = Vector2(1035, 328)
+texture = ExtResource("21_floor")
+region_enabled = true
+region_rect = Rect2(0, 32, 320, 64)
+flip_h = true
+modulate = Color(0.82, 0.9, 0.82, 1)
+texture_filter = 1
+
+[node name="SegmentE" type="Sprite2D" parent="World/FuneraryFloor"]
+material = SubResource("FloorPaletteMaterial")
+position = Vector2(1355, 328)
+texture = ExtResource("21_floor")
+region_enabled = true
+region_rect = Rect2(0, 32, 320, 64)
+modulate = Color(0.82, 0.9, 0.82, 1)
+texture_filter = 1
+
+[node name="SegmentF" type="Sprite2D" parent="World/FuneraryFloor"]
+material = SubResource("FloorPaletteMaterial")
+position = Vector2(1675, 328)
+texture = ExtResource("21_floor")
+region_enabled = true
+region_rect = Rect2(0, 32, 320, 64)
+flip_h = true
+modulate = Color(0.82, 0.9, 0.82, 1)
+texture_filter = 1
+
 [node name="Player" parent="World" instance=ExtResource("2_player")]
 position = Vector2(108, 298)
 
@@ -95,9 +175,10 @@ position = Vector2(690, 262)
 
 [node name="Sprite2D" type="Sprite2D" parent="World/GardenShrine"]
 texture = ExtResource("4_shrine")
-scale = Vector2(0.72, 0.72)
-modulate = Color(0.7, 0.65, 0.55, 0.96)
-texture_filter = 1
+offset = Vector2(0, -40)
+scale = Vector2(2.75, 2.75)
+modulate = Color(1, 1, 1, 1)
+texture_filter = 0
 
 [node name="FrameAnimator" type="Node" parent="World/GardenShrine"]
 script = ExtResource("20_animator")
@@ -112,18 +193,24 @@ shape = SubResource("GateShape")
 [node name="Grounding" type="Node2D" parent="World/GardenShrine"]
 position = Vector2(0, 36)
 script = ExtResource("13_grounding")
-footprint = Vector2(58, 12)
+footprint = Vector2(200, 12)
 seed = 201
 active_glow = true
 
 [node name="RitualMotion" parent="World/GardenShrine" instance=ExtResource("19_motion")]
-position = Vector2(0, -5)
+position = Vector2(0, -105)
 accent_color = Color(0.92, 0.61, 0.2, 0.78)
 secondary_color = Color(0.35, 0.74, 0.66, 0.48)
-emission_size = Vector2(52, 46)
+emission_size = Vector2(80, 200)
 mote_count = 7
 pulse_speed = 0.56
 seed = 201
+
+[node name="AltarLight" type="PointLight2D" parent="World/GardenShrine"]
+position = Vector2(0, -105)
+color = Color(1, 0.72, 0.35, 1)
+energy = 0.65
+texture_scale = 0.55
 
 [node name="MemoryShard" type="Area2D" parent="World"]
 position = Vector2(1080, 156)
@@ -131,9 +218,10 @@ position = Vector2(1080, 156)
 [node name="Relic" type="Sprite2D" parent="World/MemoryShard"]
 position = Vector2(0, -8)
 texture = ExtResource("18_memory_reliquary")
-scale = Vector2(0.42, 0.42)
-modulate = Color(0.84, 0.82, 0.76, 0.98)
-texture_filter = 1
+offset = Vector2(0, -34)
+scale = Vector2(1.5, 1.5)
+modulate = Color(1, 1, 1, 1)
+texture_filter = 0
 
 [node name="FrameAnimator" type="Node" parent="World/MemoryShard"]
 script = ExtResource("20_animator")
@@ -143,11 +231,11 @@ frame_duration = 0.2
 phase_offset = 0.4
 
 [node name="MemoryMotion" parent="World/MemoryShard" instance=ExtResource("19_motion")]
-position = Vector2(0, -7)
+position = Vector2(0, -42)
 accent_color = Color(0.98, 0.55, 0.16, 0.86)
 secondary_color = Color(0.28, 0.78, 0.83, 0.48)
 emission_offset = Vector2(0, -8)
-emission_size = Vector2(34, 28)
+emission_size = Vector2(50, 80)
 mote_count = 5
 rise_speed = 0.5
 pulse_speed = 0.76
@@ -159,7 +247,7 @@ shape = SubResource("MemoryShape")
 [node name="Grounding" type="Node2D" parent="World/MemoryShard"]
 position = Vector2(0, 12)
 script = ExtResource("13_grounding")
-footprint = Vector2(50, 10)
+footprint = Vector2(75, 10)
 ground_style = 3
 seed = 202
 active_glow = true
