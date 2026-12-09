@@ -37,14 +37,12 @@ const OATH_SEAL_ID := "chamber_broken_oath_seal"
 func _ready() -> void:
 	game_state.visit_room(ROOM_ID)
 	RenderingServer.set_default_clear_color(Color("080b18"))
-	# Centralização explícita: o fundo recomposto (*-framed-640) cobre a faixa
-	# jogável e nunca revela o clear color quando a câmera acompanha o
-	# receptáculo rumo à Nave. A porta âmbar do fundo fica dentro do alcance da
-	# câmera (mundo x 987..1101, limite direito 1120).
-	# O fundo é deslocado +36 px para baixo (Fase 2): o topo do piso pintado
-	# (linha 344 da imagem, ~262 em mundo) encontra o piso real (298); sem
-	# isso o piso pintado flutuava 36 px acima dos pés do jogador.
-	backdrop.position = Vector2(559.5, 36.0)
+	# Enquadramento da pintura nova (cenário refeito do zero, pixel art):
+	# o fundo 640x360 em escala 1.0 cobre mundo x 530..1170; a porta dourada
+	# pintada (img x 403..487) cai em mundo x 933..1017 e a GardensExit foi
+	# movida para (975, 220) para coincidir com ela. O topo do piso pintado
+	# (linha ~312 da imagem) encontra o piso real (298).
+	backdrop.position = Vector2(850, 31.0)
 	# A Entrada é deliberadamente curta: câmera e saída terminam antes do antigo
 	# corredor de chefe, que não participa desta experiência pública.
 	camera.limit_left = 0

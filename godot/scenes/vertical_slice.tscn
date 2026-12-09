@@ -13,13 +13,12 @@
 [ext_resource type="Texture2D" path="res://assets/props/chamber-broken-oath-seal-v1.png" id="19_seal"]
 [ext_resource type="Script" path="res://godot/scripts/world/breakable_oath_seal.gd" id="20_seal_script"]
 [ext_resource type="Texture2D" path="res://assets/props/chamber-severed-crown-landmark-v1.png" id="21_crown_hand"]
-[ext_resource type="Texture2D" path="res://assets/props/chamber-east-threshold-v1.png" id="22_threshold"]
 [ext_resource type="PackedScene" path="res://godot/scenes/world/ritual_prop_motion.tscn" id="23_motion"]
 [ext_resource type="Script" path="res://godot/scripts/animation/prop_frame_animator.gd" id="24_animator"]
-[ext_resource type="Texture2D" path="res://assets/backgrounds/jardins-mortos-moon.png" id="30_px_far"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/entrada-far-ruins-v2.png" id="35_far"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/entrada-mid-ruins-v2.png" id="36_mid"]
 [ext_resource type="PackedScene" path="res://godot/scenes/world/progression_altar.tscn" id="32_altar"]
 [ext_resource type="Texture2D" path="res://assets/props/gardens-foreground-ruin-v1.png" id="33_fg_ruin"]
-[ext_resource type="Texture2D" path="res://assets/props/divine-ruin-prop-kit-v1.png" id="34_divine_kit"]
 [sub_resource type="RectangleShape2D" id="GroundShape"]
 size = Vector2(1326, 48)
 
@@ -82,28 +81,6 @@ void fragment() {
 [sub_resource type="ShaderMaterial" id="CrownHandPaletteMaterial"]
 shader = SubResource("CrownHandPaletteShader")
 
-[sub_resource type="Shader" id="ThresholdPaletteShader"]
-code = "shader_type canvas_item;
-
-void fragment() {
-	vec4 source = texture(TEXTURE, UV);
-	vec3 color = source.rgb;
-	float value = dot(color, vec3(0.299, 0.587, 0.114));
-	bool green_residue = color.g > color.r * 1.22 && color.g > color.b * 1.08;
-	bool hot_residue = color.r > color.g * 1.34 && color.r > color.b * 1.25;
-	if (green_residue) {
-		color = vec3(value * 0.72, value * 0.69, value * 0.64);
-	} else if (hot_residue) {
-		color = vec3(value * 1.38, value * 0.92, value * 0.34);
-	} else {
-		color = color * 1.38 + vec3(0.05, 0.046, 0.04);
-	}
-	COLOR = vec4(color, source.a) * COLOR;
-}"
-
-[sub_resource type="ShaderMaterial" id="ThresholdPaletteMaterial"]
-shader = SubResource("ThresholdPaletteShader")
-
 [sub_resource type="Gradient" id="FogGradient"]
 offsets = PackedFloat32Array(0, 0.7, 1)
 colors = PackedColorArray(0.62, 0.55, 0.42, 0.12, 0.62, 0.55, 0.42, 0.05, 0.62, 0.55, 0.42, 0)
@@ -121,11 +98,11 @@ script = ExtResource("1_main")
 
 [node name="Backdrop" type="Sprite2D" parent="."]
 texture = ExtResource("3_backdrop")
-position = Vector2(559.5, 36)
+position = Vector2(850, 31)
 offset = Vector2(0, 135)
-scale = Vector2(1.0362, 1.0362)
+scale = Vector2(1, 1)
 modulate = Color(1, 1, 1, 1)
-texture_filter = 1
+texture_filter = 0
 z_index = -6
 
 [node name="CanvasModulate" type="CanvasModulate" parent="."]
@@ -136,13 +113,24 @@ layer = -100
 
 [node name="Far" type="ParallaxLayer" parent="ParallaxBack"]
 motion_scale = Vector2(0.25, 1)
-motion_mirroring = Vector2(768, 0)
+motion_mirroring = Vector2(0, 0)
 
 [node name="FarVista" type="Sprite2D" parent="ParallaxBack/Far"]
-modulate = Color(0.68, 0.62, 0.52, 1)
-position = Vector2(534, 388)
+modulate = Color(0.68, 0.66, 0.7, 1)
+position = Vector2(534, 180)
 scale = Vector2(1, 1)
-texture = ExtResource("30_px_far")
+texture = ExtResource("35_far")
+texture_filter = 0
+
+[node name="Mid" type="ParallaxLayer" parent="ParallaxBack"]
+motion_scale = Vector2(0.55, 1)
+motion_mirroring = Vector2(0, 0)
+
+[node name="MidVista" type="Sprite2D" parent="ParallaxBack/Mid"]
+modulate = Color(0.6, 0.58, 0.6, 1)
+position = Vector2(560, 180)
+scale = Vector2(1, 1)
+texture = ExtResource("36_mid")
 texture_filter = 0
 
 
@@ -303,17 +291,7 @@ altar_id = "catedral_entrada"
 position = Vector2(250, 298)
 
 [node name="GardensExit" type="Area2D" parent="World"]
-position = Vector2(1040, 220)
-[node name="Threshold" type="Sprite2D" parent="World/GardensExit"]
-material = SubResource("ThresholdPaletteMaterial")
-position = Vector2(0, 15)
-texture = ExtResource("22_threshold")
-scale = Vector2(0.5, 0.5)
-modulate = Color(0.9, 0.87, 0.79, 0.98)
-z_index = 2
-region_enabled = true
-region_rect = Rect2(0, 0, 192, 256)
-texture_filter = 1
+position = Vector2(975, 220)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World/GardensExit"]
 shape = SubResource("GardensExitShape")
@@ -332,7 +310,7 @@ volume_db = -9.0
 bus = &"SFX"
 
 [node name="ExitLight" type="PointLight2D" parent="World"]
-position = Vector2(1040, 215)
+position = Vector2(975, 215)
 color = Color(1, 0.8, 0.45, 1)
 energy = 0.45
 texture_scale = 0.5
@@ -343,16 +321,6 @@ color = Color(0.5, 0.75, 0.9, 1)
 energy = 0.4
 texture_scale = 0.35
 
-[node name="BustOfTheFallen" type="Sprite2D" parent="World"]
-z_index = -1
-position = Vector2(648, 258)
-texture = ExtResource("34_divine_kit")
-region_enabled = true
-region_rect = Rect2(80, 0, 80, 80)
-scale = Vector2(1.1, 1.1)
-modulate = Color(0.72, 0.7, 0.68, 1)
-texture_filter = 1
-
 [node name="ForegroundRuinWest" type="Sprite2D" parent="World"]
 z_index = 6
 position = Vector2(80, 240)
@@ -361,16 +329,6 @@ region_enabled = true
 region_rect = Rect2(0, 60, 760, 780)
 scale = Vector2(0.16, 0.16)
 modulate = Color(0.4, 0.38, 0.42, 0.75)
-texture_filter = 1
-
-[node name="ForegroundRubbleEast" type="Sprite2D" parent="World"]
-z_index = 6
-position = Vector2(1090, 275)
-texture = ExtResource("33_fg_ruin")
-region_enabled = true
-region_rect = Rect2(1050, 550, 724, 300)
-scale = Vector2(0.16, 0.16)
-modulate = Color(0.38, 0.36, 0.4, 0.8)
 texture_filter = 1
 
 [node name="GroundFog" type="Sprite2D" parent="World"]
