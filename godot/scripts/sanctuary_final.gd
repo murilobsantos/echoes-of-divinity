@@ -31,6 +31,8 @@ const ROOM_ID := "santuario"
 @onready var herald_defeat: AudioStreamPlayer = $Audio/HeraldDefeat
 @onready var game_state: Node = get_node("/root/GameState")
 @onready var backdrop: Sprite2D = $Backdrop
+@onready var rupture_light: PointLight2D = $World/RuptureLight
+@onready var echo_delivery: Node2D = $World/EchoDeliveryMotion
 @onready var end_card: Control = $CanvasLayer/EndCard
 @onready var end_return: Button = $CanvasLayer/EndCard/Panel/Content/Return
 
@@ -92,6 +94,13 @@ func _play_swing(pitch: float = 1.0) -> void:
 	swing.play()
 
 func _process(_delta: float) -> void:
+	# Rede de segurança contra quedas para fora da sala (mesmo padrão da
+	# Entrada, fix 3a6bf5b): as paredes da arena (ArenaBounds) fecham as
+	# bordas, mas se o receptáculo passar de y 420 ele volta ao checkpoint
+	# em vez de cair para sempre fora da tela.
+	if not respawning and player.global_position.y > 420.0:
+		_on_player_died()
+		return
 	if not started and player.global_position.x >= 520.0:
 		start_encounter()
 
@@ -102,6 +111,13 @@ func start_encounter() -> void:
 	reveal.visible = true
 	reveal.modulate.a = 1.0
 	ambient.volume_db = -35.0
+	# A entrada do chefe tem luz própria (Fase 2): o dourado se concentra no
+	# Arauto enquanto ele se ergue — a arena escurece ao redor e o ponto
+	# focal é ele. Os quadros novos de entrada (ajoelhado → ergue-se) são de
+	# outro agente e ancoram em $World/HeraldAwakenAnchor; esta luz não
+	# depende deles. Ao fim da revelação a luz assenta num dourado contido.
+	var focus_light := create_tween()
+	focus_light.tween_property(rupture_light, "energy", 1.3, 1.15)
 	await get_tree().create_timer(1.15).timeout
 	boss.awaken()
 	boss_hud.visible = true
@@ -112,6 +128,8 @@ func start_encounter() -> void:
 	fade.tween_property(reveal, "modulate:a", 0.0, 0.7)
 	await fade.finished
 	reveal.visible = false
+	var settle_light := create_tween()
+	settle_light.tween_property(rupture_light, "energy", 0.7, 0.8)
 	player.controls_locked = false
 	hud.set_prompt("O Último Arauto · leia o golpe, recue, responda.")
 
@@ -130,13 +148,16 @@ func _on_phase_changed(_phase: int) -> void:
 	player.controls_locked = true
 	_spawn_rupture_debris()
 	_raise_phase_two_ruins()
+	# Fase 2: o dourado do Arauto esquenta — o Avatar da Ordem carrega o Eco
+	# à mostra. A luz do chefe sobe junto com a arena que reage.
+	rupture_light.energy = 1.0
 	if not get_node("/root/Accessibility").reduce_flashes:
 		var arena_flash := create_tween()
-		# CanvasModulate 0.52-0.62 na sala: os valores antigos de flash/assentamento
+		# CanvasModulate 0.58-0.67 na sala: os valores antigos de flash/assentamento
 		# deixariam o fundo em ~0.22 liquido. Mesma leitura (clarão quente, depois
 		# escuro), recalibrada para a nova base de luz.
 		arena_flash.tween_property(backdrop, "modulate", Color(0.95, 0.85, 0.7, 0.98), 0.08)
-		arena_flash.tween_property(backdrop, "modulate", Color(0.7, 0.72, 0.78, 0.95), 0.48)
+		arena_flash.tween_property(backdrop, "modulate", Color(0.78, 0.8, 0.86, 0.95), 0.48)
 	reveal.get_node("Title").text = "A PRISÃO SE ROMPE"
 	reveal.get_node("Subtitle").text = "O ECO DEVORA O ARAUTO"
 	reveal.visible = true
@@ -241,6 +262,13 @@ func _on_defeated(_actor: CharacterBody2D) -> void:
 	hud.set_prompt("O Arauto caiu. Você carrega o que restou.")
 	camera.add_impact(7.0)
 	player.controls_locked = true
+	# A entrega do Eco tem luz própria (Fase 2): o ponto dourado se abre no
+	# peito do Arauto — motes dourados sobem do lugar da entrega enquanto o
+	# wisp (last_herald.gd) faz o ritual. A luz e os motes são da sala; o
+	# ritual em si continua sendo do chefe.
+	echo_delivery.visible = true
+	var delivery_light := create_tween()
+	delivery_light.tween_property(rupture_light, "energy", 1.8, 0.6)
 	_unlock_limiar_gate()
 	_apply_post_boss_altar()
 	await get_tree().create_timer(1.45).timeout
