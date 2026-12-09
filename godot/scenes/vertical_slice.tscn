@@ -105,8 +105,6 @@ void fragment() {
 [sub_resource type="ShaderMaterial" id="ThresholdPaletteMaterial"]
 shader = SubResource("ThresholdPaletteShader")
 
-# Névoa quente ao nível do chão (mesmo padrão dos Jardins): a poeira dourada
-# do despertar paira sobre o piso e dá profundidade sem esconder o gameplay.
 [sub_resource type="Gradient" id="FogGradient"]
 offsets = PackedFloat32Array(0, 0.7, 1)
 colors = PackedColorArray(0.62, 0.55, 0.42, 0.12, 0.62, 0.55, 0.42, 0.05, 0.62, 0.55, 0.42, 0)

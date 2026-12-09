@@ -17,3 +17,6 @@ build/
 coverage/
 *_backup_*.js
 assets/sprites/*-source.png
+
+# UIDs gerados pelo editor (cada maquina gera os seus)
+*.uid
