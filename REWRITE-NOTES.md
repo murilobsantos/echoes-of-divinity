@@ -625,3 +625,79 @@ tríptico são do agente de arte. Validado com Godot 4.7.2 headless real:
 - Correntes pintadas do Santuário (retoque do fundo, agente de arte).
 - Decisões D1–D6 no fim de `AUDITORIA-ASSETS.md` (D2 UI órfã, D3 Scriptorium,
   D4 cenas mortas, D5 fontes `-v1`).
+
+## 13. Cenário novo da Nave — montagem parte por parte (2026-12-09, branch cenario-novo/nave)
+
+Peças geradas no Voidless pelo Murilo com a paleta Endesga 64, em
+`~/workspace/echoes-cenario-novo/nave/` (fundo 672x376 já corrigido de azul
+para cinza; piso/plataforma/escada e monumentos em 64x64 transparentes).
+O fundo gerado de uma peça só não funcionou — a sala foi refeita camada por
+camada. Ferramentas: `tools/build_nave_v2.py` (assets) e
+`tools/edit_nave_scene.py` (cena, com asserts por substituição).
+
+### 13.1 Fundo e parallax (derivados do mesmo fundo)
+- `nave-fundo-v2-source.png` (672x376, fonte preservada) e
+  `nave-fundo-framed-640.png` (640x360, LANCZOS, quantização 64 cores, sem
+  dither). A cena NÃO usa o framed-640 como backdrop fixo (a sala tem 1750 px
+  de largura; um fundo 640 deixaria 1110 px sem cobertura). Em vez disso:
+- Faixa longe (0.25): topo do fundo (céu, lua, ruínas distantes), 1536x200,
+  recorte centralizado sobre o tom do céu com as bordas suavizadas (a lua
+  continua circular), puxada 25% para o tom do céu compartilhado (24,37,59).
+- Faixa meio (0.55): base do fundo (ruínas, névoa, chão escuro), 1536x180,
+  esticada na horizontal (não há lua aqui; as silhuetas só alargam), mesmo
+  puxão de 25%. Sem espelhamento nas duas faixas — sem emenda.
+- O antigo `GardenVista` (fundo 1280) e a camada `jardins-mortos-moon`
+  foram removidos: o céu agora nasce do próprio fundo da Nave.
+
+### 13.2 Piso (28 tiles, sem emenda)
+- `nave-floor-band-v2.png` (64x64, coluna esquerda == direita em 64/64 px:
+  repete sem emenda, verificado em PIL — sem precisar de correção).
+- 28 tiles em `World/NaveFloor`, centros x=32+64i (32..1760), y=324, flip_h
+  alternado. Borda superior pintada em mundo y=298, exatamente o topo
+  físico do chão (Ground em y=322, forma 48). O antigo piso segmentado e o
+  `FloorPaletteShader` foram removidos (o shader só existia para o piso velho).
+- Plataformas sem mover: LowerGallery (890,239, topo 230) e UpperGallery
+  (1080,177, topo 168) — saltos 59/62px preservados. Cada uma ganhou 3 tiles
+  de `nave-platform-v2.png` (local x=-62/0/62, y=3; topo plano em 230/168).
+- Suportes trocados: `ColumnStump` -> `nave-columns-v2.png` 1x em (890,268);
+  `IonicSupport` -> colunas 2x em (1080,240), base no piso e topo sob a
+  plataforma. `ProcessionalStair` -> `nave-stair-v2.png` 2x em (890,258),
+  base no piso (298) e topo encostando na plataforma (a peça desce da
+  esquerda para a direita; decorativa, a rota real continua sendo o pulo).
+
+### 13.3 Monumentos (guarnição, arena livre)
+- Arco (`nave-arch-v2.png`, 2x) em (1572,232), z=-1, emoldurando a
+  SanctuaryGate — sem colisão, só marca visual da saída.
+- Escombros (`nave-rubble-v2.png`, 1x, z=1) em (200,284) e (1480,284), nas
+  bordas do piso, fora da arena e do caminho principal.
+- O centro da sala é a arena da Sentinela (1120,298) — nenhum monumento no
+  meio dela. Não há colosso caído grande (não existe peça para ele); as
+  colunas antigas de fundo (FarColumnWest/East, MidStumpEast, kit grego,
+  z=-2/-1, escuras) foram mantidas como silhuetas — trocar por peças de 64px
+  exigiria 4x e ficaria blocado demais.
+
+### 13.4 Luz
+- MoonLight movida de (1250,80) para (450,80), sob o caminho da lua pintada.
+- ExitLight nova, dourada (1,0.72,0.35), energia 0.7, em (1572,200), guiando
+  o olho para a saída. PortalLight, EchoChildLight e AltarLight mantidos.
+- CanvasModulate mantido (0.6,0.68,0.7): mesma luminosidade da Entrada
+  (0.7,0.64,0.58), temperatura fria coerente com a noite da Nave.
+
+### 13.5 Validação (Godot 4.7.2 headless real, `/tmp/test_nave_v2.gd`)
+- 30/30 cenas carregam, 0 falhas.
+- Piso: 28 tiles, topo pintado y=298 = topo físico y=298.
+- Cobertura do parallax nos dois extremos da câmera (jogador em x=108 e
+  x=1500): FAR_OK e MID_OK, faixas deslizando (far -9..-93, mid -19..-206).
+- Arena: jogador em (1120,290) fica em y=297.99, sem cair.
+- Sentinela derrotada via `take_hit(1.0, 14)` na primeira tentativa
+  (`sentinel_cleared=true`) e a transição Nave -> Santuário dispara
+  (`sanctuary_final.tscn`). Detalhe: a porta só abre com a Sentinela
+  derrotada por desenho do jogo (`_on_sanctuary_gate_entered` recusa antes
+  disso) — o primeiro teste falhou por isso, não por defeito da montagem.
+- Nenhuma linha `#` em `.tscn`; nenhum `*.uid` commitado.
+
+### 13.6 Pendente
+- Merge para `rewrite/biblia-steam` + sync para o PC do Murilo (fora do
+  escopo desta tarefa).
+- Playtest visual do Murilo: parallax em movimento, piso repetido em jogo,
+  arco sobre a saída, plataformas com o piso novo, luz dourada na porta.

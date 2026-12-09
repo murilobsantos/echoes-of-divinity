@@ -1,25 +1,28 @@
-[gd_scene load_steps=24 format=3]
+[gd_scene load_steps=31 format=3]
 
 [ext_resource type="Script" path="res://godot/scripts/gardens_dead.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://godot/scenes/player.tscn" id="2_player"]
-[ext_resource type="Texture2D" path="res://assets/backgrounds/gardens-fallen-colossus-framed-640.png" id="3_backdrop"]
 [ext_resource type="Texture2D" path="res://assets/npcs/echo-child-v1.png" id="12_echo_child"]
 [ext_resource type="Texture2D" path="res://assets/props/rootbound-reliquary-altar-v1.png" id="4_shrine"]
 [ext_resource type="Texture2D" path="res://assets/props/gardens-foreground-ruin-v1.png" id="5_foreground_ruin"]
 [ext_resource type="PackedScene" path="res://godot/scenes/actors/marble_sentinel.tscn" id="6_sentinel"]
 [ext_resource type="PackedScene" path="res://godot/scenes/ui/game_hud.tscn" id="9_hud"]
 [ext_resource type="Script" path="res://godot/scripts/world/prop_grounding.gd" id="13_grounding"]
-[ext_resource type="Texture2D" path="res://assets/tiles/archive-platform-kit-v1.png" id="14_platform"]
-[ext_resource type="Texture2D" path="res://assets/props/greek-ruin-archive-kit-v1.png" id="15_ruin_kit"]
 [ext_resource type="PackedScene" path="res://godot/scenes/actors/stele_bearer.tscn" id="16_stele"]
 [ext_resource type="PackedScene" path="res://godot/scenes/world/echo_portal.tscn" id="17_portal"]
 [ext_resource type="Texture2D" path="res://assets/props/memory-root-reliquary-v1.png" id="18_memory_reliquary"]
 [ext_resource type="PackedScene" path="res://godot/scenes/world/ritual_prop_motion.tscn" id="19_motion"]
 [ext_resource type="Script" path="res://godot/scripts/animation/prop_frame_animator.gd" id="20_animator"]
-[ext_resource type="Texture2D" path="res://assets/tiles/chamber-funerary-floor-v1.png" id="21_floor"]
-[ext_resource type="Texture2D" path="res://assets/backgrounds/jardins-mortos-moon.png" id="30_px_far"]
 [ext_resource type="PackedScene" path="res://godot/scenes/actors/hoplite.tscn" id="22_hoplite"]
 [ext_resource type="Texture2D" path="res://assets/props/greek-ruin-archive-kit-v1.png" id="23_greek_kit"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/nave-fundo-far-v2.png" id="31_far"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/nave-fundo-mid-v2.png" id="32_mid"]
+[ext_resource type="Texture2D" path="res://assets/tiles/nave-floor-band-v2.png" id="33_floor"]
+[ext_resource type="Texture2D" path="res://assets/tiles/nave-platform-v2.png" id="34_platform"]
+[ext_resource type="Texture2D" path="res://assets/tiles/nave-stair-v2.png" id="35_stair"]
+[ext_resource type="Texture2D" path="res://assets/props/nave-rubble-v2.png" id="36_rubble"]
+[ext_resource type="Texture2D" path="res://assets/props/nave-columns-v2.png" id="37_columns"]
+[ext_resource type="Texture2D" path="res://assets/props/nave-arch-v2.png" id="38_arch"]
 [sub_resource type="RectangleShape2D" id="GroundShape"]
 size = Vector2(1750, 48)
 
@@ -37,25 +40,6 @@ size = Vector2(178, 18)
 
 [sub_resource type="RectangleShape2D" id="WallShape"]
 size = Vector2(16, 400)
-
-[sub_resource type="Shader" id="FloorPaletteShader"]
-code = "shader_type canvas_item;
-
-void fragment() {
-	vec4 source = texture(TEXTURE, UV);
-	vec3 color = source.rgb;
-	bool vegetation_residue = color.g > color.r * 1.32 && color.g > color.b * 1.12;
-	float value = dot(color, vec3(0.299, 0.587, 0.114));
-	if (vegetation_residue) {
-		color = vec3(value * 0.55 + 0.025, value * 0.48 + 0.02, value * 0.40 + 0.018);
-	} else {
-		color = vec3(value * 1.70 + 0.105, value * 1.74 + 0.108, value * 1.88 + 0.12);
-	}
-	COLOR = vec4(color, source.a) * COLOR;
-}"
-
-[sub_resource type="ShaderMaterial" id="FloorPaletteMaterial"]
-shader = SubResource("FloorPaletteShader")
 
 [sub_resource type="Gradient" id="FogGradient"]
 offsets = PackedFloat32Array(0, 0.7, 1)
@@ -80,26 +64,24 @@ layer = -100
 
 [node name="Far" type="ParallaxLayer" parent="ParallaxBack"]
 motion_scale = Vector2(0.25, 1)
-motion_mirroring = Vector2(768, 0)
+motion_mirroring = Vector2(0, 0)
 
-[node name="FarVista" type="Sprite2D" parent="ParallaxBack/Far"]
-modulate = Color(0.6, 0.65, 0.75, 1)
-position = Vector2(534, 388)
-scale = Vector2(1, 1)
-texture = ExtResource("30_px_far")
+[node name="FarStrip" type="Sprite2D" parent="ParallaxBack/Far"]
+position = Vector2(768, 100)
+texture = ExtResource("31_far")
+texture_filter = 0
+
+[node name="Mid" type="ParallaxLayer" parent="ParallaxBack"]
+motion_scale = Vector2(0.55, 1)
+motion_mirroring = Vector2(0, 0)
+
+[node name="MidStrip" type="Sprite2D" parent="ParallaxBack/Mid"]
+position = Vector2(768, 270)
+texture = ExtResource("32_mid")
 texture_filter = 0
 
 
 [node name="World" type="Node2D" parent="."]
-
-[node name="GardenVista" type="Sprite2D" parent="World"]
-position = Vector2(875, 96)
-texture = ExtResource("3_backdrop")
-offset = Vector2(0, -5)
-scale = Vector2(1.3665, 1.367)
-modulate = Color(1, 1, 1, 0.96)
-texture_filter = 1
-z_index = -7
 
 [node name="ForegroundRuinWest" type="Sprite2D" parent="World"]
 texture = ExtResource("5_foreground_ruin")
@@ -144,65 +126,190 @@ position = Vector2(1608, 180)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World/RightWall"]
 shape = SubResource("WallShape")
 
-[node name="FuneraryFloor" type="Node2D" parent="World"]
+[node name="NaveFloor" type="Node2D" parent="World"]
 z_index = 1
 
-[node name="SegmentA" type="Sprite2D" parent="World/FuneraryFloor"]
-material = SubResource("FloorPaletteMaterial")
-position = Vector2(75, 328)
-texture = ExtResource("21_floor")
-region_enabled = true
-region_rect = Rect2(0, 32, 320, 64)
-modulate = Color(0.88, 0.94, 0.88, 1)
-texture_filter = 1
 
-[node name="SegmentB" type="Sprite2D" parent="World/FuneraryFloor"]
-material = SubResource("FloorPaletteMaterial")
-position = Vector2(395, 328)
-texture = ExtResource("21_floor")
-region_enabled = true
-region_rect = Rect2(0, 32, 320, 64)
+[node name="Tile00" type="Sprite2D" parent="World/NaveFloor"]
+position = Vector2(32, 324)
+texture = ExtResource("33_floor")
+texture_filter = 0
+
+
+[node name="Tile01" type="Sprite2D" parent="World/NaveFloor"]
+position = Vector2(96, 324)
+texture = ExtResource("33_floor")
+texture_filter = 0
 flip_h = true
-modulate = Color(0.88, 0.94, 0.88, 1)
-texture_filter = 1
 
-[node name="SegmentC" type="Sprite2D" parent="World/FuneraryFloor"]
-material = SubResource("FloorPaletteMaterial")
-position = Vector2(715, 328)
-texture = ExtResource("21_floor")
-region_enabled = true
-region_rect = Rect2(0, 32, 320, 64)
-modulate = Color(0.88, 0.94, 0.88, 1)
-texture_filter = 1
 
-[node name="SegmentD" type="Sprite2D" parent="World/FuneraryFloor"]
-material = SubResource("FloorPaletteMaterial")
-position = Vector2(1035, 328)
-texture = ExtResource("21_floor")
-region_enabled = true
-region_rect = Rect2(0, 32, 320, 64)
+[node name="Tile02" type="Sprite2D" parent="World/NaveFloor"]
+position = Vector2(160, 324)
+texture = ExtResource("33_floor")
+texture_filter = 0
+
+
+[node name="Tile03" type="Sprite2D" parent="World/NaveFloor"]
+position = Vector2(224, 324)
+texture = ExtResource("33_floor")
+texture_filter = 0
 flip_h = true
-modulate = Color(0.88, 0.94, 0.88, 1)
-texture_filter = 1
 
-[node name="SegmentE" type="Sprite2D" parent="World/FuneraryFloor"]
-material = SubResource("FloorPaletteMaterial")
-position = Vector2(1355, 328)
-texture = ExtResource("21_floor")
-region_enabled = true
-region_rect = Rect2(0, 32, 320, 64)
-modulate = Color(0.88, 0.94, 0.88, 1)
-texture_filter = 1
 
-[node name="SegmentF" type="Sprite2D" parent="World/FuneraryFloor"]
-material = SubResource("FloorPaletteMaterial")
-position = Vector2(1675, 328)
-texture = ExtResource("21_floor")
-region_enabled = true
-region_rect = Rect2(0, 32, 320, 64)
+[node name="Tile04" type="Sprite2D" parent="World/NaveFloor"]
+position = Vector2(288, 324)
+texture = ExtResource("33_floor")
+texture_filter = 0
+
+
+[node name="Tile05" type="Sprite2D" parent="World/NaveFloor"]
+position = Vector2(352, 324)
+texture = ExtResource("33_floor")
+texture_filter = 0
 flip_h = true
-modulate = Color(0.88, 0.94, 0.88, 1)
-texture_filter = 1
+
+
+[node name="Tile06" type="Sprite2D" parent="World/NaveFloor"]
+position = Vector2(416, 324)
+texture = ExtResource("33_floor")
+texture_filter = 0
+
+
+[node name="Tile07" type="Sprite2D" parent="World/NaveFloor"]
+position = Vector2(480, 324)
+texture = ExtResource("33_floor")
+texture_filter = 0
+flip_h = true
+
+
+[node name="Tile08" type="Sprite2D" parent="World/NaveFloor"]
+position = Vector2(544, 324)
+texture = ExtResource("33_floor")
+texture_filter = 0
+
+
+[node name="Tile09" type="Sprite2D" parent="World/NaveFloor"]
+position = Vector2(608, 324)
+texture = ExtResource("33_floor")
+texture_filter = 0
+flip_h = true
+
+
+[node name="Tile10" type="Sprite2D" parent="World/NaveFloor"]
+position = Vector2(672, 324)
+texture = ExtResource("33_floor")
+texture_filter = 0
+
+
+[node name="Tile11" type="Sprite2D" parent="World/NaveFloor"]
+position = Vector2(736, 324)
+texture = ExtResource("33_floor")
+texture_filter = 0
+flip_h = true
+
+
+[node name="Tile12" type="Sprite2D" parent="World/NaveFloor"]
+position = Vector2(800, 324)
+texture = ExtResource("33_floor")
+texture_filter = 0
+
+
+[node name="Tile13" type="Sprite2D" parent="World/NaveFloor"]
+position = Vector2(864, 324)
+texture = ExtResource("33_floor")
+texture_filter = 0
+flip_h = true
+
+
+[node name="Tile14" type="Sprite2D" parent="World/NaveFloor"]
+position = Vector2(928, 324)
+texture = ExtResource("33_floor")
+texture_filter = 0
+
+
+[node name="Tile15" type="Sprite2D" parent="World/NaveFloor"]
+position = Vector2(992, 324)
+texture = ExtResource("33_floor")
+texture_filter = 0
+flip_h = true
+
+
+[node name="Tile16" type="Sprite2D" parent="World/NaveFloor"]
+position = Vector2(1056, 324)
+texture = ExtResource("33_floor")
+texture_filter = 0
+
+
+[node name="Tile17" type="Sprite2D" parent="World/NaveFloor"]
+position = Vector2(1120, 324)
+texture = ExtResource("33_floor")
+texture_filter = 0
+flip_h = true
+
+
+[node name="Tile18" type="Sprite2D" parent="World/NaveFloor"]
+position = Vector2(1184, 324)
+texture = ExtResource("33_floor")
+texture_filter = 0
+
+
+[node name="Tile19" type="Sprite2D" parent="World/NaveFloor"]
+position = Vector2(1248, 324)
+texture = ExtResource("33_floor")
+texture_filter = 0
+flip_h = true
+
+
+[node name="Tile20" type="Sprite2D" parent="World/NaveFloor"]
+position = Vector2(1312, 324)
+texture = ExtResource("33_floor")
+texture_filter = 0
+
+
+[node name="Tile21" type="Sprite2D" parent="World/NaveFloor"]
+position = Vector2(1376, 324)
+texture = ExtResource("33_floor")
+texture_filter = 0
+flip_h = true
+
+
+[node name="Tile22" type="Sprite2D" parent="World/NaveFloor"]
+position = Vector2(1440, 324)
+texture = ExtResource("33_floor")
+texture_filter = 0
+
+
+[node name="Tile23" type="Sprite2D" parent="World/NaveFloor"]
+position = Vector2(1504, 324)
+texture = ExtResource("33_floor")
+texture_filter = 0
+flip_h = true
+
+
+[node name="Tile24" type="Sprite2D" parent="World/NaveFloor"]
+position = Vector2(1568, 324)
+texture = ExtResource("33_floor")
+texture_filter = 0
+
+
+[node name="Tile25" type="Sprite2D" parent="World/NaveFloor"]
+position = Vector2(1632, 324)
+texture = ExtResource("33_floor")
+texture_filter = 0
+flip_h = true
+
+
+[node name="Tile26" type="Sprite2D" parent="World/NaveFloor"]
+position = Vector2(1696, 324)
+texture = ExtResource("33_floor")
+texture_filter = 0
+
+
+[node name="Tile27" type="Sprite2D" parent="World/NaveFloor"]
+position = Vector2(1760, 324)
+texture = ExtResource("33_floor")
+texture_filter = 0
+flip_h = true
 
 [node name="Player" parent="World" instance=ExtResource("2_player")]
 position = Vector2(108, 298)
@@ -308,24 +415,26 @@ position = Vector2(890, 239)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World/BrokenProcessionalRoute/LowerGallery"]
 shape = SubResource("ProcessionalPlatformShape")
 
-[node name="WalkableCornice" type="Sprite2D" parent="World/BrokenProcessionalRoute/LowerGallery"]
-position = Vector2(0, 7)
-texture = ExtResource("14_platform")
-region_enabled = true
-region_rect = Rect2(80, 120, 1050, 300)
-scale = Vector2(0.17, 0.12)
-modulate = Color(0.8, 0.78, 0.74, 0.98)
-texture_filter = 1
+[node name="PlatformTileA" type="Sprite2D" parent="World/BrokenProcessionalRoute/LowerGallery"]
+position = Vector2(-62, 3)
+texture = ExtResource("34_platform")
+texture_filter = 0
+
+[node name="PlatformTileB" type="Sprite2D" parent="World/BrokenProcessionalRoute/LowerGallery"]
+position = Vector2(0, 3)
+texture = ExtResource("34_platform")
+texture_filter = 0
+
+[node name="PlatformTileC" type="Sprite2D" parent="World/BrokenProcessionalRoute/LowerGallery"]
+position = Vector2(62, 3)
+texture = ExtResource("34_platform")
+texture_filter = 0
 
 [node name="ColumnStump" type="Sprite2D" parent="World/BrokenProcessionalRoute/LowerGallery"]
 z_index = -1
-position = Vector2(0, 24)
-texture = ExtResource("15_ruin_kit")
-region_enabled = true
-region_rect = Rect2(425, 470, 365, 475)
-scale = Vector2(0.15, 0.15)
-modulate = Color(0.53, 0.55, 0.52, 0.94)
-texture_filter = 1
+position = Vector2(0, 30)
+texture = ExtResource("37_columns")
+texture_filter = 0
 
 [node name="UpperGallery" type="StaticBody2D" parent="World/BrokenProcessionalRoute"]
 position = Vector2(1080, 177)
@@ -333,24 +442,27 @@ position = Vector2(1080, 177)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World/BrokenProcessionalRoute/UpperGallery"]
 shape = SubResource("ProcessionalPlatformShape")
 
-[node name="WalkableCornice" type="Sprite2D" parent="World/BrokenProcessionalRoute/UpperGallery"]
-position = Vector2(0, 7)
-texture = ExtResource("14_platform")
-region_enabled = true
-region_rect = Rect2(70, 535, 1070, 290)
-scale = Vector2(0.167, 0.125)
-modulate = Color(0.8, 0.78, 0.74, 0.98)
-texture_filter = 1
+[node name="PlatformTileA" type="Sprite2D" parent="World/BrokenProcessionalRoute/UpperGallery"]
+position = Vector2(-62, 3)
+texture = ExtResource("34_platform")
+texture_filter = 0
+
+[node name="PlatformTileB" type="Sprite2D" parent="World/BrokenProcessionalRoute/UpperGallery"]
+position = Vector2(0, 3)
+texture = ExtResource("34_platform")
+texture_filter = 0
+
+[node name="PlatformTileC" type="Sprite2D" parent="World/BrokenProcessionalRoute/UpperGallery"]
+position = Vector2(62, 3)
+texture = ExtResource("34_platform")
+texture_filter = 0
 
 [node name="IonicSupport" type="Sprite2D" parent="World/BrokenProcessionalRoute/UpperGallery"]
 z_index = -1
-position = Vector2(0, 53)
-texture = ExtResource("15_ruin_kit")
-region_enabled = true
-region_rect = Rect2(24, 65, 385, 880)
-scale = Vector2(0.155, 0.155)
-modulate = Color(0.5, 0.52, 0.5, 0.92)
-texture_filter = 1
+position = Vector2(0, 63)
+scale = Vector2(2, 2)
+texture = ExtResource("37_columns")
+texture_filter = 0
 
 [node name="MarbleSentinel" parent="World" instance=ExtResource("6_sentinel")]
 position = Vector2(1120, 298)
@@ -379,6 +491,25 @@ position = Vector2(1572, 220)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World/SanctuaryGate"]
 shape = SubResource("GateShape")
 
+[node name="ExitArch" type="Sprite2D" parent="World"]
+z_index = -1
+position = Vector2(1572, 232)
+scale = Vector2(2, 2)
+texture = ExtResource("38_arch")
+texture_filter = 0
+
+[node name="RubbleWest" type="Sprite2D" parent="World"]
+z_index = 1
+position = Vector2(200, 284)
+texture = ExtResource("36_rubble")
+texture_filter = 0
+
+[node name="RubbleEast" type="Sprite2D" parent="World"]
+z_index = 1
+position = Vector2(1480, 284)
+texture = ExtResource("36_rubble")
+texture_filter = 0
+
 [node name="PortalLight" type="PointLight2D" parent="World"]
 position = Vector2(890, 200)
 color = Color(0.5, 0.78, 0.9, 1)
@@ -386,10 +517,16 @@ energy = 0.55
 texture_scale = 0.55
 
 [node name="MoonLight" type="PointLight2D" parent="World"]
-position = Vector2(1250, 80)
+position = Vector2(450, 80)
 color = Color(0.6, 0.75, 0.95, 1)
 energy = 0.5
 texture_scale = 1.1
+
+[node name="ExitLight" type="PointLight2D" parent="World"]
+position = Vector2(1572, 200)
+color = Color(1, 0.72, 0.35, 1)
+energy = 0.7
+texture_scale = 0.7
 
 [node name="GroundFog" type="Sprite2D" parent="World"]
 z_index = 2
@@ -431,13 +568,10 @@ texture_filter = 1
 
 [node name="ProcessionalStair" type="Sprite2D" parent="World/NaveColumns"]
 z_index = -1
-position = Vector2(890, 234)
-texture = ExtResource("23_greek_kit")
-region_enabled = true
-region_rect = Rect2(1150, 301, 336, 639)
-scale = Vector2(0.2, 0.2)
-modulate = Color(0.72, 0.7, 0.68, 1)
-texture_filter = 1
+position = Vector2(890, 258)
+scale = Vector2(2, 2)
+texture = ExtResource("35_stair")
+texture_filter = 0
 
 [node name="EchoChildLight" type="PointLight2D" parent="World"]
 position = Vector2(428, 230)
