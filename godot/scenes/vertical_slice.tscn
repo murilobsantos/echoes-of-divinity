@@ -1,4 +1,4 @@
-[gd_scene load_steps=23 format=3]
+[gd_scene load_steps=24 format=3]
 
 [ext_resource type="Script" path="res://godot/scripts/chamber_awaken.gd" id="1_main"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/chamber-awakening-faceless-framed-640.png" id="3_backdrop"]
@@ -21,6 +21,9 @@
 [ext_resource type="PackedScene" path="res://godot/scenes/world/progression_altar.tscn" id="32_altar"]
 [sub_resource type="RectangleShape2D" id="GroundShape"]
 size = Vector2(1326, 48)
+
+[sub_resource type="RectangleShape2D" id="WallShape"]
+size = Vector2(16, 400)
 
 [sub_resource type="RectangleShape2D" id="AltarAreaShape"]
 size = Vector2(122, 110)
@@ -156,6 +159,24 @@ color = Color(0.035, 0.029, 0.055, 0.68)
 [node name="Edge" type="Polygon2D" parent="World/Ground"]
 polygon = PackedVector2Array(-663, -24, 663, -24, 663, -18, -663, -18)
 color = Color(0.43, 0.38, 0.31, 0.72)
+
+# Paredes invisíveis nas bordas da sala: a câmera trava em x 0..1120, mas
+# nada impedia o receptáculo de andar para além do chão (que começa em x 0)
+# e cair para sempre fora da tela. A face direita da LeftWall coincide com
+# x 0 (início do chão e limite da câmera); a face esquerda da RightWall
+# coincide com x 1120 (limite direito da câmera). A saída para a Nave
+# (GardensExit, x 1005..1075) fica antes da RightWall e não é bloqueada.
+[node name="LeftWall" type="StaticBody2D" parent="World"]
+position = Vector2(-8, 180)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/LeftWall"]
+shape = SubResource("WallShape")
+
+[node name="RightWall" type="StaticBody2D" parent="World"]
+position = Vector2(1128, 180)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/RightWall"]
+shape = SubResource("WallShape")
 
 [node name="FuneraryFloor" type="Node2D" parent="World"]
 z_index = -1

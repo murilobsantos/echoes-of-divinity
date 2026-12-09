@@ -116,6 +116,13 @@ func _play_opening() -> void:
 	hud.set_prompt("A/D ou LS mover · {jump} pular · atravesse a entrada da Catedral")
 
 func _process(_delta: float) -> void:
+	# Rede de segurança contra quedas para fora da sala: se o receptáculo
+	# passar do fundo da sala (y 420, abaixo do limite da câmera e do chão),
+	# ele volta ao checkpoint em vez de cair para sempre fora da tela.
+	# Reaproveita o fluxo de morte existente (guarda is_respawning inclusa).
+	if not is_respawning and player.global_position.y > 420.0:
+		_on_player_died()
+		return
 	if dialogue_open:
 		if EodInput.interact_just_pressed():
 			_close_altar_lore()
