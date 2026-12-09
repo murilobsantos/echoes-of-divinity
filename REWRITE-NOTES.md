@@ -345,3 +345,92 @@ até serem migrados — não é regressão acidental:
   (`root_crypt`, `votive_ossuary`, etc.) e o `world_map_overlay` (que ainda
   referencia os ids antigos) estão órfãos na reescrita — conteúdo morto,
   inalcançável em runtime; decidir na Fase 2 se remove ou reaproveita.
+
+## 10. Playtest 2026-12-09 — Scriptorium desconexo (corrigido, sem commit)
+
+**Correção importante de diagnóstico:** o print que parecia a "Entrada" era na
+verdade o **Scriptorium** (`memory_archive.tscn`, alcançado pelo portal da
+Nave). Provas: o fundo é a pintura do arquivo (estantes + porta escura
+central), e só essa sala tem Oráculo Cego + Hoplita + três galerias +
+parede falsa. O rótulo "Entrada" na barra do editor é o nome da cena de
+lançamento e não atualiza nas transições — não é o nome da sala. A Entrada
+(`vertical_slice.tscn`) não tem nenhum desses elementos.
+
+**Problemas (relato do Murilo: "colisão, esse 'portal' gigantesco, desconexo"):**
+
+1. **Colisão — parede falsa na rota da escalada.** A `FalseWall` (30×126,
+   em (450,66)) ficava exatamente na zona de pouso do salto galeria do meio
+   → superior: o jogador batia numa parede invisível no meio do salto.
+   A parede é um segredo, não um obstáculo da rota principal.
+2. **"Portal" gigantesco.** Não era um nó só: era o empilhamento da porta
+   escura pintada no fundo + `FalseWall` + galerias do meio/superior +
+   contraforte escuro + faixa roxa — uma massa escura contínua ocupando
+   metade da sala.
+3. **Piso pintado desalinhado do piso real.** O fundo (`ArchiveVista`,
+   em y 84) terminava em y 264, com o piso pintado em ~214, enquanto o
+   piso com colisão está em 298 — 84 px de faixa escura e vazia embaixo.
+4. **Oráculo + Hoplita lado a lado.** O Hoplita perseguia sem limite de
+   altura nem de distância: seguia o jogador para cima das galerias e
+   acampava sob a plataforma, ao lado do Oráculo Cego (parado, que lê
+   como NPC inofensivo de lanterna — mas é um inimigo de projéteis).
+5. **Escada que não leva a lugar nenhum.** O `CollapsedAccess` (escada
+   caída decorativa) flutuava sem registrar com a escalada real; as
+   galerias eram escuras demais para ler como caminho.
+6. **Altar do checkpoint gigante.** O `ArchiveShrine` usava o altar em
+   escala 2.75 (~275 px, altura da sala), maior que o códice (o objetivo
+   da sala, em 1.3).
+
+**Correção (arquivos alterados, ainda NÃO commitados — ver §10.1):**
+
+- `godot/scenes/memory_archive.tscn`:
+  - `ArchiveVista`: escala (1.12, 1.12), posição (320, 154) — o piso
+    pintado (~299.6) encontra o piso real (298); o topo do fundo fica em
+    -47.6 (a câmera chega a -80 só no topo da escalada — 32 px de
+    parallax escuro no limite, lendo como céu; aceitar por enquanto).
+  - `EmbeddedCatalogue` → (84, 292) e `CollapsedAccess` → (286, 227):
+    re-registrados com o fundo deslocado; a escada caída agora fica atrás
+    do vão entre as galerias inferior e do meio, como pista visual da rota.
+  - `FalseWall` → (610, 66), `MemoryReveal` → (610, -58),
+    `FalseWallHint` → (560, 70), `SecretLight` → (610, -40): o segredo
+    saiu da rota da escalada para o canto superior direito — só bloqueia
+    o salto do segredo (o propósito dele). O caminho códice → saída
+    superior fica livre (o jogador entra no `ForwardGate` em x 578, antes
+    da parede em 594). A memória continua alcançável no ápice do salto a
+    partir da galeria superior (pés -45, área y -112..-4).
+  - `ArchiveShrine`: escala 2.75 → 1.6, offset (0,-44) → (0,-55) (base no
+    piso); luz e motes acompanharam ((0,-80) e (0,-70)).
+  - Legibilidade (hierarquia gameplay > fundo): `CanvasModulate`
+    (0.6,0.58,0.7) → (0.68,0.65,0.75); piso `FuneraryFloor` 0.8 → 1.0;
+    `Stone` 0.035 → 0.09; arquitetura das galerias 0.72–0.8 → 0.86–0.88;
+    suportes/contrafortes 0.033–0.038 → 0.11–0.12; livros 0.42–0.48 →
+    0.58–0.62; `CollapsedAccess`/`EmbeddedCatalogue` 0.37–0.42 → 0.5–0.55.
+  - Plataformas e saltos NÃO mudaram de lugar: os três saltos são de 80 px
+    (salto máx. do jogador: 103 px com `JUMP_FORCE` 610 e gravidade 1800),
+    e os vãos horizontais têm sobreposição — a escalada funciona; o que
+    faltava era legibilidade, não geometria.
+- `godot/scripts/hoplite.gd`: o Hoplita agora só persegue no mesmo nível
+  (`CHASE_HEIGHT` 70 px) e perto do posto (`LEASH_DISTANCE` 160 px do
+  spawn, registrado em `_ready`); longe do posto, volta para casa. Sem
+  isso ele acampava sob a plataforma do jogador ao lado do Oráculo. O
+  comportamento vale também para o Hoplita da Nave (posto em (560,298)):
+  ele deixa de atravessar a Nave inteira atrás do jogador. Oráculo Cego
+  mantido em (338,296); Hoplita mantido em (560,298) — separados por ≥
+  100 px quando o Hoplita está no posto.
+
+**Validação:** `/tmp/validate_scriptorium_fix.py` — 57 cheques (referências,
+posições, saltos, parede fora da rota, saída alcançável, memória
+alcançável, alinhamento do piso, sintaxe básica) — tudo OK. `gdparse` não
+está instalado nesta VM. Só o Godot 4.7 pode validar em runtime: leitura
+da sala, a escalada, o segredo (revelar com Memória, tocar a parede,
+pegar a memória) e o comportamento do Hoplita.
+
+### 10.1 Bloqueio: commit e sincronização pendentes de confirmação
+
+O trabalho acima está pronto nos arquivos, mas NÃO foi commitado nem
+sincronizado para o PC do Murilo: o bundle de volta do PC dele
+(`sync-back.bundle`, com o merge `fa42142`) falhou numa checagem de risco
+de execução do ambiente, e a orientação é não rodar comandos git sobre
+esse conteúdo sem confirmação. Antes de commitar/sincronizar, o Murilo
+precisa confirmar que pode prosseguir com as operações git sobre o estado
+mesclado (`fa42142` + este fix). Arquivos do fix: `godot/scenes/
+memory_archive.tscn`, `godot/scripts/hoplite.gd` (este arquivo).

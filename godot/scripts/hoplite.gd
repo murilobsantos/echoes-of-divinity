@@ -6,6 +6,9 @@ const GRAVITY := 1800.0
 const WALK_SPEED := 92.0
 const ATTACK_RANGE := 78.0
 const ATTACK_TIME := 0.72
+const CHASE_RANGE := 310.0
+const CHASE_HEIGHT := 70.0
+const LEASH_DISTANCE := 160.0
 const DEATH_MOTION_TIME := 0.64
 const DEATH_DISSOLVE_TIME := 0.36
 
@@ -43,6 +46,7 @@ const DEATH := [
 @onready var contact_shadow: Polygon2D = $ContactShadow
 
 var player: CharacterBody2D
+var home_x := 0.0
 var state := "idle"
 var state_elapsed := 0.0
 var attack_struck := false
@@ -52,6 +56,7 @@ var _was_staggered := false
 
 func _ready() -> void:
 	player = get_tree().get_first_node_in_group("player") as CharacterBody2D
+	home_x = global_position.x
 	maximum_health = 4
 	initialize_combat()
 	health_bar.max_value = maximum_health
@@ -130,12 +135,22 @@ func _physics_process(delta: float) -> void:
 			state = "idle"
 			state_elapsed = 0.0
 	else:
-		if absf(distance_x) <= ATTACK_RANGE:
+		# O Hoplita só persegue no mesmo nível e perto do posto: sem o corte
+		# vertical ele seguia o jogador para cima das galerias e acampava sob
+		# a plataforma, ao lado do Oráculo — dois inimigos empilhados no mesmo
+		# ponto, um deles lendo como NPC inofensivo. Longe do posto, ele volta.
+		var player_above := player.global_position.y < global_position.y - CHASE_HEIGHT
+		var home_distance := global_position.x - home_x
+		if absf(distance_x) <= ATTACK_RANGE and not player_above:
 			state = "attack"
 			state_elapsed = 0.0
 			attack_struck = false
-		elif absf(distance_x) < 310.0:
+		elif absf(distance_x) < CHASE_RANGE and not player_above and absf(home_distance) < LEASH_DISTANCE:
 			state = "walk"
+			velocity.x = move_toward(velocity.x, facing * WALK_SPEED, WALK_SPEED * 7.0 * delta)
+		elif absf(home_distance) > 40.0:
+			state = "walk"
+			facing = -signf(home_distance)
 			velocity.x = move_toward(velocity.x, facing * WALK_SPEED, WALK_SPEED * 7.0 * delta)
 		else:
 			state = "idle"
