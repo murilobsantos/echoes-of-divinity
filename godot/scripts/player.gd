@@ -27,7 +27,10 @@ const DASH_SPEED := 560.0
 const GRAVITY := 1800.0
 const FALL_GRAVITY := 2460.0
 const JUMP_FORCE := 610.0
-const COYOTE_TIME := 0.12
+# Números canônicos da Bíblia (lei — Vol. XXIII, Caps. 34–35): buffer de input
+# ~120 ms, coyote time ~80 ms. O coyote estava em 0.12 (120 ms) na Fase 1;
+# corrigido para 0.08 na Fase 2/assets. Hit stop vive no FeedbackDirector.
+const COYOTE_TIME := 0.08
 const JUMP_BUFFER_TIME := 0.12
 const DASH_TIME := 0.18
 const LANDING_TIME := 0.13
@@ -75,7 +78,15 @@ const VESSEL_ANIMATIONS := {
 	"rise": [preload("res://assets/sprites/vessel_rework/stage_1/rise/0.png"), preload("res://assets/sprites/vessel_rework/stage_1/rise/1.png")],
 	"apex": [preload("res://assets/sprites/vessel_rework/stage_1/apex/0.png")],
 	"fall": [preload("res://assets/sprites/vessel_rework/stage_1/fall/0.png"), preload("res://assets/sprites/vessel_rework/stage_1/fall/1.png")],
-	"land": [preload("res://assets/sprites/vessel_rework/stage_1/land/0.png"), preload("res://assets/sprites/vessel_rework/stage_1/land/1.png")],
+	"land": [preload("res://assets/sprites/vessel_rework/stage_1/land/0.png"), preload("res://assets/sprites/vessel_rework/stage_1/land/1.png"), preload("res://assets/sprites/vessel_rework/stage_1/land/2.png")],
+	# Pose de ajoelhar para o ritual de descanso (Bíblia §6.4) — Fase 2/assets.
+	# Ainda sem fiação: nenhum estado REST existe; o agente do descanso liga
+	# estes quadros ao altar quando o ritual completo for implementado.
+	"rest_kneel": [
+		preload("res://assets/sprites/vessel_rework/stage_1/rest_kneel/0.png"), preload("res://assets/sprites/vessel_rework/stage_1/rest_kneel/1.png"),
+		preload("res://assets/sprites/vessel_rework/stage_1/rest_kneel/2.png"), preload("res://assets/sprites/vessel_rework/stage_1/rest_kneel/3.png"),
+		preload("res://assets/sprites/vessel_rework/stage_1/rest_kneel/4.png"),
+	],
 	"dash": [
 		preload("res://assets/sprites/vessel_rework/stage_1/dash/0.png"), preload("res://assets/sprites/vessel_rework/stage_1/dash/1.png"),
 		preload("res://assets/sprites/vessel_rework/stage_1/dash/2.png"), preload("res://assets/sprites/vessel_rework/stage_1/dash/3.png"),
@@ -584,9 +595,10 @@ func _physics_process(delta: float) -> void:
 	resources.tick(delta, 2.4)
 	_relic_cooldown = maxf(0.0, _relic_cooldown - delta)
 	var was_falling := velocity.y > 0.0
+	var fall_speed := velocity.y
 	move_and_slide()
 	if not was_grounded and is_on_floor() and was_falling:
-		_on_landed()
+		_on_landed(fall_speed)
 	update_sprite(delta)
 	_publish_vitals()
 
@@ -1168,15 +1180,20 @@ func _spawn_air_execution_impact(offset: Vector2) -> void:
 	tween.tween_property(impact, "modulate:a", 0.0, 0.2).set_delay(0.05)
 	tween.chain().tween_callback(impact.queue_free)
 
-func _on_landed() -> void:
+func _on_landed(fall_speed: float = 0.0) -> void:
 	_mobility_visual = ""
 	_marble_wings_spent = false
 	_set_state(PlayerState.LAND)
 	_play_local_audio(land_audio)
-	landed.emit(global_position, 4.0)
-	_spawn_landing_dust()
+	# O peso do pouso escala com a velocidade da queda (Fase 2/assets):
+	# quedas curtas mal marcam; quedas longas afundam mais, soltam mais poeira
+	# e avisam mais forte quem escuta o sinal `landed`. LANDING_TIME não muda.
+	var landing_weight := clampf((fall_speed - 240.0) / 700.0, 0.0, 1.0)
+	var impact_intensity := 4.0 + landing_weight * 5.0
+	landed.emit(global_position, impact_intensity)
+	_spawn_landing_dust(landing_weight)
 	var squash := create_tween()
-	sprite.scale = Vector2(1.12, 0.86) * VISUAL_SCALE
+	sprite.scale = Vector2(1.12 + landing_weight * 0.05, 0.86 - landing_weight * 0.06) * VISUAL_SCALE
 	squash.tween_property(sprite, "scale", Vector2.ONE * VISUAL_SCALE, 0.12)
 
 func _play_local_audio(audio_player: AudioStreamPlayer) -> void:
@@ -1199,12 +1216,14 @@ func _spawn_afterimage() -> void:
 	fade.tween_property(ghost, "modulate:a", 0.0, 0.16)
 	fade.tween_callback(ghost.queue_free)
 
-func _spawn_landing_dust() -> void:
+func _spawn_landing_dust(landing_weight: float = 0.0) -> void:
 	var dust := Node2D.new()
 	dust.global_position = global_position + Vector2(0.0, -2.0)
 	dust.z_index = -1
 	get_parent().add_child(dust)
-	for index in range(7):
+	var chip_count := 5 + int(landing_weight * 6.0)
+	var spread := 24.0 + landing_weight * 22.0
+	for index in range(chip_count):
 		var chip := Polygon2D.new()
 		var size := randf_range(1.2, 3.4)
 		chip.polygon = PackedVector2Array([Vector2(-size, 0.0), Vector2(0.0, -size), Vector2(size, 0.0)])
@@ -1212,7 +1231,7 @@ func _spawn_landing_dust() -> void:
 		chip.position = Vector2(randf_range(-11.0, 11.0), randf_range(-2.0, 3.0))
 		dust.add_child(chip)
 		var tween := create_tween().set_parallel(true)
-		tween.tween_property(chip, "position", chip.position + Vector2(randf_range(-24.0, 24.0), randf_range(-7.0, -18.0)), 0.22)
+		tween.tween_property(chip, "position", chip.position + Vector2(randf_range(-spread, spread), randf_range(-7.0, -18.0)), 0.22)
 		tween.tween_property(chip, "modulate:a", 0.0, 0.24)
 	var cleanup := create_tween()
 	cleanup.tween_interval(0.28)

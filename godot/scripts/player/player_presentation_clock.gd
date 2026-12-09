@@ -102,14 +102,27 @@ func update(host: CharacterBody2D, delta: float) -> void:
 		cadence = host.JUMP_START_TIME
 		target_scale = Vector2(1.04, 0.96)
 	elif host.state == host.PlayerState.RISE:
-		animation_name = StringName(host._mobility_visual if not host._mobility_visual.is_empty() else "rise")
-		frames = host._frames(String(animation_name))
-		cadence = 0.46 if not host._mobility_visual.is_empty() else 0.28
+		# O quadro de ápice existe no set autoral mas nunca era exibido: perto
+		# do topo do salto (|vy| pequeno) o corpo suspende um instante — a
+		# leitura de "flutuar no ápice" antes de cair (Fase 2/assets).
+		if host._mobility_visual.is_empty() and absf(host.velocity.y) < 70.0:
+			animation_name = &"apex"
+			frames = host._frames("apex")
+			cadence = 0.12
+		else:
+			animation_name = StringName(host._mobility_visual if not host._mobility_visual.is_empty() else "rise")
+			frames = host._frames(String(animation_name))
+			cadence = 0.46 if not host._mobility_visual.is_empty() else 0.28
 		target_scale = Vector2(0.98, 1.02)
 	elif host.state == host.PlayerState.FALL:
-		animation_name = StringName(host._mobility_visual if not host._mobility_visual.is_empty() else "fall")
-		frames = host._frames(String(animation_name))
-		cadence = 0.46 if not host._mobility_visual.is_empty() else 0.3
+		if host._mobility_visual.is_empty() and absf(host.velocity.y) < 70.0:
+			animation_name = &"apex"
+			frames = host._frames("apex")
+			cadence = 0.12
+		else:
+			animation_name = StringName(host._mobility_visual if not host._mobility_visual.is_empty() else "fall")
+			frames = host._frames(String(animation_name))
+			cadence = 0.46 if not host._mobility_visual.is_empty() else 0.3
 		target_scale = Vector2(1.02, 0.98)
 	elif host.state == host.PlayerState.LAND:
 		animation_name = &"land"
