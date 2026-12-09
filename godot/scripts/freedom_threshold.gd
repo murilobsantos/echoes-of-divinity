@@ -190,6 +190,23 @@ func _spawn_wind_ambience() -> void:
 		move_tween.tween_property(streak, "position", Vector2(-1280.0, 0.0), randf_range(3.0, 6.0))
 		move_tween.tween_property(streak, "position", Vector2(1280.0, 0.0), 0.0)
 
+	# Poeira violeta do Eco da Liberdade viaja com o vento, na mesma direcao
+	# dos tracos: a cor comunica o Eco da sala sem tocar em gameplay.
+	for index in range(10):
+		var mote := Polygon2D.new()
+		var size := randf_range(0.6, 1.4)
+		mote.polygon = PackedVector2Array([
+			Vector2(-size, 0.0), Vector2(0.0, -size),
+			Vector2(size, 0.0), Vector2(0.0, size),
+		])
+		mote.color = Color(0.6, 0.5, 0.85, randf_range(0.14, 0.3)) if index % 2 else Color(0.55, 0.48, 0.78, randf_range(0.1, 0.22))
+		mote.position = Vector2(randf_range(0.0, 1280.0), randf_range(60.0, 380.0))
+		mote.z_index = -3
+		$World.add_child(mote)
+		var wind_tween := create_tween().set_loops()
+		wind_tween.tween_property(mote, "position:x", -100.0, randf_range(4.0, 7.0))
+		wind_tween.tween_property(mote, "position:x", 1380.0, 0.0)
+
 func _on_player_died() -> void:
 	if is_respawning:
 		return

@@ -117,8 +117,11 @@ func _on_phase_changed(_phase: int) -> void:
 	_raise_phase_two_ruins()
 	if not get_node("/root/Accessibility").reduce_flashes:
 		var arena_flash := create_tween()
-		arena_flash.tween_property(backdrop, "modulate", Color(0.63, 0.53, 0.44, 0.98), 0.08)
-		arena_flash.tween_property(backdrop, "modulate", Color(0.42, 0.43, 0.47, 0.93), 0.48)
+		# CanvasModulate 0.52-0.62 na sala: os valores antigos de flash/assentamento
+		# deixariam o fundo em ~0.22 liquido. Mesma leitura (clarão quente, depois
+		# escuro), recalibrada para a nova base de luz.
+		arena_flash.tween_property(backdrop, "modulate", Color(0.95, 0.85, 0.7, 0.98), 0.08)
+		arena_flash.tween_property(backdrop, "modulate", Color(0.7, 0.72, 0.78, 0.95), 0.48)
 	reveal.get_node("Title").text = "A PRISÃO SE ROMPE"
 	reveal.get_node("Subtitle").text = "O ECO DEVORA O ARAUTO"
 	reveal.visible = true

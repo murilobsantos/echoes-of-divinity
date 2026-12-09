@@ -274,7 +274,7 @@ func _spawn_archive_ambience() -> void:
 			Vector2(-size, 0.0), Vector2(0.0, -size),
 			Vector2(size, 0.0), Vector2(0.0, size),
 		])
-		mote.color = Color(0.45, 0.38, 0.72, randf_range(0.12, 0.28)) if index % 3 else Color(0.62, 0.53, 0.88, randf_range(0.08, 0.18))
+		mote.color = Color(0.45, 0.65, 0.78, randf_range(0.12, 0.28)) if index % 3 else Color(0.7, 0.78, 0.85, randf_range(0.08, 0.18))
 		mote.position = Vector2(randf_range(32.0, 608.0), randf_range(-200.0, 340.0))
 		mote.z_index = -2
 		$World.add_child(mote)

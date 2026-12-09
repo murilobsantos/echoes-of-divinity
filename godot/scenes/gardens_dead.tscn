@@ -17,6 +17,8 @@
 [ext_resource type="PackedScene" path="res://godot/scenes/world/ritual_prop_motion.tscn" id="19_motion"]
 [ext_resource type="Script" path="res://godot/scripts/animation/prop_frame_animator.gd" id="20_animator"]
 [ext_resource type="Texture2D" path="res://assets/tiles/chamber-funerary-floor-v1.png" id="21_floor"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/jardins-mortos-moon.png" id="30_px_far"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/gardens-dead-ruins-midground-v2.png" id="31_px_mid"]
 [sub_resource type="RectangleShape2D" id="GroundShape"]
 size = Vector2(1750, 48)
 
@@ -51,8 +53,48 @@ void fragment() {
 [sub_resource type="ShaderMaterial" id="FloorPaletteMaterial"]
 shader = SubResource("FloorPaletteShader")
 
+[sub_resource type="Gradient" id="FogGradient"]
+offsets = PackedFloat32Array(0, 0.7, 1)
+colors = PackedColorArray(0.55, 0.7, 0.75, 0.13, 0.55, 0.7, 0.75, 0.06, 0.55, 0.7, 0.75, 0)
+
+[sub_resource type="GradientTexture2D" id="FogGradientTexture"]
+gradient = SubResource("FogGradient")
+width = 1750
+height = 70
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
 [node name="GardensDead" type="Node2D"]
 script = ExtResource("1_main")
+
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+color = Color(0.58, 0.66, 0.68, 1)
+
+[node name="ParallaxBack" type="ParallaxBackground" parent="."]
+layer = -100
+
+[node name="Far" type="ParallaxLayer" parent="ParallaxBack"]
+motion_scale = Vector2(0.25, 1)
+motion_mirroring = Vector2(768, 0)
+
+[node name="FarVista" type="Sprite2D" parent="ParallaxBack/Far"]
+modulate = Color(0.6, 0.65, 0.75, 1)
+position = Vector2(534, 388)
+scale = Vector2(1, 1)
+texture = ExtResource("30_px_far")
+texture_filter = 0
+
+[node name="Mid" type="ParallaxLayer" parent="ParallaxBack"]
+motion_scale = Vector2(0.55, 1)
+motion_mirroring = Vector2(640, 0)
+
+[node name="MidVista" type="Sprite2D" parent="ParallaxBack/Mid"]
+modulate = Color(0.5, 0.55, 0.55, 1)
+position = Vector2(320, 360)
+scale = Vector2(2, 2)
+texture = ExtResource("31_px_mid")
+texture_filter = 0
 
 [node name="World" type="Node2D" parent="."]
 
@@ -61,7 +103,7 @@ position = Vector2(875, 90)
 texture = ExtResource("3_backdrop")
 offset = Vector2(0, -5)
 scale = Vector2(1.3665, 1.367)
-modulate = Color(0.78, 0.8, 0.82, 0.96)
+modulate = Color(1, 1, 1, 0.96)
 texture_filter = 1
 z_index = -7
 
@@ -71,7 +113,7 @@ position = Vector2(235, 250)
 scale = Vector2(0.14, 0.14)
 modulate = Color(0.46, 0.5, 0.47, 0.72)
 texture_filter = 1
-z_index = -1
+z_index = 6
 
 [node name="ForegroundRuinEast" type="Sprite2D" parent="World"]
 texture = ExtResource("5_foreground_ruin")
@@ -80,7 +122,7 @@ scale = Vector2(0.14, 0.14)
 flip_h = true
 modulate = Color(0.4, 0.45, 0.43, 0.62)
 texture_filter = 1
-z_index = -1
+z_index = 6
 
 [node name="Ground" type="StaticBody2D" parent="World"]
 position = Vector2(875, 322)
@@ -266,7 +308,7 @@ texture = ExtResource("14_platform")
 region_enabled = true
 region_rect = Rect2(80, 120, 1050, 300)
 scale = Vector2(0.17, 0.12)
-modulate = Color(0.46, 0.45, 0.42, 0.98)
+modulate = Color(0.8, 0.78, 0.74, 0.98)
 texture_filter = 1
 
 [node name="ColumnStump" type="Sprite2D" parent="World/BrokenProcessionalRoute/LowerGallery"]
@@ -291,7 +333,7 @@ texture = ExtResource("14_platform")
 region_enabled = true
 region_rect = Rect2(70, 535, 1070, 290)
 scale = Vector2(0.167, 0.125)
-modulate = Color(0.47, 0.46, 0.43, 0.98)
+modulate = Color(0.8, 0.78, 0.74, 0.98)
 texture_filter = 1
 
 [node name="IonicSupport" type="Sprite2D" parent="World/BrokenProcessionalRoute/UpperGallery"]
@@ -328,6 +370,23 @@ position = Vector2(1572, 220)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World/SanctuaryGate"]
 shape = SubResource("GateShape")
 
+[node name="PortalLight" type="PointLight2D" parent="World"]
+position = Vector2(890, 200)
+color = Color(0.5, 0.78, 0.9, 1)
+energy = 0.55
+texture_scale = 0.55
+
+[node name="MoonLight" type="PointLight2D" parent="World"]
+position = Vector2(1250, 80)
+color = Color(0.6, 0.75, 0.95, 1)
+energy = 0.4
+texture_scale = 1.1
+
+[node name="GroundFog" type="Sprite2D" parent="World"]
+z_index = 2
+position = Vector2(875, 318)
+texture = SubResource("FogGradientTexture")
+texture_filter = 1
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
 [node name="GameHUD" parent="CanvasLayer" instance=ExtResource("9_hud")]

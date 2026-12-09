@@ -16,6 +16,8 @@
 [ext_resource type="Texture2D" path="res://assets/props/chamber-east-threshold-v1.png" id="22_threshold"]
 [ext_resource type="PackedScene" path="res://godot/scenes/world/ritual_prop_motion.tscn" id="23_motion"]
 [ext_resource type="Script" path="res://godot/scripts/animation/prop_frame_animator.gd" id="24_animator"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/chamber-lunar-ruins.png" id="30_px_far"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/chamber-gritty-ruins.png" id="31_px_mid"]
 [sub_resource type="RectangleShape2D" id="GroundShape"]
 size = Vector2(1326, 48)
 
@@ -105,9 +107,37 @@ texture = ExtResource("3_backdrop")
 position = Vector2(559.5, 0)
 offset = Vector2(0, 135)
 scale = Vector2(1.0362, 1.0362)
-modulate = Color(0.76, 0.78, 0.74, 1)
+modulate = Color(1, 1, 1, 1)
 texture_filter = 1
 z_index = -6
+
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+color = Color(0.68, 0.62, 0.55, 1)
+
+[node name="ParallaxBack" type="ParallaxBackground" parent="."]
+layer = -100
+
+[node name="Far" type="ParallaxLayer" parent="ParallaxBack"]
+motion_scale = Vector2(0.25, 1)
+motion_mirroring = Vector2(640, 0)
+
+[node name="FarVista" type="Sprite2D" parent="ParallaxBack/Far"]
+modulate = Color(0.5, 0.48, 0.6, 1)
+position = Vector2(320, 360)
+scale = Vector2(2, 2)
+texture = ExtResource("30_px_far")
+texture_filter = 0
+
+[node name="Mid" type="ParallaxLayer" parent="ParallaxBack"]
+motion_scale = Vector2(0.55, 1)
+motion_mirroring = Vector2(640, 0)
+
+[node name="MidVista" type="Sprite2D" parent="ParallaxBack/Mid"]
+modulate = Color(0.55, 0.55, 0.6, 1)
+position = Vector2(320, 360)
+scale = Vector2(2, 2)
+texture = ExtResource("31_px_mid")
+texture_filter = 0
 
 [node name="World" type="Node2D" parent="."]
 
@@ -275,6 +305,18 @@ bus = &"Ambience"
 stream = ExtResource("8_impact")
 volume_db = -9.0
 bus = &"SFX"
+
+[node name="ExitLight" type="PointLight2D" parent="World"]
+position = Vector2(1040, 215)
+color = Color(1, 0.8, 0.45, 1)
+energy = 0.55
+texture_scale = 0.5
+
+[node name="RelicLight" type="PointLight2D" parent="World"]
+position = Vector2(728, 240)
+color = Color(0.5, 0.75, 0.9, 1)
+energy = 0.4
+texture_scale = 0.35
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 

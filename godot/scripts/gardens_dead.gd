@@ -11,6 +11,10 @@ const ROOM_ID := "gardens"
 @onready var hud: GameHud = $CanvasLayer/GameHUD
 @onready var sentinel: CharacterBody2D = $World/MarbleSentinel
 @onready var camera = $World/Player/Camera2D
+@onready var foreground_west: Sprite2D = $World/ForegroundRuinWest
+@onready var foreground_east: Sprite2D = $World/ForegroundRuinEast
+
+var _foreground_base_x := {}
 @onready var game_state: Node = get_node("/root/GameState")
 @onready var memory_shard: Area2D = $World/MemoryShard
 @onready var echo_child: Area2D = $World/EchoChild
@@ -55,11 +59,17 @@ func _ready() -> void:
 	sentinel.attack_executed.connect(_on_sentinel_execution)
 	player.died.connect(_on_player_died)
 	player.landed.connect(_on_player_landed)
+	_foreground_base_x = {"west": foreground_west.position.x, "east": foreground_east.position.x}
 	_spawn_garden_ambience()
 	_prepare_memory_shard()
 	_prepare_echo_child()
 
 func _process(_delta: float) -> void:
+	# Ruinas de primeiro plano passam na frente do Vaso e deslizam um pouco
+	# mais rapido que o mundo: profundidade sem tocar em colisao.
+	var camera_x: float = camera.global_position.x
+	foreground_west.position.x = float(_foreground_base_x["west"]) - (camera_x - 320.0) * 0.12
+	foreground_east.position.x = float(_foreground_base_x["east"]) - (camera_x - 320.0) * 0.12
 	if child_dialogue_open:
 		if EodInput.interact_just_pressed():
 			_close_echo_child_dialogue()
@@ -211,7 +221,7 @@ func _spawn_garden_ambience() -> void:
 			Vector2(-size, 0.0), Vector2(0.0, -size),
 			Vector2(size, 0.0), Vector2(0.0, size),
 		])
-		mote.color = Color(0.63, 0.66, 0.67, randf_range(0.13, 0.34)) if index % 4 else Color(0.72, 0.52, 0.25, randf_range(0.12, 0.28))
+		mote.color = Color(0.63, 0.66, 0.67, randf_range(0.13, 0.34)) if index % 4 else Color(0.45, 0.68, 0.78, randf_range(0.12, 0.28))
 		mote.position = Vector2(randf_range(0.0, 1600.0), randf_range(42.0, 284.0))
 		mote.z_index = -2
 		$World.add_child(mote)

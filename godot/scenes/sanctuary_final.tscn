@@ -14,6 +14,8 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/last_herald_rework/portrait/0.png" id="13_crest"]
 [ext_resource type="Script" path="res://godot/scripts/ui/vital_bar_presenter.gd" id="14_vitals"]
 [ext_resource type="Texture2D" path="res://assets/tiles/chamber-funerary-floor-v1.png" id="15_floor"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/abyss-ruins-parallax-320.png" id="30_px_far"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/sanctuary-last-herald-arena-v1.png" id="31_px_mid"]
 
 [sub_resource type="RectangleShape2D" id="Ground"]
 size = Vector2(1280, 48)
@@ -63,9 +65,37 @@ script = ExtResource("1")
 texture = ExtResource("3")
 position = Vector2(640, 29)
 scale = Vector2(1.0001, 0.9998)
-modulate = Color(0.75, 0.77, 0.77, 0.96)
+modulate = Color(1, 1, 1, 0.96)
 texture_filter = 1
 z_index = -6
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+color = Color(0.52, 0.55, 0.62, 1)
+
+[node name="ParallaxBack" type="ParallaxBackground" parent="."]
+layer = -100
+
+[node name="Far" type="ParallaxLayer" parent="ParallaxBack"]
+motion_scale = Vector2(0.25, 1)
+motion_mirroring = Vector2(640, 0)
+
+[node name="FarVista" type="Sprite2D" parent="ParallaxBack/Far"]
+modulate = Color(0.45, 0.5, 0.55, 1)
+position = Vector2(320, 360)
+scale = Vector2(2, 2)
+texture = ExtResource("30_px_far")
+texture_filter = 0
+
+[node name="Mid" type="ParallaxLayer" parent="ParallaxBack"]
+motion_scale = Vector2(0.55, 1)
+motion_mirroring = Vector2(640, 0)
+
+[node name="MidVista" type="Sprite2D" parent="ParallaxBack/Mid"]
+modulate = Color(0.55, 0.55, 0.58, 1)
+position = Vector2(320, 360)
+scale = Vector2(2, 2)
+texture = ExtResource("31_px_mid")
+texture_filter = 0
+
 [node name="World" type="Node2D" parent="."]
 [node name="Ground" type="StaticBody2D" parent="World"]
 position = Vector2(640, 322)
@@ -151,6 +181,18 @@ bus = &"SFX"
 stream = ExtResource("12")
 volume_db = -8.0
 bus = &"SFX"
+[node name="ArenaLight" type="PointLight2D" parent="World"]
+position = Vector2(640, 100)
+color = Color(0.75, 0.82, 1, 1)
+energy = 0.8
+texture_scale = 1.0
+
+[node name="RuptureLight" type="PointLight2D" parent="World"]
+position = Vector2(960, 200)
+color = Color(1, 0.75, 0.4, 1)
+energy = 0.5
+texture_scale = 0.45
+
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 [node name="GameHUD" parent="CanvasLayer" instance=ExtResource("6")]
 [node name="BossHealthPresenter" type="Node" parent="CanvasLayer"]
