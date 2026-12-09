@@ -143,12 +143,6 @@ color = Color(0.027, 0.04, 0.045, 0.72)
 polygon = PackedVector2Array(-875, -24, 875, -24, 875, -18, -875, -18)
 color = Color(0.35, 0.34, 0.3, 0.66)
 
-# Paredes invisíveis nas bordas da sala (mesmo padrão da Entrada, fix 3a6bf5b):
-# a câmera trava em x 0..1600, mas nada impedia o receptáculo de andar para
-# além do chão (0..1750) e cair para sempre fora da tela. A face direita da
-# LeftWall coincide com x 0 (início do chão e limite da câmera); a face
-# esquerda da RightWall coincide com x 1600 (limite direito da câmera). O
-# portão do Santuário (x 1511..1633) fica antes da RightWall e não é bloqueado.
 [node name="LeftWall" type="StaticBody2D" parent="World"]
 position = Vector2(-8, 180)
 
@@ -414,11 +408,6 @@ position = Vector2(875, 318)
 texture = SubResource("FogGradientTexture")
 texture_filter = 1
 
-# — Composição da Catedral (Fase 2): a Nave é uma nave de colunas, não um
-# jardim. Colunas em 2 planos (longe: colunas jônicas inteiras escuras;
-# perto: toco quebrado atrás da escada processional) + a escada de mármore
-# que o portal do Scriptorium prometia no texto — agora ela existe e liga o
-# piso à galeria superior. Nada aqui tem colisão: é montagem, não obstáculo.
 [node name="NaveColumns" type="Node2D" parent="World"]
 
 [node name="FarColumnWest" type="Sprite2D" parent="World/NaveColumns"]

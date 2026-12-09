@@ -230,20 +230,8 @@ color = Color(1, 0.75, 0.4, 1)
 energy = 0.6
 texture_scale = 0.45
 
-# — Composição da Catedral (Fase 2): o Santuário é solene e legível — nunca
-# ilegível. O dourado se concentra em dois pontos (altar à esquerda, Arauto
-# à direita); o resto da arena fica em sombra fria. Colunas em plano médio
-# emolduram o relevo do touro sem cobrir o rosto; ruínas próximas passam à
-# frente do jogador nas bordas; a névoa assenta o piso. Nada aqui tem
-# colisão e não há plataformas: a leitura dos telegraphs não compete com
-# nada. As paredes laterais da arena (ArenaBounds, faces em x 0 e x 1280)
-# já existiam — o mesmo padrão das paredes da Entrada.
 [node name="HeraldAwakenAnchor" type="Marker2D" parent="World"]
 position = Vector2(960, 240)
-# GANCHO (Fase 2, outro agente): os quadros novos de entrada do Arauto
-# (ajoelhado → ergue-se, estado ENTERING) ancoram neste marcador. A cena
-# não depende deles: a entrada atual (foco da câmera + 1,15 s de silêncio
-# + awaken) funciona sem os quadros, e este marcador só marca o lugar.
 
 [node name="SanctuaryColumns" type="Node2D" parent="World"]
 

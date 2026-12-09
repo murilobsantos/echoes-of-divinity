@@ -237,12 +237,6 @@ points = PackedVector2Array(-68, 16, -58, 30, 58, 30, 68, 16)
 width = 2.0
 default_color = Color(0.22, 0.18, 0.32, 0.4)
 
-# A parede falsa ficava sobre o patamar da escalada (x 435..465, y 3..129):
-# o salto da galeria do meio para a superior batia nela — uma parede
-# invisível bem na zona de pouso. Movida para o canto superior direito
-# (x 595..625), fora da rota principal: ela só bloqueia o salto do segredo
-# (a memória atrás dela), que é o propósito dela. O caminho até o códice e
-# a saída superior fica livre.
 [node name="FalseWall" type="StaticBody2D" parent="World"]
 position = Vector2(610, 66)
 
