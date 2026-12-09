@@ -1,4 +1,3 @@
-class_name EchoManager
 extends Node
 
 ## Gerencia os Ecos em runtime (Bíblia §3, §6.9/Vol. IV Cap. 22).
