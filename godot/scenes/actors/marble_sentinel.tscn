@@ -1,7 +1,7 @@
 [gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://godot/scripts/marble_sentinel.gd" id="1_actor"]
-[ext_resource type="Texture2D" path="res://assets/sprites/marble_sentinel/character_sheet.png" id="2_sheet"]
+[ext_resource type="Texture2D" path="res://assets/sprites/marble_sentinel/sentinel_marble_v1.png" id="2_sheet"]
 [ext_resource type="Script" path="res://godot/scripts/combat/combat_hitbox.gd" id="3_hitbox"]
 
 [sub_resource type="RectangleShape2D" id="BodyShape"]
@@ -26,10 +26,8 @@ z_index = -3
 [node name="Sprite2D" type="Sprite2D" parent="."]
 position = Vector2(0, -18)
 texture = ExtResource("2_sheet")
-region_enabled = true
-region_rect = Rect2(0, 0, 100, 100)
 scale = Vector2(0.9, 0.9)
-texture_filter = 1
+texture_filter = 0
 
 [node name="AttackHitbox" type="Area2D" parent="."]
 collision_layer = 0

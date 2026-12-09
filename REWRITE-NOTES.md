@@ -701,3 +701,63 @@ camada. Ferramentas: `tools/build_nave_v2.py` (assets) e
   escopo desta tarefa).
 - Playtest visual do Murilo: parallax em movimento, piso repetido em jogo,
   arco sobre a saída, plataformas com o piso novo, luz dourada na porta.
+
+## 14. Ataque do Sentinela por código + sprite novo (2026-12-09, branch sentinela/ataque-codigo)
+
+O Voidless não gerou a animação de ataque. O ataque passou a ser POR CÓDIGO
+(autorizado pelo Murilo) sobre o sprite estático novo, aprovado: estátua de
+mármore em perfil, 768x768, figura 140x648, fissura azul fria, bronze como
+marrom ferrugem (`workspace/echoes-cenario-novo/sentinela/sentinela-marmore-v1.png`).
+
+### Sprite
+- `tools/build_sentinel_v1.py`: recorta o bbox da figura, LANCZOS para
+  24x111, cola numa textura 24x182 (71 px transparentes abaixo dos pés) e
+  quantiza para 12 cores sem dither, com paleta protegida: a quantização
+  adaptativa pura engolia a fissura azul (só 272 px na fonte) e o bronze
+  (138,72,54) — os dois são amostrados na fonte e forçados na paleta.
+- Runtime: `assets/sprites/marble_sentinel/sentinel_marble_v1.png` (fonte
+  768 em `sentinel_marble_v1_source.png`). A folha antiga do robô foi para
+  `artifacts/sprites/marble_sentinel/character_sheet.png` (não deletada).
+- Geometria: nó Sprite2D continua em (0,-18), escala 0.9, filtro nearest —
+  o teste de grounding fixa `position.y == -18.0`. Em jogo a figura tem
+  ~100x22 px (entre o Vaso ~63 px e o Arauto ~115 px), pés em y=0.
+  Colisão (58x70) e hitbox de ataque (78x58) NÃO mudaram.
+
+### Ataque por código (valores de gameplay preservados)
+- Alcance 92, dano 4, tempo total 1.05 s, anúncio do telegraph em 0.32 s,
+  golpe em 0.66 s, tags `sentinel_fist` — idênticos ao comportamento antigo.
+- Windup (0..0.32): inclinação para trás até 0.10 rad + recuo de 4 px.
+- Telegraph (0.32..0.66): chevron dourado pulsante (como o Hoplita),
+  tremor contido de 0.012 rad, som de pedra (`stone-step-a.wav`), prompt
+  da Nave ("A Sentinela ergue o punho. Afaste-se.").
+- Golpe (0.66..0.78): avanço curto e pesado (150 px/s), inclinação para
+  frente até 0.16 rad, arco `ritual-cleave` na altura do punho (mesmo VFX
+  do Arauto, escala 0.5), poeira de mármore/bronze no impacto,
+  `SwordSwoosh.wav`, tremor da câmera em 2.5 (era 1.6).
+- Recuperação (0.78..1.05): retorno pesado à pose base, vulnerável.
+- Pose determinística a partir de `state_elapsed` (sem tweens na pose):
+  um stagger no meio do ataque não deixa a estátua torta.
+- Marcha: balanço procedural leve (1.5 px, 0.02 rad). Parada: estátua
+  imóvel — pedra não respira.
+
+### Morte em entulho (procedural)
+- A folha antiga tinha o desmoronamento em 4 quadros (linha 8); o sprite
+  novo é um quadro só. Na derrota: dissolve de 0.8 s (preservado) +
+  12 lascas de mármore (duas azul frias, como a fissura) que caem no piso
+  e somem, + `stone-break.wav`. As lascas são filhas do World para
+  sobreviverem ao queue_free do dissolve. `take_hit`, vulnerabilidades,
+  HP 14 e a abertura da SanctuaryGate após a derrota não mudaram.
+
+### Testes de contrato
+- `enemy_archetypes_test.gd`: sinais, facing travado no ataque e o golpe
+  em 0.66 s preservados (o teste fixa `state_elapsed = 0.65` e espera o
+  soco no próximo frame).
+- `grounding_contract_test.gd`: a âncora do Sprite2D (-18.0) e a sombra
+  de contato foram preservadas. ATENÇÃO: o teste já falha na base
+  a537a0f em `World/GardenVista` — a montagem da Nave removeu esse nó;
+  falha pré-existente, fora do escopo desta tarefa.
+
+### Pendente
+- Merge para `rewrite/biblia-steam` + sync para o PC do Murilo.
+- Playtest do Murilo: o golpe de pedra lê como pesado em movimento
+  (lean, avanço, arco, poeira, tremor) e a morte em entulho.

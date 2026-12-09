@@ -11,7 +11,11 @@ const WALK_SPEED := 54.0
 const ATTACK_RANGE := 92.0
 const ATTACK_TIME := 1.05
 const DEFEAT_DISSOLVE_TIME := 0.8
-const CELL_SIZE := Vector2(100.0, 100.0)
+const LUNGE_SPEED := 150.0
+const LUNGE_END := 0.78
+const LEAN_MAX := 0.10
+const STRIKE_TILT := 0.16
+const CLEAVE_TEXTURE: Texture2D = preload("res://assets/vfx/ritual-cleave.png")
 
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var attack_hitbox: CombatHitbox = $AttackHitbox
@@ -25,14 +29,19 @@ var attack_announced := false
 var facing := -1.0
 var _was_staggered := false
 var _telegraph_chevron: Polygon2D
+var _windup_audio: AudioStreamPlayer
+var _strike_audio: AudioStreamPlayer
+var _death_audio: AudioStreamPlayer
 
 func _ready() -> void:
 	player = get_tree().get_first_node_in_group("player") as CharacterBody2D
 	maximum_health = 14
 	initialize_combat()
-	sprite.region_enabled = true
 	attack_hitbox.connected.connect(_on_attack_hitbox_connected)
 	_create_telegraph_chevron()
+	_windup_audio = _create_cue("res://assets/audio/stone-step-a.wav", -8.0)
+	_strike_audio = _create_cue("res://assets/audio/SwordSwoosh.wav", -6.0)
+	_death_audio = _create_cue("res://assets/audio/stone-break.wav", -4.0)
 	_update_sprite()
 
 ## Chevron dourado de antecipação (Fase 2/assets): o soco já tinha windup
@@ -48,6 +57,18 @@ func _create_telegraph_chevron() -> void:
 	_telegraph_chevron.z_index = 6
 	_telegraph_chevron.visible = false
 	add_child(_telegraph_chevron)
+
+func _create_cue(path: String, volume_db: float) -> AudioStreamPlayer:
+	var cue := AudioStreamPlayer.new()
+	cue.stream = load(path)
+	cue.volume_db = volume_db
+	cue.bus = &"SFX"
+	add_child(cue)
+	return cue
+
+func _play_cue(cue: AudioStreamPlayer) -> void:
+	if DisplayServer.get_name() != "headless":
+		cue.play()
 
 func _update_telegraph_chevron() -> void:
 	if state != "attack" or not attack_announced or attack_struck:
@@ -82,9 +103,6 @@ func _physics_process(delta: float) -> void:
 		state = "stagger_recover"
 		state_elapsed = 0.0
 	if is_defeated:
-		# A morte agora tem quadros: a folha já trazia o desmoronamento na
-		# linha 8 (corpo virando entulho) e o código só fazia dissolve.
-		# Os 4 quadros tocam durante o dissolve (0,8 s) e o nó some no fim.
 		state_elapsed += delta
 		velocity.x = move_toward(velocity.x, 0.0, WALK_SPEED * 5.0 * delta)
 		move_and_slide()
@@ -113,16 +131,25 @@ func _physics_process(delta: float) -> void:
 		facing = signf(distance_x)
 	if state == "attack":
 		state_elapsed += delta
-		velocity.x = move_toward(velocity.x, 0.0, WALK_SPEED * 9.0 * delta)
 		_update_telegraph_chevron()
 		if state_elapsed >= 0.32 and not attack_announced:
 			attack_announced = true
 			attack_telegraphed.emit()
+			_play_cue(_windup_audio)
 		# O soco existe no fim da preparação, não no primeiro quadro.
 		if state_elapsed >= 0.66 and not attack_struck:
 			attack_struck = true
 			attack_hitbox.begin_strike(self, 4, facing, 0.12, Vector2(56.0, -34.0), &"sentinel_fist", PackedStringArray(["enemy", "melee", "heavy", "fist"]))
+			_spawn_cleave_vfx()
+			_spawn_dust(global_position + Vector2(facing * 56.0, -8.0), 8)
+			_play_cue(_strike_audio)
 			attack_executed.emit()
+		# Pedra não desliza: o avanço é um passo pesado e curto, só na janela
+		# do golpe (0,66..0,78 s). Fora dela a inércia morre como antes.
+		if state_elapsed >= 0.66 and state_elapsed < LUNGE_END:
+			velocity.x = facing * LUNGE_SPEED
+		else:
+			velocity.x = move_toward(velocity.x, 0.0, WALK_SPEED * 9.0 * delta)
 		if state_elapsed >= ATTACK_TIME:
 			state = "idle"
 			state_elapsed = 0.0
@@ -152,9 +179,12 @@ func take_hit(source_direction: float, damage: int) -> bool:
 		state = "defeated"
 		state_elapsed = 0.0
 		attack_hitbox.cancel_strike()
+		_telegraph_chevron.visible = false
 		# Preserva a máscara contra o cenário para uma queda honesta, mas retira
 		# a camada corporal que bloquearia o jogador durante a dissipação.
 		collision_layer = 0
+		_spawn_rubble_burst()
+		_play_cue(_death_audio)
 		begin_defeat_dissolve(
 			sprite,
 			Color(0.48, 0.62, 0.66, 0.0),
@@ -169,29 +199,116 @@ func take_hit(source_direction: float, damage: int) -> bool:
 	flash.tween_property(sprite, "modulate", Color.WHITE, 0.16)
 	return true
 
+## Arco de corte do Arauto (last_herald.gd): mesmo VFX, mesma leitura —
+## o golpe da Sentinela usa o `ritual-cleave` que o jogo já tem, na altura
+## do punho, e some em 0,2 s.
+func _spawn_cleave_vfx() -> void:
+	var effect := Sprite2D.new()
+	effect.name = "AttackVFX_Cleave"
+	effect.texture = CLEAVE_TEXTURE
+	effect.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	effect.z_index = 4
+	effect.flip_h = facing < 0.0
+	effect.position = Vector2(facing * 56.0, -40.0)
+	effect.scale = Vector2(0.5, 0.5)
+	effect.modulate = Color(0.95, 0.78, 0.38, 0.86)
+	add_child(effect)
+	var tween := effect.create_tween().set_parallel(true)
+	tween.tween_property(effect, "scale", effect.scale * 1.08, 0.18).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tween.tween_property(effect, "modulate:a", 0.0, 0.2).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	tween.chain().tween_callback(effect.queue_free)
+
+## Poeira de mármore no impacto: mesma gramática dos motes da Nave, em
+## rajada curta, sem tocar em colisão.
+func _spawn_dust(origin_global: Vector2, count: int) -> void:
+	var parent := get_parent()
+	if parent == null:
+		return
+	var origin: Vector2 = parent.to_local(origin_global)
+	for i in range(count):
+		var mote := Polygon2D.new()
+		mote.name = "ImpactDust_%d" % i
+		var size := randf_range(0.8, 1.8)
+		mote.polygon = PackedVector2Array([
+			Vector2(-size, 0.0), Vector2(0.0, -size),
+			Vector2(size, 0.0), Vector2(0.0, size),
+		])
+		mote.color = Color(0.62, 0.62, 0.60, randf_range(0.5, 0.85)) if i % 3 else Color(0.85, 0.68, 0.35, randf_range(0.5, 0.8))
+		mote.position = origin + Vector2(randf_range(-14.0, 14.0), randf_range(-6.0, 2.0))
+		mote.z_index = 5
+		parent.add_child(mote)
+		var drift := Vector2(randf_range(-46.0, 46.0) + facing * 26.0, randf_range(-26.0, -6.0))
+		var tween := mote.create_tween().set_parallel(true)
+		tween.tween_property(mote, "position", mote.position + drift, 0.42).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		tween.tween_property(mote, "modulate:a", 0.0, 0.42)
+		tween.chain().tween_callback(mote.queue_free)
+
+## Morte em entulho, procedural: a folha antiga trazia o desmoronamento em
+## 4 quadros; o sprite novo é um quadro só, então os estilhaços nascem aqui.
+## Doze lascas de mármore (uma azul fria, como a fissura) caem no piso e
+## somem com o dissolve (0,8 s). São filhas do World, não da Sentinela,
+## para sobreviverem ao queue_free do dissolve.
+func _spawn_rubble_burst() -> void:
+	var parent := get_parent()
+	if parent == null:
+		return
+	var floor_y: float = parent.to_local(global_position).y
+	var origin: Vector2 = parent.to_local(global_position + Vector2(0.0, -40.0))
+	for i in range(12):
+		var shard := Polygon2D.new()
+		shard.name = "RubbleShard_%d" % i
+		var size := randf_range(1.6, 3.6)
+		shard.polygon = PackedVector2Array([
+			Vector2(-size, 0.0), Vector2(0.0, -size),
+			Vector2(size, 0.0), Vector2(0.0, size),
+		])
+		if i % 5 == 0:
+			shard.color = Color(0.42, 0.62, 0.85, 0.95)
+		elif i % 2 == 0:
+			shard.color = Color(0.78, 0.78, 0.76, 0.95)
+		else:
+			shard.color = Color(0.55, 0.56, 0.58, 0.95)
+		shard.position = origin + Vector2(randf_range(-16.0, 16.0), randf_range(-30.0, 10.0))
+		shard.z_index = 5
+		parent.add_child(shard)
+		var landing := Vector2(shard.position.x + randf_range(-52.0, 52.0), floor_y - 2.0)
+		var fall := shard.create_tween().set_parallel(true)
+		fall.tween_property(shard, "position", landing, 0.55).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		fall.tween_property(shard, "rotation", randf_range(-2.4, 2.4), 0.55)
+		fall.chain().tween_property(shard, "modulate:a", 0.0, 0.25)
+		fall.chain().tween_callback(shard.queue_free)
+
+## Pose por código, determinística a partir de state_elapsed: sem tweens
+## na pose, então um stagger no meio do ataque não deixa a estátua torta.
+## Pedra: recuo lento no windup, tremor contido no telegraph, inclinação
+## para frente no golpe e retorno pesado na recuperação. O Vaso é o único
+## que se move com leveza aqui.
 func _update_sprite() -> void:
-	var row := 0
-	var frames := 4
-	var cadence := 1.2
-	match state:
-		"walk":
-			row = 1
-			frames = 8
-			cadence = 1.05
-		"attack":
-			row = 2
-			frames = 10
-			cadence = ATTACK_TIME
-		"defeated":
-			# Linha 8 da folha: desmoronamento em entulho (4 quadros, sem loop).
-			row = 8
-			frames = 4
-			cadence = DEFEAT_DISSOLVE_TIME
-	var frame := int(floor(fmod(state_elapsed, cadence) / cadence * frames))
-	if state == "defeated":
-		frame = int(floor(clampf(state_elapsed / cadence, 0.0, 0.999) * frames))
-	sprite.region_rect = Rect2(Vector2(frame * CELL_SIZE.x, row * CELL_SIZE.y), CELL_SIZE)
-	# A folha fonte encara a direita; só espelhar para o alvo que está à esquerda.
+	var base_position := Vector2(0.0, -18.0)
 	sprite.flip_h = facing < 0.0
+	match state:
+		"attack":
+			var t := state_elapsed
+			if t < 0.32:
+				var p := t / 0.32
+				sprite.rotation = -facing * LEAN_MAX * p
+				sprite.position = base_position + Vector2(-facing * 4.0 * p, 0.0)
+			elif t < 0.66:
+				sprite.rotation = -facing * (LEAN_MAX + 0.012 * sin(t * 40.0))
+				sprite.position = base_position + Vector2(-facing * 4.0, 0.0)
+			elif t < LUNGE_END:
+				var p2 := (t - 0.66) / (LUNGE_END - 0.66)
+				sprite.rotation = lerpf(-facing * LEAN_MAX, facing * STRIKE_TILT, p2)
+				sprite.position = base_position + Vector2(lerpf(-facing * 4.0, facing * 6.0, p2), 0.0)
+			else:
+				var p3 := clampf((t - LUNGE_END) / (ATTACK_TIME - LUNGE_END), 0.0, 1.0)
+				sprite.rotation = lerpf(facing * STRIKE_TILT, 0.0, p3)
+				sprite.position = base_position + Vector2(lerpf(facing * 6.0, 0.0, p3), 0.0)
+		"walk":
+			sprite.rotation = sin(state_elapsed * 9.0) * 0.02
+			sprite.position = base_position + Vector2(0.0, sin(state_elapsed * 9.0) * 1.5)
+		_:
+			sprite.rotation = 0.0
+			sprite.position = base_position
 	if state != "attack":
 		_telegraph_chevron.visible = false

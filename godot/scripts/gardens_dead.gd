@@ -223,7 +223,9 @@ func _on_sentinel_telegraph() -> void:
 func _on_sentinel_execution() -> void:
 	# O deslocamento do punho tem peso próprio, porém impacto forte pertence ao
 	# `damage_received` do protagonista. Assim uma esquiva limpa não parece um acerto.
-	_shake_camera(1.6)
+	# O tremor subiu de 1.6 para 2.5 quando o ataque passou a ser por código
+	# (sentinela/ataque-codigo): o passo de pedra precisa de peso na câmera.
+	_shake_camera(2.5)
 
 func _on_player_damage_received(_damage: int) -> void:
 	_shake_camera(4.0)
