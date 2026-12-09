@@ -298,3 +298,50 @@ até serem migrados — não é regressão acidental:
   têm paredes laterais (câmera trava em 0 à esquerda em todas). O Limiar
   tem a brecha de propósito, com FallZone. Fase 2: considerar um helper
   compartilhado de limites de sala ou repetir as paredes por sala.
+
+## 9. Playtest 2026-12-09 — fluxo travado: portal em loop + selo da Ordem (diagnóstico)
+
+- Achado do Murilo: (1) o portal de pedra da Entrada o jogava numa
+  "câmara das raízes" em looping, sem conseguir chegar ao chefe; (2) numa
+  sala verde escura com colunas, um Stele-Bearer à esquerda e um selo/feixe
+  dourado à direita com a legenda "O caminho responde ao Eco da Ordem.",
+  sem conseguir passar. O HUD já mostrava "ECO · Memória" na Entrada.
+- Diagnóstico (verificado no repo E no PC dele via Tailscale/SSH): Murilo
+  estava testando a branch `main` (jogo antigo), não a `rewrite/biblia-steam`.
+  Provas: `git branch --show-current` no PC = `main`; o save dele é versão 6
+  (SAVE_VERSION da `main`; a reescrita usa 7), com `visited_rooms`
+  `["chamber","gardens","root_crypt","ossuary"]` (ids do grafo antigo) e
+  `echo: "Memória"`; a sala verde é `world/root_crypt.tscn` ("CRIPTA DAS
+  RAÍZES": SteleBearer em (790,304), EastGate com selo dourado da Ordem,
+  atmosfera verde escura, layout `crypt_steps`) — inalcançável na reescrita
+  (não está no novo WorldGraph; nenhum caminho carrega a cena).
+- Os dois bloqueios são o desenho do jogo antigo (`main`): o altar da Câmara
+  deixava escolher UM Eco (Ordem/Memória/Liberdade) e a saída exigia um Eco;
+  ele escolheu Memória. O grafo antigo leva Jardins → Cripta das Raízes, cujo
+  portão leste exige o Eco da Ordem (que ele não tem) — só resta voltar para
+  os Jardins, em loop. O caminho ao Santuário exigia Liberdade
+  (`wind_crypt`), e o jogo antigo só permitia carregar um Eco por vez: a
+  dependência circular (Ordem antes do chefe que concede a Ordem) é do jogo
+  antigo. A `main` NÃO será corrigida — está superada pela reescrita.
+- Fluxo da reescrita verificado por leitura de código (sem Eco antes do
+  chefe): Entrada → Nave sem exigência; Nave → Santuário exige só a
+  Sentinela de Mármore derrotada (HP 14, sinal `defeated` emitido);
+  Nave → Scriptorium sem exigência; Scriptorium → Entrada exige só a decisão
+  do códice; Santuário → Limiar exige o chefe derrotado; o chefe concede a
+  Ordem num ponto único (`sanctuary_final._grant_order_echo` →
+  `EchoManager.absorb_echo("Ordem")`); o Limiar tem retorno ao Santuário e
+  portão futuro selado com prompt, sem exigência de Eco.
+- Correção aplicada (commit abaixo, branch `rewrite/biblia-steam`):
+  `game_state._migrate_profile` — save pré-reescrita (versão < 7) migra para
+  um perfil NOVO (Eco "Nenhum", checkpoint na Entrada (130,298), sem chefes/
+  colecionáveis/fragmentos/upgrades/relíquias), em vez de preservar o Eco
+  antigo. Sem isso, o save dele (Memória, checkpoint na Nave) faria a demo
+  começar com Eco e no meio do caminho — quebrando o desenho (primeiro Eco
+  = Ordem, do Arauto). Saves da reescrita (versão 7) migram normalmente.
+- Pendente (ação do Murilo, não de código): trocar para a branch da reescrita
+  no terminal dele (`git checkout rewrite/biblia-steam`) e rodar o projeto
+  a partir do menu (F5). O "Continuar" com o save antigo agora começa a demo
+  do zero, como desenhado. As cenas `world/*` do grafo antigo
+  (`root_crypt`, `votive_ossuary`, etc.) e o `world_map_overlay` (que ainda
+  referencia os ids antigos) estão órfãos na reescrita — conteúdo morto,
+  inalcançável em runtime; decidir na Fase 2 se remove ou reaproveita.

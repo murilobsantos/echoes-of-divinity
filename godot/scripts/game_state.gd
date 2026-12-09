@@ -88,6 +88,17 @@ func _migrate_profile(saved: Dictionary) -> Dictionary:
 	# O formato inicial não possuía versão. Migração é intencionalmente defensiva:
 	# somente dados que a runtime atual entende sobrevivem ao carregamento.
 	var migrated := profile.duplicate(true)
+	# Saves da vertical slice antiga (versão < SAVE_VERSION) pertencem a outra
+	# progressão: salas do grafo antigo (chamber/gardens/root_crypt/ossuary),
+	# Ecos escolhidos no altar da Câmara e checkpoints que não existem na
+	# demo. Carregar um Eco antigo (ex.: Memória) na Entrada quebraria o
+	# desenho da demo — o primeiro Eco é a Ordem, concedida pelo Arauto
+	# (Bíblia §9.2; decisões de Murilo, 2026-12-09). Um save pré-reescrita
+	# migra para um perfil novo, não para um perfil remendado: a demo começa
+	# do zero, na Entrada, sem Eco.
+	if int(saved.get("version", 0)) < SAVE_VERSION:
+		migrated.version = SAVE_VERSION
+		return migrated
 	var candidate_echo := str(saved.get("echo", migrated.echo))
 	migrated.echo = candidate_echo if candidate_echo in VALID_ECHOES else "Nenhum"
 	var scene_path := str(saved.get("checkpoint_scene", migrated.checkpoint_scene))
