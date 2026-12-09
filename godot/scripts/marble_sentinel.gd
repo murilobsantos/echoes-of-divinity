@@ -24,6 +24,7 @@ var attack_struck := false
 var attack_announced := false
 var facing := -1.0
 var _was_staggered := false
+var _telegraph_chevron: Polygon2D
 
 func _ready() -> void:
 	player = get_tree().get_first_node_in_group("player") as CharacterBody2D
@@ -31,7 +32,32 @@ func _ready() -> void:
 	initialize_combat()
 	sprite.region_enabled = true
 	attack_hitbox.connected.connect(_on_attack_hitbox_connected)
+	_create_telegraph_chevron()
 	_update_sprite()
+
+## Chevron dourado de antecipação (Fase 2/assets): o soco já tinha windup
+## nos quadros da folha, mas sem cor de aviso. O chevron acende entre o
+## anúncio do telegraph (0,32 s) e o impacto (0,66 s) e apaga no golpe.
+func _create_telegraph_chevron() -> void:
+	_telegraph_chevron = Polygon2D.new()
+	_telegraph_chevron.name = "AttackTelegraphChevron"
+	_telegraph_chevron.polygon = PackedVector2Array([
+		Vector2(14.0, 0.0), Vector2(-8.0, -9.0), Vector2(-8.0, 9.0),
+	])
+	_telegraph_chevron.color = Color(0.96, 0.72, 0.3, 0.85)
+	_telegraph_chevron.z_index = 6
+	_telegraph_chevron.visible = false
+	add_child(_telegraph_chevron)
+
+func _update_telegraph_chevron() -> void:
+	if state != "attack" or not attack_announced or attack_struck:
+		_telegraph_chevron.visible = false
+		return
+	_telegraph_chevron.visible = state_elapsed < 0.66
+	_telegraph_chevron.position = Vector2(48.0 * facing, -74.0)
+	_telegraph_chevron.scale = Vector2(facing, 1.0)
+	var pulse := 0.55 + 0.35 * sin(state_elapsed * 25.0)
+	_telegraph_chevron.color = Color(0.96, 0.72, 0.3, pulse)
 
 func _physics_process(delta: float) -> void:
 	advance_combat(delta)
@@ -56,8 +82,13 @@ func _physics_process(delta: float) -> void:
 		state = "stagger_recover"
 		state_elapsed = 0.0
 	if is_defeated:
+		# A morte agora tem quadros: a folha já trazia o desmoronamento na
+		# linha 8 (corpo virando entulho) e o código só fazia dissolve.
+		# Os 4 quadros tocam durante o dissolve (0,8 s) e o nó some no fim.
+		state_elapsed += delta
 		velocity.x = move_toward(velocity.x, 0.0, WALK_SPEED * 5.0 * delta)
 		move_and_slide()
+		_update_sprite()
 		return
 	if state == "stagger_recover":
 		state_elapsed += delta
@@ -83,6 +114,7 @@ func _physics_process(delta: float) -> void:
 	if state == "attack":
 		state_elapsed += delta
 		velocity.x = move_toward(velocity.x, 0.0, WALK_SPEED * 9.0 * delta)
+		_update_telegraph_chevron()
 		if state_elapsed >= 0.32 and not attack_announced:
 			attack_announced = true
 			attack_telegraphed.emit()
@@ -118,6 +150,7 @@ func take_hit(source_direction: float, damage: int) -> bool:
 		return false
 	if health == 0:
 		state = "defeated"
+		state_elapsed = 0.0
 		attack_hitbox.cancel_strike()
 		# Preserva a máscara contra o cenário para uma queda honesta, mas retira
 		# a camada corporal que bloquearia o jogador durante a dissipação.
@@ -149,7 +182,16 @@ func _update_sprite() -> void:
 			row = 2
 			frames = 10
 			cadence = ATTACK_TIME
+		"defeated":
+			# Linha 8 da folha: desmoronamento em entulho (4 quadros, sem loop).
+			row = 8
+			frames = 4
+			cadence = DEFEAT_DISSOLVE_TIME
 	var frame := int(floor(fmod(state_elapsed, cadence) / cadence * frames))
+	if state == "defeated":
+		frame = int(floor(clampf(state_elapsed / cadence, 0.0, 0.999) * frames))
 	sprite.region_rect = Rect2(Vector2(frame * CELL_SIZE.x, row * CELL_SIZE.y), CELL_SIZE)
 	# A folha fonte encara a direita; só espelhar para o alvo que está à esquerda.
 	sprite.flip_h = facing < 0.0
+	if state != "attack":
+		_telegraph_chevron.visible = false
