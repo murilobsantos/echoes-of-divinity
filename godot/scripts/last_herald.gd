@@ -28,6 +28,7 @@ signal echo_counter_prepared(echo_name: String)
 
 enum State {
 	DORMANT,
+	ENTERING,
 	NEUTRAL,
 	APPROACH,
 	CLEAVE,
@@ -154,7 +155,7 @@ func _ready() -> void:
 	player = get_tree().get_first_node_in_group("player") as Node2D
 	maximum_health = max_health
 	initialize_combat()
-	for animation_name in ["idle", "walk", "cleave", "charge", "rupture", "hurt", "death"]:
+	for animation_name in ["idle", "walk", "cleave", "charge", "rupture", "hurt", "death", "enter", "roar", "death_kneel", "idle_p2", "walk_p2", "cleave_p2", "charge_p2", "rupture_p2", "hurt_p2"]:
 		_animations[animation_name] = FrameAnimationLibrary.load_sequence(ANIMATION_ROOT.path_join(animation_name))
 	_base_sprite_position = sprite.position
 	_base_sprite_scale = sprite.scale
@@ -167,10 +168,11 @@ func awaken() -> void:
 		return
 	active = true
 	# O Arauto se ergue devagar: 1 s de silêncio antes de agir (Bíblia Vol. XIV,
-	# Cap. 17 — "levanta lentamente e a arena inteira vibra"). A cinemática
-	# completa de ajoelhado→erguido precisa de quadros novos (Fase 2).
+	# Cap. 17 — "levanta lentamente e a arena inteira vibra"). Entra em
+	# ENTERING exibindo os quadros ajoelhado→erguido e só então vai para
+	# NEUTRAL; enquanto ENTERING, não ataca nem anda.
 	decision_cooldown = 1.0
-	_enter_state(State.NEUTRAL)
+	_enter_state(State.ENTERING)
 	var game_state := get_node_or_null("/root/GameState")
 	if game_state != null:
 		game_state.progression_event.emit(GameState.EVENT_BOSS_STARTED, {"boss": boss_id})
@@ -215,6 +217,10 @@ func _physics_process(delta: float) -> void:
 		if absf(delta_x) > 2.0:
 			facing = signf(delta_x)
 	match state:
+		State.ENTERING:
+			velocity.x = move_toward(velocity.x, 0.0, 600.0 * delta)
+			if state_elapsed >= 1.0:
+				_enter_state(State.NEUTRAL)
 		State.NEUTRAL:
 			_process_neutral(delta)
 		State.APPROACH:
@@ -471,28 +477,34 @@ func _update_sprite() -> void:
 	sprite.scale = _base_sprite_scale
 	sprite.rotation = 0.0
 	match state:
+		State.ENTERING:
+			frames = _animations["enter"]
+			cadence = 1.0
 		State.APPROACH:
-			frames = _animations["walk"]
+			frames = _animations["walk_p2"] if phase_two else _animations["walk"]
 			cadence = 0.78 if not phase_two else 0.62
 		State.CLEAVE:
-			frames = _animations["cleave"]
+			frames = _animations["cleave_p2"] if phase_two else _animations["cleave"]
 		State.CHARGE:
-			frames = _animations["charge"]
+			frames = _animations["charge_p2"] if phase_two else _animations["charge"]
 		State.RUPTURE:
-			frames = _animations["rupture"]
+			frames = _animations["rupture_p2"] if phase_two else _animations["rupture"]
 		State.ROAR:
-			# Sem quadros de rugido: o idle inclinado + a onda de choque
-			# carregam a leitura até existir arte dedicada (Fase 2).
-			frames = _animations["idle"]
+			# Quadros dedicados de rugido (Fase 2): inclinação para trás e
+			# peito dourado nas bandas ativas; a onda de choque segue igual.
+			frames = _animations["roar"]
 			cadence = 0.5
 		State.STAGGER:
-			frames = _animations["hurt"]
+			frames = _animations["hurt_p2"] if phase_two else _animations["hurt"]
 			cadence = STAGGER_TIME
 		State.PHASE_TRANSITION:
 			sprite.scale = _base_sprite_scale * Vector2(1.0 + sin(state_elapsed * 18.0) * 0.035, 1.0 - sin(state_elapsed * 18.0) * 0.025)
 			sprite.modulate = Color(1.0, 0.8, 0.45)
 		State.DEFEATED:
-			frames = _animations["death"]
+			# Derrota canônica (Bíblia Vol. V, Cap. 20): para, põe a arma no
+			# chão, ajoelha — sem colapso. A sequência antiga `death/` fica
+			# no disco, sem uso.
+			frames = _animations["death_kneel"]
 			cadence = DEATH_DURATION
 	# Batidas do telegraph da investida e do rugido: poses, não quadros.
 	if state == State.CHARGE and attack_timeline != null and attack_timeline.current_phase() == &"startup":
@@ -521,7 +533,7 @@ func _update_sprite() -> void:
 	if state in [State.CLEAVE, State.CHARGE, State.RUPTURE, State.ROAR] and attack_timeline != null:
 		frame_index = _attack_frame_index(attack_mode, frames.size())
 	else:
-		var normalized_time := minf(state_elapsed / cadence, 0.999) if state == State.DEFEATED else fmod(state_elapsed, cadence) / cadence
+		var normalized_time := minf(state_elapsed / cadence, 0.999) if state in [State.DEFEATED, State.ENTERING] else fmod(state_elapsed, cadence) / cadence
 		frame_index = int(floor(normalized_time * frames.size()))
 	sprite.texture = frames[clampi(frame_index, 0, frames.size() - 1)]
 	sprite.flip_h = facing < 0.0

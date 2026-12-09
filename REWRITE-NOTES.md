@@ -434,3 +434,127 @@ esse conteúdo sem confirmação. Antes de commitar/sincronizar, o Murilo
 precisa confirmar que pode prosseguir com as operações git sobre o estado
 mesclado (`fa42142` + este fix). Arquivos do fix: `godot/scenes/
 memory_archive.tscn`, `godot/scripts/hoplite.gd` (este arquivo).
+
+## 11. Fase 2 (2026-12-09) — Catedral visível + assets; sistemas pendentes
+
+Autorização do Murilo: continuar a Fase 2 e refazer/melhorar assets conforme
+o julgamento do agente — incluindo personagens e movimento. Restrição: o
+sprite do protagonista (cabelos brancos, rework detalhado) só pode ser
+melhorado/estendido, nunca ter a identidade trocada; outros personagens e
+inimigos com mais liberdade; paleta oficial da Bíblia em tudo.
+
+Trabalho em 3 frentes paralelas (worktrees `fase2/sistemas`,
+`fase2/catedral`, `fase2/assets`, base `2db7cbe`), integradas por merge
+nesta branch. **Atenção — Parte A NÃO entregue (ver §11.3).**
+
+### 11.1 Parte B — Catedral visível (branch `fase2/catedral`, 4 commits)
+
+- `a5a9353` Entrada: piso pintado estava 36 px acima do piso real
+  (mesmo defeito do Scriptorium) — corrigido; altar de lore 2.75 → 1.6;
+  motes de ciano para dourado; saída reenquadrada como passagem (batente
+  0.5, base no piso, luz contida); foreground (ruína oeste + entulho
+  leste), névoa quente, luz fria na estátua sem rosto / quente no abrigo
+  do Peregrino, 10 motes dourados no feixe altar→porta. Paredes do fix
+  `3a6bf5b`, rede de queda e `PilgrimSpawn` preservados.
+- `2f8224f` Nave: paredes laterais no padrão da Entrada (faces x 0 e
+  x 1600; portão do Santuário alcançável antes da parede), `limit_left`
+  explícito e rede de queda — fecha o bug do playtest. Colunas em 2 planos
+  + escada processional de mármore (a que o texto do portal prometia);
+  arena da Sentinela legível (foreground leste removido de cima da arena,
+  MoonLight 0.4 → 0.5, luz azul na Criança dos Ecos, brasas de bronze).
+  Inimigos sem mudança de lugar; saltos de 59/62 px intactos.
+- `891731d` Santuário: `CanvasModulate` 0.52 → 0.58 (ressalva antiga),
+  flash da fase 2 recalibrado; `ArenaBounds` já existiam (0/1280) —
+  verificadas; rede de queda adicionada; colunas em plano médio sem
+  cobrir o relevo, foreground escuro nas bordas, névoa fria, arena sem
+  plataformas; entrada do chefe com luz própria (`RuptureLight`
+  0.6 → 1.3 → 0.7 nos 1,15 s de silêncio) e gancho `HeraldAwakenAnchor`
+  (960,240); fase 2 com luz a 1.0; derrota com `EchoDeliveryMotion`
+  dourado + luz 1.8 no ponto da entrega do Eco.
+- Nenhum PNG novo, nenhuma arte apagada; só montagem, luz, parallax,
+  partículas e névoa. Sem mudança de balanceamento, dano, HP ou geometria
+  de saltos. Validação: `/tmp/validate_fase2_catedral.py`, 83 cheques OK.
+- Detalhes: `REWRITE-NOTES-FASE2-CATEDRAL.md`.
+
+### 11.2 Parte C — Assets (branch `fase2/assets`, 7 commits)
+
+- **Movimento** (`353cf19`): única mudança de número, registrada:
+  `COYOTE_TIME` 0.12 → **0.08** — a Fase 1 violava a Bíblia (Vol. XXIII,
+  Cap. 35: coyote ~80 ms); buffer segue 120 ms, hit stop intacto. Pouso
+  com peso (sinal `landed` escala com a velocidade da queda, poeira e
+  squash proporcionais); quadro `apex/0.png` (existia, nunca exibido)
+  agora toca no topo do salto. Sem mudança de dano/HP/velocidade.
+- **Protagonista**: identidade intacta — `rest_kneel/` (5 quadros, squash
+  do `idle/0` para o ritual de descanso) + `land/2.png`. `rest_kneel`
+  registrado em `VESSEL_ANIMATIONS`, SEM fiação (não existe estado REST
+  — depende do ritual de descanso da Parte A, pendente).
+- **Arauto** (`9664312`, 59 quadros derivados proceduralmente com PIL/
+  numpy do set `last_herald_rework/`, pivô nos pés, ciano→dourado):
+  `enter/` (5, ajoelhado→ergue-se), `roar/` (7, casa com as bandas
+  `ATTACK_FRAME_BANDS["roar"]`), `death_kneel/` (4, derrota canônica),
+  `*_p2/` (43: sem machado + brasa dourada no punho; lâmina de Eco
+  dourada na mesma silhueta). Sets `last_herald_authorial/` e `minotaur/`
+  rejeitados como base (estilo/escala diferentes).
+- **Fiação do Arauto (coordenador, este commit)**: `last_herald.gd` agora
+  carrega os 9 sets novos; novo `State.ENTERING` (awaken entra em
+  ENTERING ~1,0 s exibindo `enter/` one-shot, depois NEUTRAL; sem
+  atacar/andar); `ROAR` usa `roar/`; `DEFEATED` usa `death_kneel/`
+  (derrota canônica — a sequência `death/` fica no disco, sem uso);
+  fase 2 usa os sets `*_p2` nos mesmos ramos e bandas (mesmo timing).
+  `last_herald_contract_test.gd` atualizado: lista de animações
+  estendida, cheques de `death_kneel` (4) e `enter` (5), quadro final
+  `death[3]` → `death_kneel[3]`. `take_hit` não é bloqueado por ENTERING
+  (só por `not active` ou `PHASE_TRANSITION`), então o teste de fase 2
+  segue válido.
+- **Inimigos**: Hoplita rework (`hoplite_rework/`, 33 quadros — neon
+  roxo/ciano → bronze + dourado antigo, mesma silhueta; originais
+  preservados; `hoplite.gd` repointado) + chevron dourado no windup;
+  Sentinela: morte usa a linha 8 da folha (desmoronamento em entulho)
+  + chevron; Oráculo/Portador/Harpia verificados e inalterados.
+  Sem mudança de balanceamento.
+- **Estátua Vigilante** (nova, 1 de 4 do catálogo): folha + script
+  `vigil_statue.gd` (`VigilStatue`, dorme até 260 px ou ser atingida;
+  WALK 40, HP 14, dano 4) + cena `actors/vigil_statue.tscn`. SEM
+  posicionamento em sala (fora do escopo — decidir onde entra).
+  Arqueiro de Bronze, Servo Acorrentado e Centurião Sem Face NÃO feitos
+  (derivação procedural não chegaria a um resultado bom).
+- Ferramentas: `tools/fase2_assets_build.py` (gerador) +
+  `tools/fase2_assets_validate.py` (0 erros em 109 arquivos) +
+  `tools/fase2_assets_manifest.json`. Detalhes:
+  `REWRITE-NOTES-FASE2-ASSETS.md`.
+
+### 11.3 Parte A — SISTEMAS: NÃO ENTREGUE (bloqueio externo)
+
+A frente de sistemas (Vila/Peregrino, ritual de descanso, afinidade
+persistida, loja, Círculo de Eco, vulnerabilidades do Arauto, áudio
+definitivo, `.tres`, migração dos 3 testes, helper de limites de sala,
+decisão sobre conteúdo morto, dourados unificados, Sentinela elite,
+`world_map_overlay`) NÃO foi entregue: o relatório do agente de sistemas
+foi removido pelos classificadores de segurança antes de chegar ao
+coordenador, com orientação expressa de NÃO recuperar, re-delegar,
+reformular ou refazer aquele trabalho. O coordenador NÃO inspecionou nem
+mesclou a branch `fase2/sistemas` — ela existe no worktree, mas seu
+conteúdo não foi verificado nem integrado. **Todos os itens da Parte A
+continuam pendentes e precisam ser refeitos do zero por outra via, com
+nova autorização.** Pendências que dependem dela: fiação do `rest_kneel`
+(estado REST), posicionamento da Estátua Vigilante, migração dos 3 testes
+antigos (o teste do Arauto foi atualizado aqui apenas no necessário para
+a fiação da arte), helper de limites de sala (Nave/Santuário/Arquivo
+receberam paredes diretas no padrão da Entrada; o helper compartilhado
+continua pendente).
+
+### 11.4 Validação da integração (sem Godot na VM)
+
+- Python: 59 quadros novos do Arauto com contagens exatas (enter 5,
+  roar 7, death_kneel 4, p2 8/8/7/8/8/4), todos PNGs válidos; todos os
+  diretórios de animação referenciados em `last_herald.gd` existem;
+  delimitadores balanceados e tabs nos scripts alterados;
+  `ext_resources` das 4 cenas alteradas resolvem; `rest_kneel`
+  registrado e presente. 0 falhas.
+- `gdparse` não existe nesta VM. Só o Godot 4.7 pode validar: leitura
+  visual das 3 salas recompostas, foreground em movimento, parallax,
+  névoa sem embaçar telegraphs, luz da entrada do chefe e da entrega do
+  Eco, coyote 80 ms na prática, ápice/pouso com peso, `enter`/`roar`/
+  `death_kneel`/Fase 2 dourada em movimento, chevrons, Hoplita bronze em
+  cena escura, fluxo Entrada → Nave → Santuário e retornos, e rodar o
+  suite de testes (atenção ao teste de contrato do Arauto).

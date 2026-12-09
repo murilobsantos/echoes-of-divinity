@@ -25,7 +25,7 @@ func _run() -> void:
 		boss.ANIMATION_ROOT == "res://assets/sprites/last_herald_rework",
 		"runtime usa o novo Arauto de mármore e Eco"
 	)
-	for animation_name in ["idle", "walk", "cleave", "charge", "rupture", "hurt", "death"]:
+	for animation_name in ["idle", "walk", "cleave", "charge", "rupture", "hurt", "death", "enter", "roar", "death_kneel", "idle_p2", "walk_p2", "cleave_p2", "charge_p2", "rupture_p2", "hurt_p2"]:
 		var sequence: Array = boss._animations.get(animation_name, [])
 		_expect(not sequence.is_empty(), "%s possui uma sequência visual completa" % animation_name)
 		_expect(
@@ -34,6 +34,8 @@ func _run() -> void:
 		)
 	_expect(boss._animations["hurt"].size() == 4, "hurt usa quatro reações corporais dedicadas")
 	_expect(boss._animations["death"].size() == 4, "death usa quatro poses dedicadas de colapso")
+	_expect(boss._animations["death_kneel"].size() == 4, "death_kneel usa quatro poses da derrota canônica (ajoelhar, sem colapso)")
+	_expect(boss._animations["enter"].size() == 5, "enter usa cinco poses de ajoelhado a erguido")
 	for reaction_name in ["hurt", "death"]:
 		var used_rects: Array[Rect2i] = []
 		for texture in boss._animations[reaction_name]:
@@ -219,12 +221,12 @@ func _run() -> void:
 		"o Arauto atravessa o piso depois de perder a colisão"
 	)
 	_expect(
-		boss.sprite.texture == boss._animations["death"][3],
-		"a morte do Arauto não sustenta o quadro final de colapso"
+		boss.sprite.texture == boss._animations["death_kneel"][3],
+		"a morte do Arauto não sustenta o quadro final ajoelhado"
 	)
 	_expect(
 		boss.contact_shadow.scale.x < 0.8 and boss.contact_shadow.modulate.a < 0.8,
-		"a sombra do Arauto conserva a postura larga após o colapso"
+		"a sombra do Arauto conserva a postura larga após se ajoelhar"
 	)
 
 	print("Contrato do Último Arauto: ", "APROVADO" if failures == 0 else "REPROVADO")
