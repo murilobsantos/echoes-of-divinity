@@ -558,3 +558,70 @@ continua pendente).
   `death_kneel`/Fase 2 dourada em movimento, chevrons, Hoplita bronze em
   cena escura, fluxo Entrada → Nave → Santuário e retornos, e rodar o
   suite de testes (atenção ao teste de contrato do Arauto).
+
+## 12. Auditoria de assets — execução código/cenas (2026-12-09, branch auditoria/codigo)
+
+Ver `AUDITORIA-ASSETS.md` (vereditos) e `~/workspace/echoes-audit/` (relatórios-fonte).
+Nada aqui mexe em PNG de arte — fundos, piso, Sentinela, protagonista, sigilos e
+tríptico são do agente de arte. Validado com Godot 4.7.2 headless real:
+30/30 cenas carregam, 0 erros; céu único verificado por instanciação das 5 salas.
+
+### 12.1 Céu único (passo 1)
+- As 5 camadas de parallax aposentadas (lua roxa, lua branca, céu ciano, mar
+  turquesa, floresta verde) saíram das 5 salas; a camada Mid (0.55) foi removida
+  junto — o fundo principal carrega a cena e a ruína de primeiro plano
+  (Entrada/Nave/Santuário) dá a profundidade na frente.
+- `jardins-mortos-moon.png` (pack Anokolisa, livre) é o céu distante ÚNICO nas
+  5 salas: Far (0.25), posição (534, 388), escala 1, mirroring 768 — os mesmos
+  parâmetros já provados na Nave. Só a tinta varia por sala: Entrada dourada
+  (0.68, 0.62, 0.52), Nave fria (0.6, 0.65, 0.75), Santuário fria
+  (0.58, 0.6, 0.7), Scriptorium roxo contido (0.58, 0.54, 0.66), Limiar azul
+  (0.55, 0.62, 0.78). CanvasModulate por sala não mudou.
+- Os 5 arquivos de parallax aposentados continuam em `assets/backgrounds/`
+  (não estavam no apêndice de órfãos §13, então não foram movidos); continuam
+  excluídos do export. Se um dia forem para `artifacts/`, tirar da
+  `exclude_filter` junto.
+
+### 12.2 Código de cores dos Ecos (passo 3, parte código)
+- `echo_portal.gd::_echo_color` tinha Memória e Liberdade TROCADAS (Memória
+  roxa, Liberdade ciano). Corrigido para o cânone, com os valores exatos do
+  HUD (`game_hud.gd` ECHO_COLORS): Memória (0.42, 0.85, 0.95), Liberdade
+  (0.72, 0.55, 0.95), Ordem (0.93, 0.72, 0.3). O recolor dos sigilos e do
+  tríptico é do agente de arte.
+
+### 12.3 Limpeza de órfãos (passo 8)
+- 243 arquivos do apêndice §13 de `uso-e-orfanos.md` movidos para `artifacts/`
+  preservando o caminho relativo (ex: `assets/sprites/hoplite/...` →
+  `artifacts/sprites/hoplite/...`), via `git mv`. Antes de cada move, conferido
+  que não há referência `res://assets/...` em `godot/`.
+- NÃO movidos: `assets/art/*` (2 arquivos, referência), `ability-icons.png`,
+  `inventory-slot.png`, `last-herald-broken-prison-crest-v1.png` (D2 pendente),
+  `hades-revelation.png` (reservado para um Eco futuro), nada da lista de
+  dúvidas §11. Exceção encontrada pela verificação: `chamber-ruins-atlas.png`
+  NÃO foi movido porque `ruin_terrain.gd` dá preload nele — o script não é
+  instanciado por nenhuma cena, mas a regra era não mover com referência.
+  Remover o script morto é outro trabalho.
+- O worktree não tem arquivos `.import` (não são commitados); nenhum precisou
+  ser movido. `assets/` ficou com 441 arquivos de mídia.
+
+### 12.4 Santuário — luz (passo 9)
+- As correntes são PINTADAS no fundo (`sanctuary-last-herald-arena-framed-640`),
+  não nós da cena — não dá para cortar ~30% por código. Fica para o retoque do
+  fundo (agente de arte). O que deu por luz: `ArenaLight` energia 0.8 → 1.15 e
+  `texture_scale` 1.0 → 1.3 (relevo do touro + piso da arena), e nova
+  `ArenaFloorLight` quente (1, 0.78, 0.45) em (640, 300), energia 0.55, escala
+  0.85 — meio-plano quente contra o fundo frio. `CanvasModulate` não mudou
+  (o flash da fase 2 é calibrado para 0.58–0.67; ver `sanctuary_final.gd:156`).
+
+### 12.5 Export e ATTRIBUTIONS.md
+- `export_presets.cfg`: `jardins-mortos-moon.png` e `divine-ruin-prop-kit-v1.png`
+  removidos da `exclude_filter` (continuam em uso). As camadas de parallax
+  aposentadas permanecem na lista (agora órfãs, corretamente excluídas). Os
+  órfãos movidos para `artifacts/` já são cobertos pelo `artifacts/*` da lista.
+- `ATTRIBUTIONS.md`: corrigida a afirmação errada de que `item_pickup.wav` e
+  `locked_door.wav` são usados — são órfãos, movidos para `artifacts/audio/`.
+
+### 12.6 Pendências desta frente
+- Correntes pintadas do Santuário (retoque do fundo, agente de arte).
+- Decisões D1–D6 no fim de `AUDITORIA-ASSETS.md` (D2 UI órfã, D3 Scriptorium,
+  D4 cenas mortas, D5 fontes `-v1`).

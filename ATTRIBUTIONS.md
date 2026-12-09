@@ -55,7 +55,7 @@
   `vessel-charge-ready.wav`, `vessel-dash.wav`, `vessel-jump.wav`,
   `vessel-land.wav`, `herald-hurt.wav`, `herald-defeat.wav`, `ui-focus.wav` e
   `ui-select.wav`, todos do mesmo material livre confirmado pelo titular.
-- `exemplos assets/assets`: efeitos sonoros livres confirmados pelo titular do projeto. Foram promovidos: `SwordSwoosh.wav`, `hit_player.wav`, `item_pickup.wav`, `dungeon_discovery.wav` e `locked_door.wav`, usados como feedback de combate, Eco e portal.
+- `exemplos assets/assets`: efeitos sonoros livres confirmados pelo titular do projeto. Foram promovidos e estão em uso como feedback de combate, Eco e portal: `SwordSwoosh.wav`, `hit_player.wav` e `dungeon_discovery.wav`. `item_pickup.wav` e `locked_door.wav` são do mesmo material livre, mas NÃO são usados no runtime — foram movidos para `artifacts/audio/` na auditoria de assets de 2026-12-09 (a versão anterior deste arquivo afirmava, errado, que eram usados).
 - `exemplos assets/Mecha-stone Golem 0.1`: folha gratuita fornecida pelo titular do projeto; `character_sheet.png` foi promovida como base técnica da **Sentinela de Mármore**. A integração mantém o crédito e a rastreabilidade do pack; a releitura futura deverá afastar a linguagem robótica em favor de mármore, bronze e Eco ciano.
 - `exemplos assets/Aekashics Librarium*`: bibliotecas Static, RPG Maker MV Animated Sideview, DragonBones e Big Monster Frontview, distribuídas com arquivos locais que remetem aos termos de uso de Aekashics/Librarium. O titular do projeto confirmou a origem gratuita. Nenhum arquivo foi promovido ainda; antes de qualquer uso comercial, confirmar os termos vigentes no site do autor e registrar a data/URL nesta seção.
 - `exemplos assets/Lost Lamb`, `Full Asset 1/2`,

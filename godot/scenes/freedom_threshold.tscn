@@ -18,8 +18,7 @@
 [ext_resource type="PackedScene" path="res://godot/scenes/world/ritual_prop_motion.tscn" id="18_motion"]
 [ext_resource type="Script" path="res://godot/scripts/animation/prop_frame_animator.gd" id="19_animator"]
 [ext_resource type="Texture2D" path="res://assets/tiles/chamber-funerary-floor-v1.png" id="20_floor"]
-[ext_resource type="Texture2D" path="res://assets/backgrounds/abyss-ruins-parallax-320.png" id="30_px_far"]
-[ext_resource type="Texture2D" path="res://assets/backgrounds/chamber-gritty-ruins.png" id="31_px_mid"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/jardins-mortos-moon.png" id="30_px_far"]
 [sub_resource type="RectangleShape2D" id="GroundLeft"]
 size = Vector2(528, 48)
 
@@ -77,25 +76,15 @@ layer = -100
 
 [node name="Far" type="ParallaxLayer" parent="ParallaxBack"]
 motion_scale = Vector2(0.25, 1)
-motion_mirroring = Vector2(640, 0)
+motion_mirroring = Vector2(768, 0)
 
 [node name="FarVista" type="Sprite2D" parent="ParallaxBack/Far"]
-modulate = Color(0.42, 0.48, 0.55, 1)
-position = Vector2(320, 360)
-scale = Vector2(2, 2)
+modulate = Color(0.55, 0.62, 0.78, 1)
+position = Vector2(534, 388)
+scale = Vector2(1, 1)
 texture = ExtResource("30_px_far")
 texture_filter = 0
 
-[node name="Mid" type="ParallaxLayer" parent="ParallaxBack"]
-motion_scale = Vector2(0.55, 1)
-motion_mirroring = Vector2(640, 0)
-
-[node name="MidVista" type="Sprite2D" parent="ParallaxBack/Mid"]
-modulate = Color(0.5, 0.55, 0.65, 1)
-position = Vector2(320, 360)
-scale = Vector2(2, 2)
-texture = ExtResource("31_px_mid")
-texture_filter = 0
 
 [node name="World" type="Node2D" parent="."]
 

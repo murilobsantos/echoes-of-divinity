@@ -61,7 +61,7 @@ func _on_body_entered(body: Node2D) -> void:
 
 func _echo_color(echo_name: String) -> Color:
 	match echo_name:
-		"Ordem": return Color(0.95, 0.65, 0.2)
-		"Memória": return Color(0.62, 0.43, 0.94)
-		"Liberdade": return Color(0.25, 0.88, 0.98)
+		"Ordem": return Color(0.93, 0.72, 0.3)
+		"Memória": return Color(0.42, 0.85, 0.95)
+		"Liberdade": return Color(0.72, 0.55, 0.95)
 		_: return Color(0.62, 0.7, 0.72)
