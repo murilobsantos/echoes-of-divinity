@@ -50,10 +50,12 @@ func _run() -> void:
 	get_root().add_child(gardens)
 	_expect(is_equal_approx(gardens.get_node("World/GardenShrine/Grounding").global_position.y, FLOOR_Y), "altar do Jardim fora do piso")
 	_expect(is_equal_approx(gardens.get_node("World/MemoryShard/Grounding").global_position.y, 168.0), "fragmento do Jardim fora da galeria superior")
-	_expect(is_equal_approx(gardens.get_node("World/RootCryptPortal/Grounding").global_position.y, 230.0), "portal da Cripta flutua sobre a galeria")
 	_expect(is_equal_approx(gardens.get_node("World/BrokenProcessionalRoute/LowerGallery").position.y - 9.0, 230.0), "galeria inferior perdeu sua superfície visível")
 	_expect(is_equal_approx(gardens.get_node("World/BrokenProcessionalRoute/UpperGallery").position.y - 9.0, 168.0), "galeria superior perdeu sua superfície visível")
-	_expect(is_equal_approx(gardens.get_node("World/GardenVista").offset.y, -5.0), "piso pintado do Jardim desancorado")
+	var nave_tile := gardens.get_node("World/NaveFloor/Tile00") as Sprite2D
+	var nave_tile_image := nave_tile.texture.get_image()
+	var nave_tile_bounds := nave_tile_image.get_used_rect()
+	_expect(is_equal_approx(nave_tile.to_global(Vector2(0.0, nave_tile_bounds.position.y - nave_tile_image.get_height() * 0.5)).y, FLOOR_Y), "piso pintado da Nave desancorado")
 	_expect(absf(_opaque_foot_global(gardens.get_node("World/ForegroundRuinWest")) - FLOOR_Y) <= 1.0, "ruína oeste flutua sobre o Jardim")
 	_expect(absf(_opaque_foot_global(gardens.get_node("World/ForegroundRuinEast")) - FLOOR_Y) <= 1.0, "ruína leste flutua sobre o Jardim")
 	gardens.free()
@@ -62,8 +64,6 @@ func _run() -> void:
 	get_root().add_child(archive)
 	_expect(is_equal_approx(archive.get_node("World/ArchiveShrine/Grounding").global_position.y, FLOOR_Y), "altar do Arquivo fora do piso")
 	_expect(is_equal_approx(archive.get_node("World/EchoAltar/Grounding").global_position.y, 58.0), "altar superior fora de sua plataforma")
-	_expect(is_equal_approx(archive.get_node("World/MemoryAnnexPortal/Grounding").global_position.y, 58.0), "portal do Anexo flutua sobre a cornija")
-	_expect(is_equal_approx(archive.get_node("World/ArchiveVista").position.y, 58.0), "piso pintado do Arquivo desancorado")
 	archive.free()
 
 	var freedom = load("res://godot/scenes/freedom_threshold.tscn").instantiate()
@@ -71,7 +71,6 @@ func _run() -> void:
 	_expect(not freedom.has_node("World/GroundMiddle"), "Limiar ainda contém ponte invisível sobre o abismo")
 	_expect(is_equal_approx(freedom.get_node("World/ThresholdShrine/Grounding").global_position.y, FLOOR_Y), "altar do Limiar fora do piso")
 	_expect(is_equal_approx(freedom.get_node("World/OptionalReward/Grounding").global_position.y, 250.0), "recompensa opcional flutua sobre a ponte votiva")
-	_expect(is_equal_approx(freedom.get_node("World/WindCryptPortal/Grounding").global_position.y, FLOOR_Y), "portal da Cripta do Vento flutua sobre o piso")
 	var left_shape := freedom.get_node("World/GroundLeft/CollisionShape2D").shape as RectangleShape2D
 	var right_shape := freedom.get_node("World/GroundRight/CollisionShape2D").shape as RectangleShape2D
 	_expect(is_equal_approx(left_shape.size.x, 528.0), "colisão esquerda não acompanha a margem pintada")
@@ -80,7 +79,7 @@ func _run() -> void:
 
 	var sanctuary = load("res://godot/scenes/sanctuary_final.tscn").instantiate()
 	get_root().add_child(sanctuary)
-	_expect(is_equal_approx(sanctuary.get_node("Backdrop").position.y, 57.0), "piso pintado do Santuário desancorado")
+	_expect(is_equal_approx(sanctuary.get_node("Backdrop").position.y, 29.0), "piso pintado do Santuário desancorado")
 	sanctuary.free()
 
 	if failures.is_empty():

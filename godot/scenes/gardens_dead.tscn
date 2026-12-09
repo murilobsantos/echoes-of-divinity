@@ -85,7 +85,7 @@ texture_filter = 0
 
 [node name="ForegroundRuinWest" type="Sprite2D" parent="World"]
 texture = ExtResource("5_foreground_ruin")
-position = Vector2(235, 244)
+position = Vector2(235, 240)
 scale = Vector2(0.17, 0.17)
 modulate = Color(0.42, 0.46, 0.44, 0.75)
 texture_filter = 1
@@ -93,7 +93,7 @@ z_index = 6
 
 [node name="ForegroundRuinEast" type="Sprite2D" parent="World"]
 texture = ExtResource("5_foreground_ruin")
-position = Vector2(1620, 252)
+position = Vector2(1620, 250)
 scale = Vector2(0.14, 0.14)
 flip_h = true
 modulate = Color(0.38, 0.42, 0.4, 0.68)
