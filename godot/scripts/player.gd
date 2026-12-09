@@ -879,6 +879,11 @@ func _resolve_contact_feedback(target: Node2D, impact: int, color: Color) -> voi
 	cleanup.tween_callback(burst.queue_free)
 
 func use_echo_ability() -> void:
+	# Guarda: sem Eco, não há habilidade de Eco (o Eco da Ordem só existe
+	# depois de derrotar o Último Arauto). Sem ela, o match abaixo caía no
+	# ramo "Ordem" e lançava a Ruptura antes do jogador possuir o Eco.
+	if not ability_rules.can_use_echo(active_echo):
+		return
 	var echo_cost: float = ability_rules.echo_cost(active_echo)
 	if not resources.spend(echo_cost):
 		return
@@ -945,7 +950,7 @@ func _release_echo_cast() -> void:
 		echo_burst_hitbox.begin_strike(self, 1 + _echo_upgrade_rank, facing, 0.18, Vector2(0.0, -42.0), &"memory_revelation", PackedStringArray(["echo", "memory", "area"]))
 		_spawn_memory_revelation()
 		return
-	echo_front_hitbox.begin_strike(self, 2 + _echo_upgrade_rank, facing, 0.16, Vector2(82.0, -36.0), &"order_rupture", PackedStringArray(["echo", "order", "front"]))
+	echo_front_hitbox.begin_strike(self, ability_rules.rupture_damage(_echo_upgrade_rank), facing, EchoOrder.RUPTURE_ACTIVE_TIME, Vector2(82.0, -36.0), &"order_rupture", PackedStringArray(["echo", "order", "front"]))
 	_spawn_order_decree()
 
 func request_divine_manifestation() -> bool:

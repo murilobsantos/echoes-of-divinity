@@ -1,17 +1,18 @@
 extends Node2D
 
-## Arquivo da Memória — terceira sala da vertical slice.
+## Scriptorium da Ordem — terceira sala da Catedral da Ordem.
 ##
-## Tema: conhecimento soterrado. A sala é vertical, com plataformas em alturas
-## diferentes, uma parede falsa que revela uma memória e um altar de Eco com
-## escolha moral (absorver/destruir/ignorar) ao final.
+## Tema: conhecimento guardado pela Ordem. A sala é vertical, com plataformas
+## em alturas diferentes, uma parede falsa que revela uma memória e um códice
+## da Ordem com decisão (absorver/destruir/ignorar) ao final. O códice é a
+## Descoberta da região; decidi-lo abre o atalho superior de volta à Entrada.
 ##
-## Eco da Memória revela a parede falsa automaticamente. Os demais Ecos
-## encontram uma rota física alternativa (plataforma adicional).
+## Eco da Memória revela a parede falsa automaticamente. Sem ele, a memória
+## atrás da parede permanece selada (conteúdo opcional, não bloqueia o avanço).
 
-const CHAMBER_SCENE := "res://godot/scenes/world/broken_agora.tscn"
-const FREEDOM_SCENE := "res://godot/scenes/freedom_threshold.tscn"
-const ROOM_ID := "archive"
+const NAVE_SCENE := "res://godot/scenes/gardens_dead.tscn"
+const ENTRADA_SCENE := "res://godot/scenes/vertical_slice.tscn"
+const ROOM_ID := "scriptorium"
 
 @onready var player: CharacterBody2D = $World/Player
 @onready var hud: GameHud = $CanvasLayer/GameHUD
@@ -49,7 +50,7 @@ func _ready() -> void:
 
 	player.set_echo(str(game_state.profile.get("echo", "Nenhum")))
 	hud.bind_player(player)
-	hud.set_area("Arquivo da Memória")
+	hud.set_area("Scriptorium da Ordem")
 
 	# Entrada vinda da Câmara (pela esquerda)
 	player.global_position = game_state.get_checkpoint(scene_file_path, Vector2(80.0, 298.0))
@@ -86,7 +87,7 @@ func _ready() -> void:
 
 	if DisplayServer.get_name() != "headless":
 		ambient.play()
-	hud.set_prompt("Arquivo da Memória · suba pelas prateleiras de pedra")
+	hud.set_prompt("Scriptorium da Ordem · suba pelas galerias de mármore")
 
 func _exit_tree() -> void:
 	for audio_player in [ambient, world_impact]:
@@ -118,34 +119,36 @@ func _process(_delta: float) -> void:
 func _on_return_gate_entered(body: Node2D) -> void:
 	if body != player:
 		return
-	game_state.set_checkpoint(CHAMBER_SCENE, Vector2(112.0, 304.0))
-	game_state.transition_to("broken_agora", ROOM_ID, CHAMBER_SCENE)
+	game_state.set_checkpoint(NAVE_SCENE, Vector2(950.0, 298.0))
+	game_state.transition_to("nave", ROOM_ID, NAVE_SCENE)
 
 func _on_forward_gate_entered(body: Node2D) -> void:
 	if body != player:
 		return
 	if not echo_decision_made:
-		hud.set_prompt("O altar de Eco ainda pulsa. Volte e decida seu destino.")
+		hud.set_prompt("O códice da Ordem ainda pulsa. Volte e decida seu destino.")
 		return
-	game_state.set_checkpoint(FREEDOM_SCENE, Vector2(80.0, 298.0))
-	game_state.transition_to("freedom", ROOM_ID, FREEDOM_SCENE)
+	# Atalho da região (Vol. XVI, Cap. 5): a passagem superior devolve à
+	# Entrada, sem passar pela Nave. A condição é a decisão do códice.
+	game_state.set_checkpoint(ENTRADA_SCENE, Vector2(960.0, 298.0))
+	game_state.transition_to("entrada", ROOM_ID, ENTRADA_SCENE)
 
 func _on_shrine_entered(body: Node2D) -> void:
 	if body != player:
 		return
 	game_state.set_checkpoint(scene_file_path, player.global_position)
-	hud.set_prompt("As estantes reconhecem o Vaso. Checkpoint salvo.")
+	hud.set_prompt("As estantes reconhecem você. Checkpoint salvo.")
 
 func _on_altar_body_entered(body: Node2D) -> void:
 	if body == player and not echo_decision_made:
 		near_altar = true
-		hud.set_prompt("{interact} · ouvir o Eco preso no arquivo")
+		hud.set_prompt("{interact} · ouvir o Eco preso no scriptorium")
 
 func _on_altar_body_exited(body: Node2D) -> void:
 	if body == player:
 		near_altar = false
 		if not dialogue_open:
-			hud.set_prompt("Arquivo da Memória · suba e encontre a saída oriental")
+			hud.set_prompt("Scriptorium da Ordem · suba e encontre a saída superior")
 
 func _open_echo_altar() -> void:
 	dialogue_open = true
@@ -153,11 +156,11 @@ func _open_echo_altar() -> void:
 	dialogue.visible = true
 	var echo_name := str(game_state.profile.get("echo", "Nenhum"))
 	dialogue_text.text = (
-		"Um pergaminho antigo pulsa com luz índigo. Dentro dele, um Eco menor se contorce.\n\n"
-		+ "O que fazer com este fragmento de memória?\n\n"
-		+ "[1] ABSORVER — incorporar o Eco, fortalecer seu caminho atual\n"
+		"Um códice da Ordem pulsa com luz dourada. Dentro dele, um fragmento de juramento se contorce.\n\n"
+		+ "O que fazer com este fragmento da Ordem?\n\n"
+		+ "[1] ABSORVER — incorporar o fragmento, fortalecer seu caminho atual\n"
 		+ "[2] DESTRUIR — despedaçar o fragmento, ganhar Fragmentos de realidade\n"
-		+ "[3] IGNORAR — deixar o Eco selado, o mundo permanece como está\n\n"
+		+ "[3] IGNORAR — deixar o fragmento selado, o mundo permanece como está\n\n"
 		+ "Eco atual: %s" % echo_name
 	)
 	hud.set_prompt("{choice_order} Absorver · {choice_memory} Destruir · {choice_freedom} Ignorar · {interact} recuar")
@@ -170,27 +173,27 @@ func _make_echo_decision(choice: String) -> void:
 
 	match choice:
 		"Ordem":  # ABSORVER
-			_absorb_echo()
+			_absorb_fragment()
 		"Memória":  # DESTRUIR
-			_destroy_echo()
+			_destroy_fragment()
 		"Liberdade":  # IGNORAR
-			_ignore_echo()
+			_ignore_fragment()
 
 	game_state.save_profile()
 
-func _absorb_echo() -> void:
+func _absorb_fragment() -> void:
 	if not game_state.commit_archive_decision("absorver", 10):
 		return
 	var current_echo := str(game_state.profile.get("echo", "Nenhum"))
 	_play_world_impact(6.0)
 	camera.add_impact(5.0)
-	var line := "O Eco se desfaz em luz e entra no Vaso."
+	var line := "O Eco se desfaz em luz e entra em você."
 	if current_echo == "Memória":
 		line = "O Eco da Memória recebe o fragmento. O arquivo ao redor brilha com mais intensidade."
 	hud.set_prompt("ABSORVIDO · %s +10 Fragmentos" % line)
 	_spawn_absorption_vfx()
 
-func _destroy_echo() -> void:
+func _destroy_fragment() -> void:
 	if not game_state.commit_archive_decision("destruir", 20):
 		return
 	_play_world_impact(7.0)
@@ -198,7 +201,7 @@ func _destroy_echo() -> void:
 	hud.set_prompt("DESTRUÍDO · O fragmento se despedaça em pó de realidade. +20 Fragmentos")
 	_spawn_destruction_vfx()
 
-func _ignore_echo() -> void:
+func _ignore_fragment() -> void:
 	if not game_state.commit_archive_decision("ignorar", 5):
 		return
 	_play_world_impact(3.0)
@@ -209,7 +212,7 @@ func _close_dialogue() -> void:
 	dialogue_open = false
 	dialogue.visible = false
 	player.controls_locked = false
-	hud.set_prompt("Arquivo da Memória · suba pelas prateleiras de pedra")
+	hud.set_prompt("Scriptorium da Ordem · suba pelas galerias de mármore")
 
 func _on_false_wall_hint_entered(body: Node2D) -> void:
 	if body == player and not false_wall_revealed:
@@ -292,7 +295,7 @@ func _spawn_absorption_vfx() -> void:
 		var mote := Polygon2D.new()
 		var size := randf_range(1.0, 3.0)
 		mote.polygon = PackedVector2Array([Vector2(0, -size), Vector2(size * 0.5, size * 0.5), Vector2(-size * 0.5, size * 0.5)])
-		mote.color = Color(0.35, 0.45, 0.95, 1.0)
+		mote.color = Color(0.95, 0.72, 0.25, 1.0)
 		mote.position = echo_altar.global_position + Vector2(randf_range(-20.0, 20.0), randf_range(-20.0, 20.0))
 		burst.add_child(mote)
 		var travel := Vector2(randf_range(-40.0, 40.0), randf_range(-60.0, -20.0))
@@ -332,6 +335,6 @@ func _on_player_died() -> void:
 		return
 	is_respawning = true
 	player.controls_locked = true
-	hud.set_prompt("O Vaso se desfaz. As prateleiras de pedra chamam de volta...")
+	hud.set_prompt("Você se desfaz. As prateleiras de pedra chamam de volta...")
 	await get_tree().create_timer(1.0).timeout
 	game_state.return_to_checkpoint()

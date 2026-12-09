@@ -1,9 +1,22 @@
 extends Node2D
 
-const ROOM_ID := "sanctuary"
+## Santuário do Último Arauto — arena do primeiro chefe da Catedral da Ordem.
+##
+## O Último Arauto (id estável "ultimo_arauto", cf. BossData) concede o Eco da
+## Ordem ao ser derrotado. O ponto único de concessão do Eco é o fluxo desta
+## sala: o chefe só emite o sinal `defeated`; _on_defeated marca a derrota e
+## chama EchoManager.absorb_echo("Ordem") — nenhum outro lugar concede o Eco.
+## Após a vitória, o portão da Ordem (leste) abre para o Limiar.
+## O jogador chega aqui SEM Eco (a Entrada não concede Eco): a luta é vencível
+## com o kit base — take_hit do chefe não exige Eco, a fase 2 é por HP e o
+## contra-ataque de Eco do chefe só dispara se o jogador usar um Eco.
+
+const LIMIAR_SCENE := "res://godot/scenes/freedom_threshold.tscn"
+const ROOM_ID := "santuario"
 
 @onready var player: CharacterBody2D = $World/Player
 @onready var boss: LastHerald = $World/LastHerald
+@onready var limiar_gate: Area2D = $World/LimiarGate
 @onready var hud: GameHud = $CanvasLayer/GameHUD
 @onready var boss_hud: Control = $CanvasLayer/BossHUD
 @onready var health: ProgressBar = $CanvasLayer/BossHUD/Health
@@ -33,7 +46,7 @@ func _ready() -> void:
 	camera.limit_bottom = 360
 	player.set_echo(str(game_state.profile.get("echo", "Nenhum")))
 	hud.bind_player(player)
-	hud.set_area("Santuário Final")
+	hud.set_area("Santuário do Último Arauto")
 	hud.set_prompt("O silêncio pesa. Avance quando estiver pronto.")
 	player.global_position = game_state.get_checkpoint(scene_file_path, Vector2(150.0, 298.0))
 	player.attack_connected.connect(func(_damage): camera.add_impact(4.0))
@@ -51,12 +64,14 @@ func _ready() -> void:
 	boss.attack_connected.connect(_on_boss_attack_connected)
 	boss.echo_counter_prepared.connect(_on_boss_echo_counter_prepared)
 	boss.defeated.connect(_on_defeated)
-	end_return.pressed.connect(func(): get_node("/root/GameState").request_scene("res://godot/scenes/ui/main_menu.tscn"))
+	limiar_gate.body_entered.connect(_on_limiar_gate_entered)
+	end_return.pressed.connect(_on_end_card_continue)
 	_spawn_arena_ambience()
-	if game_state.is_boss_defeated("last_herald"):
+	if game_state.is_boss_defeated("ultimo_arauto"):
 		boss.disable_from_save()
-		hud.set_prompt("A prisão do Arauto se calou. A demo termina aqui.")
-		_show_end_card(false)
+		_unlock_limiar_gate()
+		_apply_post_boss_altar()
+		hud.set_prompt("A prisão do Arauto se calou. O portão da Ordem está aberto a leste.")
 	else:
 		if DisplayServer.get_name() != "headless":
 			ambient.play()
@@ -104,7 +119,7 @@ func _on_boss_health_changed(current: int, maximum: int) -> void:
 	health_presenter.set_vital(current, maximum)
 
 func _on_boss_damage_received(amount: int, _direction: float) -> void:
-	# O golpe do Vaso precisa deslocar a percepção da massa do chefe mesmo
+	# O golpe do protagonista precisa deslocar a percepção da massa do chefe mesmo
 	# quando não produz stagger completo.
 	camera.add_impact(3.2 if amount <= 1 else 4.6, 0.08)
 	if DisplayServer.get_name() != "headless":
@@ -194,7 +209,7 @@ func _on_boss_attack_phase_entered(mode: String, phase: StringName) -> void:
 	_play_swing(0.9 if mode == "rupture" else (0.98 if mode == "charge" else 1.08))
 
 func _on_boss_attack_executed(mode: String) -> void:
-	# O primeiro frame ativo move a arena, mas não finge contato com o Vaso. A
+	# O primeiro frame ativo move a arena, mas não finge contato com o protagonista. A
 	# ruptura realmente golpeia o piso; corte e investida conservam apenas o peso
 	# corporal, deixando o impacto forte para `attack_connected`.
 	var strength := 2.8
@@ -213,16 +228,66 @@ func _on_boss_attack_connected(_mode: String, _target: Node2D, _damage: int) -> 
 	_play_impact()
 
 func _on_defeated(_actor: CharacterBody2D) -> void:
-	game_state.mark_boss_defeated("last_herald")
+	# Guarda contra dupla concessão: o sinal `defeated` só deve produzir um
+	# Eco, mesmo que dispare mais de uma vez ou a sala seja reentrada.
+	if game_state.is_boss_defeated("ultimo_arauto"):
+		return
+	game_state.mark_boss_defeated("ultimo_arauto")
+	_grant_order_echo()
 	boss_hud.visible = false
 	theme.stop()
 	if DisplayServer.get_name() != "headless":
 		herald_defeat.play()
-	hud.set_prompt("O Arauto caiu. O Vaso carrega o que restou.")
+	hud.set_prompt("O Arauto caiu. Você carrega o que restou.")
 	camera.add_impact(7.0)
 	player.controls_locked = true
+	_unlock_limiar_gate()
+	_apply_post_boss_altar()
 	await get_tree().create_timer(1.45).timeout
 	_show_end_card(true)
+
+# Ponto único de concessão do Eco da Ordem (integração, adendo do
+# coordenador): o chefe só emite o sinal `defeated`; quem concede o Eco é
+# este fluxo — nem o chefe, nem a reentrada na sala, nem outro agente.
+func _grant_order_echo() -> void:
+	var echo_manager := get_node_or_null("/root/EchoManager")
+	if echo_manager != null and echo_manager.has_method("absorb_echo"):
+		echo_manager.call("absorb_echo", "Ordem")
+		return
+	# Fallback se o autoload não estiver registrado: persiste via GameState e
+	# emite o mesmo evento, sem duplicar a concessão.
+	game_state.set_echo("Ordem")
+	game_state.progression_event.emit(GameState.EVENT_ECHO_ABSORBED, {"echo": "Ordem"})
+
+func _unlock_limiar_gate() -> void:
+	var seal := limiar_gate.get_node_or_null("Seal") as Polygon2D
+	if seal != null:
+		var fade := create_tween()
+		fade.tween_property(seal, "modulate:a", 0.12, 0.6)
+
+func _apply_post_boss_altar() -> void:
+	# O altar do santuário acende dourado após o chefe (Bíblia Vol. IV,
+	# Cap. 20: checkpoint → luz dourada / luz quente).
+	var altar := get_node_or_null("World/ProgressionAltar") as Node2D
+	if altar == null:
+		return
+	var light := altar.get_node_or_null("AltarLight") as PointLight2D
+	if light != null:
+		light.energy = 1.4
+
+func _on_limiar_gate_entered(body: Node2D) -> void:
+	if body != player:
+		return
+	if not game_state.is_boss_defeated("ultimo_arauto"):
+		hud.set_prompt("O portão da Ordem só se abre para quem venceu o Arauto.")
+		return
+	game_state.set_checkpoint(LIMIAR_SCENE, Vector2(80.0, 298.0))
+	game_state.transition_to("limiar", ROOM_ID, LIMIAR_SCENE)
+
+func _on_end_card_continue() -> void:
+	# O epílogo não encerra a demo no menu: atravessa para o Limiar, a sala
+	# de contemplação pós-chefe. A saída para regiões futuras fica selada lá.
+	game_state.transition_to("limiar", ROOM_ID, LIMIAR_SCENE)
 
 func _show_end_card(with_focus: bool) -> void:
 	_configure_epilogue()
@@ -241,13 +306,13 @@ func _configure_epilogue() -> void:
 	match decision:
 		"absorver":
 			title.text = "DUAS VOZES HERDAM O POSTO"
-			body.text = "O Arauto caiu, mas o Eco absorvido responde de dentro.\n%s" % ("A Criança já havia reconhecido a segunda voz." if child_heard else "Ninguém avisou ao Vaso qual delas venceria.")
+			body.text = "O Arauto caiu, mas o Eco absorvido responde de dentro.\n%s" % ("A Criança já havia reconhecido a segunda voz." if child_heard else "Ninguém avisou qual delas venceria.")
 		"destruir":
 			title.text = "O SILÊNCIO TEM ESTILHAÇOS"
-			body.text = "O voto termina, mas o Arquivo permanece quebrado.\n%s" % ("A Criança nomeou o som antes da batalha." if child_heard else "O Vaso só agora escuta o que destruiu.")
+			body.text = "O voto termina, mas o Scriptorium permanece quebrado.\n%s" % ("A Criança nomeou o som antes da batalha." if child_heard else "Você só agora escuta o que destruiu.")
 		"ignorar":
 			title.text = "A PORTA QUE NÃO FOI FORÇADA"
-			body.text = "O Eco deixado no Arquivo abre caminhos sem dono.\n%s" % ("A Criança esperou para ver esta escolha chegar." if child_heard else "A liberdade sobrevive sem testemunha.")
+			body.text = "O Eco deixado no Scriptorium abre caminhos sem dono.\n%s" % ("A Criança esperou para ver esta escolha chegar." if child_heard else "A liberdade sobrevive sem testemunha.")
 		_:
 			title.text = "O POSTO ESTÁ VAZIO"
 			body.text = "Ele não guardava um deus.\nGuardava o dever de continuar."
@@ -267,7 +332,7 @@ func _on_player_died() -> void:
 
 func _spawn_arena_ambience() -> void:
 	# Poeira fria e cinza de pedra ocupam o vazio da arena sem roubar leitura do
-	# Vaso ou do Arauto. A cena permanece viva mesmo durante a observação inicial.
+	# protagonista ou do Arauto. A cena permanece viva mesmo durante a observação inicial.
 	var ambience := Node2D.new()
 	ambience.name = "ArenaAmbience"
 	ambience.z_index = -2

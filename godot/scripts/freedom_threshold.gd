@@ -1,22 +1,21 @@
 extends Node2D
 
-## Limiar da Liberdade — quarta sala da vertical slice.
+## Limiar — quinta sala da Catedral da Ordem.
 ##
-## Tema: vento, risco e liberdade. Uma ponte votiva suspensa ensina os
-## Pêndulos de Prometeu em três exposições: isolado, combinado com vento e
-## sobre o abismo. O dash amplia a margem, mas não é requisito pixel-perfect.
-##
-## Eco da Liberdade concede dash extra (sem custo de energia) nesta área.
-## Demais Ecos precisam gerenciar energia com cuidado.
+## Tema: contemplação pós-chefe. Depois do Santuário, o templo respira: uma
+## ponte votiva sobre o vazio, pêndulos de Prometeu marcando o ritmo da
+## travessia, vento e poeira violeta. Poucos inimigos (uma Harpia de Mármore),
+## um relicário opcional no mirante e o portão selado para as regiões futuras.
+## A porta ocidental retorna ao Santuário. O Eco da Liberdade concede dash
+## extra (sem custo de energia) nesta área; os demais Ecos gerenciam energia.
 
-const ARCHIVE_SCENE := "res://godot/scenes/memory_archive.tscn"
-const SANCTUARY_SCENE := "res://godot/scenes/world/herald_approach.tscn"
-const ROOM_ID := "freedom"
+const SANCTUARY_SCENE := "res://godot/scenes/sanctuary_final.tscn"
+const ROOM_ID := "limiar"
 
 @onready var player: CharacterBody2D = $World/Player
 @onready var hud: GameHud = $CanvasLayer/GameHUD
 @onready var return_gate: Area2D = $World/ReturnGate
-@onready var sanctuary_gate: Area2D = $World/SanctuaryGate
+@onready var future_gate: Area2D = $World/FutureGate
 @onready var shrine: Area2D = $World/ThresholdShrine
 @onready var wind_area: Area2D = $World/WindArea
 @onready var order_passage: OrderSealBridge = $World/LowerOrderPassage
@@ -46,7 +45,7 @@ func _ready() -> void:
 
 	player.set_echo(str(game_state.profile.get("echo", "Nenhum")))
 	hud.bind_player(player)
-	hud.set_area("Limiar da Liberdade")
+	hud.set_area("Limiar")
 
 	# Entrada vinda do Arquivo (pela esquerda)
 	player.global_position = game_state.get_checkpoint(scene_file_path, Vector2(80.0, 298.0))
@@ -61,7 +60,7 @@ func _ready() -> void:
 
 	# Conecta sinais
 	return_gate.body_entered.connect(_on_return_gate_entered)
-	sanctuary_gate.body_entered.connect(_on_sanctuary_gate_entered)
+	future_gate.body_entered.connect(_on_future_gate_entered)
 	shrine.body_entered.connect(_on_shrine_entered)
 	wind_area.body_entered.connect(_on_wind_entered)
 	wind_area.body_exited.connect(_on_wind_exited)
@@ -83,7 +82,7 @@ func _ready() -> void:
 	if order_passage.is_materialized:
 		hud.set_prompt("ORDEM · o selo recompôs a passagem inferior")
 	else:
-		hud.set_prompt("Limiar da Liberdade · leia o ritmo das correntes de Prometeu")
+		hud.set_prompt("Limiar · o templo respira além do santuário")
 
 func _exit_tree() -> void:
 	for audio_player in [ambient, world_impact]:
@@ -105,20 +104,21 @@ func _process(_delta: float) -> void:
 func _on_return_gate_entered(body: Node2D) -> void:
 	if body != player:
 		return
-	game_state.set_checkpoint(ARCHIVE_SCENE, Vector2(555.0, 58.0))
-	game_state.transition_to("archive", ROOM_ID, ARCHIVE_SCENE)
+	game_state.set_checkpoint(SANCTUARY_SCENE, Vector2(1150.0, 298.0))
+	game_state.transition_to("santuario", ROOM_ID, SANCTUARY_SCENE)
 
-func _on_sanctuary_gate_entered(body: Node2D) -> void:
+func _on_future_gate_entered(body: Node2D) -> void:
 	if body != player:
 		return
-	game_state.set_checkpoint(SANCTUARY_SCENE, Vector2(112.0, 304.0))
-	game_state.transition_to("herald_approach", ROOM_ID, SANCTUARY_SCENE)
+	# Saída para regiões futuras (Biblioteca, Jardins...): selada nesta demo.
+	# O portão existe como promessa de expansão, não como transição.
+	hud.set_prompt("Além do Limiar, o templo ainda dorme. As próximas regiões aguardam.")
 
 func _on_shrine_entered(body: Node2D) -> void:
 	if body != player:
 		return
 	game_state.set_checkpoint(scene_file_path, player.global_position)
-	hud.set_prompt("O vento reconhece o Vaso. Checkpoint salvo.")
+	hud.set_prompt("O vento reconhece você. Checkpoint salvo.")
 
 func _on_wind_entered(body: Node2D) -> void:
 	if body == player:
@@ -212,6 +212,6 @@ func _on_player_died() -> void:
 		return
 	is_respawning = true
 	player.controls_locked = true
-	hud.set_prompt("O vento leva o Vaso de volta...")
+	hud.set_prompt("O vento leva você de volta...")
 	await get_tree().create_timer(1.0).timeout
 	game_state.return_to_checkpoint()

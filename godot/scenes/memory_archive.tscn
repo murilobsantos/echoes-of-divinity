@@ -14,7 +14,7 @@
 [ext_resource type="Texture2D" path="res://assets/props/archive-book-piles-v1.png" id="13_books"]
 [ext_resource type="Texture2D" path="res://assets/props/greek-ruin-archive-kit-v1.png" id="14_ruin_kit"]
 [ext_resource type="PackedScene" path="res://godot/scenes/actors/blind_oracle.tscn" id="15_oracle"]
-[ext_resource type="PackedScene" path="res://godot/scenes/world/echo_portal.tscn" id="16_portal"]
+[ext_resource type="PackedScene" path="res://godot/scenes/actors/hoplite.tscn" id="16_hoplite"]
 [ext_resource type="PackedScene" path="res://godot/scenes/world/ritual_prop_motion.tscn" id="17_motion"]
 [ext_resource type="Script" path="res://godot/scripts/animation/prop_frame_animator.gd" id="18_animator"]
 [ext_resource type="Texture2D" path="res://assets/tiles/chamber-funerary-floor-v1.png" id="19_floor"]
@@ -281,12 +281,8 @@ position = Vector2(80, 298)
 [node name="BlindOracle" parent="World" instance=ExtResource("15_oracle")]
 position = Vector2(338, 296)
 
-[node name="MemoryAnnexPortal" parent="World" instance=ExtResource("16_portal")]
-position = Vector2(570, 68)
-target_room_id = "memory_annex"
-required_echo = "Memória"
-discovery_text = "Nomes apagados reaparecem no mármore."
-surface_offset_y = -10.0
+[node name="Hoplite" parent="World" instance=ExtResource("16_hoplite")]
+position = Vector2(560, 298)
 
 [node name="ReturnGate" type="Area2D" parent="World"]
 position = Vector2(20, 244)

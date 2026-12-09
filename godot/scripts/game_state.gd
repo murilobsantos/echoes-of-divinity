@@ -5,10 +5,31 @@ extends Node
 ## dependentes de um coletor específico.
 signal progression_event(event_name: StringName, data: Dictionary)
 
+## Catálogo de eventos de progressão (reescrita Bíblia/Steam).
+## Cada evento é um fato de domínio; o autoload de playtest pode observá-los
+## sem tornar save, economia ou navegação dependentes de um coletor.
+## Emitidos aqui ou pelos sistemas donos de cada momento:
+## - echo_selected {echo} — o Eco ativo do perfil mudou (set_echo).
+## - echo_absorbed {echo} — o protagonista absorveu um Eco (EchoManager.absorb_echo).
+##   É o momento narrativo da absorção (Bíblia §3.4: o Eco reage, resiste e só
+##   então escolhe o portador); não confundir com echo_selected, que é só a
+##   troca do Eco ativo no perfil.
+## - altar_rested {scene, altar} — descanso concluído num Altar (Altar.rest()).
+## - boss_started {boss} — a luta de um chefe começou (o BossController do
+##   chefe emite via GameState.progression_event; o chefe em si é de outro agente).
+## - boss_defeated {boss} — chefe derrotado (mark_boss_defeated).
+## - checkpoint_saved {scene, position} — checkpoint gravado (set_checkpoint).
+## - collectible_found {item} / archive_decision {decision, fragment_reward} /
+##   upgrade_purchased {upgrade, rank, cost} / relic_purchased {relic, cost} /
+##   room_transition {from, to} — como antes.
+const EVENT_ECHO_ABSORBED := &"echo_absorbed"
+const EVENT_ALTAR_RESTED := &"altar_rested"
+const EVENT_BOSS_STARTED := &"boss_started"
+
 const SAVE_PATH := "user://echoes_of_divinity_save.json"
 const SAVE_TEMP_PATH := "user://echoes_of_divinity_save.pending.json"
 const SAVE_BACKUP_PATH := "user://echoes_of_divinity_save.backup.json"
-const SAVE_VERSION := 6
+const SAVE_VERSION := 7
 const DEFAULT_CHECKPOINT_SCENE := "res://godot/scenes/vertical_slice.tscn"
 const DEFAULT_CHECKPOINT_POSITION := Vector2(130.0, 298.0)
 const VALID_ECHOES := ["Nenhum", "Ordem", "Memória", "Liberdade"]

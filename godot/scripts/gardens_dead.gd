@@ -1,8 +1,16 @@
 extends Node2D
 
-const ARCHIVE_SCENE := "res://godot/scenes/world/broken_agora.tscn"
-const CHAMBER_SCENE := "res://godot/scenes/vertical_slice.tscn"
-const ROOM_ID := "gardens"
+## Nave das Colunas — segunda sala da Catedral da Ordem.
+##
+## Tema: colunas infinitas, mármore branco, correntes douradas. Exploração e
+## combate: um Hoplita guarda o meio da nave, a Sentinela de Mármore — elite,
+## mini-chefe da região — vigia a passagem oriental para o Santuário, e um
+## Portador de Estela sustenta a retaguarda. O portal central sobe para o
+## Scriptorium da Ordem; a porta ocidental retorna à Entrada.
+
+const SANCTUARY_SCENE := "res://godot/scenes/sanctuary_final.tscn"
+const ENTRADA_SCENE := "res://godot/scenes/vertical_slice.tscn"
+const ROOM_ID := "nave"
 
 @onready var player: CharacterBody2D = $World/Player
 @onready var return_gate: Area2D = $World/ReturnGate
@@ -34,10 +42,10 @@ func _ready() -> void:
 	var saved_profile: Dictionary = game_state.get("profile")
 	player.set_echo(str(saved_profile.get("echo", "Nenhum")))
 	hud.bind_player(player)
-	hud.set_area("Jardins Mortos")
-	hud.set_prompt("Jardins Mortos · retorne à esquerda quando desejar")
+	hud.set_area("Nave das Colunas")
+	hud.set_prompt("Nave das Colunas · retorne à esquerda quando desejar")
 	var spawn_position: Vector2 = game_state.call("get_checkpoint", scene_file_path, Vector2(108.0, 298.0))
-	# Checkpoints antigos salvavam o Vaso no centro visual do relicário. Um
+	# Checkpoints antigos salvavam o protagonista no centro visual do relicário. Um
 	# retorno nunca deve começar com personagem e landmark ocupando a mesma
 	# silhueta; normalizamos também perfis já existentes.
 	if spawn_position.distance_to(Vector2(690.0, 298.0)) < 90.0:
@@ -65,7 +73,7 @@ func _ready() -> void:
 	_prepare_echo_child()
 
 func _process(_delta: float) -> void:
-	# Ruinas de primeiro plano passam na frente do Vaso e deslizam um pouco
+	# Ruinas de primeiro plano passam na frente do protagonista e deslizam um pouco
 	# mais rapido que o mundo: profundidade sem tocar em colisao.
 	var camera_x: float = camera.global_position.x
 	foreground_west.position.x = float(_foreground_base_x["west"]) - (camera_x - 320.0) * 0.12
@@ -82,18 +90,18 @@ func _process(_delta: float) -> void:
 func _on_return_gate_entered(body: Node2D) -> void:
 	if body != player:
 		return
-	game_state.call("set_checkpoint", CHAMBER_SCENE, Vector2(1120.0, 298.0))
-	game_state.transition_to("chamber", ROOM_ID, CHAMBER_SCENE)
+	game_state.call("set_checkpoint", ENTRADA_SCENE, Vector2(960.0, 298.0))
+	game_state.transition_to("entrada", ROOM_ID, ENTRADA_SCENE)
 
 func _on_shrine_entered(body: Node2D) -> void:
 	if body != player:
 		return
 	game_state.call("set_checkpoint", scene_file_path, Vector2(580.0, 298.0))
-	hud.set_prompt("A raiz recorda seu nome. Checkpoint salvo.")
+	hud.set_prompt("O mármore recorda seu peso. Checkpoint salvo.")
 
 func _prepare_memory_shard() -> void:
-	# A recompensa escondida entre raízes é narrativa e persistente: não infla
-	# números, mas torna a exploração parte da memória do Vaso.
+	# A recompensa escondida entre as colunas é narrativa e persistente: não infla
+	# números, mas torna a exploração parte da memória do receptáculo.
 	if game_state.call("has_collectible", MEMORY_SHARD_ID):
 		memory_shard.queue_free()
 		return
@@ -122,7 +130,7 @@ func _on_memory_shard_exited(body: Node2D) -> void:
 		return
 	near_memory_shard = false
 	if not game_state.call("has_collectible", MEMORY_SHARD_ID):
-		hud.set_prompt("Jardins Mortos · a Sentinela guarda a passagem oriental")
+		hud.set_prompt("Nave das Colunas · a Sentinela guarda a passagem oriental")
 
 func _on_echo_child_entered(body: Node2D) -> void:
 	if body != player:
@@ -135,15 +143,14 @@ func _on_echo_child_exited(body: Node2D) -> void:
 		return
 	near_echo_child = false
 	if not child_dialogue_open:
-		hud.set_prompt("Jardins Mortos · o santuário repousa entre as raízes")
+		hud.set_prompt("Nave das Colunas · o santuário repousa além das colunas")
 
 func _open_echo_child_dialogue() -> void:
 	child_dialogue_open = true
 	player.controls_locked = true
 	child_dialogue.visible = true
 	var echo_name := str(game_state.profile.get("echo", "Nenhum"))
-	var line := "\"Você ainda escuta o vazio entre um passo e outro.\""
-	match echo_name:
+	var line := "\"Você ainda escuta o vazio entre um passo e outro.\""	match echo_name:
 		"Ordem":
 			line = "\"Não chame de dever aquilo que você teme soltar.\""
 		"Memória":
@@ -171,7 +178,7 @@ func _collect_memory_shard() -> void:
 		near_memory_shard = false
 		return
 	near_memory_shard = false
-	hud.set_prompt("MEMÓRIA · ‘As raízes cresceram para dentro do mármore.’")
+	hud.set_prompt("MEMÓRIA · ‘As colunas lembram cada passo que já sustentaram.’")
 	_shake_camera(2.0)
 	var fade := memory_shard.create_tween()
 	fade.tween_property(memory_shard, "modulate:a", 0.0, 0.3)
@@ -181,10 +188,10 @@ func _on_sanctuary_gate_entered(body: Node2D) -> void:
 	if body != player:
 		return
 	if not sentinel_cleared:
-		hud.set_prompt("As raízes não cedem enquanto a Sentinela vigia.")
+		hud.set_prompt("As colunas não cedem enquanto a Sentinela vigia.")
 		return
-	game_state.call("set_checkpoint", ARCHIVE_SCENE, Vector2(112.0, 304.0))
-	game_state.transition_to("broken_agora", ROOM_ID, ARCHIVE_SCENE)
+	game_state.call("set_checkpoint", SANCTUARY_SCENE, Vector2(150.0, 298.0))
+	game_state.transition_to("santuario", ROOM_ID, SANCTUARY_SCENE)
 
 func _on_player_attack_connected(damage: int) -> void:
 	_shake_camera(3.0 if damage == 1 else 5.0)
@@ -193,8 +200,12 @@ func _on_echo_connected(echo_name: String, _damage: int) -> void:
 	_shake_camera(5.0 if echo_name == "Ordem" else 3.0)
 
 func _on_sentinel_defeated(_sentinel: CharacterBody2D) -> void:
+	# Mini-chefe da região (Bíblia Vol. XVI, Cap. 5): a Sentinela de Mármore
+	# é a elite que guarda o Santuário. Não há vars exportadas de HP/dano em
+	# marble_sentinel.gd (HP 14 e dano 4 fixos no script) — a condição de elite
+	# aqui é posicional e narrativa, não numérica.
 	sentinel_cleared = true
-	hud.set_prompt("A Sentinela de Mármore silencia. As raízes se abrem adiante.")
+	hud.set_prompt("A Sentinela de Mármore silencia. As colunas se abrem adiante.")
 	_shake_camera(5.0)
 
 func _on_sentinel_telegraph() -> void:
@@ -202,7 +213,7 @@ func _on_sentinel_telegraph() -> void:
 
 func _on_sentinel_execution() -> void:
 	# O deslocamento do punho tem peso próprio, porém impacto forte pertence ao
-	# `damage_received` do Vaso. Assim uma esquiva limpa não parece um acerto.
+	# `damage_received` do protagonista. Assim uma esquiva limpa não parece um acerto.
 	_shake_camera(1.6)
 
 func _on_player_damage_received(_damage: int) -> void:
@@ -213,7 +224,7 @@ func _on_player_landed(_position: Vector2, intensity: float) -> void:
 
 func _spawn_garden_ambience() -> void:
 	# Cinza, pó de mármore e poucas fagulhas de bronze ocupam o ar. A atmosfera
-	# nasce da ruína colossal, sem transformar os Jardins em um campo de neon.
+	# nasce da nave colossal, sem transformar a Catedral em um campo de neon.
 	for index in range(24):
 		var mote := Polygon2D.new()
 		var size := randf_range(0.7, 1.6)
@@ -239,6 +250,6 @@ func _on_player_died() -> void:
 		return
 	is_respawning = true
 	player.controls_locked = true
-	hud.set_prompt("As raízes recolhem o Vaso...")
+	hud.set_prompt("As colunas recolhem você...")
 	await get_tree().create_timer(1.0).timeout
 	game_state.return_to_checkpoint()

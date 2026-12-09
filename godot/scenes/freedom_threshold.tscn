@@ -1,4 +1,4 @@
-[gd_scene load_steps=25 format=3]
+[gd_scene load_steps=24 format=3]
 
 [ext_resource type="Script" path="res://godot/scripts/freedom_threshold.gd" id="1"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/freedom-threshold-background-framed-640.png" id="2"]
@@ -14,7 +14,6 @@
 [ext_resource type="PackedScene" path="res://godot/scenes/world/promethean_pendulum.tscn" id="13_pendulum"]
 [ext_resource type="PackedScene" path="res://godot/scenes/world/order_seal_bridge.tscn" id="14_order_bridge"]
 [ext_resource type="PackedScene" path="res://godot/scenes/actors/marble_harpy.tscn" id="15_harpy"]
-[ext_resource type="PackedScene" path="res://godot/scenes/world/echo_portal.tscn" id="16_portal"]
 [ext_resource type="Texture2D" path="res://assets/props/chamber-east-threshold-v1.png" id="17_relic_niche"]
 [ext_resource type="PackedScene" path="res://godot/scenes/world/ritual_prop_motion.tscn" id="18_motion"]
 [ext_resource type="Script" path="res://godot/scripts/animation/prop_frame_animator.gd" id="19_animator"]
@@ -238,11 +237,8 @@ position = Vector2(80, 298)
 [node name="MarbleHarpy" parent="World" instance=ExtResource("15_harpy")]
 position = Vector2(930, 116)
 
-[node name="WindCryptPortal" parent="World" instance=ExtResource("16_portal")]
-position = Vector2(1080, 296)
-target_room_id = "wind_crypt"
-required_echo = "Liberdade"
-discovery_text = "O vento abre uma cripta lateral."
+[node name="PanoramaPoint" type="Marker2D" parent="World"]
+position = Vector2(786, 232)
 
 [node name="ReturnGate" type="Area2D" parent="World"]
 position = Vector2(20, 244)
@@ -250,10 +246,10 @@ position = Vector2(20, 244)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World/ReturnGate"]
 shape = SubResource("AreaShape")
 
-[node name="SanctuaryGate" type="Area2D" parent="World"]
+[node name="FutureGate" type="Area2D" parent="World"]
 position = Vector2(1252, 244)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="World/SanctuaryGate"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/FutureGate"]
 shape = SubResource("AreaShape")
 
 [node name="ThresholdShrine" type="Area2D" parent="World"]

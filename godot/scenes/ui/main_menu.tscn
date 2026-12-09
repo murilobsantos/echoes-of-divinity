@@ -118,7 +118,7 @@ color = Color(0.65, 0.46, 0.22, 0.82)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.64, 0.68, 0.7, 1)
 theme_override_font_sizes/font_size = 11
-text = "O PANTEÃO CAIU. O VASO AINDA ESCUTA."
+text = "O PANTEÃO CAIU. OS ECOS AINDA ESCUTAM."
 
 [node name="MenuPanel" type="Panel" parent="."]
 layout_mode = 0
@@ -268,7 +268,7 @@ theme_override_constants/separation = 12
 [node name="Message" type="Label" parent="Confirmation/Content"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.85, 0.82, 0.76, 1)
-text = "INICIAR UM NOVO VASO?\nO PROGRESSO ATUAL SERÁ SUBSTITUÍDO."
+text = "INICIAR UMA NOVA JORNADA?\nO PROGRESSO ATUAL SERÁ SUBSTITUÍDO."
 horizontal_alignment = 1
 
 [node name="Actions" type="HBoxContainer" parent="Confirmation/Content"]

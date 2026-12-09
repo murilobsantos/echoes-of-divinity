@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=3]
+[gd_scene load_steps=23 format=3]
 
 [ext_resource type="Script" path="res://godot/scripts/sanctuary_final.gd" id="1"]
 [ext_resource type="PackedScene" path="res://godot/scenes/player.tscn" id="2"]
@@ -16,12 +16,16 @@
 [ext_resource type="Texture2D" path="res://assets/tiles/chamber-funerary-floor-v1.png" id="15_floor"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/abyss-ruins-parallax-320.png" id="30_px_far"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/sanctuary-last-herald-arena-v1.png" id="31_px_mid"]
+[ext_resource type="PackedScene" path="res://godot/scenes/world/progression_altar.tscn" id="22_altar"]
 
 [sub_resource type="RectangleShape2D" id="Ground"]
 size = Vector2(1280, 48)
 
 [sub_resource type="RectangleShape2D" id="ArenaWall"]
 size = Vector2(48, 720)
+
+[sub_resource type="RectangleShape2D" id="LimiarGateShape"]
+size = Vector2(54, 128)
 
 [sub_resource type="StyleBoxFlat" id="BossHealthBackground"]
 bg_color = Color(0.018, 0.015, 0.028, 0.96)
@@ -156,6 +160,24 @@ shape = SubResource("ArenaWall")
 position = Vector2(150,298)
 [node name="LastHerald" parent="World" instance=ExtResource("4")]
 position = Vector2(960,298)
+
+[node name="ProgressionAltar" parent="World" instance=ExtResource("22_altar")]
+position = Vector2(300, 262)
+altar_id = "catedral_santuario"
+
+[node name="LimiarGate" type="Area2D" parent="World"]
+position = Vector2(1230, 220)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/LimiarGate"]
+shape = SubResource("LimiarGateShape")
+
+[node name="Seal" type="Polygon2D" parent="World/LimiarGate"]
+polygon = PackedVector2Array(0, -60, 10, -30, 6, 0, 10, 30, 0, 60, -10, 30, -6, 0, -10, -30)
+color = Color(0.95, 0.65, 0.2, 0.72)
+
+[node name="ArenaEntry" type="Marker2D" parent="World"]
+position = Vector2(80, 298)
+
 [node name="Audio" type="Node" parent="."]
 [node name="Ambient" type="AudioStreamPlayer" parent="Audio"]
 stream = ExtResource("7")
@@ -336,4 +358,4 @@ layout_mode = 2
 [node name="Return" type="Button" parent="CanvasLayer/EndCard/Panel/Content"]
 custom_minimum_size = Vector2(0, 34)
 layout_mode = 2
-text = "RETORNAR AO TÍTULO"
+text = "ATRAVESSAR O LIMIAR"

@@ -1,7 +1,7 @@
 class_name GameHud
 extends Control
 
-## HUD de runtime. Não decide regras: observa o Vaso e apresenta estado,
+## HUD de runtime. Não decide regras: observa o protagonista e apresenta estado,
 ## local e prompt contextual. Salas só definem contexto, nunca desenham HUD.
 
 @onready var area_reveal: Control = $AreaReveal
@@ -14,6 +14,7 @@ extends Control
 @onready var energy_fill: ProgressBar = $Top/Energy
 @onready var health_value: Label = $Top/HealthValue
 @onready var energy_value: Label = $Top/EnergyValue
+@onready var fragments_value: Label = $Top/FragmentsValue
 @onready var prompt: Label = $Prompt/Label
 
 var player: Node
@@ -27,6 +28,10 @@ func _ready() -> void:
 	if accessibility != null:
 		accessibility.settings_changed.connect(_apply_accessibility)
 		accessibility.input_device_changed.connect(_on_input_device_changed)
+	var game_state := get_node_or_null("/root/GameState")
+	if game_state != null and game_state.has_signal("progression_event"):
+		game_state.progression_event.connect(_on_progression_event)
+	_refresh_fragments()
 
 func _apply_accessibility() -> void:
 	var accessibility := get_node_or_null("/root/Accessibility")
@@ -44,6 +49,15 @@ const ECHO_ICONS := {
 	"Memória": preload("res://assets/ui/echo-memory-sigil-v1.png"),
 	"Liberdade": preload("res://assets/ui/echo-freedom-sigil-v1.png"),
 }
+
+## Cor do rótulo do Eco por Eco dominante (Bíblia §3.5, decisão do Murilo):
+## Ordem = dourado, Memória = azul/turquesa, Liberdade = roxo/violeta.
+const ECHO_COLORS := {
+	"Ordem": Color(0.93, 0.72, 0.3),
+	"Memória": Color(0.42, 0.85, 0.95),
+	"Liberdade": Color(0.72, 0.55, 0.95),
+}
+const ECHO_COLOR_DEFAULT := Color(0.76, 0.8, 0.9, 0.96)
 
 func bind_player(actor: Node) -> void:
 	if player != null and player.has_signal("vitals_changed") and player.vitals_changed.is_connected(_on_vitals_changed):
@@ -110,5 +124,22 @@ func _on_vitals_changed(health: int, max_health: int, energy: int, max_energy: i
 	health_value.text = "%d / %d" % [health, max_health]
 	energy_value.text = "%d / %d" % [energy, max_energy]
 	echo_label.text = "ECO · %s" % echo_name
+	echo_label.add_theme_color_override("font_color", ECHO_COLORS.get(echo_name, ECHO_COLOR_DEFAULT))
 	echo_icon.texture = ECHO_ICONS.get(echo_name)
 	echo_icon.visible = echo_icon.texture != null
+	_refresh_fragments()
+
+## Apenas apresenta o contador de Fragmentos do perfil (Bíblia §6.7/§9.2).
+## Nenhuma regra de ganho ou gasto vive aqui; isso pertence ao GameState.
+func _refresh_fragments() -> void:
+	if not is_instance_valid(fragments_value):
+		return
+	var game_state := get_node_or_null("/root/GameState")
+	if game_state == null:
+		return
+	fragments_value.text = str(int(game_state.profile.get("fragments", 0)))
+
+func _on_progression_event(event_name: StringName, _data: Dictionary) -> void:
+	# Fragmentos mudam por decisão no Arquivo, compra de melhoria ou relíquia.
+	if event_name in [&"archive_decision", &"upgrade_purchased", &"relic_purchased"]:
+		_refresh_fragments()

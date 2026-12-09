@@ -61,12 +61,27 @@ func map_position(room_id: String) -> Vector2:
 	return Vector2(WorldGraphScript.ROOMS[room_id].map) * float(layout.scale) + Vector2(layout.offset)
 
 func _map_layout() -> Dictionary:
-	var graph_bounds := Rect2(Vector2(90, 75), Vector2(805, 210))
+	var graph_bounds := _graph_bounds()
 	var available := Rect2(Vector2(42, 78), Vector2(panel.size.x - 84, panel.size.y - 150))
 	var map_scale := minf(available.size.x / graph_bounds.size.x, available.size.y / graph_bounds.size.y)
 	var drawn_size := graph_bounds.size * map_scale
 	var offset := available.position + (available.size - drawn_size) * 0.5 - graph_bounds.position * map_scale
 	return {"scale": map_scale, "offset": offset}
+
+## Limites do desenho derivados das posições do WorldGraph, para que o mapa
+## acompanhe a reescrita das salas sem precisar de constantes novas aqui.
+func _graph_bounds() -> Rect2:
+	var fallback := Rect2(Vector2(90, 75), Vector2(805, 210))
+	var min_pos := Vector2(INF, INF)
+	var max_pos := Vector2(-INF, -INF)
+	for room_id in WorldGraphScript.ROOMS:
+		var pos: Vector2 = WorldGraphScript.ROOMS[room_id].map
+		min_pos = min_pos.min(pos)
+		max_pos = max_pos.max(pos)
+	if min_pos.x == INF:
+		return fallback
+	var pad := Vector2(30, 30)
+	return Rect2(min_pos - pad, (max_pos - min_pos) + pad * 2)
 
 func _draw_map() -> void:
 	panel.draw_rect(Rect2(Vector2.ZERO, panel.size), Color(0.018, 0.025, 0.045, 0.96))

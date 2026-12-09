@@ -4,8 +4,10 @@ class_name LastHerald
 ## O Último Arauto: chefe de leitura, compromisso e resposta.
 ##
 ## A família visual do Arauto usa mármore funerário, bronze escuro, fissuras
-## ciano e um único machado ritual. O timing físico nasce das mesmas fases que
-## dirigem as poses; toda ofensiva termina numa janela punível.
+## douradas (Eco da Ordem) e um único machado ritual. O timing físico nasce das
+## mesmas fases que dirigem as poses; toda ofensiva termina numa janela punível.
+## Fase 1 (Reescrita Bíblia/Steam): primeiro chefe da Catedral da Ordem.
+## Fase 2 (Avatar da Ordem) usa o dourado da Ordem — nunca o ciano antigo.
 
 signal defeated(boss: CharacterBody2D)
 signal phase_changed(phase: int)
@@ -119,7 +121,14 @@ func awaken() -> void:
 	if active or is_defeated:
 		return
 	active = true
+	# O Arauto se ergue devagar: 1 s de silêncio antes de agir (Bíblia Vol. XIV,
+	# Cap. 17 — "levanta lentamente e a arena inteira vibra"). A cinemática
+	# completa de ajoelhado→erguido precisa de quadros novos (Fase 2).
+	decision_cooldown = 1.0
 	_enter_state(State.NEUTRAL)
+	var game_state := get_node_or_null("/root/GameState")
+	if game_state != null:
+		game_state.progression_event.emit(GameState.EVENT_BOSS_STARTED, {"boss": "ultimo_arauto"})
 
 func disable_from_save() -> void:
 	is_defeated = true
@@ -284,7 +293,7 @@ func _spawn_attack_vfx(mode: String) -> void:
 		"charge":
 			effect.position = Vector2(facing * 58.0, -44.0)
 			effect.scale = Vector2(0.82, 0.82)
-			effect.modulate = Color(0.67, 0.9, 0.96, 0.82)
+			effect.modulate = Color(0.9, 0.7, 0.3, 0.82)
 		"rupture":
 			effect.position = Vector2(0.0, -20.0)
 			effect.scale = Vector2(1.05, 0.46)
@@ -292,7 +301,7 @@ func _spawn_attack_vfx(mode: String) -> void:
 		_:
 			effect.position = Vector2(facing * 68.0, -51.0)
 			effect.scale = Vector2(0.58, 0.58)
-			effect.modulate = Color(0.76, 0.9, 0.94, 0.86)
+			effect.modulate = Color(0.95, 0.78, 0.38, 0.86)
 	add_child(effect)
 	var tween := effect.create_tween().set_parallel(true)
 	tween.tween_property(effect, "scale", effect.scale * 1.08, 0.18).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
@@ -402,7 +411,7 @@ func _update_sprite() -> void:
 			cadence = STAGGER_TIME
 		State.PHASE_TRANSITION:
 			sprite.scale = _base_sprite_scale * Vector2(1.0 + sin(state_elapsed * 18.0) * 0.035, 1.0 - sin(state_elapsed * 18.0) * 0.025)
-			sprite.modulate = Color(0.64, 0.94, 1.0)
+			sprite.modulate = Color(1.0, 0.8, 0.45)
 		State.DEFEATED:
 			frames = _animations["death"]
 			cadence = DEATH_DURATION
@@ -464,7 +473,9 @@ func _create_phase_aura() -> void:
 	for ring_index in range(3):
 		var fracture := Line2D.new()
 		fracture.width = 1.35 if ring_index < 2 else 2.0
-		fracture.default_color = Color(0.34, 0.86, 0.96, 0.42 - ring_index * 0.07)
+		# Dourado da Ordem (Bíblia Vol. II, Cap. 17): o Eco rompe o corpo do
+		# Arauto e ele vira Avatar da Ordem. Nunca ciano — ciano é Memória.
+		fracture.default_color = Color(0.93, 0.68, 0.28, 0.42 - ring_index * 0.07)
 		fracture.antialiased = false
 		var points := PackedVector2Array()
 		var point_count := 13
@@ -561,7 +572,7 @@ func _flash_damage() -> void:
 	tween.tween_property(sprite, "modulate", _resting_sprite_color(), 0.11)
 
 func _resting_sprite_color() -> Color:
-	return Color(0.86, 0.97, 1.0) if phase_two else Color.WHITE
+	return Color(1.0, 0.88, 0.6) if phase_two else Color.WHITE
 
 func _begin_defeat() -> void:
 	active = false

@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=3]
+[gd_scene load_steps=22 format=3]
 
 [ext_resource type="Script" path="res://godot/scripts/gardens_dead.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://godot/scenes/player.tscn" id="2_player"]
@@ -19,6 +19,7 @@
 [ext_resource type="Texture2D" path="res://assets/tiles/chamber-funerary-floor-v1.png" id="21_floor"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/jardins-mortos-moon.png" id="30_px_far"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/gardens-dead-ruins-midground-v2.png" id="31_px_mid"]
+[ext_resource type="PackedScene" path="res://godot/scenes/actors/hoplite.tscn" id="22_hoplite"]
 [sub_resource type="RectangleShape2D" id="GroundShape"]
 size = Vector2(1750, 48)
 
@@ -349,13 +350,16 @@ texture_filter = 1
 [node name="MarbleSentinel" parent="World" instance=ExtResource("6_sentinel")]
 position = Vector2(1120, 298)
 
+[node name="Hoplite" parent="World" instance=ExtResource("22_hoplite")]
+position = Vector2(560, 298)
+
 [node name="SteleBearer" parent="World" instance=ExtResource("16_stele")]
 position = Vector2(1392, 298)
 
-[node name="RootCryptPortal" parent="World" instance=ExtResource("17_portal")]
+[node name="ScriptoriumPortal" parent="World" instance=ExtResource("17_portal")]
 position = Vector2(890, 239)
-target_room_id = "root_crypt"
-discovery_text = "Raízes descem para uma cripta esquecida."
+target_room_id = "scriptorium"
+discovery_text = "Uma escada de mármore sobe para o Scriptorium da Ordem."
 surface_offset_y = -9.0
 
 [node name="ReturnGate" type="Area2D" parent="World"]

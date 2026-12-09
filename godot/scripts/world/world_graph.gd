@@ -1,39 +1,43 @@
 class_name WorldGraph
 extends RefCounted
 
-## Grafo canônico da vertical slice expandida. Posição serve somente ao mapa;
-## conectividade e bloqueio servem ao runtime e aos testes de estrutura.
+## Grafo canônico da Catedral da Ordem (demo Steam).
+## Cinco salas reaproveitadas da vertical slice como base de layout
+## (Bíblia §9.4, Opção A; decisões de Murilo, 2026-12-09).
+## Posição serve somente ao mapa; conectividade e bloqueio servem ao
+## runtime e aos testes de estrutura.
+##
+## Estrutura interna da região (Vol. XVI, Cap. 5):
+## Entrada → Exploração → Desafio → Descoberta → Atalho → Mini-chefe →
+## Novo caminho → Boss → Conexão.
+##   entrada: despertar; ensina movimento/ataque sem tutorial escrito.
+##   nave: exploração + combate; mini-chefe Sentinela de Mármore (elite).
+##   scriptorium: descoberta (decisão do códice da Ordem).
+##   santuario: arena do Último Arauto (primeiro chefe; Eco da Ordem).
+##   limiar: contemplação pós-chefe; saída para regiões futuras.
+##
+## Portões:
+##   "boss_ultimo_arauto": santuario → limiar só abre após derrotar o
+##   Último Arauto (GameState.is_boss_defeated("ultimo_arauto")).
+##   "shortcut_scriptorium": atalho scriptorium → entrada; abre quando o
+##   jogador visita o scriptorium e decide o destino do códice da Ordem —
+##   a porta de retorno só existe dentro do scriptorium, então a condição
+##   é satisfeita por construção (sem checagem extra em runtime).
 
 const ROOMS := {
-	"chamber": {"name": "Câmara do Despertar", "scene": "res://godot/scenes/vertical_slice.tscn", "zone": "Túmulo", "map": Vector2(90, 180)},
-	"gardens": {"name": "Jardins Mortos", "scene": "res://godot/scenes/gardens_dead.tscn", "zone": "Jardins", "map": Vector2(205, 180)},
-	"root_crypt": {"name": "Cripta das Raízes", "scene": "res://godot/scenes/world/root_crypt.tscn", "zone": "Jardins", "map": Vector2(205, 285)},
-	"ossuary": {"name": "Ossuário Votivo", "scene": "res://godot/scenes/world/votive_ossuary.tscn", "zone": "Túmulo", "map": Vector2(90, 285)},
-	"broken_agora": {"name": "Ágora Fraturada", "scene": "res://godot/scenes/world/broken_agora.tscn", "zone": "Jardins", "map": Vector2(320, 180)},
-	"archive": {"name": "Arquivo da Memória", "scene": "res://godot/scenes/memory_archive.tscn", "zone": "Arquivo", "map": Vector2(435, 180)},
-	"memory_annex": {"name": "Anexo dos Nomes", "scene": "res://godot/scenes/world/memory_annex.tscn", "zone": "Arquivo", "map": Vector2(435, 75)},
-	"freedom": {"name": "Limiar da Liberdade", "scene": "res://godot/scenes/freedom_threshold.tscn", "zone": "Limiar", "map": Vector2(550, 180)},
-	"wind_crypt": {"name": "Cripta dos Ventos", "scene": "res://godot/scenes/world/wind_crypt.tscn", "zone": "Limiar", "map": Vector2(665, 180)},
-	"processional_bridge": {"name": "Ponte Processional", "scene": "res://godot/scenes/world/processional_bridge.tscn", "zone": "Limiar", "map": Vector2(780, 180)},
-	"herald_approach": {"name": "Adro do Último Voto", "scene": "res://godot/scenes/world/herald_approach.tscn", "zone": "Santuário", "map": Vector2(780, 285)},
-	"sanctuary": {"name": "Santuário do Último Arauto", "scene": "res://godot/scenes/sanctuary_final.tscn", "zone": "Santuário", "map": Vector2(895, 180)},
+	"entrada": {"name": "Entrada da Catedral", "scene": "res://godot/scenes/vertical_slice.tscn", "zone": "Catedral", "map": Vector2(90, 180)},
+	"nave": {"name": "Nave das Colunas", "scene": "res://godot/scenes/gardens_dead.tscn", "zone": "Catedral", "map": Vector2(205, 180)},
+	"scriptorium": {"name": "Scriptorium da Ordem", "scene": "res://godot/scenes/memory_archive.tscn", "zone": "Catedral", "map": Vector2(205, 75)},
+	"santuario": {"name": "Santuário do Último Arauto", "scene": "res://godot/scenes/sanctuary_final.tscn", "zone": "Catedral", "map": Vector2(320, 180)},
+	"limiar": {"name": "Limiar", "scene": "res://godot/scenes/freedom_threshold.tscn", "zone": "Catedral", "map": Vector2(435, 180)},
 }
 
 const EDGES := [
-	["chamber", "gardens", ""],
-	["gardens", "root_crypt", ""],
-	["root_crypt", "ossuary", "Ordem"],
-	["ossuary", "chamber", "shortcut_ossuary"],
-	["gardens", "broken_agora", ""],
-	["broken_agora", "archive", ""],
-	["archive", "memory_annex", "Memória"],
-	["memory_annex", "chamber", "shortcut_memory"],
-	["archive", "freedom", ""],
-	["freedom", "wind_crypt", "Liberdade"],
-	["wind_crypt", "processional_bridge", ""],
-	["processional_bridge", "sanctuary", ""],
-	["freedom", "herald_approach", ""],
-	["herald_approach", "sanctuary", "shortcut_herald"],
+	["entrada", "nave", ""],
+	["nave", "scriptorium", ""],
+	["nave", "santuario", ""],
+	["santuario", "limiar", "boss_ultimo_arauto"],
+	["scriptorium", "entrada", "shortcut_scriptorium"],
 ]
 
 static func room_id_for_scene(scene_path: String) -> String:
@@ -65,25 +69,17 @@ static func gate_label(gate_id: String) -> String:
 		"Ordem": "ORDEM",
 		"Memória": "MEMÓRIA",
 		"Liberdade": "LIBERDADE",
-		"shortcut_ossuary": "ATALHO",
-		"shortcut_memory": "ATALHO",
-		"shortcut_herald": "ATALHO",
+		"boss_ultimo_arauto": "ÚLTIMO ARAUTO",
+		"shortcut_scriptorium": "ATALHO",
 	}
 	return str(labels.get(gate_id, gate_id.to_upper()))
 
 static func map_label(room_id: String) -> String:
 	var labels := {
-		"chamber": "Câmara",
-		"gardens": "Jardins",
-		"root_crypt": "Cripta da Raiz",
-		"ossuary": "Ossuário",
-		"broken_agora": "Ágora",
-		"archive": "Arquivo",
-		"memory_annex": "Anexo",
-		"freedom": "Limiar",
-		"wind_crypt": "Cripta do Vento",
-		"processional_bridge": "Ponte",
-		"herald_approach": "Adro",
-		"sanctuary": "Santuário",
+		"entrada": "Entrada",
+		"nave": "Nave",
+		"scriptorium": "Scriptorium",
+		"santuario": "Santuário",
+		"limiar": "Limiar",
 	}
 	return str(labels.get(room_id, ROOMS.get(room_id, {}).get("name", room_id)))

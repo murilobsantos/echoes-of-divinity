@@ -17,6 +17,7 @@ config/features=PackedStringArray("4.7", "GL Compatibility")
 [autoload]
 
 GameState="*res://godot/scripts/game_state.gd"
+EchoManager="*res://godot/scripts/systems/echo_manager.gd"
 SceneTransition="*res://godot/scripts/scene_transition_director.gd"
 InputManager="*res://godot/scripts/input_manager.gd"
 FeedbackDirector="*res://godot/scripts/feedback_director.gd"
