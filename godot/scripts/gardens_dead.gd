@@ -51,6 +51,7 @@ func _ready() -> void:
 	if spawn_position.distance_to(Vector2(690.0, 298.0)) < 90.0:
 		spawn_position = Vector2(580.0, 298.0)
 	player.global_position = spawn_position
+	$World/Player/Camera2D.limit_left = 0
 	$World/Player/Camera2D.limit_right = 1600
 	return_gate.body_entered.connect(_on_return_gate_entered)
 	shrine.body_entered.connect(_on_shrine_entered)
@@ -73,6 +74,13 @@ func _ready() -> void:
 	_prepare_echo_child()
 
 func _process(_delta: float) -> void:
+	# Rede de segurança contra quedas para fora da sala (mesmo padrão da
+	# Entrada, fix 3a6bf5b): com as paredes laterais o chão não tem mais
+	# brecha, mas se o receptáculo passar de y 420 ele volta ao checkpoint
+	# em vez de cair para sempre fora da tela.
+	if not is_respawning and player.global_position.y > 420.0:
+		_on_player_died()
+		return
 	# Ruinas de primeiro plano passam na frente do protagonista e deslizam um pouco
 	# mais rapido que o mundo: profundidade sem tocar em colisao.
 	var camera_x: float = camera.global_position.x
@@ -241,6 +249,25 @@ func _spawn_garden_ambience() -> void:
 		var drift_tween := create_tween().set_loops()
 		drift_tween.tween_property(mote, "position", mote.position + drift, travel_time)
 		drift_tween.tween_property(mote, "position", mote.position, travel_time)
+	# Poeira de bronze ao redor do santuário (Fase 2): as correntes douradas
+	# da Catedral soltam fagulhas quentes sobre o mármore frio — o ponto
+	# quente da Nave fica no checkpoint, não no colosso.
+	for index in range(8):
+		var ember := Polygon2D.new()
+		var ember_size := randf_range(0.6, 1.3)
+		ember.polygon = PackedVector2Array([
+			Vector2(-ember_size, 0.0), Vector2(0.0, -ember_size),
+			Vector2(ember_size, 0.0), Vector2(0.0, ember_size),
+		])
+		ember.color = Color(0.9, 0.62, 0.25, randf_range(0.16, 0.32))
+		ember.position = Vector2(randf_range(600.0, 820.0), randf_range(140.0, 280.0))
+		ember.z_index = -2
+		$World.add_child(ember)
+		var ember_drift := Vector2(randf_range(-30.0, 30.0), randf_range(-22.0, 8.0))
+		var ember_time := randf_range(5.0, 9.0)
+		var ember_tween := create_tween().set_loops()
+		ember_tween.tween_property(ember, "position", ember.position + ember_drift, ember_time)
+		ember_tween.tween_property(ember, "position", ember.position, ember_time)
 
 func _shake_camera(strength: float) -> void:
 	camera.add_impact(strength)

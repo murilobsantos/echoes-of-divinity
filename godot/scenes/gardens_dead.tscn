@@ -1,4 +1,4 @@
-[gd_scene load_steps=22 format=3]
+[gd_scene load_steps=24 format=3]
 
 [ext_resource type="Script" path="res://godot/scripts/gardens_dead.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://godot/scenes/player.tscn" id="2_player"]
@@ -20,6 +20,7 @@
 [ext_resource type="Texture2D" path="res://assets/backgrounds/jardins-mortos-moon.png" id="30_px_far"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/gardens-dead-ruins-midground-v2.png" id="31_px_mid"]
 [ext_resource type="PackedScene" path="res://godot/scenes/actors/hoplite.tscn" id="22_hoplite"]
+[ext_resource type="Texture2D" path="res://assets/props/greek-ruin-archive-kit-v1.png" id="23_greek_kit"]
 [sub_resource type="RectangleShape2D" id="GroundShape"]
 size = Vector2(1750, 48)
 
@@ -34,6 +35,9 @@ radius = 42.0
 
 [sub_resource type="RectangleShape2D" id="ProcessionalPlatformShape"]
 size = Vector2(178, 18)
+
+[sub_resource type="RectangleShape2D" id="WallShape"]
+size = Vector2(16, 400)
 
 [sub_resource type="Shader" id="FloorPaletteShader"]
 code = "shader_type canvas_item;
@@ -70,7 +74,7 @@ fill_to = Vector2(1, 0.5)
 script = ExtResource("1_main")
 
 [node name="CanvasModulate" type="CanvasModulate" parent="."]
-color = Color(0.58, 0.66, 0.68, 1)
+color = Color(0.6, 0.68, 0.7, 1)
 
 [node name="ParallaxBack" type="ParallaxBackground" parent="."]
 layer = -100
@@ -100,7 +104,7 @@ texture_filter = 0
 [node name="World" type="Node2D" parent="."]
 
 [node name="GardenVista" type="Sprite2D" parent="World"]
-position = Vector2(875, 90)
+position = Vector2(875, 96)
 texture = ExtResource("3_backdrop")
 offset = Vector2(0, -5)
 scale = Vector2(1.3665, 1.367)
@@ -110,18 +114,18 @@ z_index = -7
 
 [node name="ForegroundRuinWest" type="Sprite2D" parent="World"]
 texture = ExtResource("5_foreground_ruin")
-position = Vector2(235, 250)
-scale = Vector2(0.14, 0.14)
-modulate = Color(0.46, 0.5, 0.47, 0.72)
+position = Vector2(235, 244)
+scale = Vector2(0.17, 0.17)
+modulate = Color(0.42, 0.46, 0.44, 0.75)
 texture_filter = 1
 z_index = 6
 
 [node name="ForegroundRuinEast" type="Sprite2D" parent="World"]
 texture = ExtResource("5_foreground_ruin")
-position = Vector2(1370, 250)
+position = Vector2(1620, 252)
 scale = Vector2(0.14, 0.14)
 flip_h = true
-modulate = Color(0.4, 0.45, 0.43, 0.62)
+modulate = Color(0.38, 0.42, 0.4, 0.68)
 texture_filter = 1
 z_index = 6
 
@@ -139,6 +143,24 @@ color = Color(0.027, 0.04, 0.045, 0.72)
 polygon = PackedVector2Array(-875, -24, 875, -24, 875, -18, -875, -18)
 color = Color(0.35, 0.34, 0.3, 0.66)
 
+# Paredes invisíveis nas bordas da sala (mesmo padrão da Entrada, fix 3a6bf5b):
+# a câmera trava em x 0..1600, mas nada impedia o receptáculo de andar para
+# além do chão (0..1750) e cair para sempre fora da tela. A face direita da
+# LeftWall coincide com x 0 (início do chão e limite da câmera); a face
+# esquerda da RightWall coincide com x 1600 (limite direito da câmera). O
+# portão do Santuário (x 1511..1633) fica antes da RightWall e não é bloqueado.
+[node name="LeftWall" type="StaticBody2D" parent="World"]
+position = Vector2(-8, 180)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/LeftWall"]
+shape = SubResource("WallShape")
+
+[node name="RightWall" type="StaticBody2D" parent="World"]
+position = Vector2(1608, 180)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/RightWall"]
+shape = SubResource("WallShape")
+
 [node name="FuneraryFloor" type="Node2D" parent="World"]
 z_index = 1
 
@@ -148,7 +170,7 @@ position = Vector2(75, 328)
 texture = ExtResource("21_floor")
 region_enabled = true
 region_rect = Rect2(0, 32, 320, 64)
-modulate = Color(0.82, 0.9, 0.82, 1)
+modulate = Color(0.88, 0.94, 0.88, 1)
 texture_filter = 1
 
 [node name="SegmentB" type="Sprite2D" parent="World/FuneraryFloor"]
@@ -158,7 +180,7 @@ texture = ExtResource("21_floor")
 region_enabled = true
 region_rect = Rect2(0, 32, 320, 64)
 flip_h = true
-modulate = Color(0.82, 0.9, 0.82, 1)
+modulate = Color(0.88, 0.94, 0.88, 1)
 texture_filter = 1
 
 [node name="SegmentC" type="Sprite2D" parent="World/FuneraryFloor"]
@@ -167,7 +189,7 @@ position = Vector2(715, 328)
 texture = ExtResource("21_floor")
 region_enabled = true
 region_rect = Rect2(0, 32, 320, 64)
-modulate = Color(0.82, 0.9, 0.82, 1)
+modulate = Color(0.88, 0.94, 0.88, 1)
 texture_filter = 1
 
 [node name="SegmentD" type="Sprite2D" parent="World/FuneraryFloor"]
@@ -177,7 +199,7 @@ texture = ExtResource("21_floor")
 region_enabled = true
 region_rect = Rect2(0, 32, 320, 64)
 flip_h = true
-modulate = Color(0.82, 0.9, 0.82, 1)
+modulate = Color(0.88, 0.94, 0.88, 1)
 texture_filter = 1
 
 [node name="SegmentE" type="Sprite2D" parent="World/FuneraryFloor"]
@@ -186,7 +208,7 @@ position = Vector2(1355, 328)
 texture = ExtResource("21_floor")
 region_enabled = true
 region_rect = Rect2(0, 32, 320, 64)
-modulate = Color(0.82, 0.9, 0.82, 1)
+modulate = Color(0.88, 0.94, 0.88, 1)
 texture_filter = 1
 
 [node name="SegmentF" type="Sprite2D" parent="World/FuneraryFloor"]
@@ -196,7 +218,7 @@ texture = ExtResource("21_floor")
 region_enabled = true
 region_rect = Rect2(0, 32, 320, 64)
 flip_h = true
-modulate = Color(0.82, 0.9, 0.82, 1)
+modulate = Color(0.88, 0.94, 0.88, 1)
 texture_filter = 1
 
 [node name="Player" parent="World" instance=ExtResource("2_player")]
@@ -243,7 +265,7 @@ active_glow = true
 [node name="RitualMotion" parent="World/GardenShrine" instance=ExtResource("19_motion")]
 position = Vector2(0, -105)
 accent_color = Color(0.92, 0.61, 0.2, 0.78)
-secondary_color = Color(0.35, 0.74, 0.66, 0.48)
+secondary_color = Color(0.85, 0.65, 0.35, 0.48)
 emission_size = Vector2(80, 200)
 mote_count = 7
 pulse_speed = 0.56
@@ -383,7 +405,7 @@ texture_scale = 0.55
 [node name="MoonLight" type="PointLight2D" parent="World"]
 position = Vector2(1250, 80)
 color = Color(0.6, 0.75, 0.95, 1)
-energy = 0.4
+energy = 0.5
 texture_scale = 1.1
 
 [node name="GroundFog" type="Sprite2D" parent="World"]
@@ -391,6 +413,59 @@ z_index = 2
 position = Vector2(875, 318)
 texture = SubResource("FogGradientTexture")
 texture_filter = 1
+
+# — Composição da Catedral (Fase 2): a Nave é uma nave de colunas, não um
+# jardim. Colunas em 2 planos (longe: colunas jônicas inteiras escuras;
+# perto: toco quebrado atrás da escada processional) + a escada de mármore
+# que o portal do Scriptorium prometia no texto — agora ela existe e liga o
+# piso à galeria superior. Nada aqui tem colisão: é montagem, não obstáculo.
+[node name="NaveColumns" type="Node2D" parent="World"]
+
+[node name="FarColumnWest" type="Sprite2D" parent="World/NaveColumns"]
+z_index = -2
+position = Vector2(200, 167)
+texture = ExtResource("23_greek_kit")
+region_enabled = true
+region_rect = Rect2(24, 65, 385, 880)
+scale = Vector2(0.3, 0.3)
+modulate = Color(0.5, 0.52, 0.55, 1)
+texture_filter = 1
+
+[node name="FarColumnEast" type="Sprite2D" parent="World/NaveColumns"]
+z_index = -2
+position = Vector2(1560, 167)
+texture = ExtResource("23_greek_kit")
+region_enabled = true
+region_rect = Rect2(24, 65, 385, 880)
+scale = Vector2(0.3, 0.3)
+modulate = Color(0.5, 0.52, 0.55, 1)
+texture_filter = 1
+
+[node name="MidStumpEast" type="Sprite2D" parent="World/NaveColumns"]
+z_index = -1
+position = Vector2(1250, 226)
+texture = ExtResource("23_greek_kit")
+region_enabled = true
+region_rect = Rect2(425, 470, 365, 475)
+scale = Vector2(0.32, 0.32)
+modulate = Color(0.62, 0.64, 0.62, 1)
+texture_filter = 1
+
+[node name="ProcessionalStair" type="Sprite2D" parent="World/NaveColumns"]
+z_index = -1
+position = Vector2(890, 234)
+texture = ExtResource("23_greek_kit")
+region_enabled = true
+region_rect = Rect2(1150, 301, 336, 639)
+scale = Vector2(0.2, 0.2)
+modulate = Color(0.72, 0.7, 0.68, 1)
+texture_filter = 1
+
+[node name="EchoChildLight" type="PointLight2D" parent="World"]
+position = Vector2(428, 230)
+color = Color(0.5, 0.75, 0.9, 1)
+energy = 0.3
+texture_scale = 0.35
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
 [node name="GameHUD" parent="CanvasLayer" instance=ExtResource("9_hud")]
