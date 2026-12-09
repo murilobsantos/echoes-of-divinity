@@ -158,7 +158,8 @@ func _open_echo_child_dialogue() -> void:
 	player.controls_locked = true
 	child_dialogue.visible = true
 	var echo_name := str(game_state.profile.get("echo", "Nenhum"))
-	var line := "\"Você ainda escuta o vazio entre um passo e outro.\""	match echo_name:
+	var line := "\"Você ainda escuta o vazio entre um passo e outro.\""
+	match echo_name:
 		"Ordem":
 			line = "\"Não chame de dever aquilo que você teme soltar.\""
 		"Memória":

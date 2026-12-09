@@ -508,7 +508,7 @@ func _update_sprite() -> void:
 			cadence = DEATH_DURATION
 	# Batidas do telegraph da investida e do rugido: poses, não quadros.
 	if state == State.CHARGE and attack_timeline != null and attack_timeline.current_phase() == &"startup":
-		var beat := attack_timeline.phase_progress()
+		var beat: float = attack_timeline.phase_progress()
 		if beat < 0.35:
 			# Respira: o peito infla antes do golpe.
 			sprite.scale = _base_sprite_scale * Vector2(1.0 + 0.02 * sin(state_elapsed * 10.0), 1.0 + 0.03 * sin(state_elapsed * 10.0))
