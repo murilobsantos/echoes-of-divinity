@@ -40,9 +40,10 @@ func _run() -> void:
 	_expect(absf(_opaque_foot_offset(player.get_node("Sprite2D"))) <= 1.0, "pés do Vaso não coincidem com sua origem física")
 	_expect(absf(_opaque_foot_offset(hoplite.get_node("Sprite2D"))) <= 1.1, "Hoplita flutua ou afunda na origem física")
 	_expect(absf(_opaque_foot_offset(herald.get_node("Sprite2D"))) <= 1.1, "Arauto flutua ou afunda na origem física")
+	_expect(absf(_opaque_foot_offset(sentinel.get_node("Sprite2D"))) <= 1.0, "Sentinela flutua ou afunda na origem física")
 	_expect(
-		is_equal_approx(sentinel.get_node("Sprite2D").position.y, -18.0),
-		"Sentinela perdeu a âncora calibrada da folha regional"
+		is_equal_approx(sentinel.get_node("Sprite2D").position.y, -75.0),
+		"Sentinela perdeu a âncora calibrada da folha PixelLab"
 	)
 	actor_stage.free()
 

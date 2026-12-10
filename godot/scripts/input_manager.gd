@@ -13,6 +13,7 @@ const ACTIONS := {
 	"eod_attack": [KEY_F],
 	"eod_echo": [KEY_Q],
 	"eod_dash": [KEY_SHIFT],
+	"eod_parry": [KEY_S],
 	"eod_interact": [KEY_E],
 	"eod_pause": [KEY_ESCAPE],
 	"eod_map": [KEY_M, KEY_TAB],
@@ -28,6 +29,7 @@ const JOYPAD_BUTTONS := {
 	"eod_attack": [JOY_BUTTON_X],
 	"eod_echo": [JOY_BUTTON_Y],
 	"eod_dash": [JOY_BUTTON_RIGHT_SHOULDER],
+	"eod_parry": [JOY_BUTTON_DPAD_DOWN],
 	"eod_interact": [JOY_BUTTON_B],
 	"eod_pause": [JOY_BUTTON_START],
 	"eod_map": [JOY_BUTTON_BACK],
@@ -88,6 +90,9 @@ static func echo_just_pressed() -> bool:
 
 static func dash_just_pressed() -> bool:
 	return Input.is_action_just_pressed("eod_dash")
+
+static func parry_just_pressed() -> bool:
+	return Input.is_action_just_pressed("eod_parry")
 
 static func interact_just_pressed() -> bool:
 	return Input.is_action_just_pressed("eod_interact")

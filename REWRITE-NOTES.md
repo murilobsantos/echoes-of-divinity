@@ -788,3 +788,121 @@ y 252→250 (pés opacos estavam 3,9 px e 1,7 px abaixo do piso; agora
 assentam em 298).
 Depois da correção: `PASS grounding_contract_test` + 30/30 cenas carregam.
 Nota: `Rect2i` não tem `.begin` em GDScript — usar `.position.y`.
+
+## 16. Animações PixelLab ligadas no jogo (2026-12-10, branch animacoes/pixellab)
+
+Murilo aprovou a ligação de todas as animações geradas no PixelLab, menos o
+Arqueiro de Bronze (virou lanceiro; fora do escopo — ver §16.5). O ataque por
+código da Sentinela (§14) está substituído por quadros reais: o arco verde
+que ele rejeitou no playtest não existe mais — o `ritual-cleave` com tint
+dourado saiu do `marble_sentinel.gd` junto com o lean/lunge por código.
+
+### 16.1 Quadros e âncora
+
+- Fonte: `~/workspace/echoes-cenario-novo/sentinela/` (fora do repo).
+  `tools/build_pixellab_animations.py` copia e renomeia `frame-0N.png` →
+  `N.png` (o `FrameAnimationLibrary` ordena pelo basename numérico),
+  verificando contagem, tamanho e transparência. Total: 55 quadros.
+- Sentinela — `assets/sprites/marble_sentinel/animations/` (80x256, figura
+  41x190 alinhada embaixo, com headroom): `guard/` (1 quadro),
+  `attack_overhead/`, `attack_slam/`, `roar/`, `attack_sweep/`, `death/`
+  (9 quadros cada). Vaso — `assets/sprites/vessel_rework/stage_1/parry/`
+  (9 quadros, 128x128, a partir do idle).
+- Âncora nova da Sentinela: sprite (0,-75), escala 0,585 (antes (0,-18),
+  0,9). A figura antiga media 24x111 no topo da textura; a nova, 41x190
+  embaixo — 0,585 casa a largura (24 px em tela) e a altura (111 px).
+  Pés opacos medidos em todos os 55 quadros: -0,12 px da origem (tolerância
+  1,0). O conteúdo inteiro do quadro é preservado: o arco branco do golpe
+  chega à borda direita do quadro 5 e a poeira do esmagamento/morte fica
+  nos pés — nenhum crop.
+- Colisão (58x70) e hitbox de ataque (78x58) intactas. HP 14, alcance 92,
+  dano 4, knockback 118, tags `sentinel_fist` intactos.
+
+### 16.2 Sentinela — três golpes + rugido + morte
+
+Fiação pelo `ActorFrameAnimator` (mesmo padrão do Oráculo/Harpia/Portador):
+nó `FrameAnimator` em `marble_sentinel.tscn`, `animation_root` na pasta
+nova, `state_cycle_durations` alinhando cada clipe à timeline física.
+O script só troca de estado; os quadros carregam a pose.
+
+| golpe | duração | golpe em | ciclo do clipe | papel |
+|---|---|---|---|---|
+| overhead | 1,05 s | 0,66 s | 1,05 s | golpe padrão (quadro 5 = arco branco) |
+| slam | 1,35 s | 0,85 s | 1,35 s | segundo golpe, mais pesado; sem avanço, poeira 14 aos pés |
+| sweep | 0,75 s | 0,42 s | 0,75 s | jab rápido, lê como soco reto |
+| roar | 1,20 s | — | 1,20 s | abertura da arena |
+| death | 1,20 s | — | 1,20 s | desmoronamento; último quadro = entulho |
+
+- O golpe cai no quadro 5 nos três ataques (0,66/1,05; 0,85/1,35; 0,42/0,75).
+- Escolha do golpe: a até 48 px é sempre sweep (jab à queima-roupa);
+  além disso, overhead e slam alternam (1º overhead, 2º slam, ...).
+  Dano 4 em todos — as variantes diferem em tempo e leitura, não em
+  números, para não reequilibrar a luta.
+- Rugido: NÃO é IA. `play_roar()` é chamado pela sala (`gardens_dead.gd`)
+  quando o Vaso entra na arena (distância < 380, Sentinela em idle/walk,
+  `attack_count == 0`, nunca rugiu). O gatilho vive na sala para o contrato
+  de teste da Sentinela não ver o rugido. Sinal novo `roared` → HUD
+  "A Sentinela desperta. O mármore range." + tremor 1,5.
+- Chevron dourado mantido, com a janela do perfil ativo (telegraph → golpe).
+- Tremor de câmera por golpe (`gardens_dead.gd` lê `sentinel.attack_kind`):
+  slam 4,0; overhead 2,5; sweep 1,5.
+- Morte: `take_hit` letal entra em `defeated`, toca o clipe `death` e
+  emite `defeated` (o portão abre pelo sinal, como antes). O dissolve
+  procedural + 12 estilhaços (`_spawn_rubble_burst`, `begin_defeat_dissolve`)
+  foi removido: o entulho é o último quadro e FICA na arena — a Sentinela
+  não é mais removida da cena. `collision_layer = 0` continua; a forma de
+  colisão segue habilitada (o teste protege isso, como antes).
+- Stagger por Eco preservado: entra em `stagger`, volta a `guard`, cancela
+  o golpe; a recuperação limpa (`stagger_recover` 0,22 s) intacta.
+
+### 16.3 Vaso — parry (ação defensiva nova)
+
+Decisão do gancho: entrada dedicada, a menos invasiva disponível. A tecla
+S estava livre (mover é A/D; não há ação "baixo") e o D-pad para baixo
+estava livre no gamepad.
+
+- Input novo `eod_parry`: teclado S, gamepad D-pad baixo
+  (`input_manager.gd`, `EodInput.parry_just_pressed()`).
+- Estado novo `PlayerState.PARRY` (0,54 s, só no chão: IDLE/WALK/LAND).
+  Durante o parry o Vaso fica enraizado (sem mover, sem virar, sem atacar,
+  sem dash, sem Eco, sem pulo, sem mobilidade/divindade/relíquia — todas as
+  listas de exclusão ganharam PARRY).
+- Janela ativa: 0,12–0,36 s (guarda alta, quadros 3–5). Dentro dela,
+  `take_damage()` nega o golpe ANTES de qualquer outra regra (nem o óbulo
+  de Caronte é consumido): emite `parried(attack_id)`, invulnerabilidade
+  0,6 s, clarão dourado no sprite e hit stop curto. Fora da janela, o
+  dano entra normal — o parry é cronometrado, não é bloqueio permanente.
+- Sem riposte por enquanto: atordoar o agressor ficou como decisão futura
+  (exigiria tocar no contrato compartilhado `CombatActor` ou no sistema de
+  postura do Eco). O sinal `parried` existe para o HUD ligar depois.
+- Sem áudio próprio: não há clang metálico no pacote de SFX atual; o hit
+  stop + clarão carregam o feedback. Um cue de parry pode entrar com os
+  próximos SFX.
+- Apresentação: ramo PARRY no `player_presentation_clock.gd`, com
+  `one_shot_index` (não loopa). A espada sobe ALTA em vez de atravessar o
+  corpo — lê um pouco como preparação de ataque; em velocidade de jogo,
+  com o timing de defesa, passa como guarda levantada.
+
+### 16.4 Testes atualizados para o novo contrato
+
+- `grounding_contract_test.gd`: a âncora da Sentinela (0,-18) virou
+  checagem de pés opacos (mesma dos outros atores) + âncora calibrada
+  (0,-75). Pés em -0,12 px.
+- `enemy_archetypes_test.gd` (morte da Sentinela): o bloco antigo esperava
+  dissolve + remoção. Novo contrato: após `take_hit` letal, `is_defeated`,
+  hitbox desligada, `collision_layer == 0`, forma habilitada; o animador
+  entra em `death`; em 0,9 s o quadro é >= 5 (corpo se desmanchando); em
+  1,32 s o quadro é 8 (entulho) e o sprite não desvaneceu
+  (`modulate.a > 0,98`). O ataque do teste (overhead, golpe em 0,66 s)
+  continua passando sem mudança: o primeiro ataque com o alvo a 60 px é
+  overhead por construção (`attack_count` 1 → ímpar).
+
+### 16.5 Fora do escopo (deixado de fora de propósito)
+
+- Arqueiro de Bronze: Murilo vetou a ligação (virou lanceiro). Nenhum
+  quadro dele entrou no repo. Opções registradas: FORJA, lista manual do
+  Retro Diffusion, ou nova tentativa PixelLab.
+- Textura antiga `sentinel_marble_v1.png` segue no repo sem referência
+  (reversível pelo git); a cena usa `animations/guard/0.png`.
+- O `rest_kneel` do Vaso continua sem fiação (depende do ritual de
+  descanso da Parte A, pendente).

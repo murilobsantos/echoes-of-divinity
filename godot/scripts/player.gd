@@ -14,6 +14,7 @@ signal combat_damage_received(amount: int, attack_id: StringName, tags: PackedSt
 signal animation_changed(animation_name: StringName)
 signal animation_frame_entered(animation_name: StringName, frame_index: int)
 signal animation_phase_changed(animation_name: StringName, phase: StringName)
+signal parried(attack_id: StringName)
 
 const CombatHitResultScript := preload("res://godot/scripts/combat/combat_hit_result.gd")
 const ECHO_SIGIL_TEXTURES := {
@@ -37,6 +38,12 @@ const LANDING_TIME := 0.13
 const JUMP_START_TIME := 0.065
 const HURT_TIME := 0.16
 const CHARGE_THRESHOLD := 0.16
+## Parry (animacoes/pixellab): 9 quadros em 0,54 s. A janela ativa é a
+## guarda alta dos quadros 3–5 (0,12–0,36 s); antes é preparação, depois
+## é recuperação — um parry fora da janela não nega dano.
+const PARRY_TIME := 0.54
+const PARRY_ACTIVE_START := 0.12
+const PARRY_ACTIVE_END := 0.36
 const ATTACK_TIMES := [0.48, 0.46, 0.62]
 const ATTACK_HIT_TIMES := [0.18, 0.16, 0.24]
 const ATTACK_ACTIVE_TIMES := [0.11, 0.10, 0.13]
@@ -107,6 +114,16 @@ const VESSEL_ANIMATIONS := {
 		preload("res://assets/sprites/vessel_rework/stage_1/finisher/4.png"), preload("res://assets/sprites/vessel_rework/stage_1/finisher/5.png"),
 		preload("res://assets/sprites/vessel_rework/stage_1/finisher/6.png"),
 	],
+	# Guarda alta do parry (animacoes/pixellab, PixelLab a partir do idle):
+	# a espada sobe alto em vez de atravessar o corpo — lê um pouco como
+	# preparação de ataque, mas em velocidade de jogo passa como guarda.
+	"parry": [
+		preload("res://assets/sprites/vessel_rework/stage_1/parry/0.png"), preload("res://assets/sprites/vessel_rework/stage_1/parry/1.png"),
+		preload("res://assets/sprites/vessel_rework/stage_1/parry/2.png"), preload("res://assets/sprites/vessel_rework/stage_1/parry/3.png"),
+		preload("res://assets/sprites/vessel_rework/stage_1/parry/4.png"), preload("res://assets/sprites/vessel_rework/stage_1/parry/5.png"),
+		preload("res://assets/sprites/vessel_rework/stage_1/parry/6.png"), preload("res://assets/sprites/vessel_rework/stage_1/parry/7.png"),
+		preload("res://assets/sprites/vessel_rework/stage_1/parry/8.png"),
+	],
 	"hurt": [preload("res://assets/sprites/vessel_rework/stage_1/hurt/0.png"), preload("res://assets/sprites/vessel_rework/stage_1/hurt/1.png"), preload("res://assets/sprites/vessel_rework/stage_1/hurt/2.png")],
 	"death": [preload("res://assets/sprites/vessel_rework/stage_1/death/0.png"), preload("res://assets/sprites/vessel_rework/stage_1/death/1.png"), preload("res://assets/sprites/vessel_rework/stage_1/death/2.png")],
 	"idle_advanced": [
@@ -148,7 +165,7 @@ const VESSEL_ANIMATIONS := {
 const AttackTimelineScript := preload("res://godot/scripts/combat/attack_timeline.gd")
 ## Estados exclusivos do Vaso. O texto `action` é preservado apenas como uma
 ## leitura amigável para HUDs e inspeção; a regra de gameplay usa este enum.
-enum PlayerState { IDLE, WALK, JUMP_START, RISE, FALL, LAND, DASH, ATTACK, ECHO_CAST, HURT, DEAD, LOCKED }
+enum PlayerState { IDLE, WALK, JUMP_START, RISE, FALL, LAND, DASH, ATTACK, PARRY, ECHO_CAST, HURT, DEAD, LOCKED }
 const STATE_LABELS := {
 	PlayerState.IDLE: "idle",
 	PlayerState.WALK: "walk",
@@ -158,6 +175,7 @@ const STATE_LABELS := {
 	PlayerState.LAND: "landing",
 	PlayerState.DASH: "dash",
 	PlayerState.ATTACK: "attack",
+	PlayerState.PARRY: "parry",
 	PlayerState.ECHO_CAST: "echo_cast",
 	PlayerState.HURT: "hurt",
 	PlayerState.DEAD: "dead",
@@ -525,7 +543,7 @@ func _physics_process(delta: float) -> void:
 	else:
 		coyote_remaining = maxf(0.0, coyote_remaining - delta)
 	var horizontal := EodInput.move_axis()
-	if horizontal != 0.0 and state not in [PlayerState.ATTACK, PlayerState.ECHO_CAST]:
+	if horizontal != 0.0 and state not in [PlayerState.ATTACK, PlayerState.PARRY, PlayerState.ECHO_CAST]:
 		facing = horizontal
 		camera_director.set_look_direction(facing)
 
@@ -539,11 +557,13 @@ func _physics_process(delta: float) -> void:
 
 	_apply_gravity(delta)
 	var dash_pressed := EodInput.dash_just_pressed()
-	if dash_pressed and dash_remaining <= 0.0 and state not in [PlayerState.ECHO_CAST, PlayerState.HURT] and energy >= 4.0 and (state != PlayerState.ATTACK or (active_echo == "Liberdade" and can_cancel_attack_recovery())):
+	if dash_pressed and dash_remaining <= 0.0 and state not in [PlayerState.ECHO_CAST, PlayerState.PARRY, PlayerState.HURT] and energy >= 4.0 and (state != PlayerState.ATTACK or (active_echo == "Liberdade" and can_cancel_attack_recovery())):
 		start_dash()
 	if EodInput.attack_just_pressed() and dash_remaining <= 0.0 and state != PlayerState.HURT:
 		request_attack()
-	if EodInput.echo_just_pressed() and energy >= 5.0 and state not in [PlayerState.ATTACK, PlayerState.ECHO_CAST] and dash_remaining <= 0.0:
+	if EodInput.parry_just_pressed() and dash_remaining <= 0.0 and state in [PlayerState.IDLE, PlayerState.WALK, PlayerState.LAND]:
+		_set_state(PlayerState.PARRY)
+	if EodInput.echo_just_pressed() and energy >= 5.0 and state not in [PlayerState.ATTACK, PlayerState.PARRY, PlayerState.ECHO_CAST] and dash_remaining <= 0.0:
 		use_echo_ability()
 	if mobility_prototypes_enabled and EodInput.mobility_prototype_just_pressed():
 		request_mobility_prototype()
@@ -576,6 +596,11 @@ func _physics_process(delta: float) -> void:
 		velocity.x = move_toward(velocity.x, 0.0, SPEED * 7.0 * delta)
 		if action_elapsed >= HURT_TIME:
 			_set_state(PlayerState.IDLE)
+	elif state == PlayerState.PARRY:
+		action_elapsed += delta
+		velocity.x = move_toward(velocity.x, 0.0, SPEED * 10.0 * delta)
+		if action_elapsed >= PARRY_TIME:
+			_set_state(PlayerState.IDLE)
 	elif state == PlayerState.JUMP_START:
 		action_elapsed += delta
 		if action_elapsed >= JUMP_START_TIME:
@@ -584,7 +609,7 @@ func _physics_process(delta: float) -> void:
 		action_elapsed += delta
 		if action_elapsed >= LANDING_TIME:
 			_set_state(PlayerState.IDLE)
-	elif state not in [PlayerState.ATTACK, PlayerState.ECHO_CAST, PlayerState.HURT] and dash_remaining <= 0.0:
+	elif state not in [PlayerState.ATTACK, PlayerState.PARRY, PlayerState.ECHO_CAST, PlayerState.HURT] and dash_remaining <= 0.0:
 		if not was_grounded:
 			_set_state(PlayerState.RISE if velocity.y < 0.0 else PlayerState.FALL)
 		elif absf(velocity.x) > 20.0:
@@ -606,7 +631,7 @@ func _apply_gravity(delta: float) -> void:
 	velocity.y += movement_model.vertical_acceleration(velocity.y, jump_held, is_on_floor()) * delta
 
 func request_mobility_prototype() -> bool:
-	if is_dead or controls_locked or state in [PlayerState.ATTACK, PlayerState.ECHO_CAST, PlayerState.HURT, PlayerState.LOCKED]:
+	if is_dead or controls_locked or state in [PlayerState.ATTACK, PlayerState.PARRY, PlayerState.ECHO_CAST, PlayerState.HURT, PlayerState.LOCKED]:
 		return false
 	if is_on_floor():
 		if not resources.spend(ability_rules.TITAN_JUMP_COST):
@@ -718,7 +743,7 @@ func request_attack() -> void:
 	if state == PlayerState.ATTACK:
 		combat_intent.buffer_combo()
 		return
-	if state in [PlayerState.DASH, PlayerState.ECHO_CAST, PlayerState.HURT, PlayerState.LOCKED]:
+	if state in [PlayerState.DASH, PlayerState.PARRY, PlayerState.ECHO_CAST, PlayerState.HURT, PlayerState.LOCKED]:
 		return
 	if not is_on_floor():
 		start_air_attack()
@@ -814,7 +839,7 @@ func start_attack(heavy: bool = false) -> void:
 	if state == PlayerState.ATTACK:
 		attack_queued = true
 		return
-	if state in [PlayerState.DASH, PlayerState.ECHO_CAST, PlayerState.HURT, PlayerState.LOCKED]:
+	if state in [PlayerState.DASH, PlayerState.PARRY, PlayerState.ECHO_CAST, PlayerState.HURT, PlayerState.LOCKED]:
 		return
 	attack_variant = "heavy" if heavy else "basic"
 	_set_state(PlayerState.ATTACK)
@@ -973,7 +998,7 @@ func _release_echo_cast() -> void:
 func request_divine_manifestation() -> bool:
 	if not divine_manifestation_enabled or vessel_stage < 2 or not resources.can_spend(ability_rules.DIVINE_MANIFESTATION_COST):
 		return false
-	if is_dead or controls_locked or state in [PlayerState.ATTACK, PlayerState.ECHO_CAST, PlayerState.HURT, PlayerState.LOCKED] or dash_remaining > 0.0:
+	if is_dead or controls_locked or state in [PlayerState.ATTACK, PlayerState.PARRY, PlayerState.ECHO_CAST, PlayerState.HURT, PlayerState.LOCKED] or dash_remaining > 0.0:
 		return false
 	resources.spend(ability_rules.DIVINE_MANIFESTATION_COST)
 	ability_committed.emit("Divindade", ability_rules.DIVINE_MANIFESTATION_COST)
@@ -987,7 +1012,7 @@ func request_divine_manifestation() -> bool:
 func request_active_relic() -> bool:
 	if _active_relic != "prometheus_heart" or _relic_cooldown > 0.0 or not resources.can_spend(8.0):
 		return false
-	if is_dead or controls_locked or state in [PlayerState.ATTACK, PlayerState.ECHO_CAST, PlayerState.HURT, PlayerState.LOCKED] or dash_remaining > 0.0:
+	if is_dead or controls_locked or state in [PlayerState.ATTACK, PlayerState.PARRY, PlayerState.ECHO_CAST, PlayerState.HURT, PlayerState.LOCKED] or dash_remaining > 0.0:
 		return false
 	resources.spend(8.0)
 	ability_committed.emit("Prometeu", 8.0)
@@ -1088,6 +1113,19 @@ func take_damage(
 	tags: PackedStringArray = PackedStringArray(["environment"]),
 	source_kind: String = "environment"
 ) -> bool:
+	# Parry (animacoes/pixellab): na janela ativa da guarda alta o golpe é
+	# negado antes de qualquer outra regra — nem o óbulo de Caronte é
+	# consumido por um acerto aparado. Sem riposte por enquanto: o retorno é
+	# só a negação, o clarão dourado e o hit stop; atordoar o agressor é
+	# decisão futura, quando houver quadros de resposta.
+	if state == PlayerState.PARRY and action_elapsed >= PARRY_ACTIVE_START and action_elapsed <= PARRY_ACTIVE_END:
+		parried.emit(attack_id)
+		invulnerability = 0.6
+		get_node("/root/FeedbackDirector").hit_stop(0.05, 0.03)
+		sprite.modulate = Color(1.0, 0.85, 0.4)
+		var parry_flash := create_tween()
+		parry_flash.tween_property(sprite, "modulate", Color.WHITE, 0.2)
+		return false
 	if amount >= health and _passive_relics.has("charon_obol") and not _obol_spent and invulnerability <= 0.0:
 		_obol_spent = true
 		health = 1

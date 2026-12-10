@@ -402,20 +402,28 @@ func _run() -> void:
 		and not sentinel.get_node("CollisionShape2D").disabled,
 		"Sentinela derrotada perde apoio no cenário ou mantém bloqueio corporal"
 	)
-	await create_timer(sentinel.DEFEAT_DISSOLVE_TIME * 0.42).timeout
+	# Morte por quadros (animacoes/pixellab): o desmoronamento vive na folha
+	# e o entulho fica na arena — sem dissolve, sem remoção. O teste protege
+	# a atuação legível e a permanência do último quadro.
+	var sentinel_animator := sentinel.get_node("FrameAnimator") as ActorFrameAnimator
+	_expect(
+		sentinel_animator.current_state == &"death",
+		"Sentinela derrotada não entra no desmoronamento por quadros"
+	)
+	await create_timer(sentinel.DEATH_TIME * 0.75).timeout
 	_expect(
 		is_instance_valid(sentinel)
-		and absf(sentinel.global_position.y) < 1.0,
-		"Sentinela atravessa o piso durante a dissipação"
+		and absf(sentinel.global_position.y) < 1.0
+		and sentinel_animator.current_frame >= 5,
+		"Sentinela atravessa o piso ou não chega ao colapso corporal"
 	)
+	await create_timer(sentinel.DEATH_TIME * 0.35).timeout
 	_expect(
 		is_instance_valid(sentinel)
-		and sentinel.contact_shadow.modulate.a < 0.9
-		and sentinel.contact_shadow.modulate.a > 0.0,
-		"sombra da Sentinela não acompanha a dissipação corporal"
+		and sentinel_animator.current_frame == 8
+		and sentinel.sprite.modulate.a > 0.98,
+		"entulho da Sentinela some antes de ser lido"
 	)
-	await create_timer(sentinel.DEFEAT_DISSOLVE_TIME * 0.68).timeout
-	_expect(not is_instance_valid(sentinel), "Sentinela não é removida após a dissipação")
 	stage.queue_free()
 	await process_frame
 	if failures.is_empty():

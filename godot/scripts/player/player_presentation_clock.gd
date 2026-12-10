@@ -96,6 +96,11 @@ func update(host: CharacterBody2D, delta: float) -> void:
 		frames = host._frames("hurt")
 		cadence = host.HURT_TIME
 		target_scale = Vector2(0.96, 1.04)
+	elif host.state == host.PlayerState.PARRY:
+		animation_name = &"parry"
+		frames = host._frames("parry")
+		cadence = host.PARRY_TIME
+		target_scale = Vector2(0.98, 1.02)
 	elif host.state == host.PlayerState.JUMP_START:
 		animation_name = &"jump_start"
 		frames = host._frames("jump_start")
@@ -146,7 +151,7 @@ func update(host: CharacterBody2D, delta: float) -> void:
 		frame_index = one_shot_index(animation_elapsed, cadence, frames.size())
 	elif host.state == host.PlayerState.ATTACK:
 		frame_index = attack_frame_index(host)
-	elif host.state == host.PlayerState.DEAD:
+	elif host.state == host.PlayerState.DEAD or host.state == host.PlayerState.PARRY:
 		frame_index = one_shot_index(host.action_elapsed, cadence, frames.size())
 	else:
 		frame_index = loop_index(animation_elapsed, cadence, frames.size())

@@ -66,6 +66,7 @@ func _ready() -> void:
 	sentinel.defeated.connect(_on_sentinel_defeated)
 	sentinel.attack_telegraphed.connect(_on_sentinel_telegraph)
 	sentinel.attack_executed.connect(_on_sentinel_execution)
+	sentinel.roared.connect(_on_sentinel_roar)
 	player.died.connect(_on_player_died)
 	player.landed.connect(_on_player_landed)
 	_foreground_base_x = {"west": foreground_west.position.x, "east": foreground_east.position.x}
@@ -81,6 +82,11 @@ func _process(_delta: float) -> void:
 	if not is_respawning and player.global_position.y > 420.0:
 		_on_player_died()
 		return
+	# Rugido de abertura (animacoes/pixellab): a Sentinela só desperta quando
+	# o Vaso entra na arena, antes do primeiro ataque, e só uma vez. O gatilho
+	# vive na sala, não na IA, para o teste da Sentinela não ver o rugido.
+	if not sentinel_cleared and sentinel.attack_count == 0 and not sentinel.has_roared and sentinel.state in ["idle", "walk"] and absf(player.global_position.x - sentinel.global_position.x) < 380.0:
+		sentinel.play_roar()
 	# Ruinas de primeiro plano passam na frente do protagonista e deslizam um pouco
 	# mais rapido que o mundo: profundidade sem tocar em colisao.
 	var camera_x: float = camera.global_position.x
@@ -220,12 +226,24 @@ func _on_sentinel_defeated(_sentinel: CharacterBody2D) -> void:
 func _on_sentinel_telegraph() -> void:
 	hud.set_prompt("A Sentinela ergue o punho. Afaste-se.")
 
+func _on_sentinel_roar() -> void:
+	hud.set_prompt("A Sentinela desperta. O mármore range.")
+	_shake_camera(1.5)
+
 func _on_sentinel_execution() -> void:
 	# O deslocamento do punho tem peso próprio, porém impacto forte pertence ao
 	# `damage_received` do protagonista. Assim uma esquiva limpa não parece um acerto.
 	# O tremor subiu de 1.6 para 2.5 quando o ataque passou a ser por código
 	# (sentinela/ataque-codigo): o passo de pedra precisa de peso na câmera.
-	_shake_camera(2.5)
+	# Com os quadros PixelLab o peso varia com o golpe: o esmagamento treme
+	# mais que o soco, o jab rápido quase não treme.
+	match sentinel.attack_kind:
+		"attack_slam":
+			_shake_camera(4.0)
+		"attack_sweep":
+			_shake_camera(1.5)
+		_:
+			_shake_camera(2.5)
 
 func _on_player_damage_received(_damage: int) -> void:
 	_shake_camera(4.0)
