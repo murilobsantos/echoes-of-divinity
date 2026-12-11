@@ -273,12 +273,12 @@ position = Vector2(614, -4)
 shape = SubResource("AreaShape")
 
 [node name="ArchiveShrine" type="Area2D" parent="World"]
-position = Vector2(150, 273)
+position = Vector2(150, 250)
 
 [node name="Sprite2D" type="Sprite2D" parent="World/ArchiveShrine"]
 texture = ExtResource("5")
 offset = Vector2(0, -55)
-scale = Vector2(1.6, 1.6)
+scale = Vector2(0.12, 0.12)
 modulate = Color(1, 1, 1, 1)
 texture_filter = 0
 
@@ -293,9 +293,9 @@ phase_offset = 0.6
 shape = SubResource("AreaShape")
 
 [node name="Grounding" type="Node2D" parent="World/ArchiveShrine"]
-position = Vector2(0, 25)
+position = Vector2(0, 48)
 script = ExtResource("12_grounding")
-footprint = Vector2(200, 10)
+footprint = Vector2(130, 10)
 ground_style = 1
 seed = 301
 
@@ -303,7 +303,7 @@ seed = 301
 position = Vector2(0, -70)
 accent_color = Color(0.58, 0.43, 0.9, 0.72)
 secondary_color = Color(0.72, 0.62, 0.88, 0.36)
-emission_size = Vector2(80, 160)
+emission_size = Vector2(50, 90)
 mote_count = 6
 pulse_speed = 0.52
 seed = 301
@@ -312,7 +312,7 @@ seed = 301
 position = Vector2(0, -80)
 color = Color(1, 0.72, 0.35, 1)
 energy = 0.65
-texture_scale = 0.55
+texture_scale = 0.3
 
 [node name="EchoAltar" type="Area2D" parent="World"]
 position = Vector2(480, 35)

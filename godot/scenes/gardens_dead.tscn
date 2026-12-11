@@ -484,7 +484,7 @@ position = Vector2(150, 298)
 [node name="ScriptoriumPortal" parent="World" instance=ExtResource("17_portal")]
 position = Vector2(890, 239)
 target_room_id = "scriptorium"
-discovery_text = "Uma escada de mármore sobe para o Scriptorium da Ordem."
+discovery_text = "Um portal em redemoinho abre caminho para o Scriptorium da Ordem."
 surface_offset_y = -9.0
 
 [node name="ReturnGate" type="Area2D" parent="World"]

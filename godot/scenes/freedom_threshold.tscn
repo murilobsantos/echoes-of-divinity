@@ -228,12 +228,12 @@ position = Vector2(1252, 244)
 shape = SubResource("AreaShape")
 
 [node name="ThresholdShrine" type="Area2D" parent="World"]
-position = Vector2(154, 274)
+position = Vector2(154, 248)
 
 [node name="Sprite2D" type="Sprite2D" parent="World/ThresholdShrine"]
 texture = ExtResource("5")
 offset = Vector2(0, -44)
-scale = Vector2(2.75, 2.75)
+scale = Vector2(0.12, 0.12)
 modulate = Color(1, 1, 1, 1)
 texture_filter = 0
 
@@ -248,26 +248,26 @@ phase_offset = 0.8
 shape = SubResource("AreaShape")
 
 [node name="Grounding" type="Node2D" parent="World/ThresholdShrine"]
-position = Vector2(0, 24)
+position = Vector2(0, 50)
 script = ExtResource("11_grounding")
-footprint = Vector2(200, 10)
+footprint = Vector2(130, 10)
 ground_style = 2
 seed = 401
 
 [node name="RitualMotion" parent="World/ThresholdShrine" instance=ExtResource("18_motion")]
-position = Vector2(0, -90)
+position = Vector2(0, -65)
 accent_color = Color(0.42, 0.84, 0.98, 0.78)
 secondary_color = Color(0.76, 0.78, 0.9, 0.42)
-emission_size = Vector2(80, 160)
+emission_size = Vector2(50, 90)
 mote_count = 6
 pulse_speed = 0.7
 seed = 401
 
 [node name="AltarLight" type="PointLight2D" parent="World/ThresholdShrine"]
-position = Vector2(0, -105)
+position = Vector2(0, -65)
 color = Color(1, 0.72, 0.35, 1)
 energy = 0.65
-texture_scale = 0.55
+texture_scale = 0.3
 
 [node name="WindArea" type="Area2D" parent="World"]
 position = Vector2(650, 205)
