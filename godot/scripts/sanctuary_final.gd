@@ -31,6 +31,7 @@ const ROOM_ID := "santuario"
 @onready var herald_defeat: AudioStreamPlayer = $Audio/HeraldDefeat
 @onready var game_state: Node = get_node("/root/GameState")
 @onready var backdrop: Sprite2D = $Backdrop
+@onready var rd_wall: Sprite2D = $RDWall
 @onready var rupture_light: PointLight2D = $World/RuptureLight
 @onready var echo_delivery: Node2D = $World/EchoDeliveryMotion
 @onready var end_card: Control = $CanvasLayer/EndCard
@@ -157,7 +158,9 @@ func _on_phase_changed(_phase: int) -> void:
 		# deixariam o fundo em ~0.22 liquido. Mesma leitura (clarão quente, depois
 		# escuro), recalibrada para a nova base de luz.
 		arena_flash.tween_property(backdrop, "modulate", Color(0.95, 0.85, 0.7, 0.98), 0.08)
+		arena_flash.parallel().tween_property(rd_wall, "modulate", Color(0.95, 0.85, 0.7, 0.98), 0.08)
 		arena_flash.tween_property(backdrop, "modulate", Color(0.78, 0.8, 0.86, 0.95), 0.48)
+		arena_flash.parallel().tween_property(rd_wall, "modulate", Color(0.78, 0.8, 0.86, 0.95), 0.48)
 	reveal.get_node("Title").text = "A PRISÃO SE ROMPE"
 	reveal.get_node("Subtitle").text = "O ECO DEVORA O ARAUTO"
 	reveal.visible = true
