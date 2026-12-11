@@ -19,12 +19,12 @@ func _ready() -> void:
 	body_entered.connect(_on_body_entered)
 	get_tree().create_timer(0.45).timeout.connect(func(): transition_locked = false)
 	var color := _echo_color(required_echo)
-	var architecture := get_node_or_null("PortalArchitecture") as Sprite2D
-	if architecture != null:
-		# A textura possui 38 px de base opaca na escala atual. O deslocamento é
-		# derivado da superfície física da instância, não de uma origem genérica.
-		architecture.position.y = surface_offset_y - 38.0
-		architecture.modulate = Color.WHITE if required_echo.is_empty() else color.lerp(Color.WHITE, 0.48)
+	var swirl := get_node_or_null("Swirl") as Sprite2D
+	if swirl != null:
+		# O redemoinho é centrado na célula; o centro dele casa com o centro
+		# da colisão (52 px acima da origem). A cor do Eco tinge o véu.
+		swirl.position.y = surface_offset_y - 52.0
+		swirl.modulate = Color.WHITE if required_echo.is_empty() else color.lerp(Color.WHITE, 0.48)
 	var sigil := get_node_or_null("Sigil") as Sprite2D
 	if sigil != null:
 		sigil.position.y = surface_offset_y - 47.0

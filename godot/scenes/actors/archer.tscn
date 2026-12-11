@@ -1,0 +1,35 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://godot/scripts/archer.gd" id="1_actor"]
+[ext_resource type="Texture2D" path="res://assets/sprites/archer/animations/walk/0.png" id="2_sheet"]
+[ext_resource type="Script" path="res://godot/scripts/animation/actor_frame_animator.gd" id="3_animator"]
+
+[sub_resource type="RectangleShape2D" id="BodyShape"]
+size = Vector2(26, 66)
+
+[node name="BronzeArcher" type="CharacterBody2D" groups=["enemies"]]
+script = ExtResource("1_actor")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -33)
+shape = SubResource("BodyShape")
+
+[node name="ContactShadow" type="Polygon2D" parent="."]
+position = Vector2(0, -1)
+polygon = PackedVector2Array(-25, 0, -17, -4, 0, -6, 17, -4, 25, 0, 17, 4, 0, 6, -17, 4)
+color = Color(0.005, 0.008, 0.012, 0.5)
+z_index = -3
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, -35)
+texture = ExtResource("2_sheet")
+scale = Vector2(0.25, 0.25)
+texture_filter = 0
+
+[node name="FrameAnimator" type="Node" parent="."]
+script = ExtResource("3_animator")
+target_path = NodePath("../Sprite2D")
+animation_root = "res://assets/sprites/archer/animations"
+default_state = &"walk"
+looping_states = PackedStringArray("walk")
+state_cycle_durations = {"attack": 1.0, "death": 1.2}

@@ -23,6 +23,7 @@ const ROOM_ID := "scriptorium"
 @onready var false_wall: StaticBody2D = $World/FalseWall
 @onready var false_wall_hint: Area2D = $World/FalseWallHint
 @onready var memory_reveal: Area2D = $World/MemoryReveal
+@onready var pilgrim: Area2D = $World/Pilgrim
 @onready var dialogue: Control = $CanvasLayer/Dialogue
 @onready var dialogue_text: Label = $CanvasLayer/Dialogue/Text
 @onready var camera: CameraDirector = $World/Player/Camera2D
@@ -37,6 +38,8 @@ var false_wall_revealed := false
 var near_memory := false
 var memory_collected := false
 var echo_decision_made := false
+var near_pilgrim := false
+var pilgrim_line := 0
 
 const MEMORY_ID := "archive_false_wall_memory"
 
@@ -71,6 +74,8 @@ func _ready() -> void:
 	false_wall_hint.body_exited.connect(_on_false_wall_hint_exited)
 	memory_reveal.body_entered.connect(_on_memory_entered)
 	memory_reveal.body_exited.connect(_on_memory_exited)
+	pilgrim.body_entered.connect(_on_pilgrim_entered)
+	pilgrim.body_exited.connect(_on_pilgrim_exited)
 
 	player.attack_connected.connect(func(_damage): camera.add_impact(3.0))
 	player.echo_connected.connect(func(_echo, _damage): camera.add_impact(5.0))
@@ -108,6 +113,8 @@ func _process(_delta: float) -> void:
 		_open_echo_altar()
 	elif near_memory and EodInput.interact_just_pressed() and not memory_collected:
 		_collect_memory()
+	elif near_pilgrim and EodInput.interact_just_pressed():
+		_open_pilgrim_dialogue()
 	elif false_wall_revealed and false_wall != null and is_instance_valid(false_wall):
 		# Verifica se o player colidiu com a parede falsa
 		var player_rect := Rect2(player.global_position - Vector2(16, 32), Vector2(32, 64))
@@ -213,6 +220,40 @@ func _close_dialogue() -> void:
 	dialogue.visible = false
 	player.controls_locked = false
 	hud.set_prompt("Scriptorium da Ordem · suba pelas galerias de mármore")
+
+## Peregrino (GameLab, 2026-12-11) — NPC do Scriptorium. As falas vêm do
+## pacote de lore aprovado (lore-conteudo-demo.md §4); as duas últimas só
+## aparecem depois que o Vaso carrega o Eco da Ordem. O Peregrino fica no
+## Scriptorium por enquanto — o abrigo dele na Entrada é trabalho da
+## montagem da Entrada, que está bloqueado. Cada conversa avança uma linha.
+func _open_pilgrim_dialogue() -> void:
+	var lines: Array[String] = [
+		"Peregrino: Você também escuta as pedras?",
+		"Peregrino: Eu escuto há tanto tempo que já não sei se são as pedras ou eu.",
+		"Peregrino: Já sonhou com um deus morto? Eu sonho toda noite. Ele nunca fala.",
+		"Peregrino: Seu corpo parece... vazio. É por isso que a porta te deixou entrar.",
+	]
+	if str(game_state.profile.get("echo", "Nenhum")) == "Ordem":
+		lines.append("Peregrino: Você brilha agora. Dourado. A Ordem te escolheu.")
+		lines.append("Peregrino: Herdeiro... me diga uma coisa: quando você carrega um deus nos ombros, ele pesa?")
+	dialogue_open = true
+	dialogue.visible = true
+	player.controls_locked = true
+	dialogue_text.text = lines[pilgrim_line % lines.size()]
+	pilgrim_line += 1
+	hud.set_prompt("{interact} · continuar")
+
+func _on_pilgrim_entered(body: Node2D) -> void:
+	if body == player:
+		near_pilgrim = true
+		if not dialogue_open:
+			hud.set_prompt("{interact} · falar com o Peregrino")
+
+func _on_pilgrim_exited(body: Node2D) -> void:
+	if body == player:
+		near_pilgrim = false
+		if not dialogue_open:
+			hud.set_prompt("Scriptorium da Ordem · suba pelas galerias de mármore")
 
 func _on_false_wall_hint_entered(body: Node2D) -> void:
 	if body == player and not false_wall_revealed:

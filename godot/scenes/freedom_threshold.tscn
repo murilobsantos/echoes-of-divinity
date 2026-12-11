@@ -18,7 +18,7 @@
 [ext_resource type="Texture2D" path="res://assets/props/chamber-east-threshold-v1.png" id="17_relic_niche"]
 [ext_resource type="PackedScene" path="res://godot/scenes/world/ritual_prop_motion.tscn" id="18_motion"]
 [ext_resource type="Script" path="res://godot/scripts/animation/prop_frame_animator.gd" id="19_animator"]
-[ext_resource type="Texture2D" path="res://assets/tiles/chamber-funerary-floor-v1.png" id="20_floor"]
+[ext_resource type="Texture2D" path="res://assets/tiles/scriptorium-stone-floor-512.png" id="20_floor"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/jardins-mortos-moon.png" id="30_px_far"]
 [sub_resource type="RectangleShape2D" id="GroundLeft"]
 size = Vector2(528, 48)
@@ -34,25 +34,6 @@ size = Vector2(82, 112)
 
 [sub_resource type="RectangleShape2D" id="WideAreaShape"]
 size = Vector2(560, 220)
-
-[sub_resource type="Shader" id="FloorPaletteShader"]
-code = "shader_type canvas_item;
-
-void fragment() {
-	vec4 source = texture(TEXTURE, UV);
-	vec3 color = source.rgb;
-	bool vegetation_residue = color.g > color.r * 1.32 && color.g > color.b * 1.12;
-	float value = dot(color, vec3(0.299, 0.587, 0.114));
-	if (vegetation_residue) {
-		color = vec3(value * 0.55 + 0.025, value * 0.48 + 0.02, value * 0.40 + 0.018);
-	} else {
-		color = vec3(value * 1.70 + 0.105, value * 1.74 + 0.108, value * 1.88 + 0.12);
-	}
-	COLOR = vec4(color, source.a) * COLOR;
-}"
-
-[sub_resource type="ShaderMaterial" id="FloorPaletteMaterial"]
-shader = SubResource("FloorPaletteShader")
 
 [sub_resource type="Gradient" id="FogGradient"]
 offsets = PackedFloat32Array(0, 0.7, 1)
@@ -129,7 +110,6 @@ color = Color(0.025, 0.035, 0.05, 0.16)
 z_index = 1
 
 [node name="SegmentLeftA" type="Sprite2D" parent="World/FuneraryFloor"]
-material = SubResource("FloorPaletteMaterial")
 position = Vector2(132, 328)
 texture = ExtResource("20_floor")
 region_enabled = true
@@ -138,7 +118,6 @@ modulate = Color(0.88, 0.94, 1, 1)
 texture_filter = 1
 
 [node name="SegmentLeftB" type="Sprite2D" parent="World/FuneraryFloor"]
-material = SubResource("FloorPaletteMaterial")
 position = Vector2(396, 328)
 texture = ExtResource("20_floor")
 region_enabled = true
@@ -148,7 +127,6 @@ modulate = Color(0.88, 0.94, 1, 1)
 texture_filter = 1
 
 [node name="SegmentRightA" type="Sprite2D" parent="World/FuneraryFloor"]
-material = SubResource("FloorPaletteMaterial")
 position = Vector2(940, 328)
 texture = ExtResource("20_floor")
 region_enabled = true
@@ -157,7 +135,6 @@ modulate = Color(0.88, 0.94, 1, 1)
 texture_filter = 1
 
 [node name="SegmentRightB" type="Sprite2D" parent="World/FuneraryFloor"]
-material = SubResource("FloorPaletteMaterial")
 position = Vector2(1166, 328)
 texture = ExtResource("20_floor")
 region_enabled = true

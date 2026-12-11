@@ -9,7 +9,7 @@
 [ext_resource type="PackedScene" path="res://godot/scenes/ui/game_hud.tscn" id="14_hud"]
 [ext_resource type="Texture2D" path="res://assets/ui/echo-choice-stone-triptych-v1.png" id="16_triptych"]
 [ext_resource type="Script" path="res://godot/scripts/world/prop_grounding.gd" id="17_grounding"]
-[ext_resource type="Texture2D" path="res://assets/tiles/chamber-funerary-floor-v1.png" id="18_floor"]
+[ext_resource type="Texture2D" path="res://assets/tiles/scriptorium-stone-floor-512.png" id="18_floor"]
 [ext_resource type="Texture2D" path="res://assets/props/chamber-broken-oath-seal-v1.png" id="19_seal"]
 [ext_resource type="Script" path="res://godot/scripts/world/breakable_oath_seal.gd" id="20_seal_script"]
 [ext_resource type="Texture2D" path="res://assets/props/chamber-severed-crown-landmark-v1.png" id="21_crown_hand"]
@@ -36,25 +36,6 @@ size = Vector2(70, 180)
 
 [sub_resource type="RectangleShape2D" id="OathSealShape"]
 size = Vector2(54, 58)
-
-[sub_resource type="Shader" id="FloorPaletteShader"]
-code = "shader_type canvas_item;
-
-void fragment() {
-	vec4 source = texture(TEXTURE, UV);
-	vec3 color = source.rgb;
-	bool vegetation_residue = color.g > color.r * 1.32 && color.g > color.b * 1.12;
-	float value = dot(color, vec3(0.299, 0.587, 0.114));
-	if (vegetation_residue) {
-		color = vec3(value * 0.55 + 0.025, value * 0.48 + 0.02, value * 0.40 + 0.018);
-	} else {
-		color = vec3(value * 1.70 + 0.105, value * 1.74 + 0.108, value * 1.88 + 0.12);
-	}
-	COLOR = vec4(color, source.a) * COLOR;
-}"
-
-[sub_resource type="ShaderMaterial" id="FloorPaletteMaterial"]
-shader = SubResource("FloorPaletteShader")
 
 [sub_resource type="Shader" id="CrownHandPaletteShader"]
 code = "shader_type canvas_item;
@@ -167,7 +148,6 @@ shape = SubResource("WallShape")
 z_index = -1
 
 [node name="SegmentA" type="Sprite2D" parent="World/FuneraryFloor"]
-material = SubResource("FloorPaletteMaterial")
 position = Vector2(160, 328)
 texture = ExtResource("18_floor")
 region_enabled = true
@@ -175,7 +155,6 @@ region_rect = Rect2(0, 32, 320, 64)
 texture_filter = 1
 
 [node name="SegmentB" type="Sprite2D" parent="World/FuneraryFloor"]
-material = SubResource("FloorPaletteMaterial")
 position = Vector2(480, 328)
 texture = ExtResource("18_floor")
 region_enabled = true
@@ -184,7 +163,6 @@ flip_h = true
 texture_filter = 1
 
 [node name="SegmentC" type="Sprite2D" parent="World/FuneraryFloor"]
-material = SubResource("FloorPaletteMaterial")
 position = Vector2(800, 328)
 texture = ExtResource("18_floor")
 region_enabled = true
@@ -192,7 +170,6 @@ region_rect = Rect2(0, 32, 320, 64)
 texture_filter = 1
 
 [node name="SegmentD" type="Sprite2D" parent="World/FuneraryFloor"]
-material = SubResource("FloorPaletteMaterial")
 position = Vector2(1120, 328)
 texture = ExtResource("18_floor")
 region_enabled = true

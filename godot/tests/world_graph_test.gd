@@ -73,8 +73,11 @@ func _run() -> void:
 	_check_runtime_edges()
 
 	# Portal de Eco: arquitetura é sprite, sem lintel de debug.
+	# (2026-12-11: a arquitetura estática virou o redemoinho animado do
+	# GameLab — o véu é o portal, não mais o retângulo do threshold.)
 	var echo_portal = load("res://godot/scenes/world/echo_portal.tscn").instantiate()
-	_expect(echo_portal.get_node_or_null("PortalArchitecture") is Sprite2D, "portal voltou ao wireframe vetorial")
+	_expect(echo_portal.get_node_or_null("Swirl") is Sprite2D, "portal voltou ao wireframe vetorial")
+	_expect(echo_portal.get_node_or_null("FrameAnimator") != null, "portal perdeu o animador do redemoinho")
 	_expect(not echo_portal.has_node("Lintel"), "portal mantém lintel de debug sobre a arquitetura")
 	echo_portal.free()
 

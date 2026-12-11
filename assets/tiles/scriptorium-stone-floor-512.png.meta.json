@@ -1,0 +1,12 @@
+{
+  "input": "/home/hatch/workspace/echoes-cenario-novo/scriptorium/piso-pedra.png",
+  "output": "assets/tiles/scriptorium-stone-floor-512.png",
+  "size": [
+    512,
+    512
+  ],
+  "filter": "nearest",
+  "palette": "bible",
+  "desat": 0.15,
+  "palette_colours": 24
+}

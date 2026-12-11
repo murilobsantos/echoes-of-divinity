@@ -1,4 +1,4 @@
-[gd_scene load_steps=31 format=3]
+[gd_scene load_steps=33 format=3]
 
 [ext_resource type="Script" path="res://godot/scripts/gardens_dead.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://godot/scenes/player.tscn" id="2_player"]
@@ -15,7 +15,7 @@
 [ext_resource type="Script" path="res://godot/scripts/animation/prop_frame_animator.gd" id="20_animator"]
 [ext_resource type="PackedScene" path="res://godot/scenes/actors/hoplite.tscn" id="22_hoplite"]
 [ext_resource type="Texture2D" path="res://assets/props/greek-ruin-archive-kit-v1.png" id="23_greek_kit"]
-[ext_resource type="Texture2D" path="res://assets/backgrounds/nave-fundo-far-v2.png" id="31_far"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/nave-far-gamelab-1536.png" id="31_far"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/nave-fundo-mid-v2.png" id="32_mid"]
 [ext_resource type="Texture2D" path="res://assets/tiles/nave-floor-band-v2.png" id="33_floor"]
 [ext_resource type="Texture2D" path="res://assets/tiles/nave-platform-v2.png" id="34_platform"]
@@ -23,6 +23,8 @@
 [ext_resource type="Texture2D" path="res://assets/props/nave-rubble-v2.png" id="36_rubble"]
 [ext_resource type="Texture2D" path="res://assets/props/nave-columns-v2.png" id="37_columns"]
 [ext_resource type="Texture2D" path="res://assets/props/nave-arch-v2.png" id="38_arch"]
+[ext_resource type="PackedScene" path="res://godot/scenes/actors/archer.tscn" id="39_archer"]
+[ext_resource type="PackedScene" path="res://godot/scenes/world/vigil_lantern.tscn" id="40_vigil"]
 [sub_resource type="RectangleShape2D" id="GroundShape"]
 size = Vector2(1750, 48)
 
@@ -472,6 +474,12 @@ position = Vector2(560, 298)
 
 [node name="SteleBearer" parent="World" instance=ExtResource("16_stele")]
 position = Vector2(1392, 298)
+
+[node name="BronzeArcher" parent="World" instance=ExtResource("39_archer")]
+position = Vector2(280, 298)
+
+[node name="VigilLantern" parent="World" instance=ExtResource("40_vigil")]
+position = Vector2(150, 298)
 
 [node name="ScriptoriumPortal" parent="World" instance=ExtResource("17_portal")]
 position = Vector2(890, 239)

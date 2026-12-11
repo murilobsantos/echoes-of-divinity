@@ -1,0 +1,28 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/pilgrim/animations/idle/0.png" id="1_idle"]
+[ext_resource type="Script" path="res://godot/scripts/animation/actor_frame_animator.gd" id="2_animator"]
+
+[sub_resource type="CircleShape2D" id="PilgrimShape"]
+radius = 40.0
+
+[node name="Pilgrim" type="Area2D"]
+collision_layer = 0
+collision_mask = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, -36)
+texture = ExtResource("1_idle")
+scale = Vector2(0.25, 0.25)
+texture_filter = 0
+
+[node name="FrameAnimator" type="Node" parent="."]
+script = ExtResource("2_animator")
+target_path = NodePath("../Sprite2D")
+animation_root = "res://assets/sprites/pilgrim/animations"
+default_state = &"idle"
+looping_states = PackedStringArray("idle")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -36)
+shape = SubResource("PilgrimShape")
