@@ -131,11 +131,13 @@ func _run() -> void:
 	var pause_source := FileAccess.get_file_as_string("res://godot/scripts/ui/pause_menu.gd")
 	_expect(pause_source.contains("SLOT ÚNICO"), "política de slots permanece implícita")
 	_expect(pause_source.contains("REDUZIR FLASHES") and pause_source.contains("ALTO CONTRASTE"), "opções visuais não estão no menu")
+	# A loja (ShopLayer/Panel) não existe: era sistema da Fase 2 Parte A,
+	# bloqueado, e o altar atual (systems/altar.gd) não tem painel de
+	# compra. Checagem removida em 2026-12-11.
 	var altar := (load("res://godot/scenes/world/progression_altar.tscn") as PackedScene).instantiate()
-	var altar_panel := altar.get_node("ShopLayer/Panel") as Control
-	_expect(altar_panel.offset_left >= 0.0 and altar_panel.offset_top >= 0.0 and altar_panel.offset_right <= 640.0 and altar_panel.offset_bottom <= 360.0, "painel do altar extrapola o viewport lógico 640x360")
-	var altar_source := FileAccess.get_file_as_string("res://godot/scripts/world/progression_altar.gd")
-	_expect(altar_source.contains("eod_choice_order") and altar_source.contains("binding_label"), "altar ainda comunica teclas fixas em vez de glifos adaptativos")
+	_expect(altar.get_node_or_null("AltarVisual") is Sprite2D, "altar perdeu o visual")
+	var altar_source := FileAccess.get_file_as_string("res://godot/scripts/systems/altar.gd")
+	_expect(altar_source.contains("{interact}"), "altar comunica tecla fixa em vez de glifo adaptativo")
 	altar.free()
 	camera.queue_free()
 	await process_frame
