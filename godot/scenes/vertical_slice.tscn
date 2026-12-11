@@ -1,4 +1,4 @@
-[gd_scene load_steps=33 format=3]
+[gd_scene load_steps=32 format=3]
 
 [ext_resource type="Script" path="res://godot/scripts/chamber_awaken.gd" id="1_main"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/chamber-awakening-faceless-framed-640.png" id="3_backdrop"]
@@ -18,7 +18,6 @@
 [ext_resource type="Texture2D" path="res://assets/backgrounds/entrada-far-ruins-v2.png" id="35_far"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/entrada-mid-ruins-v2.png" id="36_mid"]
 [ext_resource type="PackedScene" path="res://godot/scenes/world/progression_altar.tscn" id="32_altar"]
-[ext_resource type="Texture2D" path="res://assets/props/gardens-foreground-ruin-v1.png" id="33_fg_ruin"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/entrada-left-wall-544.png" id="37_wall"]
 [ext_resource type="Texture2D" path="res://assets/props/entrada-mural/mural-objeto.png" id="38_mural"]
 [ext_resource type="Texture2D" path="res://assets/props/animated/entrada-brazier/flame/0.png" id="39_brazier"]
@@ -194,7 +193,7 @@ texture_filter = 1
 position = Vector2(130, 298)
 
 [node name="OathSeal" type="StaticBody2D" parent="World"]
-position = Vector2(322, 263)
+position = Vector2(522, 263)
 script = ExtResource("20_seal_script")
 
 [node name="Sprite2D" type="Sprite2D" parent="World/OathSeal"]
@@ -231,12 +230,12 @@ seed = 101
 active_glow = false
 
 [node name="EchoAltar" type="Area2D" parent="World"]
-position = Vector2(510, 262)
+position = Vector2(730, 248)
 
 [node name="Sprite2D" type="Sprite2D" parent="World/EchoAltar"]
 texture = ExtResource("4_altar")
 offset = Vector2(0, -40)
-scale = Vector2(1.6, 1.6)
+scale = Vector2(0.12, 0.12)
 modulate = Color(1, 1, 1, 1)
 texture_filter = 0
 
@@ -253,25 +252,25 @@ shape = SubResource("AltarAreaShape")
 [node name="Grounding" type="Node2D" parent="World/EchoAltar"]
 position = Vector2(0, 36)
 script = ExtResource("17_grounding")
-footprint = Vector2(200, 11)
+footprint = Vector2(130, 11)
 seed = 102
 active_glow = true
 
 [node name="RitualMotion" parent="World/EchoAltar" instance=ExtResource("23_motion")]
-position = Vector2(0, -105)
+position = Vector2(0, -65)
 accent_color = Color(0.95, 0.75, 0.35, 0.78)
 secondary_color = Color(0.85, 0.6, 0.25, 0.46)
-emission_size = Vector2(80, 200)
+emission_size = Vector2(50, 90)
 mote_count = 8
 rise_speed = 0.5
 pulse_speed = 0.64
 seed = 101
 
 [node name="AltarLight" type="PointLight2D" parent="World/EchoAltar"]
-position = Vector2(0, -105)
+position = Vector2(0, -65)
 color = Color(1, 0.72, 0.35, 1)
 energy = 0.65
-texture_scale = 0.55
+texture_scale = 0.3
 
 [node name="ProgressionAltar" parent="World" instance=ExtResource("32_altar")]
 position = Vector2(880, 262)
@@ -310,16 +309,6 @@ position = Vector2(820, 240)
 color = Color(0.5, 0.75, 0.9, 1)
 energy = 0.4
 texture_scale = 0.35
-
-[node name="ForegroundRuinWest" type="Sprite2D" parent="World"]
-z_index = 6
-position = Vector2(80, 240)
-texture = ExtResource("33_fg_ruin")
-region_enabled = true
-region_rect = Rect2(0, 60, 760, 780)
-scale = Vector2(0.16, 0.16)
-modulate = Color(0.4, 0.38, 0.42, 0.75)
-texture_filter = 1
 
 [node name="GroundFog" type="Sprite2D" parent="World"]
 z_index = 2
@@ -367,17 +356,6 @@ position = Vector2(0, -18)
 color = Color(1, 0.72, 0.35, 1)
 energy = 0.5
 texture_scale = 0.4
-
-[node name="ForegroundRuinEast" type="Sprite2D" parent="World"]
-z_index = 6
-position = Vector2(1040, 240)
-texture = ExtResource("33_fg_ruin")
-region_enabled = true
-region_rect = Rect2(0, 60, 760, 780)
-scale = Vector2(0.16, 0.16)
-flip_h = true
-modulate = Color(0.4, 0.38, 0.42, 0.75)
-texture_filter = 1
 
 [node name="MuralLore" type="Area2D" parent="World"]
 position = Vector2(420, 298)
