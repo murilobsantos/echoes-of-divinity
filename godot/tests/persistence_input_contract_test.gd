@@ -45,24 +45,28 @@ func _test_profile_migration() -> void:
 	_expect(migrated.archive_decision == "", "decisão inválida sobreviveu")
 	_expect(migrated.upgrades == {"essence": 0, "vigor": 0, "echo": 0}, "upgrades ausentes não receberam padrão")
 	_expect(migrated.owned_relics.is_empty(), "save antigo inventou relíquias")
-	var grounded_chamber: Dictionary = state._migrate_profile({
+	# Aterramento de checkpoints legados: testado direto na função, não via
+	# migração de save antigo — saves pré-reescrita (versão < 7) migram para
+	# perfil novo por decisão de design (ver abaixo), então a normalização
+	# só é alcançável por saves da versão atual com posição legada.
+	_expect(state._normalize_legacy_checkpoint("res://godot/scenes/vertical_slice.tscn", Vector2(130.0, 240.0)) == Vector2(130.0, 298.0), "aterramento da Câmara não desce a queda inicial para o piso")
+	_expect(state._normalize_legacy_checkpoint("res://godot/scenes/memory_archive.tscn", Vector2(620.0, 120.0)) == Vector2(555.0, 58.0), "aterramento do Arquivo não leva o retorno antigo à plataforma superior")
+	_expect(state._normalize_legacy_checkpoint("res://godot/scenes/world/broken_agora.tscn", Vector2(112.0, 296.0)) == Vector2(112.0, 304.0), "aterramento das salas modulares não desce a queda para o piso")
+	# Save pré-reescrita (v5) migra para perfil novo, não remendado: a demo
+	# começa do zero, na Entrada, sem Eco (decisão de 2026-12-09; Bíblia
+	# §9.2). O checkpoint antigo é descartado, não aterrado.
+	var old_save: Dictionary = state._migrate_profile({
 		"version": 5,
-		"checkpoint_scene": "res://godot/scenes/vertical_slice.tscn",
-		"checkpoint_position": [130.0, 240.0],
-	})
-	_expect(grounded_chamber.checkpoint_position == [130.0, 298.0], "save v5 preserva queda inicial na Câmara")
-	var grounded_archive_return: Dictionary = state._migrate_profile({
-		"version": 5,
+		"echo": "Memória",
 		"checkpoint_scene": "res://godot/scenes/memory_archive.tscn",
 		"checkpoint_position": [620.0, 120.0],
+		"defeated_bosses": ["last_herald"],
 	})
-	_expect(grounded_archive_return.checkpoint_position == [555.0, 58.0], "retorno antigo do Arquivo continua fora da plataforma superior")
-	var grounded_generic: Dictionary = state._migrate_profile({
-		"version": 5,
-		"checkpoint_scene": "res://godot/scenes/world/broken_agora.tscn",
-		"checkpoint_position": [112.0, 296.0],
-	})
-	_expect(grounded_generic.checkpoint_position == [112.0, 304.0], "save v5 preserva queda nas salas modulares")
+	_expect(old_save.version == state.SAVE_VERSION, "save antigo não recebeu a versão atual")
+	_expect(old_save.echo == "Nenhum", "save pré-reescrita manteve Eco antigo")
+	_expect(old_save.checkpoint_scene == state.DEFAULT_CHECKPOINT_SCENE, "save pré-reescrita manteve cena antiga")
+	_expect(old_save.checkpoint_position == [130.0, 298.0], "save pré-reescrita manteve checkpoint antigo")
+	_expect(old_save.defeated_bosses.is_empty(), "save pré-reescrita manteve chefes derrotados")
 	state.profile.checkpoint_scene = "res://arquivo_ausente.tscn"
 	_expect(state.get_checkpoint_scene() == state.DEFAULT_CHECKPOINT_SCENE, "retorno de morte aceita cena de checkpoint ausente")
 	state.profile.checkpoint_scene = "res://godot/scenes/gardens_dead.tscn"
