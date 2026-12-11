@@ -1,4 +1,4 @@
-[gd_scene load_steps=28 format=3]
+[gd_scene load_steps=33 format=3]
 
 [ext_resource type="Script" path="res://godot/scripts/chamber_awaken.gd" id="1_main"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/chamber-awakening-faceless-framed-640.png" id="3_backdrop"]
@@ -19,6 +19,10 @@
 [ext_resource type="Texture2D" path="res://assets/backgrounds/entrada-mid-ruins-v2.png" id="36_mid"]
 [ext_resource type="PackedScene" path="res://godot/scenes/world/progression_altar.tscn" id="32_altar"]
 [ext_resource type="Texture2D" path="res://assets/props/gardens-foreground-ruin-v1.png" id="33_fg_ruin"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/entrada-left-wall-544.png" id="37_wall"]
+[ext_resource type="Texture2D" path="res://assets/props/entrada-mural/mural-objeto.png" id="38_mural"]
+[ext_resource type="Texture2D" path="res://assets/props/animated/entrada-brazier/flame/0.png" id="39_brazier"]
+[ext_resource type="Script" path="res://godot/scripts/animation/actor_frame_animator.gd" id="40_actor_animator"]
 [sub_resource type="RectangleShape2D" id="GroundShape"]
 size = Vector2(1326, 48)
 
@@ -36,6 +40,9 @@ size = Vector2(70, 180)
 
 [sub_resource type="RectangleShape2D" id="OathSealShape"]
 size = Vector2(54, 58)
+
+[sub_resource type="RectangleShape2D" id="LoreAreaShape"]
+size = Vector2(100, 60)
 
 [sub_resource type="Shader" id="CrownHandPaletteShader"]
 code = "shader_type canvas_item;
@@ -85,6 +92,12 @@ scale = Vector2(1, 1)
 modulate = Color(1, 1, 1, 1)
 texture_filter = 0
 z_index = -6
+
+[node name="LeftWall" type="Sprite2D" parent="."]
+texture = ExtResource("37_wall")
+position = Vector2(272, 156)
+texture_filter = 0
+z_index = -5
 
 [node name="CanvasModulate" type="CanvasModulate" parent="."]
 color = Color(0.7, 0.64, 0.58, 1)
@@ -195,7 +208,7 @@ position = Vector2(0, 20)
 shape = SubResource("OathSealShape")
 
 [node name="MemoryShard" type="Area2D" parent="World"]
-position = Vector2(728, 286)
+position = Vector2(820, 286)
 
 [node name="Relic" type="Sprite2D" parent="World/MemoryShard"]
 material = SubResource("CrownHandPaletteMaterial")
@@ -293,7 +306,7 @@ energy = 0.45
 texture_scale = 0.5
 
 [node name="RelicLight" type="PointLight2D" parent="World"]
-position = Vector2(728, 240)
+position = Vector2(820, 240)
 color = Color(0.5, 0.75, 0.9, 1)
 energy = 0.4
 texture_scale = 0.35
@@ -315,7 +328,7 @@ texture = SubResource("FogGradientTexture")
 texture_filter = 1
 
 [node name="StatueLight" type="PointLight2D" parent="World"]
-position = Vector2(210, 140)
+position = Vector2(625, 140)
 color = Color(0.55, 0.65, 0.8, 1)
 energy = 0.35
 texture_scale = 0.8
@@ -325,6 +338,64 @@ position = Vector2(250, 240)
 color = Color(1, 0.75, 0.4, 1)
 energy = 0.3
 texture_scale = 0.4
+
+[node name="Mural" type="Sprite2D" parent="World"]
+z_index = -4
+position = Vector2(420, 170)
+texture = ExtResource("38_mural")
+texture_filter = 0
+
+[node name="Brazier" type="Node2D" parent="World"]
+z_index = -1
+position = Vector2(190, 268)
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Brazier"]
+texture = ExtResource("39_brazier")
+scale = Vector2(0.7, 0.7)
+texture_filter = 0
+
+[node name="FrameAnimator" type="Node" parent="World/Brazier"]
+script = ExtResource("40_actor_animator")
+target_path = NodePath("../Sprite2D")
+animation_root = "res://assets/props/animated/entrada-brazier"
+default_state = &"flame"
+default_frame_duration = 0.1
+looping_states = PackedStringArray("flame")
+
+[node name="BrazierLight" type="PointLight2D" parent="World/Brazier"]
+position = Vector2(0, -18)
+color = Color(1, 0.72, 0.35, 1)
+energy = 0.5
+texture_scale = 0.4
+
+[node name="ForegroundRuinEast" type="Sprite2D" parent="World"]
+z_index = 6
+position = Vector2(1040, 240)
+texture = ExtResource("33_fg_ruin")
+region_enabled = true
+region_rect = Rect2(0, 60, 760, 780)
+scale = Vector2(0.16, 0.16)
+flip_h = true
+modulate = Color(0.4, 0.38, 0.42, 0.75)
+texture_filter = 1
+
+[node name="MuralLore" type="Area2D" parent="World"]
+position = Vector2(420, 298)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/MuralLore"]
+shape = SubResource("LoreAreaShape")
+
+[node name="StatueLore" type="Area2D" parent="World"]
+position = Vector2(625, 298)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/StatueLore"]
+shape = SubResource("LoreAreaShape")
+
+[node name="PriestLore" type="Area2D" parent="World"]
+position = Vector2(230, 298)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/PriestLore"]
+shape = SubResource("LoreAreaShape")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 

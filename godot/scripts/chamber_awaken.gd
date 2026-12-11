@@ -18,6 +18,9 @@ const ROOM_ID := "entrada"
 @onready var exit_gate: Area2D = $World/GardensExit
 @onready var memory_shard: Area2D = $World/MemoryShard
 @onready var oath_seal: BreakableOathSeal = $World/OathSeal
+@onready var mural_lore: Area2D = $World/MuralLore
+@onready var statue_lore: Area2D = $World/StatueLore
+@onready var priest_lore: Area2D = $World/PriestLore
 @onready var dialogue: Control = $CanvasLayer/Dialogue
 @onready var dialogue_text: Label = $CanvasLayer/Dialogue/Text
 @onready var intro: Control = $CanvasLayer/Intro
@@ -31,6 +34,9 @@ var near_altar := false
 var dialogue_open := false
 var is_respawning := false
 var near_memory_shard := false
+var near_mural := false
+var near_statue := false
+var near_priest := false
 const MEMORY_SHARD_ID := "chamber_crown_memory"
 const OATH_SEAL_ID := "chamber_broken_oath_seal"
 
@@ -54,6 +60,12 @@ func _ready() -> void:
 	exit_gate.body_entered.connect(_on_exit_gate_entered)
 	memory_shard.body_entered.connect(_on_memory_shard_entered)
 	memory_shard.body_exited.connect(_on_memory_shard_exited)
+	mural_lore.body_entered.connect(_on_mural_body_entered)
+	mural_lore.body_exited.connect(_on_mural_body_exited)
+	statue_lore.body_entered.connect(_on_statue_body_entered)
+	statue_lore.body_exited.connect(_on_statue_body_exited)
+	priest_lore.body_entered.connect(_on_priest_body_entered)
+	priest_lore.body_exited.connect(_on_priest_body_exited)
 	oath_seal.broken.connect(_on_oath_seal_broken)
 	player.attack_connected.connect(func(_damage): camera.add_impact(3.0))
 	player.echo_connected.connect(func(_echo, _damage): camera.add_impact(5.0))
@@ -149,6 +161,18 @@ func _process(_delta: float) -> void:
 		_open_altar_lore()
 	elif near_memory_shard and EodInput.interact_just_pressed():
 		_collect_memory_shard()
+	elif near_mural and EodInput.interact_just_pressed():
+		_open_lore_fragment(
+			"O mural mostra os deuses subindo uma escadaria que não termina. Um deles olha para trás. Abaixo, em tinta mais recente, alguém escreveu: 'Eles não subiram. Eles foram apagados.'"
+		)
+	elif near_statue and EodInput.interact_just_pressed():
+		_open_lore_fragment(
+			"Aqui jaz o rosto de quem jurou pela Ordem. O rosto foi retirado quando o juramento foi quebrado. Não pergunte quem quebrou. Pergunte por que a estátua continua de pé."
+		)
+	elif near_priest and EodInput.interact_just_pressed():
+		_open_lore_fragment(
+			"Dia 4.112 sem resposta. As velas continuam acesas. Eu continuo acendendo. Se os deuses voltarem, encontrarão a casa arrumada. Se não voltarem, ao menos ninguém poderá dizer que a deixamos suja."
+		)
 
 func _exit_tree() -> void:
 	# Smoke tests e trocas de cena devem encerrar playbacks antes de liberar os
@@ -162,7 +186,7 @@ func _exit_tree() -> void:
 func _on_altar_body_entered(body: Node2D) -> void:
 	if body == player:
 		near_altar = true
-		hud.set_prompt("{interact} · ouvir a coroa sem dono")
+		hud.set_prompt("{interact} · ouvir a oração da porta")
 
 func _on_altar_body_exited(body: Node2D) -> void:
 	if body == player:
@@ -178,10 +202,15 @@ func _open_altar_lore() -> void:
 	player.controls_locked = true
 	dialogue.visible = true
 	dialogue_text.text = (
-		"A coroa não tem dono. Ninguém ainda carrega um Eco.\n\n"
-		+ "Os deuses caíram, mas a vontade deles permanece — fragmentada, "
-		+ "esperando um receptáculo."
+		"Que a porta se abra apenas para quem carrega um juramento. Que o mármore reconheça os passos dos que ainda creem. Que a Ordem nos guarde — mesmo agora que não há mais ninguém para guardá-la."
 	)
+	hud.set_prompt("{interact} · guardar o silêncio")
+
+func _open_lore_fragment(text: String) -> void:
+	dialogue_open = true
+	player.controls_locked = true
+	dialogue.visible = true
+	dialogue_text.text = text
 	hud.set_prompt("{interact} · guardar o silêncio")
 
 func _close_altar_lore() -> void:
@@ -205,6 +234,39 @@ func _on_memory_shard_entered(body: Node2D) -> void:
 func _on_memory_shard_exited(body: Node2D) -> void:
 	if body == player:
 		near_memory_shard = false
+		if not dialogue_open:
+			hud.set_prompt("{attack} atacar · {interact} altar")
+
+func _on_mural_body_entered(body: Node2D) -> void:
+	if body == player:
+		near_mural = true
+		hud.set_prompt("{interact} · ler o mural")
+
+func _on_mural_body_exited(body: Node2D) -> void:
+	if body == player:
+		near_mural = false
+		if not dialogue_open:
+			hud.set_prompt("{attack} atacar · {interact} altar")
+
+func _on_statue_body_entered(body: Node2D) -> void:
+	if body == player:
+		near_statue = true
+		hud.set_prompt("{interact} · ler a inscrição")
+
+func _on_statue_body_exited(body: Node2D) -> void:
+	if body == player:
+		near_statue = false
+		if not dialogue_open:
+			hud.set_prompt("{attack} atacar · {interact} altar")
+
+func _on_priest_body_entered(body: Node2D) -> void:
+	if body == player:
+		near_priest = true
+		hud.set_prompt("{interact} · ler o relatório do sacerdote")
+
+func _on_priest_body_exited(body: Node2D) -> void:
+	if body == player:
+		near_priest = false
 		if not dialogue_open:
 			hud.set_prompt("{attack} atacar · {interact} altar")
 
