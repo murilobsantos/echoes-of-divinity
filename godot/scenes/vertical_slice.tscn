@@ -222,6 +222,7 @@ position = Vector2(160, 328)
 texture = ExtResource("18_floor")
 region_enabled = true
 region_rect = Rect2(0, 32, 320, 64)
+modulate = Color(0.42, 0.42, 0.48, 1)
 texture_filter = 1
 
 [node name="SegmentB" type="Sprite2D" parent="World/FuneraryFloor"]
@@ -230,6 +231,7 @@ texture = ExtResource("18_floor")
 region_enabled = true
 region_rect = Rect2(0, 32, 320, 64)
 flip_h = true
+modulate = Color(0.42, 0.42, 0.48, 1)
 texture_filter = 1
 
 [node name="SegmentC" type="Sprite2D" parent="World/FuneraryFloor"]
@@ -237,6 +239,7 @@ position = Vector2(800, 328)
 texture = ExtResource("18_floor")
 region_enabled = true
 region_rect = Rect2(0, 32, 320, 64)
+modulate = Color(0.42, 0.42, 0.48, 1)
 texture_filter = 1
 
 [node name="SegmentD" type="Sprite2D" parent="World/FuneraryFloor"]
@@ -245,6 +248,7 @@ texture = ExtResource("18_floor")
 region_enabled = true
 region_rect = Rect2(0, 32, 320, 64)
 flip_h = true
+modulate = Color(0.42, 0.42, 0.48, 1)
 texture_filter = 1
 
 [node name="SegmentE" type="Sprite2D" parent="World/FuneraryFloor"]
@@ -252,7 +256,7 @@ position = Vector2(160, 392)
 texture = ExtResource("18_floor")
 region_enabled = true
 region_rect = Rect2(0, 32, 320, 64)
-modulate = Color(0.45, 0.44, 0.46, 1)
+modulate = Color(0.42, 0.42, 0.48, 1)
 texture_filter = 1
 
 [node name="SegmentF" type="Sprite2D" parent="World/FuneraryFloor"]
@@ -261,7 +265,7 @@ texture = ExtResource("18_floor")
 region_enabled = true
 region_rect = Rect2(0, 32, 320, 64)
 flip_h = true
-modulate = Color(0.45, 0.44, 0.46, 1)
+modulate = Color(0.42, 0.42, 0.48, 1)
 texture_filter = 1
 
 [node name="SegmentG" type="Sprite2D" parent="World/FuneraryFloor"]
@@ -269,7 +273,7 @@ position = Vector2(800, 392)
 texture = ExtResource("18_floor")
 region_enabled = true
 region_rect = Rect2(0, 32, 320, 64)
-modulate = Color(0.45, 0.44, 0.46, 1)
+modulate = Color(0.42, 0.42, 0.48, 1)
 texture_filter = 1
 
 [node name="SegmentH" type="Sprite2D" parent="World/FuneraryFloor"]
@@ -278,7 +282,7 @@ texture = ExtResource("18_floor")
 region_enabled = true
 region_rect = Rect2(0, 32, 320, 64)
 flip_h = true
-modulate = Color(0.45, 0.44, 0.46, 1)
+modulate = Color(0.42, 0.42, 0.48, 1)
 texture_filter = 1
 
 [node name="Terrace" type="StaticBody2D" parent="World"]
@@ -490,6 +494,7 @@ z_index = 1
 position = Vector2(663, 330)
 texture = ExtResource("51_grad")
 scale = Vector2(2.1, 0.22)
+modulate = Color(0.42, 0.42, 0.48, 1)
 texture_filter = 1
 
 [node name="FootLightLine" type="Polygon2D" parent="World"]
@@ -652,14 +657,14 @@ texture_filter = 1
 [node name="SilhouetteChainL" type="Sprite2D" parent="ParallaxFront/Front"]
 modulate = Color(0.06, 0.05, 0.07, 0.9)
 position = Vector2(90, 26)
-scale = Vector2(0.32, 0.32)
+scale = Vector2(0.55, 0.55)
 texture = ExtResource("fg_chain")
 texture_filter = 1
 
 [node name="SilhouetteChainR" type="Sprite2D" parent="ParallaxFront/Front"]
 modulate = Color(0.06, 0.05, 0.07, 0.9)
 position = Vector2(550, 26)
-scale = Vector2(0.32, 0.32)
+scale = Vector2(0.55, 0.55)
 texture = ExtResource("fg_chain")
 texture_filter = 1
 

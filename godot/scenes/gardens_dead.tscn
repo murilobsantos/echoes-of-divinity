@@ -132,12 +132,14 @@ z_index = 1
 [node name="Tile00" type="Sprite2D" parent="World/NaveFloor"]
 position = Vector2(32, 324)
 texture = ExtResource("33_floor")
+modulate = Color(0.42, 0.42, 0.48, 1)
 texture_filter = 0
 
 
 [node name="Tile01" type="Sprite2D" parent="World/NaveFloor"]
 position = Vector2(96, 324)
 texture = ExtResource("33_floor")
+modulate = Color(0.42, 0.42, 0.48, 1)
 texture_filter = 0
 flip_h = true
 
@@ -145,12 +147,14 @@ flip_h = true
 [node name="Tile02" type="Sprite2D" parent="World/NaveFloor"]
 position = Vector2(160, 324)
 texture = ExtResource("33_floor")
+modulate = Color(0.42, 0.42, 0.48, 1)
 texture_filter = 0
 
 
 [node name="Tile03" type="Sprite2D" parent="World/NaveFloor"]
 position = Vector2(224, 324)
 texture = ExtResource("33_floor")
+modulate = Color(0.42, 0.42, 0.48, 1)
 texture_filter = 0
 flip_h = true
 
@@ -158,12 +162,14 @@ flip_h = true
 [node name="Tile04" type="Sprite2D" parent="World/NaveFloor"]
 position = Vector2(288, 324)
 texture = ExtResource("33_floor")
+modulate = Color(0.42, 0.42, 0.48, 1)
 texture_filter = 0
 
 
 [node name="Tile05" type="Sprite2D" parent="World/NaveFloor"]
 position = Vector2(352, 324)
 texture = ExtResource("33_floor")
+modulate = Color(0.42, 0.42, 0.48, 1)
 texture_filter = 0
 flip_h = true
 
@@ -171,12 +177,14 @@ flip_h = true
 [node name="Tile06" type="Sprite2D" parent="World/NaveFloor"]
 position = Vector2(416, 324)
 texture = ExtResource("33_floor")
+modulate = Color(0.42, 0.42, 0.48, 1)
 texture_filter = 0
 
 
 [node name="Tile07" type="Sprite2D" parent="World/NaveFloor"]
 position = Vector2(480, 324)
 texture = ExtResource("33_floor")
+modulate = Color(0.42, 0.42, 0.48, 1)
 texture_filter = 0
 flip_h = true
 
@@ -184,12 +192,14 @@ flip_h = true
 [node name="Tile08" type="Sprite2D" parent="World/NaveFloor"]
 position = Vector2(544, 324)
 texture = ExtResource("33_floor")
+modulate = Color(0.42, 0.42, 0.48, 1)
 texture_filter = 0
 
 
 [node name="Tile09" type="Sprite2D" parent="World/NaveFloor"]
 position = Vector2(608, 324)
 texture = ExtResource("33_floor")
+modulate = Color(0.42, 0.42, 0.48, 1)
 texture_filter = 0
 flip_h = true
 
@@ -197,12 +207,14 @@ flip_h = true
 [node name="Tile10" type="Sprite2D" parent="World/NaveFloor"]
 position = Vector2(672, 324)
 texture = ExtResource("33_floor")
+modulate = Color(0.42, 0.42, 0.48, 1)
 texture_filter = 0
 
 
 [node name="Tile11" type="Sprite2D" parent="World/NaveFloor"]
 position = Vector2(736, 324)
 texture = ExtResource("33_floor")
+modulate = Color(0.42, 0.42, 0.48, 1)
 texture_filter = 0
 flip_h = true
 
@@ -210,12 +222,14 @@ flip_h = true
 [node name="Tile12" type="Sprite2D" parent="World/NaveFloor"]
 position = Vector2(800, 324)
 texture = ExtResource("33_floor")
+modulate = Color(0.42, 0.42, 0.48, 1)
 texture_filter = 0
 
 
 [node name="Tile13" type="Sprite2D" parent="World/NaveFloor"]
 position = Vector2(864, 324)
 texture = ExtResource("33_floor")
+modulate = Color(0.42, 0.42, 0.48, 1)
 texture_filter = 0
 flip_h = true
 
@@ -223,12 +237,14 @@ flip_h = true
 [node name="Tile14" type="Sprite2D" parent="World/NaveFloor"]
 position = Vector2(928, 324)
 texture = ExtResource("33_floor")
+modulate = Color(0.42, 0.42, 0.48, 1)
 texture_filter = 0
 
 
 [node name="Tile15" type="Sprite2D" parent="World/NaveFloor"]
 position = Vector2(992, 324)
 texture = ExtResource("33_floor")
+modulate = Color(0.42, 0.42, 0.48, 1)
 texture_filter = 0
 flip_h = true
 
@@ -236,12 +252,14 @@ flip_h = true
 [node name="Tile16" type="Sprite2D" parent="World/NaveFloor"]
 position = Vector2(1056, 324)
 texture = ExtResource("33_floor")
+modulate = Color(0.42, 0.42, 0.48, 1)
 texture_filter = 0
 
 
 [node name="Tile17" type="Sprite2D" parent="World/NaveFloor"]
 position = Vector2(1120, 324)
 texture = ExtResource("33_floor")
+modulate = Color(0.42, 0.42, 0.48, 1)
 texture_filter = 0
 flip_h = true
 
@@ -249,12 +267,14 @@ flip_h = true
 [node name="Tile18" type="Sprite2D" parent="World/NaveFloor"]
 position = Vector2(1184, 324)
 texture = ExtResource("33_floor")
+modulate = Color(0.42, 0.42, 0.48, 1)
 texture_filter = 0
 
 
 [node name="Tile19" type="Sprite2D" parent="World/NaveFloor"]
 position = Vector2(1248, 324)
 texture = ExtResource("33_floor")
+modulate = Color(0.42, 0.42, 0.48, 1)
 texture_filter = 0
 flip_h = true
 
@@ -262,12 +282,14 @@ flip_h = true
 [node name="Tile20" type="Sprite2D" parent="World/NaveFloor"]
 position = Vector2(1312, 324)
 texture = ExtResource("33_floor")
+modulate = Color(0.42, 0.42, 0.48, 1)
 texture_filter = 0
 
 
 [node name="Tile21" type="Sprite2D" parent="World/NaveFloor"]
 position = Vector2(1376, 324)
 texture = ExtResource("33_floor")
+modulate = Color(0.42, 0.42, 0.48, 1)
 texture_filter = 0
 flip_h = true
 
@@ -275,12 +297,14 @@ flip_h = true
 [node name="Tile22" type="Sprite2D" parent="World/NaveFloor"]
 position = Vector2(1440, 324)
 texture = ExtResource("33_floor")
+modulate = Color(0.42, 0.42, 0.48, 1)
 texture_filter = 0
 
 
 [node name="Tile23" type="Sprite2D" parent="World/NaveFloor"]
 position = Vector2(1504, 324)
 texture = ExtResource("33_floor")
+modulate = Color(0.42, 0.42, 0.48, 1)
 texture_filter = 0
 flip_h = true
 
@@ -288,12 +312,14 @@ flip_h = true
 [node name="Tile24" type="Sprite2D" parent="World/NaveFloor"]
 position = Vector2(1568, 324)
 texture = ExtResource("33_floor")
+modulate = Color(0.42, 0.42, 0.48, 1)
 texture_filter = 0
 
 
 [node name="Tile25" type="Sprite2D" parent="World/NaveFloor"]
 position = Vector2(1632, 324)
 texture = ExtResource("33_floor")
+modulate = Color(0.42, 0.42, 0.48, 1)
 texture_filter = 0
 flip_h = true
 
@@ -301,12 +327,14 @@ flip_h = true
 [node name="Tile26" type="Sprite2D" parent="World/NaveFloor"]
 position = Vector2(1696, 324)
 texture = ExtResource("33_floor")
+modulate = Color(0.42, 0.42, 0.48, 1)
 texture_filter = 0
 
 
 [node name="Tile27" type="Sprite2D" parent="World/NaveFloor"]
 position = Vector2(1760, 324)
 texture = ExtResource("33_floor")
+modulate = Color(0.42, 0.42, 0.48, 1)
 texture_filter = 0
 flip_h = true
 
@@ -478,7 +506,7 @@ position = Vector2(280, 298)
 
 [node name="VigilLantern" parent="World" instance=ExtResource("40_vigil")]
 position = Vector2(150, 298)
-modulate = Color(0.72, 0.71, 0.74, 1)
+modulate = Color(0.55, 0.54, 0.58, 1)
 
 [node name="ScriptoriumPortal" parent="World" instance=ExtResource("17_portal")]
 position = Vector2(890, 239)
@@ -739,14 +767,14 @@ texture_filter = 1
 [node name="SilhouetteChainL" type="Sprite2D" parent="ParallaxFront/Front"]
 modulate = Color(0.06, 0.05, 0.07, 0.9)
 position = Vector2(90, 26)
-scale = Vector2(0.32, 0.32)
+scale = Vector2(0.55, 0.55)
 texture = ExtResource("fg_chain")
 texture_filter = 1
 
 [node name="SilhouetteChainR" type="Sprite2D" parent="ParallaxFront/Front"]
 modulate = Color(0.06, 0.05, 0.07, 0.9)
 position = Vector2(550, 26)
-scale = Vector2(0.32, 0.32)
+scale = Vector2(0.55, 0.55)
 texture = ExtResource("fg_chain")
 texture_filter = 1
 

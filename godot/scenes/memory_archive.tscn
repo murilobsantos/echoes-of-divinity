@@ -92,7 +92,7 @@ position = Vector2(160, 328)
 texture = ExtResource("19_floor")
 region_enabled = true
 region_rect = Rect2(0, 32, 320, 64)
-modulate = Color(1, 1, 1, 1)
+modulate = Color(0.42, 0.42, 0.48, 1)
 texture_filter = 1
 
 [node name="SegmentB" type="Sprite2D" parent="World/FuneraryFloor"]
@@ -101,7 +101,7 @@ texture = ExtResource("19_floor")
 region_enabled = true
 region_rect = Rect2(0, 32, 320, 64)
 flip_h = true
-modulate = Color(1, 1, 1, 1)
+modulate = Color(0.42, 0.42, 0.48, 1)
 texture_filter = 1
 
 [node name="PlatformLower" type="StaticBody2D" parent="World"]
@@ -455,6 +455,7 @@ z_index = 1
 position = Vector2(320, 330)
 texture = ExtResource("61_grad")
 scale = Vector2(1.0, 0.22)
+modulate = Color(0.42, 0.42, 0.48, 1)
 texture_filter = 1
 
 [node name="ParallaxFront" type="ParallaxBackground" parent="."]
@@ -481,14 +482,14 @@ texture_filter = 1
 [node name="SilhouetteChainL" type="Sprite2D" parent="ParallaxFront/Front"]
 modulate = Color(0.06, 0.05, 0.07, 0.9)
 position = Vector2(90, 26)
-scale = Vector2(0.32, 0.32)
+scale = Vector2(0.55, 0.55)
 texture = ExtResource("fg_chain")
 texture_filter = 1
 
 [node name="SilhouetteChainR" type="Sprite2D" parent="ParallaxFront/Front"]
 modulate = Color(0.06, 0.05, 0.07, 0.9)
 position = Vector2(550, 26)
-scale = Vector2(0.32, 0.32)
+scale = Vector2(0.55, 0.55)
 texture = ExtResource("fg_chain")
 texture_filter = 1
 
@@ -507,4 +508,20 @@ z_index = -1
 position = Vector2(590, 205)
 scale = Vector2(0.42, 0.42)
 texture = ExtResource("kit_kitnicho")
+texture_filter = 1
+
+[node name="CorbelLower" type="Sprite2D" parent="World"]
+z_index = -1
+position = Vector2(120, 262)
+scale = Vector2(0.5, 0.5)
+modulate = Color(0.6, 0.59, 0.63, 1)
+texture = ExtResource("25_corbel")
+texture_filter = 1
+
+[node name="CorbelUpper" type="Sprite2D" parent="World"]
+z_index = -1
+position = Vector2(520, 134)
+scale = Vector2(0.5, 0.5)
+modulate = Color(0.6, 0.59, 0.63, 1)
+texture = ExtResource("25_corbel")
 texture_filter = 1
