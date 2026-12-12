@@ -273,7 +273,7 @@ energy = 0.65
 texture_scale = 0.3
 
 [node name="ProgressionAltar" parent="World" instance=ExtResource("32_altar")]
-position = Vector2(880, 262)
+position = Vector2(880, 248)
 altar_id = "catedral_entrada"
 
 [node name="PilgrimSpawn" type="Marker2D" parent="World"]

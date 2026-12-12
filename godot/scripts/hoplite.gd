@@ -66,6 +66,7 @@ func _ready() -> void:
 	initialize_combat()
 	health_bar.max_value = maximum_health
 	health_bar.value = health
+	health_bar.visible = false
 	_create_telegraph_chevron()
 
 ## Chevron dourado de antecipação (Fase 2/assets): o recuo da lança já
@@ -185,6 +186,7 @@ func take_hit(source_direction: float, damage: int) -> bool:
 	if not receive_damage(damage, source_direction, 185.0):
 		return false
 	health_bar.value = health
+	health_bar.visible = health > 0
 	if health == 0:
 		state = "death"
 		state_elapsed = 0.0

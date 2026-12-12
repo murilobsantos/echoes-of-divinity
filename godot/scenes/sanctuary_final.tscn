@@ -143,7 +143,7 @@ position = Vector2(150,298)
 position = Vector2(960,298)
 
 [node name="ProgressionAltar" parent="World" instance=ExtResource("22_altar")]
-position = Vector2(300, 262)
+position = Vector2(300, 248)
 altar_id = "catedral_santuario"
 
 [node name="LimiarGate" type="Area2D" parent="World"]
