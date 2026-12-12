@@ -46,6 +46,8 @@
 [ext_resource type="Texture2D" path="res://assets/props/meshy/broken-arch.png" id="beat_beatcompressao"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/chamber-lunar-ruins.png" id="beat_beatexpansao"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/abyss-ruins-parallax-320.png" id="beat_beatantecipacao"]
+[ext_resource type="Texture2D" path="res://assets/props/kit/plataforma.png" id="beat_plataforma"]
+[ext_resource type="PackedScene" path="res://godot/scenes/actors/hoplite.tscn" id="beat_hoplite"]
 [sub_resource type="RectangleShape2D" id="GroundShape"]
 size = Vector2(2626, 48)
 
@@ -801,3 +803,33 @@ scale = Vector2(1.6, 1.6)
 modulate = Color(0.5, 0.52, 0.6, 1)
 texture = ExtResource("beat_beatantecipacao")
 texture_filter = 1
+
+[node name="CorrTerrace" type="StaticBody2D" parent="World"]
+position = Vector2(1850, 250)
+
+[node name="Collision" type="CollisionPolygon2D" parent="World/CorrTerrace"]
+polygon = PackedVector2Array(-160, 48, -60, 0, 160, 0, 160, 48)
+
+[node name="Face" type="Sprite2D" parent="World/CorrTerrace"]
+z_index = -1
+position = Vector2(50, 24)
+scale = Vector2(1.6, 0.9)
+modulate = Color(0.55, 0.55, 0.62, 1)
+texture = ExtResource("beat_plataforma")
+texture_filter = 1
+
+[node name="CorrDetour" type="StaticBody2D" parent="World"]
+position = Vector2(2050, 170)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/CorrDetour"]
+shape = SubResource("GardensExitShape")
+
+[node name="Visual" type="Sprite2D" parent="World/CorrDetour"]
+position = Vector2(0, 14)
+scale = Vector2(1.1, 1.1)
+modulate = Color(0.6, 0.6, 0.66, 1)
+texture = ExtResource("beat_plataforma")
+texture_filter = 1
+
+[node name="CorrHoplite" parent="World" instance=ExtResource("beat_hoplite")]
+position = Vector2(1950, 250)
