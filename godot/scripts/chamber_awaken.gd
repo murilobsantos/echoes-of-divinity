@@ -3,7 +3,7 @@ extends Node2D
 ## Entrada da Catedral — primeira sala da Catedral da Ordem (demo Steam).
 ##
 ## O receptáculo desperta onde os deuses caíram. A sala ensina movimento e
-## ataque sem tutorial escrito (Bíblia Vol. VI, Cap. 5): o altar da coroa
+## ataque sem tutorial escrito (Bíblia Vol. VI, Cap. 5): a oração da porta
 ## guarda um momento de lore (sem conceder Eco), a coroa guarda uma memória
 ## e a porta oriental leva à Nave das Colunas. O Peregrino se abriga aqui —
 ## ponto de spawn marcado como "PilgrimSpawn" na cena (NPC a ser adicionado
@@ -14,7 +14,7 @@ const ROOM_ID := "entrada"
 
 @onready var player: CharacterBody2D = $World/Player
 @onready var hud: GameHud = $CanvasLayer/GameHUD
-@onready var altar: Area2D = $World/EchoAltar
+@onready var door_lore: Area2D = $World/DoorLore
 @onready var exit_gate: Area2D = $World/GardensExit
 @onready var memory_shard: Area2D = $World/MemoryShard
 @onready var oath_seal: BreakableOathSeal = $World/OathSeal
@@ -30,7 +30,7 @@ const ROOM_ID := "entrada"
 @onready var world_impact: AudioStreamPlayer = $Audio/WorldImpact
 @onready var game_state: Node = get_node("/root/GameState")
 
-var near_altar := false
+var near_door_lore := false
 var dialogue_open := false
 var is_respawning := false
 var near_memory_shard := false
@@ -55,8 +55,8 @@ func _ready() -> void:
 	camera.limit_top = 0
 	camera.limit_right = 1120
 	camera.limit_bottom = 360
-	altar.body_entered.connect(_on_altar_body_entered)
-	altar.body_exited.connect(_on_altar_body_exited)
+	door_lore.body_entered.connect(_on_door_lore_body_entered)
+	door_lore.body_exited.connect(_on_door_lore_body_exited)
 	exit_gate.body_entered.connect(_on_exit_gate_entered)
 	memory_shard.body_entered.connect(_on_memory_shard_entered)
 	memory_shard.body_exited.connect(_on_memory_shard_exited)
@@ -157,7 +157,7 @@ func _process(_delta: float) -> void:
 		if EodInput.interact_just_pressed():
 			_close_altar_lore()
 		return
-	if near_altar and EodInput.interact_just_pressed():
+	if near_door_lore and EodInput.interact_just_pressed():
 		_open_altar_lore()
 	elif near_memory_shard and EodInput.interact_just_pressed():
 		_collect_memory_shard()
@@ -183,20 +183,21 @@ func _exit_tree() -> void:
 			audio_player.stop()
 			audio_player.stream = null
 
-func _on_altar_body_entered(body: Node2D) -> void:
+func _on_door_lore_body_entered(body: Node2D) -> void:
 	if body == player:
-		near_altar = true
+		near_door_lore = true
 		hud.set_prompt("{interact} · ouvir a oração da porta")
 
-func _on_altar_body_exited(body: Node2D) -> void:
+func _on_door_lore_body_exited(body: Node2D) -> void:
 	if body == player:
-		near_altar = false
+		near_door_lore = false
 		if not dialogue_open:
 			hud.set_prompt("{attack} atacar · {interact} altar")
 
 # A Entrada NÃO concede Eco (decisão de integração): o Eco da Ordem só vem
-# após derrotar o Último Arauto. O altar aqui é só um momento de lore — a
-# coroa sem dono — sem escolha e sem concessão.
+# após derrotar o Último Arauto. A oração no limiar da porta é só um momento
+# de lore, sem escolha e sem concessão. (O antigo altar do Eco, prop duplicado
+# do altar de save, saiu na redistribuição de 2026-12-12.)
 func _open_altar_lore() -> void:
 	dialogue_open = true
 	player.controls_locked = true

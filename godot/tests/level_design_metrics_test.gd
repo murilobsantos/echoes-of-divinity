@@ -147,7 +147,7 @@ func _run() -> void:
 	_expect(is_equal_approx(chamber_surface, 298.0), "Câmara perdeu a linha de chão canônica")
 	_expect(chamber_shape.size.x >= 1280.0, "piso processional da Câmara não cobre o viewport")
 	_expect(not chamber.has_node("World/Platforms"), "Câmara ganhou plataformas sem função de progressão")
-	for anchor_path in ["World/Player", "World/OathSeal", "World/EchoAltar", "World/GardensExit"]:
+	for anchor_path in ["World/Player", "World/OathSeal", "World/ProgressionAltar", "World/GardensExit"]:
 		_expect(chamber.has_node(anchor_path), "Câmara perdeu marco de fluxo: %s" % anchor_path)
 	chamber.free()
 

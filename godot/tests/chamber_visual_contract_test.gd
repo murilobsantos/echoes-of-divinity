@@ -13,7 +13,7 @@ func _run() -> void:
 	var packed := load("res://godot/scenes/vertical_slice.tscn") as PackedScene
 	var chamber := packed.instantiate()
 	var floor := chamber.get_node("World/FuneraryFloor")
-	_expect(floor.get_child_count() == 4, "piso não cobre a extensão da Câmara em quatro segmentos")
+	_expect(floor.get_child_count() == 8, "piso não cobre a Câmara em quatro segmentos + face inferior (preenchimento p/ zoom, 2026-12-12)")
 	for segment in floor.get_children():
 		_expect(segment is Sprite2D and segment.texture != null, "segmento de piso sem arte promovida")
 

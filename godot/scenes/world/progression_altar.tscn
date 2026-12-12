@@ -1,55 +1,89 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="Script" path="res://godot/scripts/systems/altar.gd" id="1"]
-[ext_resource type="Texture2D" path="res://assets/props/rootbound-reliquary-altar-v1.png" id="2_altar"]
+[ext_resource type="Texture2D" path="res://assets/props/animated/echo-orb-altar/idle/0.png" id="2_orb"]
 [ext_resource type="Script" path="res://godot/scripts/world/prop_grounding.gd" id="3_grounding"]
 [ext_resource type="PackedScene" path="res://godot/scenes/world/ritual_prop_motion.tscn" id="4_motion"]
 [ext_resource type="Script" path="res://godot/scripts/animation/prop_frame_animator.gd" id="5_animator"]
+[ext_resource type="Texture2D" path="res://assets/tiles/scriptorium-stone-floor-512.png" id="6_stone"]
 
 [sub_resource type="CircleShape2D" id="Area"]
 radius = 62.0
+
+[sub_resource type="Gradient" id="LightGradient"]
+offsets = PackedFloat32Array(0, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="LightTexture"]
+gradient = SubResource("LightGradient")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
 
 [node name="Altar" type="Area2D"]
 script = ExtResource("1")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, -34)
+position = Vector2(0, -10)
 shape = SubResource("Area")
 
+[node name="LowerStep" type="Sprite2D" parent="."]
+position = Vector2(0, 42)
+texture = ExtResource("6_stone")
+region_enabled = true
+region_rect = Rect2(0, 40, 136, 16)
+modulate = Color(0.52, 0.5, 0.47, 1)
+texture_filter = 1
+
+[node name="Plinth" type="Sprite2D" parent="."]
+position = Vector2(0, 19)
+texture = ExtResource("6_stone")
+region_enabled = true
+region_rect = Rect2(190, 40, 92, 30)
+modulate = Color(0.66, 0.61, 0.54, 1)
+texture_filter = 1
+
+[node name="BronzeTrim" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-46, 2, 46, 2, 46, 5, -46, 5)
+color = Color(0.55, 0.4, 0.22, 1)
+
 [node name="AltarVisual" type="Sprite2D" parent="."]
-texture = ExtResource("2_altar")
-offset = Vector2(0, -39)
-scale = Vector2(0.12, 0.12)
-modulate = Color(1, 1, 1, 1)
+position = Vector2(0, -30)
+modulate = Color(0.88, 0.82, 0.72, 1)
+texture = ExtResource("2_orb")
+scale = Vector2(0.38, 0.38)
 texture_filter = 0
 
 [node name="FrameAnimator" type="Node" parent="."]
 script = ExtResource("5_animator")
 target_path = NodePath("../AltarVisual")
-frame_directory = "res://assets/props/animated/rootbound-reliquary-altar/idle"
+frame_directory = "res://assets/props/animated/echo-orb-altar/idle"
 frame_duration = 0.22
 phase_offset = 0.4
 
 [node name="Grounding" type="Node2D" parent="."]
 position = Vector2(0, 50)
 script = ExtResource("3_grounding")
-footprint = Vector2(130, 11)
+footprint = Vector2(146, 11)
 ground_style = 1
 seed = 611
 active_glow = true
 
 [node name="RitualMotion" parent="." instance=ExtResource("4_motion")]
-position = Vector2(0, -65)
-accent_color = Color(0.96, 0.63, 0.2, 0.82)
-secondary_color = Color(0.34, 0.79, 0.84, 0.48)
-emission_size = Vector2(50, 90)
+position = Vector2(0, -30)
+accent_color = Color(0.96, 0.72, 0.3, 0.85)
+secondary_color = Color(0.85, 0.6, 0.25, 0.5)
+emission_size = Vector2(46, 70)
 mote_count = 8
 rise_speed = 0.48
 pulse_speed = 0.6
 seed = 611
 
 [node name="AltarLight" type="PointLight2D" parent="."]
-position = Vector2(0, -102)
-color = Color(1, 0.72, 0.35, 1)
-energy = 0.65
-texture_scale = 0.55
+position = Vector2(0, -30)
+color = Color(1, 0.74, 0.38, 1)
+energy = 0.85
+texture = SubResource("LightTexture")
+texture_scale = 0.7
