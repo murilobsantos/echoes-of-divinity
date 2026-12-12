@@ -90,7 +90,7 @@ texture_filter = 0
 [node name="ForegroundRuinWest" type="Sprite2D" parent="World"]
 texture = ExtResource("5_foreground_ruin")
 position = Vector2(235, 232)
-scale = Vector2(0.42, 0.42)
+scale = Vector2(0.55, 0.55)
 modulate = Color(0.4, 0.39, 0.42, 0.97)
 texture_filter = 1
 z_index = 6
@@ -314,7 +314,7 @@ position = Vector2(428, 267)
 
 [node name="Sprite2D" type="Sprite2D" parent="World/EchoChild"]
 texture = ExtResource("12_echo_child")
-scale = Vector2(0.42, 0.42)
+scale = Vector2(0.55, 0.55)
 texture_filter = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World/EchoChild"]
@@ -423,7 +423,7 @@ texture_filter = 0
 [node name="ColumnStump" type="Sprite2D" parent="World/BrokenProcessionalRoute/LowerGallery"]
 z_index = -1
 position = Vector2(0, 32)
-scale = Vector2(0.42, 0.42)
+scale = Vector2(0.55, 0.55)
 modulate = Color(0.6, 0.59, 0.62, 1)
 texture = ExtResource("37_columns")
 texture_filter = 0
@@ -578,7 +578,7 @@ color = Color(0.05, 0.05, 0.07, 1)
 z_index = -2
 position = Vector2(300, -40)
 texture = ExtResource("48_chain")
-scale = Vector2(0.42, 0.42)
+scale = Vector2(0.55, 0.55)
 modulate = Color(0.55, 0.54, 0.57, 1)
 texture_filter = 0
 
@@ -594,7 +594,7 @@ texture_filter = 0
 z_index = -2
 position = Vector2(1300, -40)
 texture = ExtResource("48_chain")
-scale = Vector2(0.42, 0.42)
+scale = Vector2(0.55, 0.55)
 modulate = Color(0.55, 0.54, 0.57, 1)
 texture_filter = 0
 

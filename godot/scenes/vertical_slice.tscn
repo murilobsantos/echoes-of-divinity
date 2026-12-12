@@ -163,7 +163,7 @@ texture_filter = 1
 z_index = -2
 position = Vector2(330, -40)
 texture = ExtResource("47_chain")
-scale = Vector2(0.42, 0.42)
+scale = Vector2(0.55, 0.55)
 modulate = Color(0.8, 0.78, 0.75, 0.9)
 texture_filter = 0
 
@@ -179,7 +179,7 @@ texture_filter = 0
 z_index = -2
 position = Vector2(1060, -46)
 texture = ExtResource("47_chain")
-scale = Vector2(0.42, 0.42)
+scale = Vector2(0.55, 0.55)
 modulate = Color(0.8, 0.78, 0.75, 0.9)
 texture_filter = 0
 
