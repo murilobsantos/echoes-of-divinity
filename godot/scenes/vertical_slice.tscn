@@ -770,7 +770,7 @@ texture_filter = 1
 position = Vector2(1825, 202)
 
 [node name="Collision" type="CollisionPolygon2D" parent="World/CorrTerrace"]
-polygon = PackedVector2Array(-225, 96, 225, 0, 700, 0, 700, 96)
+polygon = PackedVector2Array(-225, 96, 225, 0, 320, 0, 320, 96)
 
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World/CorrDetour"]
