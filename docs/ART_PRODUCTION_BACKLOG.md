@@ -8,8 +8,9 @@ efeitos genéricos e som; arte que define mitologia, chefes, NPCs e relíquias
 precisa ser própria. Sempre revisar em escala real, com transparência, ponto de
 apoio no chão e paleta antes de promover para `assets/`.
 
-Paleta-base: sombras violeta/azul-petróleo; chama e Eco em ciano; Ordem em ouro
-envelhecido; Memória em índigo/runa; Liberdade em ciano elétrico. Vermelho e
+Paleta-base (fonte de verdade: Bíblia): cinzas, bronze, mármore branco, ouro velho,
+roxo Eco, vermelho profundo, azul frio; sem cores saturadas/cartoon, sem ciano/neon.
+Ecos: Ordem = dourado; Memória = azul/turquesa; Liberdade = roxo. Vermelho e
 laranja são reservados a ameaça, impacto do Arauto e fogo hostil.
 
 ## Prioridade A — entra na vertical slice
