@@ -1,0 +1,12 @@
+{
+  "input": "echoes-cenario-novo/meshy/lantern-cut.png",
+  "output": "echoes-of-divinity/assets/props/meshy/lantern.png",
+  "size": [
+    52,
+    110
+  ],
+  "filter": "lanczos",
+  "palette": "bible",
+  "desat": 0.15,
+  "palette_colours": 24
+}

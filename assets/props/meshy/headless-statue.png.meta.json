@@ -1,0 +1,12 @@
+{
+  "input": "echoes-cenario-novo/meshy/headless-statue-cut.png",
+  "output": "echoes-of-divinity/assets/props/meshy/headless-statue.png",
+  "size": [
+    57,
+    170
+  ],
+  "filter": "lanczos",
+  "palette": "bible",
+  "desat": 0.15,
+  "palette_colours": 24
+}

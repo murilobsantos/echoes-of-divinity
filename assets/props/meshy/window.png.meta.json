@@ -1,0 +1,12 @@
+{
+  "input": "echoes-cenario-novo/meshy/window-cut.png",
+  "output": "echoes-of-divinity/assets/props/meshy/window.png",
+  "size": [
+    84,
+    190
+  ],
+  "filter": "lanczos",
+  "palette": "bible",
+  "desat": 0.08,
+  "palette_colours": 24
+}

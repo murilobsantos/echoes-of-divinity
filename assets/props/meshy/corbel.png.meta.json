@@ -1,0 +1,12 @@
+{
+  "input": "echoes-cenario-novo/meshy/corbel-cut.png",
+  "output": "echoes-of-divinity/assets/props/meshy/corbel.png",
+  "size": [
+    110,
+    84
+  ],
+  "filter": "lanczos",
+  "palette": "bible",
+  "desat": 0.15,
+  "palette_colours": 24
+}

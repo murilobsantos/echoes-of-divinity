@@ -20,6 +20,8 @@
 [ext_resource type="Texture2D" path="res://assets/props/greek-ruin-archive-kit-v1.png" id="24_greek_kit"]
 [ext_resource type="PackedScene" path="res://godot/scenes/world/ritual_prop_motion.tscn" id="25_motion"]
 [ext_resource type="Texture2D" path="res://assets/props/meshy/candelabrum.png" id="26_candelabrum"]
+[ext_resource type="Texture2D" path="res://assets/props/meshy/bronze-gate.png" id="27_gate"]
+[ext_resource type="Texture2D" path="res://assets/props/meshy/headless-statue.png" id="28_statue"]
 
 [sub_resource type="RectangleShape2D" id="Ground"]
 size = Vector2(1280, 48)
@@ -252,6 +254,20 @@ texture_filter = 1
 z_index = -1
 position = Vector2(212, 250)
 texture = ExtResource("26_candelabrum")
+texture_filter = 0
+
+[node name="HeadlessStatue" type="Sprite2D" parent="World"]
+z_index = -2
+position = Vector2(520, 213)
+texture = ExtResource("28_statue")
+modulate = Color(0.68, 0.67, 0.7, 1)
+texture_filter = 0
+
+[node name="BronzeGate" type="Sprite2D" parent="World"]
+z_index = -2
+position = Vector2(1230, 223)
+texture = ExtResource("27_gate")
+modulate = Color(0.7, 0.69, 0.72, 1)
 texture_filter = 0
 
 [node name="GroundFog" type="Sprite2D" parent="World"]

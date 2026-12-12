@@ -1,0 +1,12 @@
+{
+  "input": "echoes-cenario-novo/meshy/books-cut.png",
+  "output": "echoes-of-divinity/assets/props/meshy/books.png",
+  "size": [
+    92,
+    64
+  ],
+  "filter": "lanczos",
+  "palette": "bible",
+  "desat": 0.1,
+  "palette_colours": 24
+}

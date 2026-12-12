@@ -33,6 +33,7 @@
 [ext_resource type="Texture2D" path="res://assets/props/relief/terrace-face.png" id="46_terrace"]
 [ext_resource type="Texture2D" path="res://assets/props/relief/step.png" id="47_step"]
 [ext_resource type="Texture2D" path="res://assets/props/meshy/chain.png" id="48_chain"]
+[ext_resource type="Texture2D" path="res://assets/props/meshy/window.png" id="49_window"]
 [sub_resource type="RectangleShape2D" id="GroundShape"]
 size = Vector2(1750, 48)
 
@@ -624,6 +625,13 @@ texture_filter = 0
 z_index = -1
 position = Vector2(1384, 273)
 texture = ExtResource("47_step")
+texture_filter = 0
+
+[node name="CathedralWindow" type="Sprite2D" parent="World"]
+z_index = -4
+position = Vector2(800, 130)
+texture = ExtResource("49_window")
+modulate = Color(0.66, 0.65, 0.7, 1)
 texture_filter = 0
 
 [node name="GroundFog" type="Sprite2D" parent="World"]
