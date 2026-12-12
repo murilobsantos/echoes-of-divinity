@@ -84,6 +84,6 @@ seed = 611
 [node name="AltarLight" type="PointLight2D" parent="."]
 position = Vector2(0, -30)
 color = Color(1, 0.74, 0.38, 1)
-energy = 0.85
+energy = 0.5
 texture = SubResource("LightTexture")
 texture_scale = 0.7
