@@ -25,6 +25,7 @@
 [ext_resource type="Texture2D" path="res://assets/props/meshy/broken-arch.png" id="fg_arch"]
 [ext_resource type="Texture2D" path="res://assets/props/meshy/chain.png" id="fg_chain"]
 [ext_resource type="Texture2D" path="res://assets/props/kit/braseiro.png" id="kit_kitbraseiro"]
+[ext_resource type="Texture2D" path="res://assets/props/kit/piso-borda.png" id="kit_pisoborda"]
 
 [sub_resource type="RectangleShape2D" id="Ground"]
 size = Vector2(1280, 48)
@@ -475,4 +476,12 @@ z_index = -1
 position = Vector2(520, 262)
 scale = Vector2(0.45, 0.45)
 texture = ExtResource("kit_kitbraseiro")
+texture_filter = 1
+
+[node name="PisoBorda" type="Sprite2D" parent="World"]
+z_index = 3
+position = Vector2(640, 318)
+scale = Vector2(0.55, 0.55)
+modulate = Color(0.55, 0.55, 0.62, 1)
+texture = ExtResource("kit_pisoborda")
 texture_filter = 1
