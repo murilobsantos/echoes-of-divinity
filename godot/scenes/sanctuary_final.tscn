@@ -14,7 +14,7 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/last_herald_rework/portrait/0.png" id="13_crest"]
 [ext_resource type="Script" path="res://godot/scripts/ui/vital_bar_presenter.gd" id="14_vitals"]
 [ext_resource type="Texture2D" path="res://assets/tiles/scriptorium-stone-floor-512.png" id="15_floor"]
-[ext_resource type="Texture2D" path="res://assets/backgrounds/jardins-mortos-moon.png" id="30_px_far"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/santuario-bull-vista.png" id="30_px_far"]
 [ext_resource type="PackedScene" path="res://godot/scenes/world/progression_altar.tscn" id="22_altar"]
 [ext_resource type="Texture2D" path="res://assets/props/gardens-foreground-ruin-v1.png" id="23_fg_ruin"]
 [ext_resource type="Texture2D" path="res://assets/props/greek-ruin-archive-kit-v1.png" id="24_greek_kit"]
@@ -83,7 +83,7 @@ motion_mirroring = Vector2(768, 0)
 
 [node name="FarVista" type="Sprite2D" parent="ParallaxBack/Far"]
 modulate = Color(0.58, 0.6, 0.7, 1)
-position = Vector2(534, 388)
+position = Vector2(320, 180)
 scale = Vector2(1, 1)
 texture = ExtResource("30_px_far")
 texture_filter = 0

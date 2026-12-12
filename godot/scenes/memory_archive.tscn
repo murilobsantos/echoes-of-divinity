@@ -18,7 +18,7 @@
 [ext_resource type="PackedScene" path="res://godot/scenes/world/ritual_prop_motion.tscn" id="17_motion"]
 [ext_resource type="Script" path="res://godot/scripts/animation/prop_frame_animator.gd" id="18_animator"]
 [ext_resource type="Texture2D" path="res://assets/tiles/scriptorium-stone-floor-512.png" id="19_floor"]
-[ext_resource type="Texture2D" path="res://assets/backgrounds/jardins-mortos-moon.png" id="30_px_far"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/scriptorium-window-vista.png" id="30_px_far"]
 [ext_resource type="PackedScene" path="res://godot/scenes/actors/servant.tscn" id="21_servant"]
 [ext_resource type="PackedScene" path="res://godot/scenes/actors/pilgrim.tscn" id="22_pilgrim"]
 [ext_resource type="Texture2D" path="res://assets/props/meshy/sarcophagus.png" id="23_sarcophagus"]
@@ -55,7 +55,7 @@ motion_mirroring = Vector2(768, 0)
 
 [node name="FarVista" type="Sprite2D" parent="ParallaxBack/Far"]
 modulate = Color(0.58, 0.54, 0.66, 1)
-position = Vector2(534, 388)
+position = Vector2(320, 180)
 scale = Vector2(1, 1)
 texture = ExtResource("30_px_far")
 texture_filter = 0
