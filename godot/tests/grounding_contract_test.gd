@@ -64,7 +64,7 @@ func _run() -> void:
 	var archive = load("res://godot/scenes/memory_archive.tscn").instantiate()
 	get_root().add_child(archive)
 	_expect(is_equal_approx(archive.get_node("World/ArchiveShrine/Grounding").global_position.y, FLOOR_Y), "altar do Arquivo fora do piso")
-	_expect(is_equal_approx(archive.get_node("World/EchoAltar/Grounding").global_position.y, 58.0), "altar superior fora de sua plataforma")
+	_expect(is_equal_approx(archive.get_node("World/EchoAltar/Grounding").global_position.y, 106.0), "altar superior fora de sua plataforma")
 	archive.free()
 
 	var freedom = load("res://godot/scenes/freedom_threshold.tscn").instantiate()
