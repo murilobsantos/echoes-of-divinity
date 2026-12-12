@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://godot/scripts/gardens_dead.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://godot/scenes/player.tscn" id="2_player"]
 [ext_resource type="Texture2D" path="res://assets/npcs/echo-child-v1.png" id="12_echo_child"]
-[ext_resource type="Texture2D" path="res://assets/props/rootbound-reliquary-altar-v1.png" id="4_shrine"]
+[ext_resource type="Texture2D" path="res://assets/props/meshy/lore-shrine.png" id="4_shrine"]
 [ext_resource type="Texture2D" path="res://assets/props/gardens-foreground-ruin-v1.png" id="5_foreground_ruin"]
 [ext_resource type="PackedScene" path="res://godot/scenes/actors/marble_sentinel.tscn" id="6_sentinel"]
 [ext_resource type="PackedScene" path="res://godot/scenes/ui/game_hud.tscn" id="9_hud"]
@@ -323,17 +323,9 @@ position = Vector2(690, 248)
 
 [node name="Sprite2D" type="Sprite2D" parent="World/GardenShrine"]
 texture = ExtResource("4_shrine")
-offset = Vector2(0, -40)
-scale = Vector2(0.12, 0.12)
+position = Vector2(0, -16)
 modulate = Color(1, 1, 1, 1)
 texture_filter = 0
-
-[node name="FrameAnimator" type="Node" parent="World/GardenShrine"]
-script = ExtResource("20_animator")
-target_path = NodePath("../Sprite2D")
-frame_directory = "res://assets/props/animated/rootbound-reliquary-altar/idle"
-frame_duration = 0.22
-phase_offset = 0.2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World/GardenShrine"]
 shape = SubResource("GateShape")
@@ -346,7 +338,7 @@ seed = 201
 active_glow = true
 
 [node name="RitualMotion" parent="World/GardenShrine" instance=ExtResource("19_motion")]
-position = Vector2(0, -65)
+position = Vector2(0, -36)
 accent_color = Color(0.92, 0.61, 0.2, 0.78)
 secondary_color = Color(0.85, 0.65, 0.35, 0.48)
 emission_size = Vector2(50, 90)
@@ -355,7 +347,7 @@ pulse_speed = 0.56
 seed = 201
 
 [node name="AltarLight" type="PointLight2D" parent="World/GardenShrine"]
-position = Vector2(0, -65)
+position = Vector2(0, -36)
 color = Color(1, 0.72, 0.35, 1)
 energy = 0.65
 texture_scale = 0.3

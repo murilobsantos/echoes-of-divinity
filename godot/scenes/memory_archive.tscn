@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" path="res://assets/backgrounds/scriptorium-gamelab-wall-640.png" id="2"]
 [ext_resource type="PackedScene" path="res://godot/scenes/player.tscn" id="3"]
 [ext_resource type="PackedScene" path="res://godot/scenes/ui/game_hud.tscn" id="4"]
-[ext_resource type="Texture2D" path="res://assets/props/rootbound-reliquary-altar-v1.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/props/meshy/lore-shrine.png" id="5"]
 [ext_resource type="AudioStream" path="res://assets/audio/ambient-temple.ogg" id="6"]
 [ext_resource type="AudioStream" path="res://assets/audio/echo-impact.ogg" id="7"]
 [ext_resource type="Texture2D" path="res://assets/tiles/archive-platform-kit-v1.png" id="9_platform"]
@@ -277,17 +277,9 @@ position = Vector2(150, 250)
 
 [node name="Sprite2D" type="Sprite2D" parent="World/ArchiveShrine"]
 texture = ExtResource("5")
-offset = Vector2(0, -55)
-scale = Vector2(0.12, 0.12)
+position = Vector2(0, -18)
 modulate = Color(1, 1, 1, 1)
 texture_filter = 0
-
-[node name="FrameAnimator" type="Node" parent="World/ArchiveShrine"]
-script = ExtResource("18_animator")
-target_path = NodePath("../Sprite2D")
-frame_directory = "res://assets/props/animated/rootbound-reliquary-altar/idle"
-frame_duration = 0.24
-phase_offset = 0.6
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World/ArchiveShrine"]
 shape = SubResource("AreaShape")
@@ -300,7 +292,7 @@ ground_style = 1
 seed = 301
 
 [node name="RitualMotion" parent="World/ArchiveShrine" instance=ExtResource("17_motion")]
-position = Vector2(0, -70)
+position = Vector2(0, -38)
 accent_color = Color(0.58, 0.43, 0.9, 0.72)
 secondary_color = Color(0.72, 0.62, 0.88, 0.36)
 emission_size = Vector2(50, 90)
@@ -309,7 +301,7 @@ pulse_speed = 0.52
 seed = 301
 
 [node name="AltarLight" type="PointLight2D" parent="World/ArchiveShrine"]
-position = Vector2(0, -80)
+position = Vector2(0, -38)
 color = Color(1, 0.72, 0.35, 1)
 energy = 0.65
 texture_scale = 0.3
@@ -319,17 +311,9 @@ position = Vector2(480, 60)
 
 [node name="Sprite2D" type="Sprite2D" parent="World/EchoAltar"]
 texture = ExtResource("5")
-offset = Vector2(0, -36)
-scale = Vector2(0.12, 0.12)
+position = Vector2(0, -20)
 modulate = Color(1, 1, 1, 1)
 texture_filter = 0
-
-[node name="FrameAnimator" type="Node" parent="World/EchoAltar"]
-script = ExtResource("18_animator")
-target_path = NodePath("../Sprite2D")
-frame_directory = "res://assets/props/animated/rootbound-reliquary-altar/idle"
-frame_duration = 0.2
-phase_offset = 0.2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World/EchoAltar"]
 shape = SubResource("AreaShape")
@@ -343,7 +327,7 @@ seed = 302
 active_glow = true
 
 [node name="RitualMotion" parent="World/EchoAltar" instance=ExtResource("17_motion")]
-position = Vector2(0, -55)
+position = Vector2(0, -40)
 accent_color = Color(0.68, 0.44, 0.98, 0.86)
 secondary_color = Color(0.28, 0.72, 0.88, 0.42)
 emission_size = Vector2(50, 90)
@@ -353,7 +337,7 @@ pulse_speed = 0.72
 seed = 302
 
 [node name="AltarLight" type="PointLight2D" parent="World/EchoAltar"]
-position = Vector2(0, -55)
+position = Vector2(0, -40)
 color = Color(1, 0.72, 0.35, 1)
 energy = 0.5
 texture_scale = 0.3
