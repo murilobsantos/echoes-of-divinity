@@ -1,0 +1,12 @@
+{
+  "input": "echoes-cenario-novo/meshy/wall-raw.png",
+  "output": "echoes-of-divinity/assets/backgrounds/entrada-ashlar-wall-640.png",
+  "size": [
+    640,
+    360
+  ],
+  "filter": "lanczos",
+  "palette": "bible",
+  "desat": 0.08,
+  "palette_colours": 24
+}
