@@ -45,3 +45,19 @@ descobertas 3–5, chefe 3–6. Medir com playtester que não conhece o mapa.
 - Escada só onde o terreno sobe com colisão e leva a algum lugar — nos
   corredores, ela finalmente tem onde existir.
 - Spawn nunca sob plataforma; gate nunca dentro da área de spawn.
+
+## Critério de corredor (2026-12-12)
+
+Produção de novos corredores pausada até um corredor funcionar como espaço
+jogável. Ao atravessar, o jogador precisa perceber progressão — espacial,
+narrativa, visual ou exploratória. Se a experiência se resume a "andei para
+a direita até a próxima sala", ainda não chegamos lá. Corredor existente não
+é progresso concluído; é espaço a avaliar. Objetivo: o mundo parecer que
+merece ser explorado, não ficar maior.
+
+Corredor-teste: Galeria Funerária. Beats a construir e validar em playtest:
+1. Saída da Entrada: arquitetura conhecida recua, silêncio.
+2. Meio: desvio opcional com recompensa (nicho/memória) fora do caminho reto.
+3. Foco quente único (braseiro) como marco de metade do caminho.
+4. Aproximação: a Nave se anuncia (luz, som, silhueta da Sentinela ao longe)
+   antes do gate — antecipação, não corte seco.
