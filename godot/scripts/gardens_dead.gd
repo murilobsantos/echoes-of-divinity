@@ -20,7 +20,7 @@ const ROOM_ID := "nave"
 @onready var sentinel: CharacterBody2D = $World/MarbleSentinel
 @onready var camera = $World/Player/Camera2D
 @onready var foreground_west: Sprite2D = $World/ForegroundRuinWest
-@onready var foreground_east: Sprite2D = $World/ForegroundRuinEast
+@onready var foreground_east: Sprite2D = get_node_or_null("World/ForegroundRuinEast")
 
 var _foreground_base_x := {}
 @onready var game_state: Node = get_node("/root/GameState")
@@ -69,7 +69,7 @@ func _ready() -> void:
 	sentinel.roared.connect(_on_sentinel_roar)
 	player.died.connect(_on_player_died)
 	player.landed.connect(_on_player_landed)
-	_foreground_base_x = {"west": foreground_west.position.x, "east": foreground_east.position.x}
+	_foreground_base_x = {"west": foreground_west.position.x, "east": foreground_east.position.x if foreground_east else 0.0}
 	_spawn_garden_ambience()
 	_prepare_memory_shard()
 	_prepare_echo_child()
@@ -91,7 +91,8 @@ func _process(_delta: float) -> void:
 	# mais rapido que o mundo: profundidade sem tocar em colisao.
 	var camera_x: float = camera.global_position.x
 	foreground_west.position.x = float(_foreground_base_x["west"]) - (camera_x - 320.0) * 0.12
-	foreground_east.position.x = float(_foreground_base_x["east"]) - (camera_x - 320.0) * 0.12
+	if foreground_east:
+		foreground_east.position.x = float(_foreground_base_x["east"]) - (camera_x - 320.0) * 0.12
 	if child_dialogue_open:
 		if EodInput.interact_just_pressed():
 			_close_echo_child_dialogue()
@@ -104,7 +105,7 @@ func _process(_delta: float) -> void:
 func _on_return_gate_entered(body: Node2D) -> void:
 	if body != player:
 		return
-	game_state.call("set_checkpoint", ENTRADA_SCENE, Vector2(960.0, 298.0))
+	game_state.call("set_checkpoint", ENTRADA_SCENE, Vector2(875.0, 298.0))
 	game_state.transition_to("entrada", ROOM_ID, ENTRADA_SCENE)
 
 func _on_shrine_entered(body: Node2D) -> void:

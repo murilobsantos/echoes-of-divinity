@@ -224,7 +224,7 @@ func _on_exit_gate_entered(body: Node2D) -> void:
 	if body != player:
 		return
 	# A saída não exige Eco: o jogador chega à Nave — e ao Arauto — sem Eco.
-	game_state.set_checkpoint(NAVE_SCENE, Vector2(108.0, 298.0))
+	game_state.set_checkpoint(NAVE_SCENE, Vector2(175.0, 298.0))
 	game_state.transition_to("nave", ROOM_ID, NAVE_SCENE)
 
 func _on_memory_shard_entered(body: Node2D) -> void:

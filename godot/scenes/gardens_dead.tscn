@@ -307,7 +307,7 @@ texture_filter = 0
 flip_h = true
 
 [node name="Player" parent="World" instance=ExtResource("2_player")]
-position = Vector2(108, 298)
+position = Vector2(175, 298)
 
 [node name="EchoChild" type="Area2D" parent="World"]
 position = Vector2(428, 267)
