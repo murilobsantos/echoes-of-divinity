@@ -22,6 +22,8 @@
 [ext_resource type="Texture2D" path="res://assets/props/meshy/candelabrum.png" id="26_candelabrum"]
 [ext_resource type="Texture2D" path="res://assets/props/meshy/bronze-gate.png" id="27_gate"]
 [ext_resource type="Texture2D" path="res://assets/props/meshy/headless-statue.png" id="28_statue"]
+[ext_resource type="Texture2D" path="res://assets/props/meshy/broken-arch.png" id="fg_arch"]
+[ext_resource type="Texture2D" path="res://assets/props/meshy/chain.png" id="fg_chain"]
 
 [sub_resource type="RectangleShape2D" id="Ground"]
 size = Vector2(1280, 48)
@@ -78,7 +80,7 @@ color = Color(0.58, 0.6, 0.67, 1)
 layer = -100
 
 [node name="Far" type="ParallaxLayer" parent="ParallaxBack"]
-motion_scale = Vector2(0.25, 1)
+motion_scale = Vector2(0.15, 1)
 motion_mirroring = Vector2(768, 0)
 
 [node name="FarVista" type="Sprite2D" parent="ParallaxBack/Far"]
@@ -431,3 +433,38 @@ layout_mode = 2
 custom_minimum_size = Vector2(0, 34)
 layout_mode = 2
 text = "ATRAVESSAR O LIMIAR"
+
+[node name="ParallaxFront" type="ParallaxBackground" parent="."]
+layer = 2
+
+[node name="Front" type="ParallaxLayer" parent="ParallaxFront"]
+motion_scale = Vector2(1.25, 1)
+motion_mirroring = Vector2(1280, 0)
+
+[node name="SilhouetteArchL" type="Sprite2D" parent="ParallaxFront/Front"]
+modulate = Color(0.07, 0.06, 0.08, 0.92)
+position = Vector2(28, 330)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("fg_arch")
+texture_filter = 1
+
+[node name="SilhouetteArchR" type="Sprite2D" parent="ParallaxFront/Front"]
+modulate = Color(0.07, 0.06, 0.08, 0.92)
+position = Vector2(612, 330)
+scale = Vector2(-0.55, 0.55)
+texture = ExtResource("fg_arch")
+texture_filter = 1
+
+[node name="SilhouetteChainL" type="Sprite2D" parent="ParallaxFront/Front"]
+modulate = Color(0.06, 0.05, 0.07, 0.9)
+position = Vector2(90, 40)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("fg_chain")
+texture_filter = 1
+
+[node name="SilhouetteChainR" type="Sprite2D" parent="ParallaxFront/Front"]
+modulate = Color(0.06, 0.05, 0.07, 0.9)
+position = Vector2(550, 40)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("fg_chain")
+texture_filter = 1
