@@ -56,7 +56,7 @@ func _ready() -> void:
 	hud.set_area("Scriptorium da Ordem")
 
 	# Entrada vinda da Câmara (pela esquerda)
-	player.global_position = game_state.get_checkpoint(scene_file_path, Vector2(80.0, 298.0))
+	player.global_position = game_state.get_checkpoint(scene_file_path, Vector2(56.0, 298.0))
 	echo_decision_made = not str(game_state.profile.get("archive_decision", "")).is_empty()
 
 	# Se a memória já foi coletada, remove o trigger

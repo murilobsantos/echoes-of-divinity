@@ -106,7 +106,7 @@ modulate = Color(0.42, 0.42, 0.48, 1)
 texture_filter = 1
 
 [node name="PlatformLower" type="StaticBody2D" parent="World"]
-position = Vector2(120, 244)
+position = Vector2(190, 244)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World/PlatformLower"]
 shape = SubResource("PlatformShape")
@@ -513,7 +513,7 @@ texture_filter = 1
 
 [node name="CorbelLower" type="Sprite2D" parent="World"]
 z_index = -1
-position = Vector2(120, 262)
+position = Vector2(190, 262)
 scale = Vector2(0.5, 0.5)
 modulate = Color(0.6, 0.59, 0.63, 1)
 texture = ExtResource("25_corbel")
