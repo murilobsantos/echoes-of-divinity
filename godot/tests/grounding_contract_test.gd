@@ -58,7 +58,6 @@ func _run() -> void:
 	var nave_tile_bounds := nave_tile_image.get_used_rect()
 	_expect(is_equal_approx(nave_tile.to_global(Vector2(0.0, nave_tile_bounds.position.y - nave_tile_image.get_height() * 0.5)).y, FLOOR_Y), "piso pintado da Nave desancorado")
 	_expect(absf(_opaque_foot_global(gardens.get_node("World/ForegroundRuinWest")) - FLOOR_Y) <= 1.0, "ruína oeste flutua sobre o Jardim")
-	_expect(absf(_opaque_foot_global(gardens.get_node("World/ForegroundRuinEast")) - FLOOR_Y) <= 1.0, "ruína leste flutua sobre o Jardim")
 	gardens.free()
 
 	var archive = load("res://godot/scenes/memory_archive.tscn").instantiate()

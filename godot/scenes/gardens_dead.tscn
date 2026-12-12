@@ -93,15 +93,6 @@ modulate = Color(0.42, 0.46, 0.44, 0.75)
 texture_filter = 1
 z_index = 6
 
-[node name="ForegroundRuinEast" type="Sprite2D" parent="World"]
-texture = ExtResource("5_foreground_ruin")
-position = Vector2(1620, 250)
-scale = Vector2(0.14, 0.14)
-flip_h = true
-modulate = Color(0.38, 0.42, 0.4, 0.68)
-texture_filter = 1
-z_index = 6
-
 [node name="Ground" type="StaticBody2D" parent="World"]
 position = Vector2(875, 322)
 
@@ -328,12 +319,12 @@ texture_filter = 1
 shape = SubResource("EchoChildShape")
 
 [node name="GardenShrine" type="Area2D" parent="World"]
-position = Vector2(690, 262)
+position = Vector2(690, 248)
 
 [node name="Sprite2D" type="Sprite2D" parent="World/GardenShrine"]
 texture = ExtResource("4_shrine")
 offset = Vector2(0, -40)
-scale = Vector2(2.75, 2.75)
+scale = Vector2(0.12, 0.12)
 modulate = Color(1, 1, 1, 1)
 texture_filter = 0
 
@@ -348,26 +339,26 @@ phase_offset = 0.2
 shape = SubResource("GateShape")
 
 [node name="Grounding" type="Node2D" parent="World/GardenShrine"]
-position = Vector2(0, 36)
+position = Vector2(0, 50)
 script = ExtResource("13_grounding")
-footprint = Vector2(200, 12)
+footprint = Vector2(130, 10)
 seed = 201
 active_glow = true
 
 [node name="RitualMotion" parent="World/GardenShrine" instance=ExtResource("19_motion")]
-position = Vector2(0, -105)
+position = Vector2(0, -65)
 accent_color = Color(0.92, 0.61, 0.2, 0.78)
 secondary_color = Color(0.85, 0.65, 0.35, 0.48)
-emission_size = Vector2(80, 200)
+emission_size = Vector2(50, 90)
 mote_count = 7
 pulse_speed = 0.56
 seed = 201
 
 [node name="AltarLight" type="PointLight2D" parent="World/GardenShrine"]
-position = Vector2(0, -105)
+position = Vector2(0, -65)
 color = Color(1, 0.72, 0.35, 1)
 energy = 0.65
-texture_scale = 0.55
+texture_scale = 0.3
 
 [node name="MemoryShard" type="Area2D" parent="World"]
 position = Vector2(1080, 156)
