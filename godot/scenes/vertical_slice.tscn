@@ -39,6 +39,10 @@
 [ext_resource type="Texture2D" path="res://assets/props/meshy/chain.png" id="fg_chain"]
 [ext_resource type="Texture2D" path="res://assets/props/relief/escada-relevo.png" id="escada_relevo"]
 [ext_resource type="Texture2D" path="res://assets/props/kit/estandarte.png" id="kit_kitestandarte"]
+[ext_resource type="Texture2D" path="res://assets/props/kit/nicho-estatua.png" id="corr_corrnicho"]
+[ext_resource type="Texture2D" path="res://assets/props/kit/coluna.png" id="corr_corrcoluna"]
+[ext_resource type="Texture2D" path="res://assets/props/kit/braseiro.png" id="corr_corrbraseiro"]
+[ext_resource type="Texture2D" path="res://assets/props/kit/estandarte.png" id="corr_correstandarte"]
 [sub_resource type="RectangleShape2D" id="GroundShape"]
 size = Vector2(2626, 48)
 
@@ -737,4 +741,36 @@ z_index = -6
 position = Vector2(2140, 150)
 modulate = Color(0.5, 0.5, 0.56, 1)
 texture = ExtResource("49_wall")
+texture_filter = 1
+
+[node name="CorrNicho" type="Sprite2D" parent="World"]
+z_index = -2
+position = Vector2(1350, 205)
+scale = Vector2(0.5, 0.5)
+modulate = Color(0.62, 0.62, 0.68, 1)
+texture = ExtResource("corr_corrnicho")
+texture_filter = 1
+
+[node name="CorrColuna" type="Sprite2D" parent="World"]
+z_index = -2
+position = Vector2(1700, 232)
+scale = Vector2(0.5, 0.5)
+modulate = Color(0.62, 0.62, 0.68, 1)
+texture = ExtResource("corr_corrcoluna")
+texture_filter = 1
+
+[node name="CorrBraseiro" type="Sprite2D" parent="World"]
+z_index = -1
+position = Vector2(2050, 262)
+scale = Vector2(0.5, 0.5)
+modulate = Color(0.85, 0.8, 0.75, 1)
+texture = ExtResource("corr_corrbraseiro")
+texture_filter = 1
+
+[node name="CorrEstandarte" type="Sprite2D" parent="World"]
+z_index = -2
+position = Vector2(2350, 170)
+scale = Vector2(0.5, 0.5)
+modulate = Color(0.62, 0.62, 0.68, 1)
+texture = ExtResource("corr_correstandarte")
 texture_filter = 1

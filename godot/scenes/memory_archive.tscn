@@ -31,6 +31,10 @@
 [ext_resource type="Texture2D" path="res://assets/props/meshy/chain.png" id="fg_chain"]
 [ext_resource type="Texture2D" path="res://assets/props/kit/nicho-estatua.png" id="kit_kitnicho"]
 [ext_resource type="Texture2D" path="res://assets/props/kit/plataforma-integrada.png" id="kit_plataformaintegrada"]
+[ext_resource type="Texture2D" path="res://assets/props/meshy/bookshelf.png" id="corr_ponteestante"]
+[ext_resource type="Texture2D" path="res://assets/props/meshy/books.png" id="corr_pontelivros"]
+[ext_resource type="Texture2D" path="res://assets/props/meshy/cage-lantern.png" id="corr_pontelanterna"]
+[ext_resource type="Texture2D" path="res://assets/props/kit/nicho-estatua.png" id="corr_pontenicho"]
 
 [sub_resource type="RectangleShape2D" id="GroundShape"]
 size = Vector2(2140, 48)
@@ -574,4 +578,36 @@ texture = ExtResource("19_floor")
 region_enabled = true
 region_rect = Rect2(0, 32, 320, 64)
 modulate = Color(0.38, 0.38, 0.44, 1)
+texture_filter = 1
+
+[node name="PonteEstante" type="Sprite2D" parent="World"]
+z_index = -2
+position = Vector2(-1200, 203)
+scale = Vector2(0.5, 0.5)
+modulate = Color(0.62, 0.62, 0.68, 1)
+texture = ExtResource("corr_ponteestante")
+texture_filter = 1
+
+[node name="PonteLivros" type="Sprite2D" parent="World"]
+z_index = -1
+position = Vector2(-850, 282)
+scale = Vector2(0.5, 0.5)
+modulate = Color(0.62, 0.62, 0.68, 1)
+texture = ExtResource("corr_pontelivros")
+texture_filter = 1
+
+[node name="PonteLanterna" type="Sprite2D" parent="World"]
+z_index = -1
+position = Vector2(-500, 120)
+scale = Vector2(0.5, 0.5)
+modulate = Color(0.85, 0.8, 0.75, 1)
+texture = ExtResource("corr_pontelanterna")
+texture_filter = 1
+
+[node name="PonteNicho" type="Sprite2D" parent="World"]
+z_index = -2
+position = Vector2(-200, 205)
+scale = Vector2(0.5, 0.5)
+modulate = Color(0.62, 0.62, 0.68, 1)
+texture = ExtResource("corr_pontenicho")
 texture_filter = 1

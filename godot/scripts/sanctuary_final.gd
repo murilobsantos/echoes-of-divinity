@@ -42,7 +42,7 @@ var attack_hints_seen := {}
 
 func _ready() -> void:
 	game_state.visit_room(ROOM_ID)
-	camera.limit_left = 0
+	camera.limit_left = -1500
 	camera.limit_top = 0
 	camera.limit_right = 1280
 	camera.limit_bottom = 360
@@ -50,7 +50,7 @@ func _ready() -> void:
 	hud.bind_player(player)
 	hud.set_area("Santuário do Último Arauto")
 	hud.set_prompt("O silêncio pesa. Avance quando estiver pronto.")
-	player.global_position = game_state.get_checkpoint(scene_file_path, Vector2(150.0, 298.0))
+	player.global_position = game_state.get_checkpoint(scene_file_path, Vector2(-1400.0, 298.0))
 	player.attack_connected.connect(func(_damage): camera.add_impact(4.0))
 	player.echo_connected.connect(func(_echo, _damage): camera.add_impact(5.0))
 	player.divine_manifestation_released.connect(func(_origin, _damage): camera.add_impact(9.0, 0.16))
