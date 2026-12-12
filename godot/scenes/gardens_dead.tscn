@@ -552,12 +552,6 @@ color = Color(1, 0.72, 0.35, 1)
 energy = 0.7
 texture_scale = 0.7
 
-[node name="StaircaseBackdrop" type="Sprite2D" parent="World"]
-z_index = -4
-position = Vector2(520, 234)
-texture = ExtResource("42_stairs")
-modulate = Color(0.62, 0.61, 0.63, 1)
-texture_filter = 0
 
 [node name="Fountain" type="Sprite2D" parent="World"]
 z_index = -3

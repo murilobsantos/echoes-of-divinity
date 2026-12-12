@@ -243,7 +243,7 @@ position = Vector2(20, 244)
 shape = SubResource("AreaShape")
 
 [node name="ForwardGate" type="Area2D" parent="World"]
-position = Vector2(614, -4)
+position = Vector2(614, 116)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World/ForwardGate"]
 shape = SubResource("AreaShape")
