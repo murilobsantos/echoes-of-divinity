@@ -22,7 +22,8 @@ z_index = -3
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("2")
-position = Vector2(0, -50)
+position = Vector2(0, -43)
+scale = Vector2(0.86, 0.86)
 texture_filter = 1
 
 [node name="ForetellSigil" type="Line2D" parent="."]

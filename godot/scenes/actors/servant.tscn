@@ -25,9 +25,9 @@ color = Color(0.005, 0.008, 0.012, 0.5)
 z_index = -3
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-position = Vector2(0, -35)
+position = Vector2(0, -46)
 texture = ExtResource("2_sheet")
-scale = Vector2(0.23, 0.23)
+scale = Vector2(0.3, 0.3)
 texture_filter = 0
 
 [node name="FrameAnimator" type="Node" parent="."]

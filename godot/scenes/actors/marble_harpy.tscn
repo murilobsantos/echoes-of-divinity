@@ -20,7 +20,8 @@ shape = SubResource("Body")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("2")
-position = Vector2(0, -42)
+position = Vector2(0, -36)
+scale = Vector2(0.86, 0.86)
 texture_filter = 1
 
 [node name="AttackHitbox" type="Area2D" parent="."]
