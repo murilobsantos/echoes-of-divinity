@@ -39,7 +39,6 @@
 [ext_resource type="Texture2D" path="res://assets/props/meshy/chain.png" id="fg_chain"]
 [ext_resource type="Texture2D" path="res://assets/props/relief/escada-relevo.png" id="escada_relevo"]
 [ext_resource type="Texture2D" path="res://assets/props/kit/estandarte.png" id="kit_kitestandarte"]
-[ext_resource type="Texture2D" path="res://assets/props/kit/piso-borda.png" id="kit_pisoborda"]
 [sub_resource type="RectangleShape2D" id="GroundShape"]
 size = Vector2(1326, 48)
 
@@ -694,10 +693,3 @@ scale = Vector2(0.45, 0.45)
 texture = ExtResource("kit_kitestandarte")
 texture_filter = 1
 
-[node name="PisoBorda" type="Sprite2D" parent="World"]
-z_index = 3
-position = Vector2(660, 318)
-scale = Vector2(0.55, 0.55)
-modulate = Color(0.55, 0.55, 0.62, 1)
-texture = ExtResource("kit_pisoborda")
-texture_filter = 1
