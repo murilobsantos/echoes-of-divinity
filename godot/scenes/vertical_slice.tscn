@@ -53,6 +53,7 @@
 [ext_resource type="Texture2D" path="res://assets/props/catedral/arco-hera.png" id="cat_catarco"]
 [ext_resource type="Texture2D" path="res://assets/props/catedral/balaustrada.png" id="cat_balaustrada"]
 [ext_resource type="Texture2D" path="res://assets/props/catedral/escadaria-lateral.png" id="cat_escadaria"]
+[ext_resource type="Texture2D" path="res://assets/props/catedral/escadaria-corrimao.png" id="cat_corrimao"]
 [sub_resource type="RectangleShape2D" id="GroundShape"]
 size = Vector2(2626, 48)
 
@@ -807,3 +808,11 @@ texture_filter = 1
 z_index = -1
 polygon = PackedVector2Array(2050, 202, 2560, 202, 2560, 298, 2050, 298)
 color = Color(0.16, 0.16, 0.2, 1)
+
+[node name="EscadariaCorrimao" type="Sprite2D" parent="World"]
+z_index = 2
+position = Vector2(1825, 238)
+scale = Vector2(0.34, 0.34)
+modulate = Color(0.85, 0.85, 0.9, 1)
+texture = ExtResource("cat_corrimao")
+texture_filter = 1
