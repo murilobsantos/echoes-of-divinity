@@ -61,3 +61,17 @@ Corredor-teste: Galeria Funerária. Beats a construir e validar em playtest:
 3. Foco quente único (braseiro) como marco de metade do caminho.
 4. Aproximação: a Nave se anuncia (luz, som, silhueta da Sentinela ao longe)
    antes do gate — antecipação, não corte seco.
+
+## Linguagem visual dos corredores (pranchas 2026-12-12)
+
+Referências em `docs/referencias/corredores-proposta-{1,2}.png`.
+Sequência de ritmo: **1. Entrada — compressão** (passagem estreita, foco
+próximo) → **2. Expansão — descoberta** (teto alto, visão do cenário) →
+**3. Interrupção — interesse** (nicho, estátua, desvio opcional) →
+**4. Antecipação — destino** (a próxima sala já aparece).
+Três camadas sempre: segundo plano (arquitetura distante, atmosfera),
+plano intermediário (nichos, estátuas, narrativa), primeiro plano
+(colunas, entulho, enquadramento). Kits por tema: Galeria Funerária,
+Ponte Processional, Arquivo, Ruínas — vocabulário próprio por trecho.
+Luz como guia visual; variar escala e profundidade; sem repetição de
+composição entre corredores.
