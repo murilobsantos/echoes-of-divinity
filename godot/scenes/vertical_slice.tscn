@@ -43,6 +43,9 @@
 [ext_resource type="Texture2D" path="res://assets/props/kit/coluna.png" id="corr_corrcoluna"]
 [ext_resource type="Texture2D" path="res://assets/props/kit/braseiro.png" id="corr_corrbraseiro"]
 [ext_resource type="Texture2D" path="res://assets/props/kit/estandarte.png" id="corr_correstandarte"]
+[ext_resource type="Texture2D" path="res://assets/props/meshy/broken-arch.png" id="beat_beatcompressao"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/chamber-lunar-ruins.png" id="beat_beatexpansao"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/abyss-ruins-parallax-320.png" id="beat_beatantecipacao"]
 [sub_resource type="RectangleShape2D" id="GroundShape"]
 size = Vector2(2626, 48)
 
@@ -773,4 +776,28 @@ position = Vector2(2350, 170)
 scale = Vector2(0.5, 0.5)
 modulate = Color(0.62, 0.62, 0.68, 1)
 texture = ExtResource("corr_correstandarte")
+texture_filter = 1
+
+[node name="BeatCompressao" type="Sprite2D" parent="World"]
+z_index = 4
+position = Vector2(1220, 190)
+scale = Vector2(0.9, 0.9)
+modulate = Color(0.25, 0.24, 0.28, 1)
+texture = ExtResource("beat_beatcompressao")
+texture_filter = 1
+
+[node name="BeatExpansao" type="Sprite2D" parent="World"]
+z_index = -7
+position = Vector2(1750, 150)
+scale = Vector2(1.4, 1.4)
+modulate = Color(0.45, 0.48, 0.6, 1)
+texture = ExtResource("beat_beatexpansao")
+texture_filter = 1
+
+[node name="BeatAntecipacao" type="Sprite2D" parent="World"]
+z_index = -7
+position = Vector2(2420, 160)
+scale = Vector2(1.6, 1.6)
+modulate = Color(0.5, 0.52, 0.6, 1)
+texture = ExtResource("beat_beatantecipacao")
 texture_filter = 1
