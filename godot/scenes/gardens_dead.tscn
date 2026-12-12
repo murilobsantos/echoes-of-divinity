@@ -36,6 +36,7 @@
 [ext_resource type="Texture2D" path="res://assets/props/meshy/window.png" id="49_window"]
 [ext_resource type="Texture2D" path="res://assets/props/meshy/broken-arch.png" id="fg_arch"]
 [ext_resource type="Texture2D" path="res://assets/props/meshy/chain.png" id="fg_chain"]
+[ext_resource type="Texture2D" path="res://assets/props/relief/escada-relevo.png" id="escada_relevo"]
 [sub_resource type="RectangleShape2D" id="GroundShape"]
 size = Vector2(1750, 48)
 
@@ -744,4 +745,11 @@ modulate = Color(0.06, 0.05, 0.07, 0.9)
 position = Vector2(550, 26)
 scale = Vector2(0.32, 0.32)
 texture = ExtResource("fg_chain")
+texture_filter = 1
+
+[node name="EscadaRelevo" type="Sprite2D" parent="World"]
+z_index = -1
+position = Vector2(1120, 247)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("escada_relevo")
 texture_filter = 1
