@@ -29,6 +29,7 @@
 [ext_resource type="Texture2D" path="res://assets/props/floor-gradient.png" id="61_grad"]
 [ext_resource type="Texture2D" path="res://assets/props/meshy/broken-arch.png" id="fg_arch"]
 [ext_resource type="Texture2D" path="res://assets/props/meshy/chain.png" id="fg_chain"]
+[ext_resource type="Texture2D" path="res://assets/props/kit/nicho-estatua.png" id="kit_kitnicho"]
 
 [sub_resource type="RectangleShape2D" id="GroundShape"]
 size = Vector2(640, 48)
@@ -500,3 +501,10 @@ color = Color(0.32, 0.3, 0.36, 0.55)
 z_index = 3
 polygon = PackedVector2Array(0, 330, 640, 330, 640, 360, 0, 360)
 color = Color(0.05, 0.045, 0.07, 0.85)
+
+[node name="KitNicho" type="Sprite2D" parent="World"]
+z_index = -1
+position = Vector2(590, 205)
+scale = Vector2(0.42, 0.42)
+texture = ExtResource("kit_kitnicho")
+texture_filter = 1

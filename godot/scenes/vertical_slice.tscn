@@ -38,6 +38,7 @@
 [ext_resource type="Texture2D" path="res://assets/props/meshy/broken-arch.png" id="fg_arch"]
 [ext_resource type="Texture2D" path="res://assets/props/meshy/chain.png" id="fg_chain"]
 [ext_resource type="Texture2D" path="res://assets/props/relief/escada-relevo.png" id="escada_relevo"]
+[ext_resource type="Texture2D" path="res://assets/props/kit/estandarte.png" id="kit_kitestandarte"]
 [sub_resource type="RectangleShape2D" id="GroundShape"]
 size = Vector2(1326, 48)
 
@@ -677,4 +678,11 @@ z_index = -1
 position = Vector2(300, 269)
 scale = Vector2(0.3, 0.3)
 texture = ExtResource("escada_relevo")
+texture_filter = 1
+
+[node name="KitEstandarte" type="Sprite2D" parent="World"]
+z_index = -1
+position = Vector2(640, 170)
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("kit_kitestandarte")
 texture_filter = 1
