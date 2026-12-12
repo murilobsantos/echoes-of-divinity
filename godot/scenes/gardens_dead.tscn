@@ -792,12 +792,6 @@ scale = Vector2(0.45, 0.45)
 texture = ExtResource("kit_kitcoluna")
 texture_filter = 1
 
-[node name="KitEscombros" type="Sprite2D" parent="World"]
-z_index = -1
-position = Vector2(420, 282)
-scale = Vector2(0.4, 0.4)
-texture = ExtResource("kit_kitescombros")
-texture_filter = 1
 
 [node name="HighGallery" type="StaticBody2D" parent="World/BrokenProcessionalRoute"]
 position = Vector2(1270, 115)

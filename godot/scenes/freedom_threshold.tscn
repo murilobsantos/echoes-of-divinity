@@ -65,7 +65,7 @@ motion_scale = Vector2(0.15, 1)
 motion_mirroring = Vector2(768, 0)
 
 [node name="FarVista" type="Sprite2D" parent="ParallaxBack/Far"]
-modulate = Color(0.55, 0.62, 0.78, 1)
+modulate = Color(0.43, 0.48, 0.61, 1)
 position = Vector2(534, 388)
 scale = Vector2(1, 1)
 texture = ExtResource("30_px_far")
