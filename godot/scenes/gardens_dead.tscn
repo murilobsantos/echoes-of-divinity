@@ -90,7 +90,7 @@ texture_filter = 0
 [node name="ForegroundRuinWest" type="Sprite2D" parent="World"]
 texture = ExtResource("5_foreground_ruin")
 position = Vector2(235, 232)
-scale = Vector2(0.55, 0.55)
+scale = Vector2(0.42, 0.42)
 modulate = Color(0.4, 0.39, 0.42, 0.97)
 texture_filter = 1
 z_index = 6
@@ -314,7 +314,7 @@ position = Vector2(428, 267)
 
 [node name="Sprite2D" type="Sprite2D" parent="World/EchoChild"]
 texture = ExtResource("12_echo_child")
-scale = Vector2(0.55, 0.55)
+scale = Vector2(0.42, 0.42)
 texture_filter = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World/EchoChild"]
@@ -423,7 +423,7 @@ texture_filter = 0
 [node name="ColumnStump" type="Sprite2D" parent="World/BrokenProcessionalRoute/LowerGallery"]
 z_index = -1
 position = Vector2(0, 32)
-scale = Vector2(0.55, 0.55)
+scale = Vector2(0.42, 0.42)
 modulate = Color(0.6, 0.59, 0.62, 1)
 texture = ExtResource("37_columns")
 texture_filter = 0
@@ -578,7 +578,7 @@ color = Color(0.05, 0.05, 0.07, 1)
 z_index = -2
 position = Vector2(300, -40)
 texture = ExtResource("48_chain")
-scale = Vector2(0.55, 0.55)
+scale = Vector2(0.42, 0.42)
 modulate = Color(0.55, 0.54, 0.57, 1)
 texture_filter = 0
 
@@ -594,7 +594,7 @@ texture_filter = 0
 z_index = -2
 position = Vector2(1300, -40)
 texture = ExtResource("48_chain")
-scale = Vector2(0.55, 0.55)
+scale = Vector2(0.42, 0.42)
 modulate = Color(0.55, 0.54, 0.57, 1)
 texture_filter = 0
 
@@ -721,27 +721,27 @@ motion_mirroring = Vector2(1280, 0)
 [node name="SilhouetteArchL" type="Sprite2D" parent="ParallaxFront/Front"]
 modulate = Color(0.07, 0.06, 0.08, 0.92)
 position = Vector2(28, 330)
-scale = Vector2(0.55, 0.55)
+scale = Vector2(0.42, 0.42)
 texture = ExtResource("fg_arch")
 texture_filter = 1
 
 [node name="SilhouetteArchR" type="Sprite2D" parent="ParallaxFront/Front"]
 modulate = Color(0.07, 0.06, 0.08, 0.92)
 position = Vector2(612, 330)
-scale = Vector2(-0.55, 0.55)
+scale = Vector2(-0.42, 0.42)
 texture = ExtResource("fg_arch")
 texture_filter = 1
 
 [node name="SilhouetteChainL" type="Sprite2D" parent="ParallaxFront/Front"]
 modulate = Color(0.06, 0.05, 0.07, 0.9)
-position = Vector2(90, 40)
-scale = Vector2(0.5, 0.5)
+position = Vector2(90, 26)
+scale = Vector2(0.32, 0.32)
 texture = ExtResource("fg_chain")
 texture_filter = 1
 
 [node name="SilhouetteChainR" type="Sprite2D" parent="ParallaxFront/Front"]
 modulate = Color(0.06, 0.05, 0.07, 0.9)
-position = Vector2(550, 40)
-scale = Vector2(0.5, 0.5)
+position = Vector2(550, 26)
+scale = Vector2(0.32, 0.32)
 texture = ExtResource("fg_chain")
 texture_filter = 1
