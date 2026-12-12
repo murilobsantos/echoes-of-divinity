@@ -79,19 +79,15 @@ const VESSEL_ANIMATIONS := {
 		preload("res://assets/sprites/vessel_rework/meshy/walk/2.png"), preload("res://assets/sprites/vessel_rework/meshy/walk/3.png"),
 		preload("res://assets/sprites/vessel_rework/meshy/walk/4.png"), preload("res://assets/sprites/vessel_rework/meshy/walk/5.png"),
 	],
-	"jump_start": [preload("res://assets/sprites/vessel_rework/stage_1/jump_start/0.png"), preload("res://assets/sprites/vessel_rework/stage_1/jump_start/1.png")],
-	"rise": [preload("res://assets/sprites/vessel_rework/stage_1/rise/0.png"), preload("res://assets/sprites/vessel_rework/stage_1/rise/1.png")],
-	"apex": [preload("res://assets/sprites/vessel_rework/stage_1/apex/0.png")],
-	"fall": [preload("res://assets/sprites/vessel_rework/stage_1/fall/0.png"), preload("res://assets/sprites/vessel_rework/stage_1/fall/1.png")],
-	"land": [preload("res://assets/sprites/vessel_rework/stage_1/land/0.png"), preload("res://assets/sprites/vessel_rework/stage_1/land/1.png"), preload("res://assets/sprites/vessel_rework/stage_1/land/2.png")],
+	"jump_start": [preload("res://assets/sprites/vessel_rework/meshy/jump_start/0.png"), preload("res://assets/sprites/vessel_rework/meshy/jump_start/1.png")],
+	"rise": [preload("res://assets/sprites/vessel_rework/meshy/rise/0.png")],
+	"apex": [preload("res://assets/sprites/vessel_rework/meshy/apex/0.png")],
+	"fall": [preload("res://assets/sprites/vessel_rework/meshy/fall/0.png")],
+	"land": [preload("res://assets/sprites/vessel_rework/meshy/land/0.png")],
 	# Pose de ajoelhar para o ritual de descanso (Bíblia §6.4) — Fase 2/assets.
 	# Ainda sem fiação: nenhum estado REST existe; o agente do descanso liga
 	# estes quadros ao altar quando o ritual completo for implementado.
-	"rest_kneel": [
-		preload("res://assets/sprites/vessel_rework/stage_1/rest_kneel/0.png"), preload("res://assets/sprites/vessel_rework/stage_1/rest_kneel/1.png"),
-		preload("res://assets/sprites/vessel_rework/stage_1/rest_kneel/2.png"), preload("res://assets/sprites/vessel_rework/stage_1/rest_kneel/3.png"),
-		preload("res://assets/sprites/vessel_rework/stage_1/rest_kneel/4.png"),
-	],
+	"rest_kneel": [preload("res://assets/sprites/vessel_rework/meshy/rest_kneel/0.png"), preload("res://assets/sprites/vessel_rework/meshy/rest_kneel/1.png"), preload("res://assets/sprites/vessel_rework/meshy/rest_kneel/2.png"), preload("res://assets/sprites/vessel_rework/meshy/rest_kneel/3.png")],
 	"dash": [
 		preload("res://assets/sprites/vessel_rework/meshy/dash/0.png"), preload("res://assets/sprites/vessel_rework/meshy/dash/1.png"),
 		preload("res://assets/sprites/vessel_rework/meshy/dash/2.png"), preload("res://assets/sprites/vessel_rework/meshy/dash/3.png"),
@@ -101,29 +97,14 @@ const VESSEL_ANIMATIONS := {
 		preload("res://assets/sprites/vessel_rework/meshy/attack_1/2.png"), preload("res://assets/sprites/vessel_rework/meshy/attack_1/3.png"),
 		preload("res://assets/sprites/vessel_rework/meshy/attack_1/4.png"), preload("res://assets/sprites/vessel_rework/meshy/attack_1/5.png"),
 	],
-	"attack_2": [
-		preload("res://assets/sprites/vessel_rework/stage_1/attack_2/0.png"), preload("res://assets/sprites/vessel_rework/stage_1/attack_2/1.png"),
-		preload("res://assets/sprites/vessel_rework/stage_1/attack_2/2.png"), preload("res://assets/sprites/vessel_rework/stage_1/attack_2/3.png"),
-		preload("res://assets/sprites/vessel_rework/stage_1/attack_2/4.png"),
-	],
-	"finisher": [
-		preload("res://assets/sprites/vessel_rework/stage_1/finisher/0.png"), preload("res://assets/sprites/vessel_rework/stage_1/finisher/1.png"),
-		preload("res://assets/sprites/vessel_rework/stage_1/finisher/2.png"), preload("res://assets/sprites/vessel_rework/stage_1/finisher/3.png"),
-		preload("res://assets/sprites/vessel_rework/stage_1/finisher/4.png"), preload("res://assets/sprites/vessel_rework/stage_1/finisher/5.png"),
-		preload("res://assets/sprites/vessel_rework/stage_1/finisher/6.png"),
-	],
+	"attack_2": [preload("res://assets/sprites/vessel_rework/meshy/attack_2/0.png"), preload("res://assets/sprites/vessel_rework/meshy/attack_2/1.png"), preload("res://assets/sprites/vessel_rework/meshy/attack_2/2.png"), preload("res://assets/sprites/vessel_rework/meshy/attack_2/3.png"), preload("res://assets/sprites/vessel_rework/meshy/attack_2/4.png")],
+	"finisher": [preload("res://assets/sprites/vessel_rework/meshy/finisher/0.png"), preload("res://assets/sprites/vessel_rework/meshy/finisher/1.png"), preload("res://assets/sprites/vessel_rework/meshy/finisher/2.png"), preload("res://assets/sprites/vessel_rework/meshy/finisher/3.png"), preload("res://assets/sprites/vessel_rework/meshy/finisher/4.png"), preload("res://assets/sprites/vessel_rework/meshy/finisher/5.png")],
 	# Guarda alta do parry (animacoes/pixellab, PixelLab a partir do idle):
 	# a espada sobe alto em vez de atravessar o corpo — lê um pouco como
 	# preparação de ataque, mas em velocidade de jogo passa como guarda.
-	"parry": [
-		preload("res://assets/sprites/vessel_rework/stage_1/parry/0.png"), preload("res://assets/sprites/vessel_rework/stage_1/parry/1.png"),
-		preload("res://assets/sprites/vessel_rework/stage_1/parry/2.png"), preload("res://assets/sprites/vessel_rework/stage_1/parry/3.png"),
-		preload("res://assets/sprites/vessel_rework/stage_1/parry/4.png"), preload("res://assets/sprites/vessel_rework/stage_1/parry/5.png"),
-		preload("res://assets/sprites/vessel_rework/stage_1/parry/6.png"), preload("res://assets/sprites/vessel_rework/stage_1/parry/7.png"),
-		preload("res://assets/sprites/vessel_rework/stage_1/parry/8.png"),
-	],
-	"hurt": [preload("res://assets/sprites/vessel_rework/stage_1/hurt/0.png"), preload("res://assets/sprites/vessel_rework/stage_1/hurt/1.png"), preload("res://assets/sprites/vessel_rework/stage_1/hurt/2.png")],
-	"death": [preload("res://assets/sprites/vessel_rework/stage_1/death/0.png"), preload("res://assets/sprites/vessel_rework/stage_1/death/1.png"), preload("res://assets/sprites/vessel_rework/stage_1/death/2.png")],
+	"parry": [preload("res://assets/sprites/vessel_rework/meshy/parry/0.png"), preload("res://assets/sprites/vessel_rework/meshy/parry/1.png"), preload("res://assets/sprites/vessel_rework/meshy/parry/2.png"), preload("res://assets/sprites/vessel_rework/meshy/parry/3.png")],
+	"hurt": [preload("res://assets/sprites/vessel_rework/meshy/hurt/0.png"), preload("res://assets/sprites/vessel_rework/meshy/hurt/1.png"), preload("res://assets/sprites/vessel_rework/meshy/hurt/2.png"), preload("res://assets/sprites/vessel_rework/meshy/hurt/3.png")],
+	"death": [preload("res://assets/sprites/vessel_rework/meshy/death/0.png"), preload("res://assets/sprites/vessel_rework/meshy/death/1.png"), preload("res://assets/sprites/vessel_rework/meshy/death/2.png"), preload("res://assets/sprites/vessel_rework/meshy/death/3.png")],
 	"idle_advanced": [
 		preload("res://assets/sprites/vessel_rework/stage_1/idle_advanced/0.png"), preload("res://assets/sprites/vessel_rework/stage_1/idle_advanced/1.png"),
 		preload("res://assets/sprites/vessel_rework/stage_1/idle_advanced/2.png"), preload("res://assets/sprites/vessel_rework/stage_1/idle_advanced/3.png"),
@@ -142,11 +123,7 @@ const VESSEL_ANIMATIONS := {
 		preload("res://assets/sprites/vessel_rework/stage_1/echo_passage/4.png"), preload("res://assets/sprites/vessel_rework/stage_1/echo_passage/5.png"),
 		preload("res://assets/sprites/vessel_rework/stage_1/echo_passage/6.png"), preload("res://assets/sprites/vessel_rework/stage_1/echo_passage/7.png"),
 	],
-	"charged_attack": [
-		preload("res://assets/sprites/vessel_rework/stage_1/charged_attack/0.png"), preload("res://assets/sprites/vessel_rework/stage_1/charged_attack/1.png"),
-		preload("res://assets/sprites/vessel_rework/stage_1/charged_attack/2.png"), preload("res://assets/sprites/vessel_rework/stage_1/charged_attack/3.png"),
-		preload("res://assets/sprites/vessel_rework/stage_1/charged_attack/4.png"), preload("res://assets/sprites/vessel_rework/stage_1/charged_attack/5.png"),
-	],
+	"charged_attack": [preload("res://assets/sprites/vessel_rework/meshy/charged_attack/0.png"), preload("res://assets/sprites/vessel_rework/meshy/charged_attack/1.png"), preload("res://assets/sprites/vessel_rework/meshy/charged_attack/2.png"), preload("res://assets/sprites/vessel_rework/meshy/charged_attack/3.png")],
 	"titan_jump": [
 		preload("res://assets/sprites/vessel_rework/stage_1/titan_jump/0.png"), preload("res://assets/sprites/vessel_rework/stage_1/titan_jump/1.png"),
 		preload("res://assets/sprites/vessel_rework/stage_1/titan_jump/2.png"), preload("res://assets/sprites/vessel_rework/stage_1/titan_jump/3.png"),
