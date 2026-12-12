@@ -1,4 +1,4 @@
-[gd_scene load_steps=24 format=3]
+[gd_scene load_steps=25 format=3]
 
 [ext_resource type="Script" path="res://godot/scripts/freedom_threshold.gd" id="1"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/freedom-threshold-background-framed-640.png" id="2"]
@@ -19,6 +19,7 @@
 [ext_resource type="Script" path="res://godot/scripts/animation/prop_frame_animator.gd" id="19_animator"]
 [ext_resource type="Texture2D" path="res://assets/tiles/scriptorium-stone-floor-512.png" id="20_floor"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/jardins-mortos-moon.png" id="30_px_far"]
+[ext_resource type="Texture2D" path="res://assets/props/meshy/cage-lantern.png" id="31_cage"]
 [sub_resource type="RectangleShape2D" id="GroundLeft"]
 size = Vector2(528, 48)
 
@@ -336,3 +337,9 @@ visible = false
 
 [node name="Text" type="Label" parent="CanvasLayer/Dialogue"]
 text = ""
+
+[node name="CageLantern" type="Sprite2D" parent="."]
+position = Vector2(640, 92)
+z_index = -2
+modulate = Color(0.85, 0.82, 0.78, 1)
+texture = ExtResource("31_cage")

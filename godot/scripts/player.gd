@@ -105,37 +105,12 @@ const VESSEL_ANIMATIONS := {
 	"parry": [preload("res://assets/sprites/vessel_rework/meshy/parry/0.png"), preload("res://assets/sprites/vessel_rework/meshy/parry/1.png"), preload("res://assets/sprites/vessel_rework/meshy/parry/2.png"), preload("res://assets/sprites/vessel_rework/meshy/parry/3.png")],
 	"hurt": [preload("res://assets/sprites/vessel_rework/meshy/hurt/0.png"), preload("res://assets/sprites/vessel_rework/meshy/hurt/1.png"), preload("res://assets/sprites/vessel_rework/meshy/hurt/2.png"), preload("res://assets/sprites/vessel_rework/meshy/hurt/3.png")],
 	"death": [preload("res://assets/sprites/vessel_rework/meshy/death/0.png"), preload("res://assets/sprites/vessel_rework/meshy/death/1.png"), preload("res://assets/sprites/vessel_rework/meshy/death/2.png"), preload("res://assets/sprites/vessel_rework/meshy/death/3.png")],
-	"idle_advanced": [
-		preload("res://assets/sprites/vessel_rework/stage_1/idle_advanced/0.png"), preload("res://assets/sprites/vessel_rework/stage_1/idle_advanced/1.png"),
-		preload("res://assets/sprites/vessel_rework/stage_1/idle_advanced/2.png"), preload("res://assets/sprites/vessel_rework/stage_1/idle_advanced/3.png"),
-		preload("res://assets/sprites/vessel_rework/stage_1/idle_advanced/4.png"), preload("res://assets/sprites/vessel_rework/stage_1/idle_advanced/5.png"),
-		preload("res://assets/sprites/vessel_rework/stage_1/idle_advanced/6.png"), preload("res://assets/sprites/vessel_rework/stage_1/idle_advanced/7.png"),
-	],
-	"stage_2_rite": [
-		preload("res://assets/sprites/vessel_rework/stage_1/stage_2_rite/0.png"), preload("res://assets/sprites/vessel_rework/stage_1/stage_2_rite/1.png"),
-		preload("res://assets/sprites/vessel_rework/stage_1/stage_2_rite/2.png"), preload("res://assets/sprites/vessel_rework/stage_1/stage_2_rite/3.png"),
-		preload("res://assets/sprites/vessel_rework/stage_1/stage_2_rite/4.png"), preload("res://assets/sprites/vessel_rework/stage_1/stage_2_rite/5.png"),
-		preload("res://assets/sprites/vessel_rework/stage_1/stage_2_rite/6.png"), preload("res://assets/sprites/vessel_rework/stage_1/stage_2_rite/7.png"),
-	],
-	"echo_passage": [
-		preload("res://assets/sprites/vessel_rework/stage_1/echo_passage/0.png"), preload("res://assets/sprites/vessel_rework/stage_1/echo_passage/1.png"),
-		preload("res://assets/sprites/vessel_rework/stage_1/echo_passage/2.png"), preload("res://assets/sprites/vessel_rework/stage_1/echo_passage/3.png"),
-		preload("res://assets/sprites/vessel_rework/stage_1/echo_passage/4.png"), preload("res://assets/sprites/vessel_rework/stage_1/echo_passage/5.png"),
-		preload("res://assets/sprites/vessel_rework/stage_1/echo_passage/6.png"), preload("res://assets/sprites/vessel_rework/stage_1/echo_passage/7.png"),
-	],
+	"idle_advanced": [preload("res://assets/sprites/vessel_rework/meshy/idle_advanced/0.png"), preload("res://assets/sprites/vessel_rework/meshy/idle_advanced/1.png"), preload("res://assets/sprites/vessel_rework/meshy/idle_advanced/2.png"), preload("res://assets/sprites/vessel_rework/meshy/idle_advanced/3.png"), preload("res://assets/sprites/vessel_rework/meshy/idle_advanced/4.png"), preload("res://assets/sprites/vessel_rework/meshy/idle_advanced/5.png")],
+	"stage_2_rite": [preload("res://assets/sprites/vessel_rework/meshy/stage_2_rite/0.png"), preload("res://assets/sprites/vessel_rework/meshy/stage_2_rite/1.png"), preload("res://assets/sprites/vessel_rework/meshy/stage_2_rite/2.png"), preload("res://assets/sprites/vessel_rework/meshy/stage_2_rite/3.png"), preload("res://assets/sprites/vessel_rework/meshy/stage_2_rite/4.png"), preload("res://assets/sprites/vessel_rework/meshy/stage_2_rite/5.png")],
+	"echo_passage": [preload("res://assets/sprites/vessel_rework/meshy/echo_passage/0.png"), preload("res://assets/sprites/vessel_rework/meshy/echo_passage/1.png"), preload("res://assets/sprites/vessel_rework/meshy/echo_passage/2.png"), preload("res://assets/sprites/vessel_rework/meshy/echo_passage/3.png"), preload("res://assets/sprites/vessel_rework/meshy/echo_passage/4.png"), preload("res://assets/sprites/vessel_rework/meshy/echo_passage/5.png")],
 	"charged_attack": [preload("res://assets/sprites/vessel_rework/meshy/charged_attack/0.png"), preload("res://assets/sprites/vessel_rework/meshy/charged_attack/1.png"), preload("res://assets/sprites/vessel_rework/meshy/charged_attack/2.png"), preload("res://assets/sprites/vessel_rework/meshy/charged_attack/3.png")],
-	"titan_jump": [
-		preload("res://assets/sprites/vessel_rework/stage_1/titan_jump/0.png"), preload("res://assets/sprites/vessel_rework/stage_1/titan_jump/1.png"),
-		preload("res://assets/sprites/vessel_rework/stage_1/titan_jump/2.png"), preload("res://assets/sprites/vessel_rework/stage_1/titan_jump/3.png"),
-		preload("res://assets/sprites/vessel_rework/stage_1/titan_jump/4.png"), preload("res://assets/sprites/vessel_rework/stage_1/titan_jump/5.png"),
-		preload("res://assets/sprites/vessel_rework/stage_1/titan_jump/6.png"), preload("res://assets/sprites/vessel_rework/stage_1/titan_jump/7.png"),
-	],
-	"marble_wings": [
-		preload("res://assets/sprites/vessel_rework/stage_1/marble_wings/0.png"), preload("res://assets/sprites/vessel_rework/stage_1/marble_wings/1.png"),
-		preload("res://assets/sprites/vessel_rework/stage_1/marble_wings/2.png"), preload("res://assets/sprites/vessel_rework/stage_1/marble_wings/3.png"),
-		preload("res://assets/sprites/vessel_rework/stage_1/marble_wings/4.png"), preload("res://assets/sprites/vessel_rework/stage_1/marble_wings/5.png"),
-		preload("res://assets/sprites/vessel_rework/stage_1/marble_wings/6.png"), preload("res://assets/sprites/vessel_rework/stage_1/marble_wings/7.png"),
-	],
+	"titan_jump": [preload("res://assets/sprites/vessel_rework/meshy/titan_jump/0.png"), preload("res://assets/sprites/vessel_rework/meshy/titan_jump/1.png"), preload("res://assets/sprites/vessel_rework/meshy/titan_jump/2.png"), preload("res://assets/sprites/vessel_rework/meshy/titan_jump/3.png"), preload("res://assets/sprites/vessel_rework/meshy/titan_jump/4.png"), preload("res://assets/sprites/vessel_rework/meshy/titan_jump/5.png")],
+	"marble_wings": [preload("res://assets/sprites/vessel_rework/meshy/marble_wings/0.png"), preload("res://assets/sprites/vessel_rework/meshy/marble_wings/1.png"), preload("res://assets/sprites/vessel_rework/meshy/marble_wings/2.png"), preload("res://assets/sprites/vessel_rework/meshy/marble_wings/3.png"), preload("res://assets/sprites/vessel_rework/meshy/marble_wings/4.png"), preload("res://assets/sprites/vessel_rework/meshy/marble_wings/5.png")],
 }
 const AttackTimelineScript := preload("res://godot/scripts/combat/attack_timeline.gd")
 ## Estados exclusivos do Vaso. O texto `action` é preservado apenas como uma
