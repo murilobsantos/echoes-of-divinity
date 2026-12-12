@@ -39,6 +39,7 @@
 [ext_resource type="Texture2D" path="res://assets/props/relief/escada-relevo.png" id="escada_relevo"]
 [ext_resource type="Texture2D" path="res://assets/props/kit/coluna.png" id="kit_kitcoluna"]
 [ext_resource type="Texture2D" path="res://assets/props/kit/escombros.png" id="kit_kitescombros"]
+[ext_resource type="Texture2D" path="res://assets/props/kit/plataforma.png" id="kit_plataforma"]
 [sub_resource type="RectangleShape2D" id="GroundShape"]
 size = Vector2(1750, 48)
 
@@ -769,3 +770,23 @@ position = Vector2(420, 282)
 scale = Vector2(0.4, 0.4)
 texture = ExtResource("kit_kitescombros")
 texture_filter = 1
+
+[node name="HighGallery" type="StaticBody2D" parent="World/BrokenProcessionalRoute"]
+position = Vector2(1270, 115)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/BrokenProcessionalRoute/HighGallery"]
+shape = SubResource("ProcessionalPlatformShape")
+
+[node name="KitPlatform" type="Sprite2D" parent="World/BrokenProcessionalRoute/HighGallery"]
+position = Vector2(0, 18)
+scale = Vector2(1.15, 1.15)
+texture = ExtResource("kit_plataforma")
+texture_filter = 1
+
+[node name="KitSupport" type="Sprite2D" parent="World/BrokenProcessionalRoute/HighGallery"]
+z_index = -1
+position = Vector2(60, 90)
+scale = Vector2(0.9, 0.9)
+modulate = Color(0.58, 0.57, 0.6, 1)
+texture = ExtResource("37_columns")
+texture_filter = 0
