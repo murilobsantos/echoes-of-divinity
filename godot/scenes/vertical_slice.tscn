@@ -51,6 +51,7 @@
 [ext_resource type="Texture2D" path="res://assets/props/catedral/parede-mural.png" id="cat_catmural"]
 [ext_resource type="Texture2D" path="res://assets/props/catedral/sarcofago.png" id="cat_catsarcofago"]
 [ext_resource type="Texture2D" path="res://assets/props/catedral/arco-hera.png" id="cat_catarco"]
+[ext_resource type="Texture2D" path="res://assets/props/catedral/balaustrada.png" id="cat_balaustrada"]
 [sub_resource type="RectangleShape2D" id="GroundShape"]
 size = Vector2(2626, 48)
 
@@ -765,10 +766,10 @@ texture = ExtResource("beat_beatantecipacao")
 texture_filter = 1
 
 [node name="CorrTerrace" type="StaticBody2D" parent="World"]
-position = Vector2(1850, 250)
+position = Vector2(1825, 202)
 
 [node name="Collision" type="CollisionPolygon2D" parent="World/CorrTerrace"]
-polygon = PackedVector2Array(-200, 48, -200, 36, -140, 36, -140, 24, -80, 24, -80, 12, -20, 12, -20, 0, 220, 0, 220, 48)
+polygon = PackedVector2Array(-225, 96, 225, 0, 700, 0, 700, 96)
 
 [node name="Face" type="Sprite2D" parent="World/CorrTerrace"]
 z_index = -1
@@ -808,6 +809,11 @@ modulate = Color(0.8, 0.78, 0.8, 1)
 texture = ExtResource("cat_catsarcofago")
 texture_filter = 1
 
-
-
-
+[node name="EscadariaBalaustrada" type="Sprite2D" parent="World"]
+z_index = 2
+position = Vector2(1825, 235)
+rotation = -0.21
+scale = Vector2(2.2, 0.8)
+modulate = Color(0.55, 0.55, 0.62, 1)
+texture = ExtResource("cat_balaustrada")
+texture_filter = 1
