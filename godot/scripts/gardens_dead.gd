@@ -38,6 +38,7 @@ const MEMORY_SHARD_ID := "gardens_root_memory"
 const ECHO_CHILD_ID := "gardens_echo_child"
 
 func _ready() -> void:
+	sentinel_cleared = game_state.is_boss_defeated("sentinela_marmore")
 	game_state.visit_room(ROOM_ID)
 	var saved_profile: Dictionary = game_state.get("profile")
 	player.set_echo(str(saved_profile.get("echo", "Nenhum")))
@@ -221,6 +222,7 @@ func _on_sentinel_defeated(_sentinel: CharacterBody2D) -> void:
 	# marble_sentinel.gd (HP 14 e dano 4 fixos no script) — a condição de elite
 	# aqui é posicional e narrativa, não numérica.
 	sentinel_cleared = true
+	game_state.mark_boss_defeated("sentinela_marmore")
 	hud.set_prompt("A Sentinela de Mármore silencia. As colunas se abrem adiante.")
 	_shake_camera(5.0)
 
