@@ -33,7 +33,7 @@
 [ext_resource type="Texture2D" path="res://assets/props/kit/plataforma-integrada.png" id="kit_plataformaintegrada"]
 
 [sub_resource type="RectangleShape2D" id="GroundShape"]
-size = Vector2(640, 48)
+size = Vector2(2140, 48)
 
 [sub_resource type="RectangleShape2D" id="PlatformShape"]
 size = Vector2(150, 20)
@@ -76,13 +76,13 @@ texture_filter = 1
 z_index = -8
 
 [node name="Ground" type="StaticBody2D" parent="World"]
-position = Vector2(320, 322)
+position = Vector2(-430, 322)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World/Ground"]
 shape = SubResource("GroundShape")
 
 [node name="Stone" type="Polygon2D" parent="World/Ground"]
-polygon = PackedVector2Array(-320, -24, 320, -24, 320, 24, -320, 24)
+polygon = PackedVector2Array(-1070, -24, 1070, -24, 1070, 24, -1070, 24)
 color = Color(0.09, 0.085, 0.12, 0.9)
 
 [node name="FuneraryFloor" type="Node2D" parent="World"]
@@ -237,7 +237,7 @@ position = Vector2(250, 298)
 position = Vector2(430, 298)
 
 [node name="ReturnGate" type="Area2D" parent="World"]
-position = Vector2(20, 244)
+position = Vector2(-1460, 244)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World/ReturnGate"]
 shape = SubResource("AreaShape")
@@ -534,4 +534,44 @@ position = Vector2(320, 150)
 scale = Vector2(0.42, 0.42)
 modulate = Color(0.55, 0.55, 0.62, 1)
 texture = ExtResource("kit_plataformaintegrada")
+texture_filter = 1
+
+[node name="BridgeSegmentA" type="Sprite2D" parent="World/FuneraryFloor"]
+position = Vector2(-1340, 328)
+texture = ExtResource("19_floor")
+region_enabled = true
+region_rect = Rect2(0, 32, 320, 64)
+modulate = Color(0.38, 0.38, 0.44, 1)
+texture_filter = 1
+
+[node name="BridgeSegmentB" type="Sprite2D" parent="World/FuneraryFloor"]
+position = Vector2(-1020, 328)
+texture = ExtResource("19_floor")
+region_enabled = true
+region_rect = Rect2(0, 32, 320, 64)
+modulate = Color(0.38, 0.38, 0.44, 1)
+texture_filter = 1
+
+[node name="BridgeSegmentC" type="Sprite2D" parent="World/FuneraryFloor"]
+position = Vector2(-700, 328)
+texture = ExtResource("19_floor")
+region_enabled = true
+region_rect = Rect2(0, 32, 320, 64)
+modulate = Color(0.38, 0.38, 0.44, 1)
+texture_filter = 1
+
+[node name="BridgeSegmentD" type="Sprite2D" parent="World/FuneraryFloor"]
+position = Vector2(-380, 328)
+texture = ExtResource("19_floor")
+region_enabled = true
+region_rect = Rect2(0, 32, 320, 64)
+modulate = Color(0.38, 0.38, 0.44, 1)
+texture_filter = 1
+
+[node name="BridgeSegmentE" type="Sprite2D" parent="World/FuneraryFloor"]
+position = Vector2(-60, 328)
+texture = ExtResource("19_floor")
+region_enabled = true
+region_rect = Rect2(0, 32, 320, 64)
+modulate = Color(0.38, 0.38, 0.44, 1)
 texture_filter = 1

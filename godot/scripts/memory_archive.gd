@@ -46,7 +46,7 @@ const MEMORY_ID := "archive_false_wall_memory"
 func _ready() -> void:
 	game_state.visit_room(ROOM_ID)
 	RenderingServer.set_default_clear_color(Color("0a0715"))
-	camera.limit_left = 0
+	camera.limit_left = -1500
 	camera.limit_top = -80
 	camera.limit_right = 640
 	camera.limit_bottom = 360
@@ -56,7 +56,7 @@ func _ready() -> void:
 	hud.set_area("Scriptorium da Ordem")
 
 	# Entrada vinda da Câmara (pela esquerda)
-	player.global_position = game_state.get_checkpoint(scene_file_path, Vector2(56.0, 298.0))
+	player.global_position = game_state.get_checkpoint(scene_file_path, Vector2(-1400.0, 298.0))
 	echo_decision_made = not str(game_state.profile.get("archive_decision", "")).is_empty()
 
 	# Se a memória já foi coletada, remove o trigger

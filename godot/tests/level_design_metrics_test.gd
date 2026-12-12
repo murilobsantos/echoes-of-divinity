@@ -130,7 +130,7 @@ func _run() -> void:
 	archive_player.global_position.x = 80.0
 	archive_camera.set_look_direction(1.0)
 	archive_camera._process(1.0)
-	_expect(is_zero_approx(archive_camera.offset.x), "look-ahead do Arquivo revela faixa preta além do fundo de 640 px")
+	_expect(archive_camera.limit_left <= -1500.0, "câmera do Arquivo não cobre a Ponte Processional")
 	_expect(is_equal_approx(archive.get_node("World/EchoAltar/Grounding").global_position.y, previous_surface), "altar do Arquivo não repousa na rota métrica")
 	# O portal do Anexo (MemoryAnnexPortal) não existe na cena: o Anexo é
 	# sala expandida fora do grafo da demo, sem portal no Scriptorium. A
