@@ -297,36 +297,6 @@ flip_h = true
 modulate = Color(0.42, 0.42, 0.48, 1)
 texture_filter = 1
 
-[node name="Terrace" type="StaticBody2D" parent="World"]
-
-[node name="Collision" type="CollisionPolygon2D" parent="World/Terrace"]
-polygon = PackedVector2Array(268, 298, 320, 264, 480, 264, 480, 298)
-
-[node name="Face" type="Sprite2D" parent="World/Terrace"]
-z_index = -1
-position = Vector2(400, 281)
-texture = ExtResource("44_terrace")
-scale = Vector2(0.838, 1)
-texture_filter = 0
-
-[node name="StepA" type="Sprite2D" parent="World/Terrace"]
-z_index = -1
-position = Vector2(283, 296)
-texture = ExtResource("45_step")
-texture_filter = 0
-
-[node name="StepB" type="Sprite2D" parent="World/Terrace"]
-z_index = -1
-position = Vector2(300, 285)
-texture = ExtResource("45_step")
-flip_h = true
-texture_filter = 0
-
-[node name="StepC" type="Sprite2D" parent="World/Terrace"]
-z_index = -1
-position = Vector2(315, 275)
-texture = ExtResource("45_step")
-texture_filter = 0
 
 [node name="ForegroundChainA" type="Sprite2D" parent="World"]
 z_index = 6
@@ -851,3 +821,34 @@ modulate = Color(0.8, 0.78, 0.8, 1)
 texture = ExtResource("cat_catsarcofago")
 texture_filter = 1
 
+[node name="CorrStepA" type="Sprite2D" parent="World"]
+z_index = -1
+position = Vector2(1680, 286)
+scale = Vector2(0.9, 0.9)
+modulate = Color(0.62, 0.62, 0.68, 1)
+texture = ExtResource("45_step")
+texture_filter = 1
+
+[node name="CorrStepB" type="Sprite2D" parent="World"]
+z_index = -1
+position = Vector2(1740, 274)
+scale = Vector2(0.9, 0.9)
+modulate = Color(0.62, 0.62, 0.68, 1)
+texture = ExtResource("45_step")
+texture_filter = 1
+
+[node name="CorrStepC" type="Sprite2D" parent="World"]
+z_index = -1
+position = Vector2(1800, 262)
+scale = Vector2(0.9, 0.9)
+modulate = Color(0.62, 0.62, 0.68, 1)
+texture = ExtResource("45_step")
+texture_filter = 1
+
+[node name="CorrStepD" type="Sprite2D" parent="World"]
+z_index = -1
+position = Vector2(1860, 250)
+scale = Vector2(0.9, 0.9)
+modulate = Color(0.62, 0.62, 0.68, 1)
+texture = ExtResource("45_step")
+texture_filter = 1
