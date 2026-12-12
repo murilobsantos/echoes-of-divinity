@@ -25,6 +25,8 @@
 [ext_resource type="Texture2D" path="res://assets/props/nave-rubble-v2.png" id="41_rubble"]
 [ext_resource type="Texture2D" path="res://assets/props/archive-book-piles-v1.png" id="42_books"]
 [ext_resource type="Texture2D" path="res://assets/props/hanging-chain.png" id="43_chain"]
+[ext_resource type="Texture2D" path="res://assets/props/relief/terrace-face.png" id="44_terrace"]
+[ext_resource type="Texture2D" path="res://assets/props/relief/step.png" id="45_step"]
 [sub_resource type="RectangleShape2D" id="GroundShape"]
 size = Vector2(1326, 48)
 
@@ -271,57 +273,28 @@ polygon = PackedVector2Array(268, 298, 320, 264, 480, 264, 480, 298)
 [node name="Face" type="Sprite2D" parent="World/Terrace"]
 z_index = -1
 position = Vector2(400, 281)
-texture = ExtResource("18_floor")
-region_enabled = true
-region_rect = Rect2(0, 64, 160, 34)
-modulate = Color(0.8, 0.77, 0.73, 1)
-texture_filter = 1
-
-[node name="BaseShadow" type="Polygon2D" parent="World/Terrace"]
-z_index = -1
-polygon = PackedVector2Array(268, 291, 482, 291, 482, 298, 268, 298)
-color = Color(0.02, 0.02, 0.04, 0.45)
-
-[node name="DropFace" type="Sprite2D" parent="World/Terrace"]
-z_index = -1
-position = Vector2(474, 281)
-texture = ExtResource("18_floor")
-region_enabled = true
-region_rect = Rect2(300, 32, 12, 34)
-modulate = Color(0.55, 0.53, 0.5, 1)
-texture_filter = 1
+texture = ExtResource("44_terrace")
+scale = Vector2(0.838, 1)
+texture_filter = 0
 
 [node name="StepA" type="Sprite2D" parent="World/Terrace"]
 z_index = -1
-position = Vector2(281, 292)
-texture = ExtResource("18_floor")
-region_enabled = true
-region_rect = Rect2(0, 32, 26, 12)
-modulate = Color(0.85, 0.82, 0.78, 1)
-texture_filter = 1
+position = Vector2(283, 296)
+texture = ExtResource("45_step")
+texture_filter = 0
 
 [node name="StepB" type="Sprite2D" parent="World/Terrace"]
 z_index = -1
-position = Vector2(298, 281)
-texture = ExtResource("18_floor")
-region_enabled = true
-region_rect = Rect2(60, 32, 26, 12)
-modulate = Color(0.85, 0.82, 0.78, 1)
-texture_filter = 1
+position = Vector2(300, 285)
+texture = ExtResource("45_step")
+flip_h = true
+texture_filter = 0
 
 [node name="StepC" type="Sprite2D" parent="World/Terrace"]
 z_index = -1
-position = Vector2(313, 270)
-texture = ExtResource("18_floor")
-region_enabled = true
-region_rect = Rect2(120, 32, 22, 12)
-modulate = Color(0.88, 0.85, 0.8, 1)
-texture_filter = 1
-
-[node name="TopTrim" type="Polygon2D" parent="World/Terrace"]
-z_index = -1
-polygon = PackedVector2Array(318, 262, 482, 262, 482, 265, 318, 265)
-color = Color(0.5, 0.38, 0.22, 1)
+position = Vector2(315, 275)
+texture = ExtResource("45_step")
+texture_filter = 0
 
 [node name="ForegroundChainA" type="Sprite2D" parent="World"]
 z_index = 6
