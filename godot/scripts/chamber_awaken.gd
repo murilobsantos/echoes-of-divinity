@@ -53,7 +53,7 @@ func _ready() -> void:
 	# corredor de chefe, que não participa desta experiência pública.
 	camera.limit_left = 0
 	camera.limit_top = 0
-	camera.limit_right = 1120
+	camera.limit_right = 2560
 	camera.limit_bottom = 360
 	door_lore.body_entered.connect(_on_door_lore_body_entered)
 	door_lore.body_exited.connect(_on_door_lore_body_exited)
