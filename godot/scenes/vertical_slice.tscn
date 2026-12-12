@@ -363,7 +363,7 @@ altar_id = "catedral_entrada"
 position = Vector2(250, 298)
 
 [node name="GardensExit" type="Area2D" parent="World"]
-position = Vector2(2500, 220)
+position = Vector2(2500, 140)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World/GardensExit"]
 shape = SubResource("GardensExitShape")
@@ -770,7 +770,7 @@ texture_filter = 1
 position = Vector2(1825, 202)
 
 [node name="Collision" type="CollisionPolygon2D" parent="World/CorrTerrace"]
-polygon = PackedVector2Array(-225, 96, 225, 0, 320, 0, 320, 96)
+polygon = PackedVector2Array(-225, 96, 225, 0, 750, 0, 750, 96)
 
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World/CorrDetour"]
@@ -802,3 +802,8 @@ scale = Vector2(0.34, 0.34)
 modulate = Color(0.85, 0.85, 0.9, 1)
 texture = ExtResource("cat_escadaria")
 texture_filter = 1
+
+[node name="AndarSuperior" type="Polygon2D" parent="World"]
+z_index = -1
+polygon = PackedVector2Array(2050, 202, 2560, 202, 2560, 298, 2050, 298)
+color = Color(0.16, 0.16, 0.2, 1)
