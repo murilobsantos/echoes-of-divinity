@@ -15,7 +15,7 @@
 [ext_resource type="Script" path="res://godot/scripts/animation/prop_frame_animator.gd" id="20_animator"]
 [ext_resource type="PackedScene" path="res://godot/scenes/actors/hoplite.tscn" id="22_hoplite"]
 [ext_resource type="Texture2D" path="res://assets/props/greek-ruin-archive-kit-v1.png" id="23_greek_kit"]
-[ext_resource type="Texture2D" path="res://assets/backgrounds/nave-far-gamelab-1536.png" id="31_far"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/nave-jardim-lateral.png" id="31_far"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/nave-fundo-mid-v2.png" id="32_mid"]
 [ext_resource type="Texture2D" path="res://assets/tiles/nave-stone-tile.png" id="33_floor"]
 [ext_resource type="Texture2D" path="res://assets/tiles/nave-stone-tile.png" id="34_platform"]
@@ -81,7 +81,7 @@ motion_scale = Vector2(0.15, 1)
 motion_mirroring = Vector2(0, 0)
 
 [node name="FarStrip" type="Sprite2D" parent="ParallaxBack/Far"]
-position = Vector2(768, 100)
+position = Vector2(320, 180)
 texture = ExtResource("31_far")
 modulate = Color(0.5, 0.49, 0.54, 1)
 texture_filter = 0
@@ -749,7 +749,7 @@ texture_filter = 1
 
 [node name="EscadaRelevo" type="Sprite2D" parent="World"]
 z_index = -1
-position = Vector2(1120, 247)
-scale = Vector2(0.5, 0.5)
+position = Vector2(1400, 269)
+scale = Vector2(0.3, 0.3)
 texture = ExtResource("escada_relevo")
 texture_filter = 1

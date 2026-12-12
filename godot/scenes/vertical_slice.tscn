@@ -16,7 +16,7 @@
 [ext_resource type="PackedScene" path="res://godot/scenes/world/ritual_prop_motion.tscn" id="23_motion"]
 [ext_resource type="Script" path="res://godot/scripts/animation/prop_frame_animator.gd" id="24_animator"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/entrada-far-ruins-v2.png" id="35_far"]
-[ext_resource type="Texture2D" path="res://assets/backgrounds/entrada-mid-ruins-v2.png" id="36_mid"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/entrada-hall-lateral.png" id="36_mid"]
 [ext_resource type="PackedScene" path="res://godot/scenes/world/progression_altar.tscn" id="32_altar"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/entrada-left-wall-544.png" id="37_wall"]
 [ext_resource type="Texture2D" path="res://assets/props/entrada-mural/mural-objeto.png" id="38_mural"]
@@ -37,6 +37,7 @@
 [ext_resource type="Texture2D" path="res://assets/props/meshy/offering-bowl.png" id="53_offering"]
 [ext_resource type="Texture2D" path="res://assets/props/meshy/broken-arch.png" id="fg_arch"]
 [ext_resource type="Texture2D" path="res://assets/props/meshy/chain.png" id="fg_chain"]
+[ext_resource type="Texture2D" path="res://assets/props/relief/escada-relevo.png" id="escada_relevo"]
 [sub_resource type="RectangleShape2D" id="GroundShape"]
 size = Vector2(1326, 48)
 
@@ -670,3 +671,10 @@ color = Color(0.32, 0.3, 0.36, 0.55)
 z_index = 3
 polygon = PackedVector2Array(0, 330, 1326, 330, 1326, 360, 0, 360)
 color = Color(0.05, 0.045, 0.07, 0.85)
+
+[node name="EscadaRelevo" type="Sprite2D" parent="World"]
+z_index = -1
+position = Vector2(300, 269)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("escada_relevo")
+texture_filter = 1

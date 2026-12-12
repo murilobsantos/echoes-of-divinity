@@ -1,7 +1,7 @@
 [gd_scene load_steps=28 format=3]
 
 [ext_resource type="Script" path="res://godot/scripts/memory_archive.gd" id="1"]
-[ext_resource type="Texture2D" path="res://assets/backgrounds/scriptorium-gamelab-wall-640.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/scriptorium-biblioteca-lateral.png" id="2"]
 [ext_resource type="PackedScene" path="res://godot/scenes/player.tscn" id="3"]
 [ext_resource type="PackedScene" path="res://godot/scenes/ui/game_hud.tscn" id="4"]
 [ext_resource type="Texture2D" path="res://assets/props/meshy/lore-shrine.png" id="5"]
