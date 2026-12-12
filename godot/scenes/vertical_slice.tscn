@@ -19,7 +19,7 @@
 [ext_resource type="Texture2D" path="res://assets/backgrounds/entrada-hall-lateral.png" id="36_mid"]
 [ext_resource type="PackedScene" path="res://godot/scenes/world/progression_altar.tscn" id="32_altar"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/entrada-left-wall-544.png" id="37_wall"]
-[ext_resource type="Texture2D" path="res://assets/props/entrada-mural/mural-objeto.png" id="38_mural"]
+[ext_resource type="Texture2D" path="res://assets/props/entrada-mural/mural-nicho.png" id="38_mural"]
 [ext_resource type="Texture2D" path="res://assets/props/animated/entrada-brazier/flame/0.png" id="39_brazier"]
 [ext_resource type="Script" path="res://godot/scripts/animation/actor_frame_animator.gd" id="40_actor_animator"]
 [ext_resource type="Texture2D" path="res://assets/props/nave-rubble-v2.png" id="41_rubble"]
@@ -429,7 +429,8 @@ texture_scale = 0.4
 
 [node name="Mural" type="Sprite2D" parent="World"]
 z_index = -4
-position = Vector2(420, 170)
+position = Vector2(420, 128)
+scale = Vector2(0.62, 0.62)
 texture = ExtResource("38_mural")
 texture_filter = 0
 
