@@ -57,3 +57,18 @@ sensação visual.
 - Nave: excesso de informação; galeria alta deu rota vertical real.
 - Piso escuro unificado, correntes menores, luz do altar reduzida,
   personagens espaçados, estantes recuadas — aplicados nesta data.
+
+## Lição Blasphemous (screenshots Team17, 2026-12-12)
+
+O ambiente é sujo e cheio de informação, mas harmonioso, porque:
+- **Espaço negativo domina**: grandes vazios quase pretos ocupam metade da
+  tela; o detalhe se concentra nas bordas da arquitetura, não em tudo.
+- **Piso é uma faixa fina e escura** com a ornamentação na parte inferior
+  (mísulas, franja), não uma superfície larga cheia de entulho por cima.
+- **Um acento saturado por cena** (vitral vermelho, chama) sobre fundo
+  dessaturado; o resto é massa escura.
+- Personagem pequeno diante da arquitetura; inimigos/efeitos são o contraste.
+
+Erro nosso a evitar: preencher cada pixel (parede + prop + entulho + corrente
+no mesmo plano). Asset novo só entra se substituir algo ou contribuir sem
+disputar com a tela; avaliar a composição em volta ANTES de gerar.
