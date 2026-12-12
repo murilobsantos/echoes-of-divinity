@@ -71,15 +71,13 @@ const VISUAL_SCALE := 0.72
 # anteriores. Uma sequência ausente agora falha com clareza em vez de trocar o herói.
 const VESSEL_ANIMATIONS := {
 	"idle": [
-		preload("res://assets/sprites/vessel_rework/stage_1/idle/0.png"), preload("res://assets/sprites/vessel_rework/stage_1/idle/1.png"),
-		preload("res://assets/sprites/vessel_rework/stage_1/idle/2.png"), preload("res://assets/sprites/vessel_rework/stage_1/idle/3.png"),
-		preload("res://assets/sprites/vessel_rework/stage_1/idle/4.png"), preload("res://assets/sprites/vessel_rework/stage_1/idle/5.png"),
-		preload("res://assets/sprites/vessel_rework/stage_1/idle/6.png"),
+		preload("res://assets/sprites/vessel_rework/meshy/idle/0.png"), preload("res://assets/sprites/vessel_rework/meshy/idle/1.png"),
+		preload("res://assets/sprites/vessel_rework/meshy/idle/2.png"), preload("res://assets/sprites/vessel_rework/meshy/idle/3.png"),
 	],
 	"walk": [
-		preload("res://assets/sprites/vessel_rework/stage_1/walk/0.png"), preload("res://assets/sprites/vessel_rework/stage_1/walk/1.png"),
-		preload("res://assets/sprites/vessel_rework/stage_1/walk/2.png"), preload("res://assets/sprites/vessel_rework/stage_1/walk/3.png"),
-		preload("res://assets/sprites/vessel_rework/stage_1/walk/4.png"), preload("res://assets/sprites/vessel_rework/stage_1/walk/5.png"),
+		preload("res://assets/sprites/vessel_rework/meshy/walk/0.png"), preload("res://assets/sprites/vessel_rework/meshy/walk/1.png"),
+		preload("res://assets/sprites/vessel_rework/meshy/walk/2.png"), preload("res://assets/sprites/vessel_rework/meshy/walk/3.png"),
+		preload("res://assets/sprites/vessel_rework/meshy/walk/4.png"), preload("res://assets/sprites/vessel_rework/meshy/walk/5.png"),
 	],
 	"jump_start": [preload("res://assets/sprites/vessel_rework/stage_1/jump_start/0.png"), preload("res://assets/sprites/vessel_rework/stage_1/jump_start/1.png")],
 	"rise": [preload("res://assets/sprites/vessel_rework/stage_1/rise/0.png"), preload("res://assets/sprites/vessel_rework/stage_1/rise/1.png")],
@@ -95,13 +93,13 @@ const VESSEL_ANIMATIONS := {
 		preload("res://assets/sprites/vessel_rework/stage_1/rest_kneel/4.png"),
 	],
 	"dash": [
-		preload("res://assets/sprites/vessel_rework/stage_1/dash/0.png"), preload("res://assets/sprites/vessel_rework/stage_1/dash/1.png"),
-		preload("res://assets/sprites/vessel_rework/stage_1/dash/2.png"), preload("res://assets/sprites/vessel_rework/stage_1/dash/3.png"),
+		preload("res://assets/sprites/vessel_rework/meshy/dash/0.png"), preload("res://assets/sprites/vessel_rework/meshy/dash/1.png"),
+		preload("res://assets/sprites/vessel_rework/meshy/dash/2.png"), preload("res://assets/sprites/vessel_rework/meshy/dash/3.png"),
 	],
 	"attack_1": [
-		preload("res://assets/sprites/vessel_rework/stage_1/attack_1/0.png"), preload("res://assets/sprites/vessel_rework/stage_1/attack_1/1.png"),
-		preload("res://assets/sprites/vessel_rework/stage_1/attack_1/2.png"), preload("res://assets/sprites/vessel_rework/stage_1/attack_1/3.png"),
-		preload("res://assets/sprites/vessel_rework/stage_1/attack_1/4.png"), preload("res://assets/sprites/vessel_rework/stage_1/attack_1/5.png"),
+		preload("res://assets/sprites/vessel_rework/meshy/attack_1/0.png"), preload("res://assets/sprites/vessel_rework/meshy/attack_1/1.png"),
+		preload("res://assets/sprites/vessel_rework/meshy/attack_1/2.png"), preload("res://assets/sprites/vessel_rework/meshy/attack_1/3.png"),
+		preload("res://assets/sprites/vessel_rework/meshy/attack_1/4.png"), preload("res://assets/sprites/vessel_rework/meshy/attack_1/5.png"),
 	],
 	"attack_2": [
 		preload("res://assets/sprites/vessel_rework/stage_1/attack_2/0.png"), preload("res://assets/sprites/vessel_rework/stage_1/attack_2/1.png"),
