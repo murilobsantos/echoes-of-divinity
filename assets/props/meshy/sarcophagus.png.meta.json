@@ -1,0 +1,12 @@
+{
+  "input": "echoes-cenario-novo/meshy/sarcophagus-cut.png",
+  "output": "echoes-of-divinity/assets/props/meshy/sarcophagus.png",
+  "size": [
+    148,
+    72
+  ],
+  "filter": "lanczos",
+  "palette": "bible",
+  "desat": 0.15,
+  "palette_colours": 24
+}

@@ -19,6 +19,7 @@
 [ext_resource type="Texture2D" path="res://assets/props/gardens-foreground-ruin-v1.png" id="23_fg_ruin"]
 [ext_resource type="Texture2D" path="res://assets/props/greek-ruin-archive-kit-v1.png" id="24_greek_kit"]
 [ext_resource type="PackedScene" path="res://godot/scenes/world/ritual_prop_motion.tscn" id="25_motion"]
+[ext_resource type="Texture2D" path="res://assets/props/meshy/candelabrum.png" id="26_candelabrum"]
 
 [sub_resource type="RectangleShape2D" id="Ground"]
 size = Vector2(1280, 48)
@@ -246,6 +247,12 @@ region_rect = Rect2(1050, 550, 724, 300)
 scale = Vector2(0.16, 0.16)
 modulate = Color(0.32, 0.32, 0.38, 0.8)
 texture_filter = 1
+
+[node name="Candelabrum" type="Sprite2D" parent="World"]
+z_index = -1
+position = Vector2(212, 250)
+texture = ExtResource("26_candelabrum")
+texture_filter = 0
 
 [node name="GroundFog" type="Sprite2D" parent="World"]
 z_index = 2

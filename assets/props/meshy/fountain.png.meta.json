@@ -1,0 +1,12 @@
+{
+  "input": "echoes-cenario-novo/meshy/fountain-cut.png",
+  "output": "echoes-of-divinity/assets/props/meshy/fountain.png",
+  "size": [
+    212,
+    104
+  ],
+  "filter": "lanczos",
+  "palette": "bible",
+  "desat": 0.15,
+  "palette_colours": 24
+}
