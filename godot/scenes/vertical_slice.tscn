@@ -238,28 +238,12 @@ shape = SubResource("WallShape")
 [node name="FuneraryFloor" type="Node2D" parent="World"]
 z_index = -1
 
-[node name="SegmentA" type="Sprite2D" parent="World/FuneraryFloor"]
-position = Vector2(160, 328)
-texture = ExtResource("18_floor")
-region_enabled = true
-region_rect = Rect2(0, 32, 320, 64)
-modulate = Color(0.42, 0.42, 0.48, 1)
-texture_filter = 1
-
 [node name="SegmentB" type="Sprite2D" parent="World/FuneraryFloor"]
 position = Vector2(480, 328)
 texture = ExtResource("18_floor")
 region_enabled = true
 region_rect = Rect2(0, 32, 320, 64)
 flip_h = true
-modulate = Color(0.42, 0.42, 0.48, 1)
-texture_filter = 1
-
-[node name="SegmentC" type="Sprite2D" parent="World/FuneraryFloor"]
-position = Vector2(800, 328)
-texture = ExtResource("18_floor")
-region_enabled = true
-region_rect = Rect2(0, 32, 320, 64)
 modulate = Color(0.42, 0.42, 0.48, 1)
 texture_filter = 1
 
@@ -272,28 +256,12 @@ flip_h = true
 modulate = Color(0.42, 0.42, 0.48, 1)
 texture_filter = 1
 
-[node name="SegmentE" type="Sprite2D" parent="World/FuneraryFloor"]
-position = Vector2(160, 392)
-texture = ExtResource("18_floor")
-region_enabled = true
-region_rect = Rect2(0, 32, 320, 64)
-modulate = Color(0.42, 0.42, 0.48, 1)
-texture_filter = 1
-
 [node name="SegmentF" type="Sprite2D" parent="World/FuneraryFloor"]
 position = Vector2(480, 392)
 texture = ExtResource("18_floor")
 region_enabled = true
 region_rect = Rect2(0, 32, 320, 64)
 flip_h = true
-modulate = Color(0.42, 0.42, 0.48, 1)
-texture_filter = 1
-
-[node name="SegmentG" type="Sprite2D" parent="World/FuneraryFloor"]
-position = Vector2(800, 392)
-texture = ExtResource("18_floor")
-region_enabled = true
-region_rect = Rect2(0, 32, 320, 64)
 modulate = Color(0.42, 0.42, 0.48, 1)
 texture_filter = 1
 
@@ -476,14 +444,6 @@ position = Vector2(960, 180)
 texture = ExtResource("50_fog")
 texture_filter = 1
 
-[node name="FloorGradient" type="Sprite2D" parent="World"]
-z_index = 1
-position = Vector2(663, 330)
-texture = ExtResource("99_baked_floor_gradient_1344x79")
-scale = Vector2(1, 1)
-modulate = Color(0.42, 0.42, 0.48, 1)
-texture_filter = 1
-
 [node name="FootLightLine" type="Polygon2D" parent="World"]
 z_index = 1
 polygon = PackedVector2Array(-20, 295, 1350, 295, 1350, 298, -20, 298)
@@ -663,24 +623,8 @@ scale = Vector2(0.45, 0.45)
 texture = ExtResource("kit_kitestandarte")
 texture_filter = 1
 
-[node name="SegmentI" type="Sprite2D" parent="World/FuneraryFloor"]
-position = Vector2(1440, 328)
-texture = ExtResource("18_floor")
-region_enabled = true
-region_rect = Rect2(0, 32, 320, 64)
-modulate = Color(0.38, 0.38, 0.44, 1)
-texture_filter = 1
-
 [node name="SegmentJ" type="Sprite2D" parent="World/FuneraryFloor"]
 position = Vector2(1760, 328)
-texture = ExtResource("18_floor")
-region_enabled = true
-region_rect = Rect2(0, 32, 320, 64)
-modulate = Color(0.38, 0.38, 0.44, 1)
-texture_filter = 1
-
-[node name="SegmentK" type="Sprite2D" parent="World/FuneraryFloor"]
-position = Vector2(2080, 328)
 texture = ExtResource("18_floor")
 region_enabled = true
 region_rect = Rect2(0, 32, 320, 64)
