@@ -1,4 +1,4 @@
-[gd_scene load_steps=74 format=3]
+[gd_scene load_steps=75 format=3]
 
 [ext_resource type="Script" path="res://godot/scripts/chamber_awaken.gd" id="1_main"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/chamber-awakening-faceless-framed-640.png" id="3_backdrop"]
@@ -62,6 +62,7 @@
 [ext_resource type="Texture2D" path="res://assets/props/baked/lanterna-corredor-49x99.png" id="99_baked_lanterna_corredor_49x99"]
 [ext_resource type="Texture2D" path="res://assets/props/rd/parede-porta-entrada-rd.png" id="88_paredeportard"]
 [ext_resource type="Texture2D" path="res://assets/props/pixie/Cracked_marble.png" id="77_urnapixie"]
+[ext_resource type="Texture2D" path="res://assets/props/catedral/plataforma-laje.png" id="66_laje"]
 [sub_resource type="RectangleShape2D" id="GroundShape"]
 size = Vector2(2626, 48)
 
@@ -801,4 +802,38 @@ position = Vector2(2050, 265)
 scale = Vector2(0.55, 0.55)
 modulate = Color(0.7, 0.7, 0.75, 1)
 texture = ExtResource("77_urnapixie")
+texture_filter = 1
+
+[node name="LajePiloto0" type="Sprite2D" parent="World"]
+z_index = -1
+position = Vector2(256, 312)
+texture = ExtResource("66_laje")
+texture_filter = 1
+
+
+[node name="LajePiloto1" type="Sprite2D" parent="World"]
+z_index = -1
+position = Vector2(768, 312)
+texture = ExtResource("66_laje")
+texture_filter = 1
+
+
+[node name="LajePiloto2" type="Sprite2D" parent="World"]
+z_index = -1
+position = Vector2(1280, 312)
+texture = ExtResource("66_laje")
+texture_filter = 1
+
+
+[node name="LajePiloto3" type="Sprite2D" parent="World"]
+z_index = -1
+position = Vector2(1792, 312)
+texture = ExtResource("66_laje")
+texture_filter = 1
+
+
+[node name="LajePiloto4" type="Sprite2D" parent="World"]
+z_index = -1
+position = Vector2(2304, 312)
+texture = ExtResource("66_laje")
 texture_filter = 1
