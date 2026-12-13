@@ -1,7 +1,7 @@
 [gd_scene load_steps=5 format=3]
 
-[ext_resource type="Texture2D" path="res://assets/props/catedral/escadaria-lateral.png" id="1_esc"]
-[ext_resource type="Texture2D" path="res://assets/props/catedral/escadaria-corrimao.png" id="2_cor"]
+[ext_resource type="Texture2D" path="res://assets/props/catedral/escadaria-degraus.png" id="1_esc"]
+[ext_resource type="Texture2D" path="res://assets/props/catedral/escadaria-degraus.png" id="2_cor"]
 [ext_resource type="PackedScene" path="res://godot/scenes/player.tscn" id="3_player"]
 
 [sub_resource type="RectangleShape2D" id="FloorShape"]
