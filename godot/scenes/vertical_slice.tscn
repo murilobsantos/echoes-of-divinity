@@ -806,34 +806,34 @@ texture_filter = 1
 
 [node name="LajePiloto0" type="Sprite2D" parent="World"]
 z_index = -1
-position = Vector2(256, 312)
+position = Vector2(256, 362)
 texture = ExtResource("66_laje")
 texture_filter = 1
 
 
 [node name="LajePiloto1" type="Sprite2D" parent="World"]
 z_index = -1
-position = Vector2(768, 312)
+position = Vector2(768, 362)
 texture = ExtResource("66_laje")
 texture_filter = 1
 
 
 [node name="LajePiloto2" type="Sprite2D" parent="World"]
 z_index = -1
-position = Vector2(1280, 312)
+position = Vector2(1280, 362)
 texture = ExtResource("66_laje")
 texture_filter = 1
 
 
 [node name="LajePiloto3" type="Sprite2D" parent="World"]
 z_index = -1
-position = Vector2(1792, 312)
+position = Vector2(1792, 362)
 texture = ExtResource("66_laje")
 texture_filter = 1
 
 
 [node name="LajePiloto4" type="Sprite2D" parent="World"]
 z_index = -1
-position = Vector2(2304, 312)
+position = Vector2(2304, 362)
 texture = ExtResource("66_laje")
 texture_filter = 1
