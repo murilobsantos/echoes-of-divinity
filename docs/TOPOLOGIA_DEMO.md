@@ -75,3 +75,10 @@ plano intermediário (nichos, estátuas, narrativa), primeiro plano
 Ponte Processional, Arquivo, Ruínas — vocabulário próprio por trecho.
 Luz como guia visual; variar escala e profundidade; sem repetição de
 composição entre corredores.
+
+## Escadaria da Galeria: pausada (2026-12-12)
+
+Tentativas de escadaria monumental removidas após playtest: alinhamento
+rampa/arte/piso não convergiu. Corredor volta a plano até pesquisa dedicada
+de arquitetura real e implementação correta (rampa invisível alinhada ao
+ângulo da arte, base no piso, patamar com continuidade, corrimão frontal).
