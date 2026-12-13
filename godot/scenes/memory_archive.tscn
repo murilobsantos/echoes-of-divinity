@@ -1,4 +1,4 @@
-[gd_scene load_steps=46 format=3]
+[gd_scene load_steps=47 format=3]
 
 [ext_resource type="Script" path="res://godot/scripts/memory_archive.gd" id="1"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/scriptorium-biblioteca-lateral.png" id="2"]
@@ -41,6 +41,7 @@
 [ext_resource type="Texture2D" path="res://assets/props/baked/archive-secret-memory-tablet-v1-29x29.png" id="99_baked_archive_secret_memory_tablet_v1_29x29"]
 [ext_resource type="Texture2D" path="res://assets/props/baked/platform-memory_archive-80-152x44.png" id="99_baked_platform_memory_archive_80"]
 [ext_resource type="Texture2D" path="res://assets/props/baked/platform-memory_archive-70-152x44.png" id="99_baked_platform_memory_archive_70"]
+[ext_resource type="Texture2D" path="res://assets/props/rd/parede-scriptorium-rd.png" id="88_parederd"]
 
 [sub_resource type="RectangleShape2D" id="GroundShape"]
 size = Vector2(2140, 48)
@@ -634,4 +635,11 @@ position = Vector2(-700, 230)
 scale = Vector2(0.55, 0.55)
 modulate = Color(0.62, 0.62, 0.68, 1)
 texture = ExtResource("cat_catestante")
+texture_filter = 1
+
+[node name="ParedeRD" type="Sprite2D" parent="World"]
+z_index = -4
+position = Vector2(320, 160)
+scale = Vector2(1.25, 1.25)
+texture = ExtResource("88_parederd")
 texture_filter = 1

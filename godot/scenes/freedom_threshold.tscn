@@ -1,4 +1,4 @@
-[gd_scene load_steps=39 format=3]
+[gd_scene load_steps=40 format=3]
 
 [ext_resource type="Script" path="res://godot/scripts/freedom_threshold.gd" id="1"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/freedom-threshold-background-framed-640.png" id="2"]
@@ -31,6 +31,7 @@
 [ext_resource type="Texture2D" path="res://assets/props/baked/chamber-east-threshold-v1-60x79.png" id="99_baked_chamber_east_threshold_v1_60x79"]
 [ext_resource type="Texture2D" path="res://assets/props/baked/greek-ruin-archive-kit-v1-70x136.png" id="99_baked_greek_ruin_archive_kit_v1_70x136"]
 [ext_resource type="Texture2D" path="res://assets/props/baked/platform-freedom_threshold-80-260x54.png" id="99_baked_platform_freedom_threshold_80"]
+[ext_resource type="Texture2D" path="res://assets/props/rd/corrente-limiar-rd.png" id="88_correnterd"]
 [sub_resource type="RectangleShape2D" id="GroundLeft"]
 size = Vector2(528, 48)
 
@@ -418,4 +419,11 @@ position = Vector2(1050, 330)
 scale = Vector2(1, 1)
 modulate = Color(0.7, 0.72, 0.8, 1)
 texture = ExtResource("99_baked_pilar_limiar_63x239")
+texture_filter = 1
+
+[node name="CorrenteRD" type="Sprite2D" parent="World"]
+z_index = 2
+position = Vector2(640, 120)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("88_correnterd")
 texture_filter = 1
