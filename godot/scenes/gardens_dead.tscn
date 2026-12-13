@@ -1,4 +1,4 @@
-[gd_scene load_steps=33 format=3]
+[gd_scene load_steps=52 format=3]
 
 [ext_resource type="Script" path="res://godot/scripts/gardens_dead.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://godot/scenes/player.tscn" id="2_player"]
@@ -40,6 +40,9 @@
 [ext_resource type="Texture2D" path="res://assets/props/kit/coluna.png" id="kit_kitcoluna"]
 [ext_resource type="Texture2D" path="res://assets/props/kit/escombros.png" id="kit_kitescombros"]
 [ext_resource type="Texture2D" path="res://assets/props/kit/plataforma.png" id="kit_plataforma"]
+[ext_resource type="Texture2D" path="res://assets/props/baked/escada-relevo-126x62.png" id="99_baked_escada_relevo_126x62"]
+[ext_resource type="Texture2D" path="res://assets/props/baked/greek-ruin-archive-kit-v1-116x264.png" id="99_baked_greek_ruin_archive_kit_v1_116x264"]
+[ext_resource type="Texture2D" path="res://assets/props/baked/terrace-face-80x34.png" id="99_baked_terrace_face_80x34"]
 [sub_resource type="RectangleShape2D" id="GroundShape"]
 size = Vector2(1750, 48)
 
@@ -632,8 +635,8 @@ polygon = PackedVector2Array(1330, 298, 1390, 264, 1470, 264, 1470, 298)
 [node name="Face" type="Sprite2D" parent="World/TerraceEast"]
 z_index = -1
 position = Vector2(1430, 281)
-texture = ExtResource("46_terrace")
-scale = Vector2(0.42, 0.9)
+texture = ExtResource("99_baked_terrace_face_80x34")
+scale = Vector2(1, 1)
 texture_filter = 0
 
 [node name="StepA" type="Sprite2D" parent="World/TerraceEast"]
@@ -673,20 +676,20 @@ texture_filter = 1
 [node name="FarColumnWest" type="Sprite2D" parent="World/NaveColumns"]
 z_index = -2
 position = Vector2(200, 167)
-texture = ExtResource("23_greek_kit")
+texture = ExtResource("99_baked_greek_ruin_archive_kit_v1_116x264")
 region_enabled = true
 region_rect = Rect2(24, 65, 385, 880)
-scale = Vector2(0.3, 0.3)
+scale = Vector2(1, 1)
 modulate = Color(0.5, 0.52, 0.55, 1)
 texture_filter = 1
 
 [node name="FarColumnEast" type="Sprite2D" parent="World/NaveColumns"]
 z_index = -2
 position = Vector2(1560, 167)
-texture = ExtResource("23_greek_kit")
+texture = ExtResource("99_baked_greek_ruin_archive_kit_v1_116x264")
 region_enabled = true
 region_rect = Rect2(24, 65, 385, 880)
-scale = Vector2(0.3, 0.3)
+scale = Vector2(1, 1)
 modulate = Color(0.5, 0.52, 0.55, 1)
 texture_filter = 1
 
@@ -746,28 +749,28 @@ motion_mirroring = Vector2(1280, 0)
 
 [node name="SilhouetteArchL" type="Sprite2D" parent="ParallaxFront/Front"]
 modulate = Color(0.07, 0.06, 0.08, 0.92)
-position = Vector2(28, 330)
+position = Vector2(18, 336)
 scale = Vector2(0.42, 0.42)
 texture = ExtResource("fg_arch")
 texture_filter = 1
 
 [node name="SilhouetteArchR" type="Sprite2D" parent="ParallaxFront/Front"]
 modulate = Color(0.07, 0.06, 0.08, 0.92)
-position = Vector2(612, 330)
+position = Vector2(622, 324)
 scale = Vector2(-0.42, 0.42)
 texture = ExtResource("fg_arch")
 texture_filter = 1
 
 [node name="SilhouetteChainL" type="Sprite2D" parent="ParallaxFront/Front"]
 modulate = Color(0.06, 0.05, 0.07, 0.9)
-position = Vector2(90, 26)
+position = Vector2(70, 20)
 scale = Vector2(0.55, 0.55)
 texture = ExtResource("fg_chain")
 texture_filter = 1
 
 [node name="SilhouetteChainR" type="Sprite2D" parent="ParallaxFront/Front"]
 modulate = Color(0.06, 0.05, 0.07, 0.9)
-position = Vector2(550, 26)
+position = Vector2(570, 34)
 scale = Vector2(0.55, 0.55)
 texture = ExtResource("fg_chain")
 texture_filter = 1
@@ -775,8 +778,8 @@ texture_filter = 1
 [node name="EscadaRelevo" type="Sprite2D" parent="World"]
 z_index = -1
 position = Vector2(1400, 269)
-scale = Vector2(0.3, 0.3)
-texture = ExtResource("escada_relevo")
+scale = Vector2(1, 1)
+texture = ExtResource("99_baked_escada_relevo_126x62")
 texture_filter = 1
 
 [node name="KitColuna" type="Sprite2D" parent="World"]

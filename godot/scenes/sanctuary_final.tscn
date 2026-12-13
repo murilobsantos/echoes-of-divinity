@@ -1,4 +1,4 @@
-[gd_scene load_steps=28 format=3]
+[gd_scene load_steps=41 format=3]
 
 [ext_resource type="Script" path="res://godot/scripts/sanctuary_final.gd" id="1"]
 [ext_resource type="PackedScene" path="res://godot/scenes/player.tscn" id="2"]
@@ -27,6 +27,10 @@
 [ext_resource type="Texture2D" path="res://assets/props/kit/braseiro.png" id="kit_kitbraseiro"]
 [ext_resource type="Texture2D" path="res://assets/props/meshy/candelabrum.png" id="corr_candelabro"]
 [ext_resource type="Texture2D" path="res://assets/props/catedral/porta-monumental.png" id="cat_portasantuario"]
+[ext_resource type="Texture2D" path="res://assets/props/baked/porta-monumental-226x321.png" id="99_baked_porta_monumental_226x321"]
+[ext_resource type="Texture2D" path="res://assets/props/baked/gardens-foreground-ruin-v1-122x125.png" id="99_baked_gardens_foreground_ruin_v1_122x125"]
+[ext_resource type="Texture2D" path="res://assets/props/baked/gardens-foreground-ruin-v1-116x48.png" id="99_baked_gardens_foreground_ruin_v1_116x48"]
+[ext_resource type="Texture2D" path="res://assets/props/baked/greek-ruin-archive-kit-v1-92x211.png" id="99_baked_greek_ruin_archive_kit_v1_92x211"]
 
 [sub_resource type="RectangleShape2D" id="Ground"]
 size = Vector2(2780, 48)
@@ -218,40 +222,40 @@ position = Vector2(960, 240)
 [node name="ColumnWest" type="Sprite2D" parent="World/SanctuaryColumns"]
 z_index = -2
 position = Vector2(440, 193)
-texture = ExtResource("24_greek_kit")
+texture = ExtResource("99_baked_greek_ruin_archive_kit_v1_92x211")
 region_enabled = true
 region_rect = Rect2(24, 65, 385, 880)
-scale = Vector2(0.24, 0.24)
+scale = Vector2(1, 1)
 modulate = Color(0.5, 0.52, 0.56, 1)
 texture_filter = 1
 
 [node name="ColumnEast" type="Sprite2D" parent="World/SanctuaryColumns"]
 z_index = -2
 position = Vector2(840, 193)
-texture = ExtResource("24_greek_kit")
+texture = ExtResource("99_baked_greek_ruin_archive_kit_v1_92x211")
 region_enabled = true
 region_rect = Rect2(24, 65, 385, 880)
-scale = Vector2(0.24, 0.24)
+scale = Vector2(1, 1)
 modulate = Color(0.5, 0.52, 0.56, 1)
 texture_filter = 1
 
 [node name="ForegroundRuinWest" type="Sprite2D" parent="World"]
 z_index = 6
 position = Vector2(80, 240)
-texture = ExtResource("23_fg_ruin")
+texture = ExtResource("99_baked_gardens_foreground_ruin_v1_122x125")
 region_enabled = true
 region_rect = Rect2(0, 60, 760, 780)
-scale = Vector2(0.16, 0.16)
+scale = Vector2(1, 1)
 modulate = Color(0.32, 0.32, 0.38, 0.8)
 texture_filter = 1
 
 [node name="ForegroundRubbleEast" type="Sprite2D" parent="World"]
 z_index = 6
 position = Vector2(1180, 275)
-texture = ExtResource("23_fg_ruin")
+texture = ExtResource("99_baked_gardens_foreground_ruin_v1_116x48")
 region_enabled = true
 region_rect = Rect2(1050, 550, 724, 300)
-scale = Vector2(0.16, 0.16)
+scale = Vector2(1, 1)
 modulate = Color(0.32, 0.32, 0.38, 0.8)
 texture_filter = 1
 
@@ -446,28 +450,28 @@ motion_mirroring = Vector2(1280, 0)
 
 [node name="SilhouetteArchL" type="Sprite2D" parent="ParallaxFront/Front"]
 modulate = Color(0.07, 0.06, 0.08, 0.92)
-position = Vector2(28, 330)
+position = Vector2(22, 328)
 scale = Vector2(0.42, 0.42)
 texture = ExtResource("fg_arch")
 texture_filter = 1
 
 [node name="SilhouetteArchR" type="Sprite2D" parent="ParallaxFront/Front"]
 modulate = Color(0.07, 0.06, 0.08, 0.92)
-position = Vector2(612, 330)
+position = Vector2(618, 330)
 scale = Vector2(-0.42, 0.42)
 texture = ExtResource("fg_arch")
 texture_filter = 1
 
 [node name="SilhouetteChainL" type="Sprite2D" parent="ParallaxFront/Front"]
 modulate = Color(0.06, 0.05, 0.07, 0.9)
-position = Vector2(90, 26)
+position = Vector2(84, 30)
 scale = Vector2(0.55, 0.55)
 texture = ExtResource("fg_chain")
 texture_filter = 1
 
 [node name="SilhouetteChainR" type="Sprite2D" parent="ParallaxFront/Front"]
 modulate = Color(0.06, 0.05, 0.07, 0.9)
-position = Vector2(550, 26)
+position = Vector2(556, 22)
 scale = Vector2(0.55, 0.55)
 texture = ExtResource("fg_chain")
 texture_filter = 1
@@ -530,6 +534,6 @@ texture_filter = 1
 [node name="PortaSantuario" type="Sprite2D" parent="World"]
 z_index = -2
 position = Vector2(-200, 190)
-scale = Vector2(0.28, 0.28)
-texture = ExtResource("cat_portasantuario")
+scale = Vector2(1, 1)
+texture = ExtResource("99_baked_porta_monumental_226x321")
 texture_filter = 1

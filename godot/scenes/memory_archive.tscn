@@ -1,4 +1,4 @@
-[gd_scene load_steps=28 format=3]
+[gd_scene load_steps=46 format=3]
 
 [ext_resource type="Script" path="res://godot/scripts/memory_archive.gd" id="1"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/scriptorium-biblioteca-lateral.png" id="2"]
@@ -36,6 +36,11 @@
 [ext_resource type="Texture2D" path="res://assets/props/meshy/cage-lantern.png" id="corr_pontelanterna"]
 [ext_resource type="Texture2D" path="res://assets/props/kit/nicho-estatua.png" id="corr_pontenicho"]
 [ext_resource type="Texture2D" path="res://assets/props/catedral/estante.png" id="cat_catestante"]
+[ext_resource type="Texture2D" path="res://assets/props/baked/floor-gradient-640x79.png" id="99_baked_floor_gradient_640x79"]
+[ext_resource type="Texture2D" path="res://assets/props/baked/archive-broken-memory-seal-v1-36x36.png" id="99_baked_archive_broken_memory_seal_v1_36x36"]
+[ext_resource type="Texture2D" path="res://assets/props/baked/archive-secret-memory-tablet-v1-29x29.png" id="99_baked_archive_secret_memory_tablet_v1_29x29"]
+[ext_resource type="Texture2D" path="res://assets/props/baked/platform-memory_archive-80-152x44.png" id="99_baked_platform_memory_archive_80"]
+[ext_resource type="Texture2D" path="res://assets/props/baked/platform-memory_archive-70-152x44.png" id="99_baked_platform_memory_archive_70"]
 
 [sub_resource type="RectangleShape2D" id="GroundShape"]
 size = Vector2(2140, 48)
@@ -118,10 +123,8 @@ shape = SubResource("PlatformShape")
 
 [node name="Architecture" type="Sprite2D" parent="World/PlatformLower"]
 position = Vector2(0, 9)
-texture = ExtResource("9_platform")
-region_enabled = true
-region_rect = Rect2(80, 120, 1050, 300)
-scale = Vector2(0.145, 0.145)
+texture = ExtResource("99_baked_platform_memory_archive_80")
+scale = Vector2(1, 1)
 modulate = Color(0.88, 0.84, 0.94, 0.96)
 texture_filter = 1
 
@@ -144,10 +147,8 @@ shape = SubResource("PlatformShape")
 
 [node name="Architecture" type="Sprite2D" parent="World/PlatformMiddle"]
 position = Vector2(0, 9)
-texture = ExtResource("9_platform")
-region_enabled = true
-region_rect = Rect2(70, 535, 1070, 290)
-scale = Vector2(0.142, 0.142)
+texture = ExtResource("99_baked_platform_memory_archive_70")
+scale = Vector2(1, 1)
 modulate = Color(0.86, 0.82, 0.93, 0.96)
 texture_filter = 1
 
@@ -170,10 +171,8 @@ shape = SubResource("PlatformShape")
 
 [node name="Architecture" type="Sprite2D" parent="World/PlatformUpper"]
 position = Vector2(0, 9)
-texture = ExtResource("9_platform")
-region_enabled = true
-region_rect = Rect2(70, 950, 1080, 300)
-scale = Vector2(0.14, 0.14)
+texture = ExtResource("99_baked_platform_memory_archive_70")
+scale = Vector2(1, 1)
 modulate = Color(0.86, 0.82, 0.93, 0.96)
 texture_filter = 1
 
@@ -211,8 +210,8 @@ polygon = PackedVector2Array(-18, 54, 18, 54, 23, 63, -23, 63)
 color = Color(0.14, 0.125, 0.2, 0.9)
 
 [node name="MemorySigil" type="Sprite2D" parent="World/FalseWall"]
-texture = ExtResource("10_seal")
-scale = Vector2(0.28, 0.28)
+texture = ExtResource("99_baked_archive_broken_memory_seal_v1_36x36")
+scale = Vector2(1, 1)
 modulate = Color(0.68, 0.64, 0.72, 0.72)
 texture_filter = 1
 
@@ -359,8 +358,8 @@ shape = SubResource("AreaShape")
 position = Vector2(610, 30)
 
 [node name="Glyph" type="Sprite2D" parent="World/MemoryReveal"]
-texture = ExtResource("11_tablet")
-scale = Vector2(0.3, 0.3)
+texture = ExtResource("99_baked_archive_secret_memory_tablet_v1_29x29")
+scale = Vector2(1, 1)
 modulate = Color(0.58, 0.48, 0.7, 0.92)
 texture_filter = 1
 
@@ -459,8 +458,8 @@ texture_filter = 1
 [node name="FloorGradient" type="Sprite2D" parent="."]
 z_index = 1
 position = Vector2(320, 330)
-texture = ExtResource("61_grad")
-scale = Vector2(1.0, 0.22)
+texture = ExtResource("99_baked_floor_gradient_640x79")
+scale = Vector2(1, 1)
 modulate = Color(0.42, 0.42, 0.48, 1)
 texture_filter = 1
 
@@ -473,28 +472,28 @@ motion_mirroring = Vector2(1280, 0)
 
 [node name="SilhouetteArchL" type="Sprite2D" parent="ParallaxFront/Front"]
 modulate = Color(0.07, 0.06, 0.08, 0.92)
-position = Vector2(28, 330)
+position = Vector2(36, 322)
 scale = Vector2(0.42, 0.42)
 texture = ExtResource("fg_arch")
 texture_filter = 1
 
 [node name="SilhouetteArchR" type="Sprite2D" parent="ParallaxFront/Front"]
 modulate = Color(0.07, 0.06, 0.08, 0.92)
-position = Vector2(612, 330)
+position = Vector2(604, 338)
 scale = Vector2(-0.42, 0.42)
 texture = ExtResource("fg_arch")
 texture_filter = 1
 
 [node name="SilhouetteChainL" type="Sprite2D" parent="ParallaxFront/Front"]
 modulate = Color(0.06, 0.05, 0.07, 0.9)
-position = Vector2(90, 26)
+position = Vector2(110, 18)
 scale = Vector2(0.55, 0.55)
 texture = ExtResource("fg_chain")
 texture_filter = 1
 
 [node name="SilhouetteChainR" type="Sprite2D" parent="ParallaxFront/Front"]
 modulate = Color(0.06, 0.05, 0.07, 0.9)
-position = Vector2(550, 26)
+position = Vector2(530, 30)
 scale = Vector2(0.55, 0.55)
 texture = ExtResource("fg_chain")
 texture_filter = 1

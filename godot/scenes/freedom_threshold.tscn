@@ -1,4 +1,4 @@
-[gd_scene load_steps=27 format=3]
+[gd_scene load_steps=39 format=3]
 
 [ext_resource type="Script" path="res://godot/scripts/freedom_threshold.gd" id="1"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/freedom-threshold-background-framed-640.png" id="2"]
@@ -25,6 +25,12 @@
 [ext_resource type="Texture2D" path="res://assets/props/meshy/broken-arch.png" id="fg_arch"]
 [ext_resource type="Texture2D" path="res://assets/props/meshy/chain.png" id="fg_chain"]
 [ext_resource type="Texture2D" path="res://assets/props/catedral/pilar-limiar.png" id="cat_pilar"]
+[ext_resource type="Texture2D" path="res://assets/props/baked/floor-gradient-1280x79.png" id="99_baked_floor_gradient_1280x79"]
+[ext_resource type="Texture2D" path="res://assets/props/baked/freedom-broken-wing-relic-v1-41x41.png" id="99_baked_freedom_broken_wing_relic_v1_41x41"]
+[ext_resource type="Texture2D" path="res://assets/props/baked/pilar-limiar-63x239.png" id="99_baked_pilar_limiar_63x239"]
+[ext_resource type="Texture2D" path="res://assets/props/baked/chamber-east-threshold-v1-60x79.png" id="99_baked_chamber_east_threshold_v1_60x79"]
+[ext_resource type="Texture2D" path="res://assets/props/baked/greek-ruin-archive-kit-v1-70x136.png" id="99_baked_greek_ruin_archive_kit_v1_70x136"]
+[ext_resource type="Texture2D" path="res://assets/props/baked/platform-freedom_threshold-80-260x54.png" id="99_baked_platform_freedom_threshold_80"]
 [sub_resource type="RectangleShape2D" id="GroundLeft"]
 size = Vector2(528, 48)
 
@@ -154,20 +160,18 @@ shape = SubResource("OptionalLedgeShape")
 
 [node name="Architecture" type="Sprite2D" parent="World/OptionalLedge"]
 position = Vector2(0, 9)
-texture = ExtResource("9_platform")
-region_enabled = true
-region_rect = Rect2(80, 120, 1050, 300)
-scale = Vector2(0.248, 0.18)
+texture = ExtResource("99_baked_platform_freedom_threshold_80")
+scale = Vector2(1, 1)
 modulate = Color(0.85, 0.9, 0.95, 0.92)
 texture_filter = 1
 
 [node name="BuriedStairMass" type="Sprite2D" parent="World/OptionalLedge"]
 z_index = -1
 position = Vector2(0, 74)
-texture = ExtResource("12_ruin_kit")
+texture = ExtResource("99_baked_greek_ruin_archive_kit_v1_70x136")
 region_enabled = true
 region_rect = Rect2(1175, 330, 320, 620)
-scale = Vector2(0.22, 0.22)
+scale = Vector2(1, 1)
 modulate = Color(0.48, 0.52, 0.58, 0.86)
 texture_filter = 1
 
@@ -273,14 +277,14 @@ position = Vector2(786, 232)
 [node name="RelicNiche" type="Sprite2D" parent="World/OptionalReward"]
 z_index = -1
 position = Vector2(0, -23)
-texture = ExtResource("17_relic_niche")
-scale = Vector2(0.31, 0.31)
+texture = ExtResource("99_baked_chamber_east_threshold_v1_60x79")
+scale = Vector2(1, 1)
 modulate = Color(0.5, 0.54, 0.6, 0.88)
 texture_filter = 1
 
 [node name="Wing" type="Sprite2D" parent="World/OptionalReward"]
-texture = ExtResource("10_relic")
-scale = Vector2(0.32, 0.32)
+texture = ExtResource("99_baked_freedom_broken_wing_relic_v1_41x41")
+scale = Vector2(1, 1)
 modulate = Color(0.82, 0.86, 0.84, 0.96)
 texture_filter = 1
 
@@ -368,8 +372,8 @@ texture_filter = 1
 [node name="FloorGradient" type="Sprite2D" parent="."]
 z_index = 1
 position = Vector2(640, 330)
-texture = ExtResource("61_grad")
-scale = Vector2(2.0, 0.22)
+texture = ExtResource("99_baked_floor_gradient_1280x79")
+scale = Vector2(1, 1)
 modulate = Color(0.42, 0.42, 0.48, 1)
 texture_filter = 1
 
@@ -382,28 +386,28 @@ motion_mirroring = Vector2(1280, 0)
 
 [node name="SilhouetteArchL" type="Sprite2D" parent="ParallaxFront/Front"]
 modulate = Color(0.07, 0.06, 0.08, 0.92)
-position = Vector2(28, 330)
+position = Vector2(14, 340)
 scale = Vector2(0.42, 0.42)
 texture = ExtResource("fg_arch")
 texture_filter = 1
 
 [node name="SilhouetteArchR" type="Sprite2D" parent="ParallaxFront/Front"]
 modulate = Color(0.07, 0.06, 0.08, 0.92)
-position = Vector2(612, 330)
+position = Vector2(626, 318)
 scale = Vector2(-0.42, 0.42)
 texture = ExtResource("fg_arch")
 texture_filter = 1
 
 [node name="SilhouetteChainL" type="Sprite2D" parent="ParallaxFront/Front"]
 modulate = Color(0.06, 0.05, 0.07, 0.9)
-position = Vector2(90, 26)
+position = Vector2(60, 24)
 scale = Vector2(0.55, 0.55)
 texture = ExtResource("fg_chain")
 texture_filter = 1
 
 [node name="SilhouetteChainR" type="Sprite2D" parent="ParallaxFront/Front"]
 modulate = Color(0.06, 0.05, 0.07, 0.9)
-position = Vector2(550, 26)
+position = Vector2(580, 36)
 scale = Vector2(0.55, 0.55)
 texture = ExtResource("fg_chain")
 texture_filter = 1
@@ -411,7 +415,7 @@ texture_filter = 1
 [node name="PilarSuporte" type="Sprite2D" parent="World"]
 z_index = -1
 position = Vector2(1050, 330)
-scale = Vector2(0.22, 0.22)
+scale = Vector2(1, 1)
 modulate = Color(0.7, 0.72, 0.8, 1)
-texture = ExtResource("cat_pilar")
+texture = ExtResource("99_baked_pilar_limiar_63x239")
 texture_filter = 1
