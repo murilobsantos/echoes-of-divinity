@@ -17,15 +17,15 @@ color = Color(0.05, 0.05, 0.08, 1)
 [node name="World" type="Node2D" parent="."]
 
 [node name="Escadaria" type="Sprite2D" parent="World"]
-position = Vector2(520, 171)
-scale = Vector2(0.35, 0.35)
+position = Vector2(470, 154)
+scale = Vector2(1, 1)
 texture = ExtResource("1_esc")
 texture_filter = 1
 
 [node name="Corrimao" type="Sprite2D" parent="World"]
 z_index = 2
-position = Vector2(520, 171)
-scale = Vector2(0.35, 0.35)
+position = Vector2(470, 154)
+scale = Vector2(1, 1)
 texture = ExtResource("2_cor")
 texture_filter = 1
 
