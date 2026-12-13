@@ -17,7 +17,7 @@ func _run() -> void:
 		if node.name.begins_with("LajePiloto"):
 			lajes += 1
 			_expect(node is Sprite2D and node.texture != null, "laje sem arte")
-	_expect(lajes == 5, "laje não cobre a Câmara + corredor (2026-12-13)")
+	_expect(lajes == 10, "laje não cobre a Câmara + corredor (2026-12-13)")
 
 	var relic := chamber.get_node("World/MemoryShard/Relic") as Sprite2D
 	_expect(

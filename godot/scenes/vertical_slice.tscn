@@ -572,13 +572,6 @@ polygon = PackedVector2Array(0, 284, 1326, 284, 1326, 312, 0, 312)
 color = Color(0.32, 0.3, 0.36, 0.55)
 
 
-[node name="EscadaRelevo" type="Sprite2D" parent="World"]
-z_index = -1
-position = Vector2(300, 269)
-scale = Vector2(1, 1)
-texture = ExtResource("99_baked_escada_relevo_126x62")
-texture_filter = 1
-
 [node name="KitEstandarte" type="Sprite2D" parent="World"]
 z_index = -1
 position = Vector2(640, 170)
@@ -680,13 +673,6 @@ scale = Vector2(1, 1)
 texture = ExtResource("99_baked_lanterna_corredor_49x99")
 texture_filter = 1
 
-[node name="ParedePortaRD" type="Sprite2D" parent="World"]
-z_index = -4
-position = Vector2(980, 170)
-scale = Vector2(1.1, 1.1)
-texture = ExtResource("88_paredeportard")
-texture_filter = 1
-
 [node name="UrnaPixie" type="Sprite2D" parent="World"]
 z_index = -1
 position = Vector2(2050, 265)
@@ -697,34 +683,68 @@ texture_filter = 1
 
 [node name="LajePiloto0" type="Sprite2D" parent="World"]
 z_index = -1
-position = Vector2(256, 362)
+position = Vector2(128, 329)
 texture = ExtResource("66_laje")
 texture_filter = 1
 
 
 [node name="LajePiloto1" type="Sprite2D" parent="World"]
 z_index = -1
-position = Vector2(768, 362)
+position = Vector2(384, 329)
 texture = ExtResource("66_laje")
 texture_filter = 1
 
 
 [node name="LajePiloto2" type="Sprite2D" parent="World"]
 z_index = -1
-position = Vector2(1280, 362)
+position = Vector2(640, 329)
 texture = ExtResource("66_laje")
 texture_filter = 1
 
 
 [node name="LajePiloto3" type="Sprite2D" parent="World"]
 z_index = -1
-position = Vector2(1792, 362)
+position = Vector2(896, 329)
 texture = ExtResource("66_laje")
 texture_filter = 1
 
 
 [node name="LajePiloto4" type="Sprite2D" parent="World"]
 z_index = -1
-position = Vector2(2304, 362)
+position = Vector2(1152, 329)
+texture = ExtResource("66_laje")
+texture_filter = 1
+
+[node name="LajePiloto5" type="Sprite2D" parent="World"]
+z_index = -1
+position = Vector2(1408, 329)
+texture = ExtResource("66_laje")
+texture_filter = 1
+
+
+[node name="LajePiloto6" type="Sprite2D" parent="World"]
+z_index = -1
+position = Vector2(1664, 329)
+texture = ExtResource("66_laje")
+texture_filter = 1
+
+
+[node name="LajePiloto7" type="Sprite2D" parent="World"]
+z_index = -1
+position = Vector2(1920, 329)
+texture = ExtResource("66_laje")
+texture_filter = 1
+
+
+[node name="LajePiloto8" type="Sprite2D" parent="World"]
+z_index = -1
+position = Vector2(2176, 329)
+texture = ExtResource("66_laje")
+texture_filter = 1
+
+
+[node name="LajePiloto9" type="Sprite2D" parent="World"]
+z_index = -1
+position = Vector2(2432, 329)
 texture = ExtResource("66_laje")
 texture_filter = 1
