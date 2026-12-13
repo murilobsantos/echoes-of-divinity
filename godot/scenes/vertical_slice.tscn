@@ -133,14 +133,6 @@ modulate = Color(0.64, 0.62, 0.64, 1)
 texture_filter = 0
 z_index = -6
 
-[node name="LeftWall" type="Sprite2D" parent="."]
-texture = ExtResource("99_baked_entrada_ashlar_wall_640_544x288")
-position = Vector2(272, 156)
-scale = Vector2(1, 1)
-modulate = Color(0.54, 0.53, 0.55, 1)
-texture_filter = 0
-z_index = -5
-
 [node name="CanvasModulate" type="CanvasModulate" parent="."]
 color = Color(0.7, 0.64, 0.58, 1)
 
@@ -358,7 +350,7 @@ texture_filter = 0
 
 [node name="Brazier" type="Node2D" parent="World"]
 z_index = -1
-position = Vector2(190, 268)
+position = Vector2(190, 175)
 
 [node name="Sprite2D" type="Sprite2D" parent="World/Brazier"]
 texture = ExtResource("39_brazier")
