@@ -24,6 +24,7 @@
 [ext_resource type="Texture2D" path="res://assets/props/floor-gradient.png" id="61_grad"]
 [ext_resource type="Texture2D" path="res://assets/props/meshy/broken-arch.png" id="fg_arch"]
 [ext_resource type="Texture2D" path="res://assets/props/meshy/chain.png" id="fg_chain"]
+[ext_resource type="Texture2D" path="res://assets/props/catedral/pilar-limiar.png" id="cat_pilar"]
 [sub_resource type="RectangleShape2D" id="GroundLeft"]
 size = Vector2(528, 48)
 
@@ -407,3 +408,10 @@ scale = Vector2(0.55, 0.55)
 texture = ExtResource("fg_chain")
 texture_filter = 1
 
+[node name="PilarSuporte" type="Sprite2D" parent="World"]
+z_index = -1
+position = Vector2(1050, 330)
+scale = Vector2(0.22, 0.22)
+modulate = Color(0.7, 0.72, 0.8, 1)
+texture = ExtResource("cat_pilar")
+texture_filter = 1
