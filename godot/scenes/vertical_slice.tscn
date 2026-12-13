@@ -238,43 +238,6 @@ shape = SubResource("WallShape")
 [node name="FuneraryFloor" type="Node2D" parent="World"]
 z_index = -1
 
-[node name="SegmentB" type="Sprite2D" parent="World/FuneraryFloor"]
-position = Vector2(480, 328)
-texture = ExtResource("18_floor")
-region_enabled = true
-region_rect = Rect2(0, 32, 320, 64)
-flip_h = true
-modulate = Color(0.42, 0.42, 0.48, 1)
-texture_filter = 1
-
-[node name="SegmentD" type="Sprite2D" parent="World/FuneraryFloor"]
-position = Vector2(1120, 328)
-texture = ExtResource("18_floor")
-region_enabled = true
-region_rect = Rect2(0, 32, 320, 64)
-flip_h = true
-modulate = Color(0.42, 0.42, 0.48, 1)
-texture_filter = 1
-
-[node name="SegmentF" type="Sprite2D" parent="World/FuneraryFloor"]
-position = Vector2(480, 392)
-texture = ExtResource("18_floor")
-region_enabled = true
-region_rect = Rect2(0, 32, 320, 64)
-flip_h = true
-modulate = Color(0.42, 0.42, 0.48, 1)
-texture_filter = 1
-
-[node name="SegmentH" type="Sprite2D" parent="World/FuneraryFloor"]
-position = Vector2(1120, 392)
-texture = ExtResource("18_floor")
-region_enabled = true
-region_rect = Rect2(0, 32, 320, 64)
-flip_h = true
-modulate = Color(0.42, 0.42, 0.48, 1)
-texture_filter = 1
-
-
 [node name="ForegroundChainA" type="Sprite2D" parent="World"]
 z_index = 6
 position = Vector2(380, 10)
@@ -621,22 +584,6 @@ z_index = -1
 position = Vector2(640, 170)
 scale = Vector2(0.45, 0.45)
 texture = ExtResource("kit_kitestandarte")
-texture_filter = 1
-
-[node name="SegmentJ" type="Sprite2D" parent="World/FuneraryFloor"]
-position = Vector2(1760, 328)
-texture = ExtResource("18_floor")
-region_enabled = true
-region_rect = Rect2(0, 32, 320, 64)
-modulate = Color(0.38, 0.38, 0.44, 1)
-texture_filter = 1
-
-[node name="SegmentL" type="Sprite2D" parent="World/FuneraryFloor"]
-position = Vector2(2400, 328)
-texture = ExtResource("18_floor")
-region_enabled = true
-region_rect = Rect2(0, 32, 320, 64)
-modulate = Color(0.38, 0.38, 0.44, 1)
 texture_filter = 1
 
 [node name="CorridorWallA" type="Sprite2D" parent="World"]

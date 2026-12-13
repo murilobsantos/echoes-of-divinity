@@ -12,10 +12,12 @@ func _expect(condition: bool, message: String) -> void:
 func _run() -> void:
 	var packed := load("res://godot/scenes/vertical_slice.tscn") as PackedScene
 	var chamber := packed.instantiate()
-	var floor := chamber.get_node("World/FuneraryFloor")
-	_expect(floor.get_child_count() == 12, "piso não cobre a Câmara + corredor de travessia (2026-12-12)")
-	for segment in floor.get_children():
-		_expect(segment is Sprite2D and segment.texture != null, "segmento de piso sem arte promovida")
+	var lajes := 0
+	for node in chamber.get_node("World").get_children():
+		if node.name.begins_with("LajePiloto"):
+			lajes += 1
+			_expect(node is Sprite2D and node.texture != null, "laje sem arte")
+	_expect(lajes == 5, "laje não cobre a Câmara + corredor (2026-12-13)")
 
 	var relic := chamber.get_node("World/MemoryShard/Relic") as Sprite2D
 	_expect(
