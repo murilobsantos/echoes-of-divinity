@@ -1,4 +1,4 @@
-[gd_scene load_steps=47 format=3]
+[gd_scene load_steps=49 format=3]
 
 [ext_resource type="Script" path="res://godot/scripts/memory_archive.gd" id="1"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/scriptorium-biblioteca-lateral.png" id="2"]
@@ -42,6 +42,8 @@
 [ext_resource type="Texture2D" path="res://assets/props/baked/platform-memory_archive-80-152x44.png" id="99_baked_platform_memory_archive_80"]
 [ext_resource type="Texture2D" path="res://assets/props/baked/platform-memory_archive-70-152x44.png" id="99_baked_platform_memory_archive_70"]
 [ext_resource type="Texture2D" path="res://assets/props/rd/parede-scriptorium-rd.png" id="88_parederd"]
+[ext_resource type="Texture2D" path="res://assets/props/pixie/Stack_of.png" id="77_livrospixie"]
+[ext_resource type="Texture2D" path="res://assets/props/catedral/mesa-escriba.png" id="77_mesaescriba"]
 
 [sub_resource type="RectangleShape2D" id="GroundShape"]
 size = Vector2(2140, 48)
@@ -642,4 +644,20 @@ z_index = -4
 position = Vector2(320, 160)
 scale = Vector2(1.25, 1.25)
 texture = ExtResource("88_parederd")
+texture_filter = 1
+
+[node name="LivrosPixie" type="Sprite2D" parent="World"]
+z_index = -1
+position = Vector2(-600, 270)
+scale = Vector2(0.55, 0.55)
+modulate = Color(0.8, 0.8, 0.85, 1)
+texture = ExtResource("77_livrospixie")
+texture_filter = 1
+
+[node name="MesaEscriba" type="Sprite2D" parent="World"]
+z_index = -2
+position = Vector2(-950, 235)
+scale = Vector2(0.28, 0.28)
+modulate = Color(0.75, 0.75, 0.8, 1)
+texture = ExtResource("77_mesaescriba")
 texture_filter = 1

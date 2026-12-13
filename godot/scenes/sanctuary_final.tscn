@@ -1,4 +1,4 @@
-[gd_scene load_steps=41 format=3]
+[gd_scene load_steps=43 format=3]
 
 [ext_resource type="Script" path="res://godot/scripts/sanctuary_final.gd" id="1"]
 [ext_resource type="PackedScene" path="res://godot/scenes/player.tscn" id="2"]
@@ -31,6 +31,8 @@
 [ext_resource type="Texture2D" path="res://assets/props/baked/gardens-foreground-ruin-v1-122x125.png" id="99_baked_gardens_foreground_ruin_v1_122x125"]
 [ext_resource type="Texture2D" path="res://assets/props/baked/gardens-foreground-ruin-v1-116x48.png" id="99_baked_gardens_foreground_ruin_v1_116x48"]
 [ext_resource type="Texture2D" path="res://assets/props/baked/greek-ruin-archive-kit-v1-92x211.png" id="99_baked_greek_ruin_archive_kit_v1_92x211"]
+[ext_resource type="Texture2D" path="res://assets/props/pixie/Tall_bronze.png" id="77_candelabropixie"]
+[ext_resource type="Texture2D" path="res://assets/props/catedral/altar-santuario.png" id="77_altarmeshy"]
 
 [sub_resource type="RectangleShape2D" id="Ground"]
 size = Vector2(2780, 48)
@@ -536,4 +538,19 @@ z_index = -2
 position = Vector2(-200, 190)
 scale = Vector2(1, 1)
 texture = ExtResource("99_baked_porta_monumental_226x321")
+texture_filter = 1
+
+[node name="CandelabroPixie" type="Sprite2D" parent="World"]
+z_index = -1
+position = Vector2(520, 240)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("77_candelabropixie")
+texture_filter = 1
+
+[node name="AltarMeshy" type="Sprite2D" parent="World"]
+z_index = -2
+position = Vector2(900, 250)
+scale = Vector2(0.22, 0.22)
+modulate = Color(0.7, 0.7, 0.75, 1)
+texture = ExtResource("77_altarmeshy")
 texture_filter = 1

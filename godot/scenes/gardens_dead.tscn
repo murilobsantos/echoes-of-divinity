@@ -1,4 +1,4 @@
-[gd_scene load_steps=52 format=3]
+[gd_scene load_steps=54 format=3]
 
 [ext_resource type="Script" path="res://godot/scripts/gardens_dead.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://godot/scenes/player.tscn" id="2_player"]
@@ -43,6 +43,8 @@
 [ext_resource type="Texture2D" path="res://assets/props/baked/escada-relevo-126x62.png" id="99_baked_escada_relevo_126x62"]
 [ext_resource type="Texture2D" path="res://assets/props/baked/greek-ruin-archive-kit-v1-116x264.png" id="99_baked_greek_ruin_archive_kit_v1_116x264"]
 [ext_resource type="Texture2D" path="res://assets/props/baked/terrace-face-80x34.png" id="99_baked_terrace_face_80x34"]
+[ext_resource type="Texture2D" path="res://assets/props/pixie/Tattered.png" id="77_bannerpixie"]
+[ext_resource type="Texture2D" path="res://assets/props/catedral/oliveira-morta.png" id="77_oliveirameshy"]
 [sub_resource type="RectangleShape2D" id="GroundShape"]
 size = Vector2(1750, 48)
 
@@ -810,3 +812,18 @@ modulate = Color(0.58, 0.57, 0.6, 1)
 texture = ExtResource("37_columns")
 texture_filter = 0
 
+[node name="BannerPixie" type="Sprite2D" parent="World"]
+z_index = -2
+position = Vector2(420, 150)
+scale = Vector2(0.8, 0.8)
+modulate = Color(0.75, 0.75, 0.8, 1)
+texture = ExtResource("77_bannerpixie")
+texture_filter = 1
+
+[node name="OliveiraMeshy" type="Sprite2D" parent="World"]
+z_index = -2
+position = Vector2(1250, 215)
+scale = Vector2(0.24, 0.24)
+modulate = Color(0.7, 0.72, 0.78, 1)
+texture = ExtResource("77_oliveirameshy")
+texture_filter = 1
