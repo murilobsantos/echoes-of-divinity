@@ -54,6 +54,7 @@
 [ext_resource type="Texture2D" path="res://assets/props/catedral/balaustrada.png" id="cat_balaustrada"]
 [ext_resource type="Texture2D" path="res://assets/props/catedral/escadaria-lateral.png" id="cat_escadaria"]
 [ext_resource type="Texture2D" path="res://assets/props/catedral/escadaria-corrimao.png" id="cat_corrimao"]
+[ext_resource type="Texture2D" path="res://assets/props/catedral/lanterna-corredor.png" id="cat_lanternagaleria"]
 [sub_resource type="RectangleShape2D" id="GroundShape"]
 size = Vector2(2626, 48)
 
@@ -772,5 +773,9 @@ modulate = Color(0.62, 0.62, 0.68, 1)
 texture = ExtResource("cat_catmural")
 texture_filter = 1
 
-
-
+[node name="LanternaGaleria" type="Sprite2D" parent="World"]
+z_index = -1
+position = Vector2(1850, 110)
+scale = Vector2(0.12, 0.12)
+texture = ExtResource("cat_lanternagaleria")
+texture_filter = 1

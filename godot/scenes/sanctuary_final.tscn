@@ -26,6 +26,7 @@
 [ext_resource type="Texture2D" path="res://assets/props/meshy/chain.png" id="fg_chain"]
 [ext_resource type="Texture2D" path="res://assets/props/kit/braseiro.png" id="kit_kitbraseiro"]
 [ext_resource type="Texture2D" path="res://assets/props/meshy/candelabrum.png" id="corr_candelabro"]
+[ext_resource type="Texture2D" path="res://assets/props/catedral/porta-monumental.png" id="cat_portasantuario"]
 
 [sub_resource type="RectangleShape2D" id="Ground"]
 size = Vector2(2780, 48)
@@ -524,4 +525,11 @@ position = Vector2(-700, 240)
 scale = Vector2(0.5, 0.5)
 modulate = Color(0.85, 0.8, 0.75, 1)
 texture = ExtResource("corr_candelabro")
+texture_filter = 1
+
+[node name="PortaSantuario" type="Sprite2D" parent="World"]
+z_index = -2
+position = Vector2(-200, 190)
+scale = Vector2(0.28, 0.28)
+texture = ExtResource("cat_portasantuario")
 texture_filter = 1
